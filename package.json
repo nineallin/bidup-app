@@ -1,6 +1,6 @@
 {
   "name": "bidup-app",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "BidUp C2C Auction App (Android APK)",
   "scripts": {
