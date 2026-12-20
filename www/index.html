@@ -1478,9 +1478,12 @@ function loadStore(now){
       var id = k.slice(KEY_ITEM.length);
       var form = raw.form === 'digital' ? 'digital' : 'physical';
       var ship = raw.ship || (form === 'digital' ? 'digital' : 'worldwide');
+      var legacyCat = { retro: 'elec', vintage: 'fashion' };
+      var catSaved = raw.cat || 'elec';
+      if (legacyCat[catSaved]) catSaved = legacyCat[catSaved];
       S.items[id] = {
         id: id, mine: true, persisted: true,
-        cat: raw.cat || 'elec', sub: raw.sub || null, illo: raw.illo || null, thumb: raw.thumb || null, videoUrl: raw.videoUrl || null,
+        cat: catSaved, sub: raw.sub || null, illo: raw.illo || null, thumb: raw.thumb || null, videoUrl: raw.videoUrl || null,
         title: raw.title, title_en: null, title_jp: null, desc_en: null, desc_jp: null, seller_en: null, seller_jp: null, cond: raw.cond || 'A급', desc: raw.desc || '', seller: '나', trust: null,
         start: raw.start || 0, market: raw.market || 0, deals: raw.deals || 0,
         current: raw.current != null ? raw.current : (raw.start || 0),
