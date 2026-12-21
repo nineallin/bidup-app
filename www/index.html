@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="app-version" content="1.0.12">
+<meta name="app-version" content="1.0.13">
 <title>GAVELON</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -858,6 +858,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .reg-buynow-msg.ok{color:var(--green)}
 .ai-buynow-btn{min-height:44px; padding:0 12px; font-size:12px; align-self:flex-start}
 
+/* v1.0.13: VIP passes differentiated — Monthly ₩9,900 (Gold boost 2/mo + Care ₩2,000 off 2/mo) vs Lifetime ₩99,000 (welcome Gold boost 3 once + Care ₩2,000 off 3/yr), hard usage caps enforced */
 /* v1.0.12: market price chart fully locked when VIP is OFF — 7/30/90/365-day all VIP only */
 /* v1.0.11: premium market film refreshed (gavelon-auction.mp4 + 2.5s poster; old brand title card removed) */
 /* ---------- v1.0.10 dual market hero (Used / Premium video cards) ---------- */
@@ -953,6 +954,12 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .vip-status-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
 .vip-card-actions{display:flex; gap:8px; flex-wrap:wrap}
 .vip-card-actions .btn{flex:1; min-width:140px}
+.vip-plan-benefits{display:flex; flex-direction:column; gap:4px; margin:2px 0 4px; padding:0; list-style:none}
+.vip-plan-benefits li{display:flex; align-items:flex-start; gap:5px; font-size:11.5px; line-height:1.4; color:var(--text)}
+.vip-plan-benefits .glyph{color:var(--gold); margin-top:2px; flex:none}
+.vip-usage{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px; padding:8px 10px; border-radius:12px; background:var(--fill); border:1px solid var(--gold-line); font-size:12px; line-height:1.4; color:var(--gold-light); font-weight:700}
+.vip-usage .glyph{color:var(--gold); flex:none}
+.care-vip-limit{display:flex; align-items:flex-start; gap:5px; margin-top:2px; color:var(--gold-light); line-height:1.45; font-weight:700}
 @media (max-width:359px){.vip-plans{grid-template-columns:1fr}}
 .chart-tab.locked{opacity:.86}
 .chart-tab .tab-lock{display:inline-flex; align-items:center; gap:2px; margin-left:4px; font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold-light); opacity:.95; vertical-align:middle}
@@ -1048,7 +1055,11 @@ var KEY_POPUP_HIDE_DATE = 'bidup_invite_popup_hide_date';
 var KEY_POPUP_NEVER = 'bidup_invite_popup_never';
 var KEY_VIP = 'bidup_vip';
 var KEY_VIP_BOOST = 'bidup_vip_boost';
-/* v1.0.9 margin-defense structure: seller fee stays 5% for everyone (VIP too) with a ₩1,000
+var KEY_VIP_CARE = 'bidup_vip_care';
+/* v1.0.13: VIP pass differentiation & margin guard — Monthly ₩9,900 (charts, VIP badge, 2 free Gold boosts/month,
+   Care ₩2,000 off 2/month) vs Lifetime ₩99,000 (charts for life, lifetime VIP badge, 3 one-time welcome Gold boosts,
+   Care ₩2,000 off 3/year); hard caps stored in localStorage.
+   v1.0.9 margin-defense structure: seller fee stays 5% for everyone (VIP too) with a ₩1,000
    minimum; 2-tier GAVELON Care (general 19,000 / high-end 49,000, VIP ₩2,000 off);
    discount points only on ₩30,000+ (≤1% per use, ₩20,000/month cap); all-in-one boost bundle. */
 var BUYER_FEE_RATE = 0;
@@ -1061,8 +1072,11 @@ var BOOST_GOLD_FEE = 4900;
 var BOOST_PUSH_FEE = 2900;
 var BOOST_BUNDLE_FEE = 6900;
 var VIP_MONTHLY_FEE = 9900;
-var VIP_LIFETIME_FEE = 49900;
+var VIP_LIFETIME_FEE = 99000;
 var VIP_FREE_BOOSTS = 2;
+var VIP_LIFETIME_WELCOME_BOOSTS = 3;
+var VIP_CARE_MONTHLY_LIMIT = 2;
+var VIP_CARE_LIFETIME_YEARLY_LIMIT = 3;
 var POINT_MIN_PRICE = 30000;
 var POINT_MAX_RATE = 0.01;
 var POINT_MONTHLY_CAP = 20000;
@@ -1901,6 +1915,13 @@ var S = {
   vipPlan: null,
   vipBoostMonth: '',
   vipBoostUsed: 0,
+  vipLifeBoostGranted: false,
+  vipLifeBoostGrantedAt: null,
+  vipLifeBoostUsed: 0,
+  vipCareMonth: '',
+  vipCareMonthUsed: 0,
+  vipCareYear: '',
+  vipCareYearUsed: 0,
   backAt: 0,
   user: { signedUp: false, name: '', code: null, invitedBy: null, joinedAt: null },
   popupNever: false,
@@ -2239,6 +2260,9 @@ function monthKey(now){
   var d = new Date(now || Date.now());
   return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
 }
+function yearKey(now){
+  return String(new Date(now || Date.now()).getFullYear());
+}
 function loadVip(){
   var raw = lsGet(KEY_VIP);
   if (raw && typeof raw === 'object' && raw.active){
@@ -2252,12 +2276,23 @@ function loadVip(){
   }
   var b = lsGet(KEY_VIP_BOOST);
   var mk = monthKey();
-  if (b && typeof b === 'object' && b.month === mk){
-    S.vipBoostMonth = mk;
-    S.vipBoostUsed = Math.max(0, Math.min(VIP_FREE_BOOSTS, Number(b.used) || 0));
-  } else {
-    S.vipBoostMonth = mk;
-    S.vipBoostUsed = 0;
+  S.vipBoostMonth = mk;
+  S.vipBoostUsed = (b && typeof b === 'object' && b.month === mk) ? Math.max(0, Math.min(VIP_FREE_BOOSTS, Number(b.used) || 0)) : 0;
+  S.vipLifeBoostGranted = !!(b && typeof b === 'object' && b.lifeGranted);
+  S.vipLifeBoostGrantedAt = (b && typeof b === 'object' && b.lifeGrantedAt) ? b.lifeGrantedAt : null;
+  S.vipLifeBoostUsed = (b && typeof b === 'object') ? Math.max(0, Math.min(VIP_LIFETIME_WELCOME_BOOSTS, Number(b.lifeUsed) || 0)) : 0;
+  var c = lsGet(KEY_VIP_CARE);
+  var yr = yearKey();
+  S.vipCareMonth = mk;
+  S.vipCareMonthUsed = (c && typeof c === 'object' && c.month === mk) ? Math.max(0, Math.min(VIP_CARE_MONTHLY_LIMIT, Number(c.monthUsed) || 0)) : 0;
+  S.vipCareYear = yr;
+  S.vipCareYearUsed = (c && typeof c === 'object' && c.year === yr) ? Math.max(0, Math.min(VIP_CARE_LIFETIME_YEARLY_LIMIT, Number(c.yearUsed) || 0)) : 0;
+  /* v1.0.12 이하에서 이미 평생 이용권을 쓰던 사용자도 새 웰컴 부스트 3회를 1회 지급 (지급 이력이 없을 때만) */
+  if (S.vip && S.vipPlan === 'lifetime' && !S.vipLifeBoostGranted){
+    S.vipLifeBoostGranted = true;
+    S.vipLifeBoostGrantedAt = Date.now();
+    S.vipLifeBoostUsed = 0;
+    saveVipBoost();
   }
 }
 function saveVip(){
@@ -2269,8 +2304,8 @@ function vipPlanLabel(plan){
   return L('한 달 이용권', 'Monthly pass', '1か月パス', '月度会员');
 }
 function vipPlanDesc(plan){
-  if (plan === 'lifetime') return L('1회 결제로 평생 VIP 혜택', 'One-time payment · lifetime VIP benefits', '1回の支払いで生涯VIP特典', '一次付费 · 终身 VIP 权益');
-  return L('매월 결제 · 부담 없는 월간 이용', 'Billed monthly · easy monthly plan', '毎月支払い・気軽な月額プラン', '每月付费 · 轻松月付');
+  if (plan === 'lifetime') return L('시세·프리미엄 평생 패스 · 1회 결제', 'Market & premium lifetime pass · one-time', '相場・プレミアム生涯パス・1回支払い', '行情·尊享终身通票 · 一次付费');
+  return L('판매자 부스트 실속형 · 매월 결제', 'Seller boost value plan · billed monthly', '出品者ブースト実用型・毎月支払い', '卖家推广实惠型 · 按月付费');
 }
 function vipStatusText(){
   if (!isVip()) return 'VIP OFF';
@@ -2289,9 +2324,15 @@ function activateVip(plan){
   S.vipPlan = plan;
   if (!same || !S.vipSince) S.vipSince = Date.now();
   saveVip();
+  if (plan === 'lifetime' && !S.vipLifeBoostGranted){
+    S.vipLifeBoostGranted = true;
+    S.vipLifeBoostGrantedAt = Date.now();
+    S.vipLifeBoostUsed = 0;
+    saveVipBoost();
+  }
   Object.keys(S.orders).forEach(function(k){
     var ov = S.orders[k];
-    if (ov && ov.care && ov.stage !== 'settled'){ applyCarePricing(ov); saveOrder(ov); }
+    if (ov && ov.care && ov.stage === 'won'){ applyCarePricing(ov); saveOrder(ov); }
   });
   return plan;
 }
@@ -2302,23 +2343,107 @@ function deactivateVip(){
   saveVip();
   Object.keys(S.orders).forEach(function(k){
     var ov = S.orders[k];
-    if (ov && ov.care && ov.stage !== 'settled'){ applyCarePricing(ov); saveOrder(ov); }
+    if (ov && ov.care && ov.stage === 'won'){ applyCarePricing(ov); saveOrder(ov); }
   });
 }
 function saveVipBoost(){
-  lsSet(KEY_VIP_BOOST, JSON.stringify({ v: 1, month: monthKey(), used: Math.max(0, Number(S.vipBoostUsed) || 0) }));
+  lsSet(KEY_VIP_BOOST, JSON.stringify({
+    v: 2,
+    month: S.vipBoostMonth || monthKey(),
+    used: Math.max(0, Number(S.vipBoostUsed) || 0),
+    lifeGranted: !!S.vipLifeBoostGranted,
+    lifeGrantedAt: S.vipLifeBoostGrantedAt || null,
+    lifeUsed: Math.max(0, Number(S.vipLifeBoostUsed) || 0)
+  }));
+}
+function saveVipCare(){
+  lsSet(KEY_VIP_CARE, JSON.stringify({
+    v: 1,
+    month: S.vipCareMonth || monthKey(),
+    monthUsed: Math.max(0, Number(S.vipCareMonthUsed) || 0),
+    year: S.vipCareYear || yearKey(),
+    yearUsed: Math.max(0, Number(S.vipCareYearUsed) || 0)
+  }));
+}
+function vipBoostTotal(){
+  return vipCurrentPlan() === 'lifetime' ? VIP_LIFETIME_WELCOME_BOOSTS : VIP_FREE_BOOSTS;
 }
 function vipFreeBoostLeft(){
   if (!isVip()) return 0;
+  if (vipCurrentPlan() === 'lifetime'){
+    if (!S.vipLifeBoostGranted) return 0;
+    return Math.max(0, VIP_LIFETIME_WELCOME_BOOSTS - (Number(S.vipLifeBoostUsed) || 0));
+  }
   if (S.vipBoostMonth !== monthKey()){ S.vipBoostMonth = monthKey(); S.vipBoostUsed = 0; }
   return Math.max(0, VIP_FREE_BOOSTS - (Number(S.vipBoostUsed) || 0));
 }
 function consumeVipBoost(){
   if (vipFreeBoostLeft() <= 0) return false;
-  S.vipBoostMonth = monthKey();
-  S.vipBoostUsed = (Number(S.vipBoostUsed) || 0) + 1;
+  if (vipCurrentPlan() === 'lifetime'){
+    S.vipLifeBoostUsed = (Number(S.vipLifeBoostUsed) || 0) + 1;
+  } else {
+    S.vipBoostMonth = monthKey();
+    S.vipBoostUsed = (Number(S.vipBoostUsed) || 0) + 1;
+  }
   saveVipBoost();
   return true;
+}
+function careDiscountLimit(){
+  return vipCurrentPlan() === 'lifetime' ? VIP_CARE_LIFETIME_YEARLY_LIMIT : VIP_CARE_MONTHLY_LIMIT;
+}
+function careDiscountUsed(){
+  if (!isVip()) return 0;
+  if (vipCurrentPlan() === 'lifetime'){
+    if (S.vipCareYear !== yearKey()){ S.vipCareYear = yearKey(); S.vipCareYearUsed = 0; }
+    return Math.max(0, Number(S.vipCareYearUsed) || 0);
+  }
+  if (S.vipCareMonth !== monthKey()){ S.vipCareMonth = monthKey(); S.vipCareMonthUsed = 0; }
+  return Math.max(0, Number(S.vipCareMonthUsed) || 0);
+}
+function careDiscountLeft(){
+  if (!isVip()) return 0;
+  return Math.max(0, careDiscountLimit() - careDiscountUsed());
+}
+function careDiscountExhausted(){ return isVip() && careDiscountLeft() <= 0; }
+function careLimitNoticeText(){
+  if (!isVip() || careDiscountLeft() > 0) return '';
+  if (vipCurrentPlan() === 'lifetime'){
+    return L('올해 Care VIP 할인 ' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '회 사용 완료',
+      'Care VIP discount used ' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + ' this year',
+      '今年のCare VIP割引を' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '回使用済み',
+      '今年 Care VIP 优惠已使用 ' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + ' 次');
+  }
+  return L('이번 달 Care VIP 할인 ' + VIP_CARE_MONTHLY_LIMIT + '/' + VIP_CARE_MONTHLY_LIMIT + '회 사용 완료',
+    'Care VIP discount used ' + VIP_CARE_MONTHLY_LIMIT + '/' + VIP_CARE_MONTHLY_LIMIT + ' this month',
+    '今月のCare VIP割引を' + VIP_CARE_MONTHLY_LIMIT + '/' + VIP_CARE_MONTHLY_LIMIT + '回使用済み',
+    '本月 Care VIP 优惠已使用 ' + VIP_CARE_MONTHLY_LIMIT + '/' + VIP_CARE_MONTHLY_LIMIT + ' 次');
+}
+function consumeCareDiscount(){
+  if (!isVip() || careDiscountLeft() <= 0) return false;
+  if (vipCurrentPlan() === 'lifetime'){
+    S.vipCareYear = yearKey();
+    S.vipCareYearUsed = Math.max(0, Number(S.vipCareYearUsed) || 0) + 1;
+  } else {
+    S.vipCareMonth = monthKey();
+    S.vipCareMonthUsed = Math.max(0, Number(S.vipCareMonthUsed) || 0) + 1;
+  }
+  saveVipCare();
+  return true;
+}
+function vipUsageSummaryText(){
+  if (!isVip()) return '';
+  var leftB = vipFreeBoostLeft();
+  var leftC = careDiscountLeft();
+  if (vipCurrentPlan() === 'lifetime'){
+    return L('평생: 웰컴 부스트 ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '회 · 올해 Care 할인 ' + leftC + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '회',
+      'Lifetime: Welcome boost ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' · Care discount ' + leftC + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + ' this year',
+      '生涯：ウェルカムブースト ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '回・今年のCare割引 ' + leftC + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + '回',
+      '终身：欢迎推广 ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 次 · 今年 Care 优惠 ' + leftC + '/' + VIP_CARE_LIFETIME_YEARLY_LIMIT + ' 次');
+  }
+  return L('한 달: 골드 부스트 ' + leftB + '/' + VIP_FREE_BOOSTS + '회 · Care 할인 ' + leftC + '/' + VIP_CARE_MONTHLY_LIMIT + '회',
+    'Monthly: Gold boost ' + leftB + '/' + VIP_FREE_BOOSTS + ' · Care discount ' + leftC + '/' + VIP_CARE_MONTHLY_LIMIT,
+    '1か月：ゴールドブースト ' + leftB + '/' + VIP_FREE_BOOSTS + '回・Care割引 ' + leftC + '/' + VIP_CARE_MONTHLY_LIMIT + '回',
+    '月度：黄金推广 ' + leftB + '/' + VIP_FREE_BOOSTS + ' 次 · Care 优惠 ' + leftC + '/' + VIP_CARE_MONTHLY_LIMIT + ' 次');
 }
 function sellerFeeRate(){ return SELL_FEE_RATE; }
 function sellerFeeOf(price){
@@ -2340,6 +2465,7 @@ function careTierOf(cat, sub){ return isHighEndCare(cat, sub) ? 'highend' : 'gen
 function careBaseFeeFor(cat, sub){ return isHighEndCare(cat, sub) ? CARE_FEE_HIGHEND : CARE_FEE_GENERAL; }
 function careDiscountFor(cat, sub){
   if (!isVip()) return 0;
+  if (careDiscountLeft() <= 0) return 0;
   return Math.min(CARE_VIP_DISCOUNT, careBaseFeeFor(cat, sub));
 }
 function carePriceFor(cat, sub){ return Math.max(0, careBaseFeeFor(cat, sub) - careDiscountFor(cat, sub)); }
@@ -2372,6 +2498,7 @@ function careFeeOf(o){
 function applyCarePricing(o){
   if (!o) return;
   if (!o.care){ o.careFee = 0; o.careBaseFee = 0; o.careVipDiscount = 0; return; }
+  if (o.stage && o.stage !== 'won' && o.careFee != null && o.careBaseFee != null) return;
   var cat = orderCatOf(o);
   var sub = orderSubOf(o);
   if (o.cat == null) o.cat = cat;
@@ -2435,6 +2562,7 @@ function careToggleHTML(on, cat, sub){
     + '<div class="kv care-kv"><span>' + L('검수 비용', 'Inspection fee', '検品費用', '检验费用') + ' · ' + esc(careTierShortLabel(cat, sub)) + '</span><b>+' + money(base) + '</b></div>'
     + (disc > 0 ? '<div class="kv discount"><span>' + L('VIP Care 할인', 'VIP Care discount', 'VIP Care 割引', 'VIP Care 优惠') + '</span><b>−' + money(disc) + '</b></div>' : '')
     + '<div class="kv care-kv"><span>' + L('구매자 부담 Care 금액', 'Your Care price', '購入者負担 Care 金額', '买家承担 Care 金额') + '</span><b>+' + money(pay) + '</b></div>'
+    + (careDiscountExhausted() ? '<p class="caption care-vip-limit" id="care-vip-limit">' + ic('info', 12) + ' ' + esc(careLimitNoticeText()) + '</p>' : '')
     + careRefundNoteHTML()
     + (on ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' : '')
     + '</div>';
@@ -2459,6 +2587,32 @@ function boostBadgeHTML(it){
   var txt = it.boost === 'bundle' ? 'GOLD BOOST · PUSH' : 'GOLD BOOST';
   return '<span class="tag gold-boost" data-boost="' + esc(it.boost) + '">' + ic('bolt', 12) + txt + '</span>';
 }
+function vipBoostLeftText(left){
+  if (left == null) left = vipFreeBoostLeft();
+  if (vipCurrentPlan() === 'lifetime'){
+    return L('웰컴 부스트 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 남음',
+      'welcome boost ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' left',
+      'ウェルカムブースト残り ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '回',
+      '欢迎推广剩余 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 次');
+  }
+  return L('이번 달 ' + left + '/' + VIP_FREE_BOOSTS + ' 남음',
+    left + '/' + VIP_FREE_BOOSTS + ' left this month',
+    '今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回',
+    '本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次');
+}
+function vipBoostNoteText(left){
+  if (left == null) left = vipFreeBoostLeft();
+  if (vipCurrentPlan() === 'lifetime'){
+    return L('평생 웰컴 골드 부스트 3회 · 남은 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '회 (최초 1회성 · 재충전 없음 · 골드 쇼케이스 선택 시 1회 무료 적용)',
+      'Lifetime welcome Gold boost 3 uses · ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' left (one-time · no recharge · 1 free applied when you pick Gold Showcase)',
+      '生涯ウェルカムゴールドブースト3回 · 残り ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '回（初回1回限り・追加なし・ゴールドショーケース選択時に1回無料適用）',
+      '终身欢迎黄金推广 3 次 · 剩余 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 次（仅限首次 · 不补充 · 选择黄金橱窗时免费应用 1 次）');
+  }
+  return L('VIP 무료 골드 부스트 월 2회 · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회 (골드 쇼케이스 선택 시 1회 무료 적용)',
+    'VIP free Gold boost 2×/month · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month (1 free applied when you pick Gold Showcase)',
+    'VIP無料ゴールドブースト月2回 · 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回（ゴールドショーケース選択時に1回無料適用）',
+    'VIP 免费黄金推广每月 2 次 · 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次（选择黄金橱窗时免费应用 1 次）');
+}
 function regBoostCost(type){
   if (!type) return 0;
   if (type === 'gold' && isVip() && vipFreeBoostLeft() > 0) return 0;
@@ -2472,7 +2626,7 @@ function regBoostHTML(){
     var cost = type ? regBoostCost(type) : 0;
     var priceTxt = '';
     if (type){
-      if (cost === 0) priceTxt = L('VIP 무료', 'VIP free', 'VIP無料', 'VIP 免费') + ' · ' + L('이번 달 ' + left + '/' + VIP_FREE_BOOSTS + ' 남음', left + '/' + VIP_FREE_BOOSTS + ' left this month', '今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回', '本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次');
+      if (cost === 0) priceTxt = L('VIP 무료', 'VIP free', 'VIP無料', 'VIP 免费') + ' · ' + vipBoostLeftText(left);
       else if (type === 'bundle') priceTxt = '+' + money(boostPrice(type)) + ' · ' + L('₩900 할인', '₩900 off', '₩900 割引', '优惠 ₩900');
       else priceTxt = '+' + money(boostPrice(type));
     }
@@ -2484,20 +2638,27 @@ function regBoostHTML(){
     + '<h3 class="sec-title">' + ic('bolt', 16) + ' ' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</h3>'
     + '<p class="caption">' + L('선택한 상품은 홈·탐색 목록에서 GOLD BOOST 골드 배지가 표시되고 상단에 우선 정렬됩니다.', 'Boosted items show a GOLD BOOST gold badge on Home/Explore and are sorted to the top first.', '選択した商品はホーム・探索一覧で GOLD BOOST ゴールドバッジが表示され、上位に優先表示されます。', '所选商品会在首页·浏览列表中显示 GOLD BOOST 金色徽章并优先置顶。') + '</p>'
     + '<div class="boost-options">' + optHTML('') + optHTML('gold') + optHTML('push') + optHTML('bundle') + '</div>'
-    + (isVip() ? '<p class="caption">' + ic('crown', 13) + ' ' + L('VIP 무료 골드 부스트 월 2회 · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회 (골드 쇼케이스 선택 시 1회 무료 적용)', 'VIP free Gold boost 2×/month · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month (1 free applied when you pick Gold Showcase)', 'VIP無料ゴールドブースト月2回 · 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回（ゴールドショーケース選択時に1回無料適用）', 'VIP 免费黄金推广每月 2 次 · 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次（选择黄金橱窗时免费应用 1 次）') + '</p>' : '')
+    + (isVip() ? '<p class="caption">' + ic('crown', 13) + ' ' + esc(vipBoostNoteText(left)) + '</p>' : '')
     + '</section>';
 }
-function vipBenefitsList(left){
-  if (left == null) left = vipFreeBoostLeft();
+function vipPlanBenefitsList(plan){
+  if (plan === 'lifetime'){
+    return [
+      L('시세 변화 그래프(7·30·90·365일) 평생 무제한', 'Market charts (7·30·90·365 days) unlimited for life', '相場推移グラフ（7・30・90・365日）生涯無制限', '行情走势图（7·30·90·365日）终身无限'),
+      L('평생 VIP 판매자 배지 & 익일 우선 정산 안내', 'Lifetime VIP seller badge & next-day priority payout guide', '生涯VIP出品者バッジ＆翌日優先精算のご案内', '终身 VIP 卖家徽章 & 次日优先结算说明'),
+      L('웰컴 골드 부스트 3회 (최초 1회성 · 재충전 없음)', '3 welcome Gold boosts (one-time · no recharge)', 'ウェルカムゴールドブースト3回（初回1回限り・追加なし）', '欢迎黄金推广 3 次（仅限首次 · 不补充）'),
+      L('GAVELON Care ₩2,000 할인 · 연 3회 한도', 'GAVELON Care ₩2,000 off · max 3 per year', 'GAVELON Care ₩2,000割引・年3回まで', 'GAVELON Care 优惠 ₩2,000 · 每年限 3 次')
+    ];
+  }
   return [
-    L('무료 골드 부스트 월 2회 (₩9,800 상당) · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회', 'Free Gold boost 2×/month (₩9,800 value) · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month', '無料ゴールドブースト月2回（₩9,800相当）· 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回', '每月 2 次免费黄金推广（价值 ₩9,800）· 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次'),
-    L('시세 변화 그래프(7·30·90·365일) VIP 전용', 'Market price charts (7·30·90·365 days) — VIP only', '相場推移グラフ（7・30・90・365日）VIP専用', '行情走势图（7·30·90·365日）VIP 专享'),
-    L('GAVELON Care ₩2,000 할인 (일반 ₩19,000→₩17,000 · 하이엔드 ₩49,000→₩47,000)', 'GAVELON Care ₩2,000 off (General ₩19,000→₩17,000 · High-end ₩49,000→₩47,000)', 'GAVELON Care ₩2,000 割引（一般 ₩19,000→₩17,000・ハイエンド ₩49,000→₩47,000）', 'GAVELON Care 优惠 ₩2,000（一般 ₩19,000→₩17,000 · 高端 ₩49,000→₩47,000）'),
-    L('VIP 판매자 배지 & 익일 우선 정산 안내', 'VIP seller badge & next-day priority payout guide', 'VIP 出品者バッジ＆翌日優先精算のご案内', 'VIP 卖家徽章 & 次日优先结算说明')
+    L('시세 변화 그래프(7·30·90·365일) 전체 해제', 'All market charts unlocked (7·30·90·365 days)', '相場推移グラフ（7・30・90・365日）全期間解放', '行情走势图（7·30·90·365日）全部解锁'),
+    L('VIP 판매자 배지 & 익일 우선 정산 안내', 'VIP seller badge & next-day priority payout guide', 'VIP出品者バッジ＆翌日優先精算のご案内', 'VIP 卖家徽章 & 次日优先结算说明'),
+    L('무료 골드 부스트 월 2회 (골드 쇼케이스 선택 시 적용)', '2 free Gold boosts per month (applied when Gold Showcase is selected)', '無料ゴールドブースト月2回（ゴールドショーケース選択時に適用）', '每月 2 次免费黄金推广（选择黄金橱窗时应用）'),
+    L('GAVELON Care ₩2,000 할인 · 월 2회 한도', 'GAVELON Care ₩2,000 off · max 2 per month', 'GAVELON Care ₩2,000割引・月2回まで', 'GAVELON Care 优惠 ₩2,000 · 每月限 2 次')
   ];
 }
-function vipBenefitsHTML(left){
-  return '<div class="vip-benefits">' + vipBenefitsList(left).map(function(b){ return '<div class="vip-benefit">' + ic('check', 15) + '<span>' + b + '</span></div>'; }).join('') + '</div>';
+function vipPlanBenefitsHTML(plan){
+  return '<ul class="vip-plan-benefits">' + vipPlanBenefitsList(plan).map(function(b){ return '<li>' + ic('check', 13) + '<span>' + b + '</span></li>'; }).join('') + '</ul>';
 }
 function vipPlanCardHTML(plan, opts){
   opts = opts || {};
@@ -2523,19 +2684,19 @@ function vipPlanCardHTML(plan, opts){
     + '<div class="vip-plan-head"><b>' + title + '</b>' + tag + '</div>'
     + '<div class="vip-plan-price">' + price + '</div>'
     + '<p class="caption">' + vipPlanDesc(plan) + '</p>'
+    + vipPlanBenefitsHTML(plan)
     + btn
     + '</div>';
 }
 function vipCardHTML(){
   var on = isVip();
-  var left = vipFreeBoostLeft();
   return '<section class="card vip-card' + (on ? ' active' : '') + '" id="vip-card">'
     + '<div class="vip-head"><div class="vip-title">' + ic('crown', 22) + '<div><h3>' + L('GAVELON VIP 멤버십', 'GAVELON VIP membership', 'GAVELON VIP メンバーシップ', 'GAVELON VIP 会员') + '</h3>'
     + '<span class="caption">' + esc(vipPlanSummaryText()) + '</span></div></div>'
     + '<span class="tag ' + (on ? 'ok' : 'ext') + '" id="vip-status">' + esc(vipStatusText()) + '</span></div>'
-    + '<p class="caption">' + L('이용권을 선택해 바로 체험·활성화할 수 있습니다. 테스트 버전에서는 실제 요금이 청구되지 않습니다.', 'Choose a pass to activate instantly. No real charge in this test build.', 'パスを選んで即時体験・有効化できます。テスト版では実際の請求は発生しません。', '选择会员后即可立即体验·激活。测试版不会产生实际扣费。') + '</p>'
+    + '<p class="caption">' + L('이용권마다 혜택과 한도가 다릅니다. 이용권을 선택해 바로 체험·활성화할 수 있으며, 테스트 버전에서는 실제 요금이 청구되지 않습니다.', 'Each pass has its own benefits and limits. Choose a pass to activate instantly; no real charge in this test build.', 'パスごとに特典と上限が異なります。パスを選んで即時体験・有効化できます。テスト版では実際の請求は発生しません。', '不同会员方案拥有各自的权益与次数上限。选择后即可立即体验·激活；测试版不会产生实际扣费。') + '</p>'
     + '<div class="vip-plans">' + vipPlanCardHTML('monthly') + vipPlanCardHTML('lifetime') + '</div>'
-    + vipBenefitsHTML(left)
+    + (on ? '<div class="vip-usage" id="vip-usage">' + ic('crown', 14) + '<span>' + esc(vipUsageSummaryText()) + '</span></div>' : '')
     + '<div class="vip-card-actions">'
     +   '<button type="button" class="btn btn-fill btn-sm" id="vip-guide-btn" data-action="open-vip">' + ic('crown', 15) + L('VIP 이용권 안내 · 비교', 'Compare VIP passes', 'VIPパスの案内・比較', '查看·比较 VIP 会员') + '</button>'
     +   (on ? '<button type="button" class="btn btn-fill btn-sm" id="vip-off-btn" data-action="vip-off">' + L('VIP 해지', 'Turn off VIP', 'VIPを解約', '关闭 VIP') + '</button>' : '')
@@ -2548,22 +2709,27 @@ function vipSheetHTML(){
   return '<div class="scrim">'
     + '<div class="sheet vip-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('GAVELON VIP 이용권 안내', 'GAVELON VIP pass options', 'GAVELON VIP パスのご案内', 'GAVELON VIP 会员方案')) + '">'
     + '<div class="sheet-head"><h2>' + ic('crown', 20) + ' ' + L('GAVELON VIP 이용권', 'GAVELON VIP passes', 'GAVELON VIP パス', 'GAVELON VIP 会员方案') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
-    + '<p class="caption">' + L('시세 변화 그래프(7·30·90·365일)를 포함한 VIP 전용 혜택을 이용할 수 있는 이용권을 선택하세요.', 'Choose a pass to unlock VIP-only benefits including the 7·30·90·365-day market price charts.', '7日・30日・90日・365日の相場推移グラフを含むVIP専用特典を利用できるパスを選んでください。', '选择以下会员方案，即可使用包含 7·30·90·365日 行情走势图在内的 VIP 专享权益。') + '</p>'
+    + '<p class="caption">' + L('한 달 이용권(판매자 부스트 실속형)과 평생 이용권(시세·프리미엄 평생 패스)은 혜택과 한도가 다릅니다. 원하는 이용권을 선택하세요.', 'The Monthly pass (seller boost value) and Lifetime pass (market & premium for life) have different benefits and limits. Choose the pass that fits you.', '1か月パス（出品者ブースト実用型）と生涯パス（相場・プレミアム生涯パス）は特典と上限が異なります。お好みのパスをお選びください。', '月度会员（卖家推广实惠型）与终身会员（行情·尊享终身通票）的权益与次数上限不同。请选择适合您的会员方案。') + '</p>'
     + '<div class="vip-status-row"><span class="caption">' + L('현재 상태', 'Current status', '現在の状態', '当前状态') + '</span><span class="tag ' + (on ? 'ok' : 'ext') + '" id="vip-sheet-status">' + esc(vipStatusText()) + '</span></div>'
     + '<div class="vip-plans">' + vipPlanCardHTML('monthly', { inSheet: true }) + vipPlanCardHTML('lifetime', { inSheet: true }) + '</div>'
-    + '<h3 class="sec-title">' + ic('crown', 16) + ' ' + L('VIP 혜택', 'VIP benefits', 'VIP 特典', 'VIP 权益') + '</h3>'
-    + vipBenefitsHTML(vipFreeBoostLeft())
+    + (on ? '<h3 class="sec-title">' + ic('crown', 16) + ' ' + L('현재 이용권 사용 현황', 'Current pass usage', '現在のパス利用状況', '当前会员使用情况') + '</h3>'
+      + '<div class="vip-usage" id="vip-sheet-usage">' + ic('crown', 14) + '<span>' + esc(vipUsageSummaryText()) + '</span></div>' : '')
+    + '<p class="caption">' + L('한 달 이용권의 무료 골드 부스트 2회와 Care 할인 2회는 매월, 평생 이용권의 Care 할인 3회는 매년 초기화됩니다. 평생 이용권의 웰컴 골드 부스트 3회는 최초 가입·전환 시 1회만 지급되며 재충전되지 않고, 소진 후에는 일반 유료 부스트가 적용됩니다. Care 할인 한도를 소진하면 기본가(₩19,000 / ₩49,000)가 적용됩니다.', 'Monthly: 2 free Gold boosts and 2 Care discounts reset each month. Lifetime: 3 Care discounts reset each year; the 3 welcome Gold boosts are granted once at activation/conversion, never recharged, and paid boosts apply after they run out. When the Care discount limit is used up, the base price (₩19,000 / ₩49,000) applies.', '1か月パス：無料ゴールドブースト2回とCare割引2回は毎月リセット。生涯パス：Care割引3回は毎年リセットされ、ウェルカムゴールドブースト3回は初回の開始・切替時に1回だけ付与され、追加付与はなく、使い切った後は通常の有料ブーストが適用されます。Care割引の上限を使い切ると基本料金（₩19,000 / ₩49,000）が適用されます。', '月度会员：每月 2 次免费黄金推广与 2 次 Care 优惠按月重置。终身会员：3 次 Care 优惠按年重置；3 次欢迎黄金推广仅在首次开通·切换时发放一次，不补充，用完后按普通付费推广计费。Care 优惠次数用完后适用原价（₩19,000 / ₩49,000）。') + '</p>'
     + '<p class="caption">' + L('테스트 버전에서는 실제 요금이 청구되지 않으며, 선택한 이용권은 마이페이지에서 언제든 변경·해지할 수 있습니다.', 'No real charge is made in this test build. You can change or turn off your pass anytime in My.', 'テスト版では実際の請求は発生せず、選択したパスはマイページでいつでも変更・解約できます。', '测试版不会产生实际扣费，选择的会员方案可随时在“我的”页面更改或关闭。') + '</p>'
     + (on ? '<button type="button" class="btn btn-fill btn-sm" id="vip-sheet-off-btn" data-action="vip-off">' + L('VIP 해지', 'Turn off VIP', 'VIPを解約', '关闭 VIP') + '</button>' : '')
     + '</div></div>';
 }
 function vipActivatedToastLines(plan){
   var name = vipPlanLabel(plan);
+  var life = plan === 'lifetime';
   return [
     L('GAVELON VIP ' + name + '을 시작했습니다', 'GAVELON VIP ' + name + ' activated', 'GAVELON VIP ' + name + 'を開始しました', '已开通 GAVELON VIP ' + name),
-    L('무료 골드 부스트 월 2회 · 시세 변화 그래프(7·30·90·365일) 잠금 해제 · GAVELON Care ₩2,000 할인 · VIP 판매자 배지', '2 free Gold boosts/month · 7/30/90/365-day price charts unlocked · GAVELON Care ₩2,000 off · VIP seller badge', '無料ゴールドブースト月2回・7日・30日・90日・365日の相場推移グラフ解放・GAVELON Care ₩2,000 割引・VIP出品者バッジ', '每月 2 次免费黄金推广 · 解锁 7日·30日·90日·365日 行情走势图 · GAVELON Care 优惠 ₩2,000 · VIP 卖家徽章')
+    life
+      ? L('웰컴 골드 부스트 3회 · 시세 변화 그래프(7·30·90·365일) 평생 무제한 · GAVELON Care ₩2,000 할인 연 3회 · 평생 VIP 판매자 배지', '3 welcome Gold boosts · 7/30/90/365-day price charts unlimited for life · GAVELON Care ₩2,000 off 3×/year · Lifetime VIP seller badge', 'ウェルカムゴールドブースト3回・7日・30日・90日・365日の相場推移グラフ生涯無制限・GAVELON Care ₩2,000 割引 年3回・生涯VIP出品者バッジ', '3 次欢迎黄金推广 · 7日·30日·90日·365日 行情走势图终身无限 · GAVELON Care 优惠 ₩2,000 每年 3 次 · 终身 VIP 卖家徽章')
+      : L('무료 골드 부스트 월 2회 · 시세 변화 그래프(7·30·90·365일) 잠금 해제 · GAVELON Care ₩2,000 할인 월 2회 · VIP 판매자 배지', '2 free Gold boosts/month · 7/30/90/365-day price charts unlocked · GAVELON Care ₩2,000 off 2×/month · VIP seller badge', '無料ゴールドブースト月2回・7日・30日・90日・365日の相場推移グラフ解放・GAVELON Care ₩2,000 割引 月2回・VIP出品者バッジ', '每月 2 次免费黄金推广 · 解锁 7日·30日·90日·365日 行情走势图 · GAVELON Care 优惠 ₩2,000 每月 2 次 · VIP 卖家徽章')
   ];
 }
+
 
 
 /* ---------- v1.0.7 Android back button & history integration ---------- */
@@ -3984,7 +4150,7 @@ function chartPanelHTML(it, now){
       + ic('lock', 30)
       + '<b>' + L('VIP 전용 기능', 'VIP-only feature', 'VIP専用機能', 'VIP 专享功能') + '</b>'
       + '<p class="caption">' + L('VIP 멤버십 활성화 시 7일·30일·90일·365일 시세 변화 그래프를 확인할 수 있어요', 'Turn on VIP membership to view the 7-day, 30-day, 90-day and 365-day market price charts.', 'VIPメンバーシップを有効にすると、7日・30日・90日・365日の相場推移グラフを確認できます。', '激活 VIP 会员后，可查看 7日·30日·90日·365日 行情走势图。') + '</p>'
-      + '<div class="chart-locked-badges"><span class="tag ext">' + L('시세 변화 그래프(7·30·90·365일) VIP 전용', 'Market price charts (7·30·90·365 days) — VIP only', '相場推移グラフ（7・30・90・365日）VIP専用', '行情走势图（7·30·90·365日）VIP 专享') + '</span><span class="tag ext">' + L('GAVELON Care ₩2,000 할인', 'GAVELON Care ₩2,000 off', 'GAVELON Care ₩2,000 割引', 'GAVELON Care 优惠 ₩2,000') + '</span><span class="tag ext">' + L('무료 골드 부스트 월 2회', '2 free Gold boosts / month', '無料ゴールドブースト月2回', '每月 2 次免费黄金推广') + '</span></div>'
+      + '<div class="chart-locked-badges"><span class="tag ext">' + L('시세 변화 그래프(7·30·90·365일) VIP 전용', 'Market price charts (7·30·90·365 days) — VIP only', '相場推移グラフ（7・30・90・365日）VIP専用', '行情走势图（7·30·90·365日）VIP 专享') + '</span><span class="tag ext">' + L('GAVELON Care ₩2,000 할인', 'GAVELON Care ₩2,000 off', 'GAVELON Care ₩2,000 割引', 'GAVELON Care 优惠 ₩2,000') + '</span><span class="tag ext">' + L('무료 골드 부스트 월 2회', '2 free Gold boosts / month', '無料ゴールドブースト月2回', '每月 2 次免费黄金推广') + '</span><span class="tag ext">' + L('평생 웰컴 부스트 3회', '3 welcome boosts / lifetime', '生涯ウェルカムブースト3回', '终身 3 次欢迎推广') + '</span></div>'
       + '<button type="button" class="btn btn-key btn-big" id="chart-vip-btn" data-action="open-vip">' + ic('crown', 16) + L('VIP 체험 켜고 시세 그래프 보기', 'Start VIP trial & view the price charts', 'VIP体験をオンにして相場グラフを見る', '开启 VIP 体验查看行情图') + '</button>'
       + '</div></section>';
   }
@@ -4275,7 +4441,7 @@ function renderItemView(id){
       : '<span class="caption">' + (it.winner ? L('낙찰자 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), 'Winner ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '落札者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '中标者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName)) : L('유찰', 'No bids')) + '</span>')
     + '</div>'
     + '<p class="caption detail-fee" id="detail-fee-note">' + ic('shield', 13) + ' ' + buyerFeeLabel() + ' · ' + sellerFeeLabel() + '</p>'
-    + '<p class="caption detail-care-note" id="detail-care-note">' + ic('shield', 13) + ' ' + esc(careNameOf(it.cat, it.sub)) + ' ' + money(careBaseFeeFor(it.cat, it.sub)) + (isVip() ? ' → VIP ' + money(carePriceFor(it.cat, it.sub)) : '') + ' · ' + esc(careRefundNote()) + '</p>'
+    + '<p class="caption detail-care-note" id="detail-care-note">' + ic('shield', 13) + ' ' + esc(careNameOf(it.cat, it.sub)) + ' ' + money(careBaseFeeFor(it.cat, it.sub)) + (isVip() ? (careDiscountLeft() > 0 ? ' → VIP ' + money(carePriceFor(it.cat, it.sub)) : ' · ' + esc(careLimitNoticeText())) : '') + ' · ' + esc(careRefundNote()) + '</p>'
     + (live ? '<div class="watch-row">' + watchHTML(it) + '</div>' : '')
     + '<div class="tags-row">' + tags.join('') + '</div>'
     + '</section>'
@@ -5272,9 +5438,9 @@ function renderMy(){
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('서비스 규칙', 'Service rules') + '</h3>'
     + '<div class="rule"><b>' + L('수수료 — 구매자 0% (무료) · 판매자 5% (최소 ₩1,000)', 'Fees — 0% buyer (free) · 5% seller (min ₩1,000)', '手数料 — 購入者 0%（無料）・出品者 5%（最低₩1,000）', '手续费 — 买家 0%（免费）· 卖家 5%（最低 ₩1,000）') + '</b><span>' + L('구매자 수수료는 0%로 무료입니다. 판매자 수수료는 낙찰가의 5%(VAT 포함 기준 · 5%가 ₩1,000 미만인 소액 거래는 최소 ₩1,000)로 고정되며, GAVELON VIP 멤버십도 판매자 수수료 5%가 동일합니다.', 'Buyer fee is 0% (free). The seller fee is 5% of the final price (VAT included; minimum ₩1,000 when 5% is below ₩1,000) and stays 5% with GAVELON VIP membership too.', '購入者手数料は0%（無料）です。出品者手数料は落札価格の5%（VAT込み基準・5%が₩1,000未満の少額取引は最低₩1,000）に固定され、GAVELON VIP メンバーシップでも出品者手数料は5%のままです。', '买家手续费为 0%（免费）。卖家手续费固定为成交价的 5%（含增值税 · 5% 低于 ₩1,000 的小额交易按最低 ₩1,000），GAVELON VIP 会员的卖家手续费同样为 5%。') + '</span></div>'
-    + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900), 마감 임박 푸시 부스트(+₩2,900), 올인원 부스트 번들(+₩6,900 · ₩900 할인: 쇼케이스+푸시 동시 적용) 중 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다. VIP는 무료 골드 부스트 월 2회(골드 쇼케이스 선택 시 1회 무료 적용).', 'Choose Gold Showcase (+₩4,900), Closing-soon Push Boost (+₩2,900), or the All-in-one Boost Bundle (+₩6,900 · ₩900 off: Showcase + Push together) when listing to appear first on Home/Explore with a GOLD BOOST gold badge. VIP gets 2 free Gold boosts per month (1 free applied when picking Gold Showcase).', '出品時にゴールドショーケース固定（+₩4,900）、終了間近プッシュブースト（+₩2,900）、オールインワン・ブーストバンドル（+₩6,900・₩900割引：ショーケース+プッシュ同時適用）から選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。VIPは無料ゴールドブースト月2回（ゴールドショーケース選択時に1回無料適用）。', '发布商品时选择黄金橱窗固定（+₩4,900）、即将结束推送推广（+₩2,900）或全能推广套餐（+₩6,900 · 优惠 ₩900：橱窗+推送同时应用），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。VIP 每月 2 次免费黄金推广（选择黄金橱窗时免费应用 1 次）。') + '</span></div>'
-    + '<div class="rule"><b>' + L('GAVELON Care 2단계 검수 패스 (일반 ₩19,000 · 하이엔드 ₩49,000)', 'GAVELON Care 2-tier check pass (General ₩19,000 · High-end ₩49,000)', 'GAVELON Care 2段階検品パス（一般 ₩19,000・ハイエンド ₩49,000）', 'GAVELON Care 两级检验卡（一般 ₩19,000 · 高端 ₩49,000）') + '</b><span>' + L('결제·에스크로 주문 시트(및 즉시구매 확인 시트)에서 구매자가 원할 때만 켜는 선택 토글입니다. 일반 카테고리(전자·가전, 수집품·피규어, 스니커즈, 음악·LP 등)는 GAVELON Care (일반 정품·상태 검수) ₩19,000, 하이엔드 카테고리(미술·아트, 명품·시계·주얼리)는 GAVELON Care (하이엔드 전문 감정) ₩49,000이며, VIP는 ₩2,000 할인(₩17,000 / ₩47,000)이 적용됩니다. 불합격 시 판매자 착불 반송 · 구매자 Care 100% 환불.', 'An optional toggle the buyer turns on only when wanted in the escrow payment sheet (and Buy Now confirm sheet). General categories (electronics, collectibles & figures, sneakers, music/LP, etc.) use GAVELON Care (General Authenticity & Condition Check) ₩19,000; high-end categories (art, luxury, watches & jewelry) use GAVELON Care (High-end Specialist Appraisal) ₩49,000. VIP gets ₩2,000 off (₩17,000 / ₩47,000). If it fails inspection, returned to the seller at their expense · Buyer gets a 100% Care refund.', '決済・エスクロー注文シート（および即買い確認シート）で購入者が希望時のみオンにする任意トグルです。一般カテゴリー（家電、コレクション・フィギュア、スニーカー、音楽・LPなど）は GAVELON Care（一般 正品・状態検品）₩19,000、ハイエンドカテゴリー（美術・アート、ラグジュアリー・時計・ジュエリー）は GAVELON Care（ハイエンド専門鑑定）₩49,000で、VIPは₩2,000割引（₩17,000 / ₩47,000）が適用されます。不合格時は出品者着払いで返送・購入者が Care を100%返金。', '在支付·担保交易订单面板（及立即购买确认面板）中由买家按需开启的可选开关。一般分类（电子·家电、收藏品·手办、球鞋、音乐·LP 等）为 GAVELON Care（一般 正品·状态检验）₩19,000，高端分类（美术·艺术、奢侈品·手表·珠宝）为 GAVELON Care（高端专业鉴定）₩49,000，VIP 可享 ₩2,000 优惠（₩17,000 / ₩47,000）。不合格时卖家到付退回 · 买家 Care 100% 退款。') + '</span></div>'
-    + '<div class="rule"><b>' + L('GAVELON VIP 멤버십 (한 달 이용권 ₩9,900 · 평생 이용권 ₩49,900)', 'GAVELON VIP membership (Monthly ₩9,900 · Lifetime ₩49,900)', 'GAVELON VIP メンバーシップ（1か月パス ₩9,900・生涯パス ₩49,900）', 'GAVELON VIP 会员（月度会员 ₩9,900 · 终身会员 ₩49,900）') + '</b><span>' + L('이용권: ① 한 달 이용권 ₩9,900/월 ② 평생 이용권 ₩49,900 (1회 결제 · 평생). 혜택: ① 무료 골드 부스트 월 2회(₩9,800 상당) ② 시세 변화 그래프(7·30·90·365일) VIP 전용 ③ GAVELON Care ₩2,000 할인(일반 ₩19,000→₩17,000 · 하이엔드 ₩49,000→₩47,000) ④ VIP 판매자 배지 & 익일 우선 정산 안내. 판매자 수수료는 VIP도 5%(최소 ₩1,000)로 동일합니다. 마이 탭의 VIP 멤버십 카드나 시세 그래프 잠금 표시를 눌러 이용권을 선택하고 언제든 변경·해지할 수 있습니다.', 'Passes: ① Monthly pass ₩9,900/mo ② Lifetime pass ₩49,900 (one-time · lifetime). Benefits: ① 2 free Gold boosts per month (₩9,800 value) ② market price charts (7·30·90·365 days) — VIP only ③ GAVELON Care ₩2,000 off (General ₩19,000→₩17,000 · High-end ₩49,000→₩47,000) ④ VIP seller badge & next-day priority payout guide. The seller fee stays 5% with VIP too (min ₩1,000). Pick a pass from the VIP card on My or by tapping a locked market chart, and change or turn it off anytime.', 'パス：① 1か月パス ₩9,900/月 ② 生涯パス ₩49,900（1回支払い・生涯）。特典：① 無料ゴールドブースト月2回（₩9,800相当）② 相場推移グラフ（7・30・90・365日）VIP専用 ③ GAVELON Care ₩2,000割引（一般 ₩19,000→₩17,000・ハイエンド ₩49,000→₩47,000）④ VIP出品者バッジ＆翌日優先精算のご案内。出品者手数料はVIPでも5%（最低₩1,000）のままです。マイタブのVIPメンバーシップカードや相場グラフのロック表示からパスを選んで、いつでも変更・解約できます。', '会员方案：① 月度会员 ₩9,900/月 ② 终身会员 ₩49,900（一次付费 · 终身）。权益：① 每月 2 次免费黄金推广（价值 ₩9,800）② 行情走势图（7·30·90·365日）VIP 专享 ③ GAVELON Care 优惠 ₩2,000（一般 ₩19,000→₩17,000 · 高端 ₩49,000→₩47,000）④ VIP 卖家徽章 & 次日优先结算说明。VIP 的卖家手续费同样为 5%（最低 ₩1,000）。可在“我的”页面的 VIP 会员卡或行情走势图的锁定区域选择会员方案，并随时更改或关闭。') + '</span></div>'
+    + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900), 마감 임박 푸시 부스트(+₩2,900), 올인원 부스트 번들(+₩6,900 · ₩900 할인: 쇼케이스+푸시 동시 적용) 중 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다. VIP는 한 달 이용권 무료 골드 부스트 월 2회, 평생 이용권 웰컴 골드 부스트 3회(최초 1회성 · 재충전 없음)가 골드 쇼케이스 선택 시 1회씩 무료 적용됩니다.', 'Choose Gold Showcase (+₩4,900), Closing-soon Push Boost (+₩2,900), or the All-in-one Boost Bundle (+₩6,900 · ₩900 off: Showcase + Push together) when listing to appear first on Home/Explore with a GOLD BOOST gold badge. VIP gets 2 free Gold boosts per month on the Monthly pass, or 3 one-time welcome Gold boosts on the Lifetime pass (no recharge); 1 free is applied when picking Gold Showcase.', '出品時にゴールドショーケース固定（+₩4,900）、終了間近プッシュブースト（+₩2,900）、オールインワン・ブーストバンドル（+₩6,900・₩900割引：ショーケース+プッシュ同時適用）から選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。VIPは1か月パスで無料ゴールドブースト月2回、生涯パスでウェルカムゴールドブースト3回（初回1回限り・追加なし）がゴールドショーケース選択時に1回ずつ無料適用されます。', '发布商品时选择黄金橱窗固定（+₩4,900）、即将结束推送推广（+₩2,900）或全能推广套餐（+₩6,900 · 优惠 ₩900：橱窗+推送同时应用），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。VIP 月度会员每月 2 次免费黄金推广，终身会员 3 次欢迎黄金推广（仅限首次 · 不补充），选择黄金橱窗时免费应用 1 次。') + '</span></div>'
+    + '<div class="rule"><b>' + L('GAVELON Care 2단계 검수 패스 (일반 ₩19,000 · 하이엔드 ₩49,000)', 'GAVELON Care 2-tier check pass (General ₩19,000 · High-end ₩49,000)', 'GAVELON Care 2段階検品パス（一般 ₩19,000・ハイエンド ₩49,000）', 'GAVELON Care 两级检验卡（一般 ₩19,000 · 高端 ₩49,000）') + '</b><span>' + L('결제·에스크로 주문 시트(및 즉시구매 확인 시트)에서 구매자가 원할 때만 켜는 선택 토글입니다. 일반 카테고리(전자·가전, 수집품·피규어, 스니커즈, 음악·LP 등)는 GAVELON Care (일반 정품·상태 검수) ₩19,000, 하이엔드 카테고리(미술·아트, 명품·시계·주얼리)는 GAVELON Care (하이엔드 전문 감정) ₩49,000이며, VIP는 ₩2,000 할인(₩17,000 / ₩47,000)이 적용되며 한 달 이용권은 월 2회, 평생 이용권은 연 3회 한도입니다. 한도를 소진하면 3회차부터는 기본가(₩19,000 / ₩49,000)가 적용되고 “이번 달 Care VIP 할인 2/2회 사용 완료” 또는 “올해 Care VIP 할인 3/3회 사용 완료” 안내가 표시됩니다. 불합격 시 판매자 착불 반송 · 구매자 Care 100% 환불.', 'An optional toggle the buyer turns on only when wanted in the escrow payment sheet (and Buy Now confirm sheet). General categories (electronics, collectibles & figures, sneakers, music/LP, etc.) use GAVELON Care (General Authenticity & Condition Check) ₩19,000; high-end categories (art, luxury, watches & jewelry) use GAVELON Care (High-end Specialist Appraisal) ₩49,000. VIP gets ₩2,000 off (₩17,000 / ₩47,000): 2 uses per month on the Monthly pass and 3 per year on the Lifetime pass. Once the limit is used up, the base price (₩19,000 / ₩49,000) applies from the next use and a notice shows “Care VIP discount used 2/2 this month” or “Care VIP discount used 3/3 this year”. If it fails inspection, returned to the seller at their expense · Buyer gets a 100% Care refund.', '決済・エスクロー注文シート（および即買い確認シート）で購入者が希望時のみオンにする任意トグルです。一般カテゴリー（家電、コレクション・フィギュア、スニーカー、音楽・LPなど）は GAVELON Care（一般 正品・状態検品）₩19,000、ハイエンドカテゴリー（美術・アート、ラグジュアリー・時計・ジュエリー）は GAVELON Care（ハイエンド専門鑑定）₩49,000で、VIPは₩2,000割引（₩17,000 / ₩47,000）が適用されます（1か月パスは月2回、生涯パスは年3回まで）。上限を使い切ると次回から基本料金（₩19,000 / ₩49,000）が適用され、「今月のCare VIP割引を2/2回使用済み」「今年のCare VIP割引を3/3回使用済み」と表示されます。不合格時は出品者着払いで返送・購入者が Care を100%返金。', '在支付·担保交易订单面板（及立即购买确认面板）中由买家按需开启的可选开关。一般分类（电子·家电、收藏品·手办、球鞋、音乐·LP 等）为 GAVELON Care（一般 正品·状态检验）₩19,000，高端分类（美术·艺术、奢侈品·手表·珠宝）为 GAVELON Care（高端专业鉴定）₩49,000，VIP 可享 ₩2,000 优惠（₩17,000 / ₩47,000），月度会员每月限 2 次、终身会员每年限 3 次。次数用完后从下一次起适用原价（₩19,000 / ₩49,000），并显示“本月 Care VIP 优惠已使用 2/2 次”或“今年 Care VIP 优惠已使用 3/3 次”。不合格时卖家到付退回 · 买家 Care 100% 退款。') + '</span></div>'
+    + '<div class="rule"><b>' + L('GAVELON VIP 멤버십 (한 달 이용권 ₩9,900 · 평생 이용권 ₩99,000)', 'GAVELON VIP membership (Monthly ₩9,900 · Lifetime ₩99,000)', 'GAVELON VIP メンバーシップ（1か月パス ₩9,900・生涯パス ₩99,000）', 'GAVELON VIP 会员（月度会员 ₩9,900 · 终身会员 ₩99,000）') + '</b><span>' + L('이용권: ① 한 달 이용권 ₩9,900/월 (판매자 부스트 실속형) ② 평생 이용권 ₩99,000 (1회 결제 · 시세·프리미엄 평생 패스). 한 달 이용권 혜택: 시세 변화 그래프(7·30·90·365일) 전체 해제 · VIP 판매자 배지 & 익일 우선 정산 안내 · 무료 골드 부스트 월 2회(골드 쇼케이스 선택 시 적용) · GAVELON Care ₩2,000 할인(월 2회 한도, 3회차부터 기본가 ₩19,000/₩49,000). 평생 이용권 혜택: 시세 변화 그래프 평생 무제한 · 평생 VIP 판매자 배지 & 익일 우선 정산 안내 · 웰컴 골드 부스트 3회(최초 1회성, 재충전 없음) · GAVELON Care ₩2,000 할인(연 3회 한도, 4회차부터 기본가). 판매자 수수료는 VIP도 5%(최소 ₩1,000)로 동일합니다. 마이 탭의 VIP 멤버십 카드나 시세 그래프 잠금 표시를 눌러 이용권을 선택하고 언제든 변경·해지할 수 있습니다.', 'Passes: ① Monthly pass ₩9,900/mo (seller boost value) ② Lifetime pass ₩99,000 (one-time · market & premium lifetime pass). Monthly benefits: all market price charts (7·30·90·365 days) unlocked · VIP seller badge & next-day priority payout guide · 2 free Gold boosts per month (applied when Gold Showcase is selected) · GAVELON Care ₩2,000 off (max 2 per month; base price ₩19,000/₩49,000 from the 3rd use). Lifetime benefits: market price charts unlimited for life · lifetime VIP seller badge & next-day priority payout guide · 3 welcome Gold boosts (one-time, no recharge) · GAVELON Care ₩2,000 off (max 3 per year; base price from the 4th use). The seller fee stays 5% with VIP too (min ₩1,000). Pick a pass from the VIP card on My or by tapping a locked market chart, and change or turn it off anytime.', 'パス：① 1か月パス ₩9,900/月（出品者ブースト実用型）② 生涯パス ₩99,000（1回支払い・相場・プレミアム生涯パス）。1か月パスの特典：相場推移グラフ（7・30・90・365日）全期間解放・VIP出品者バッジ＆翌日優先精算のご案内・無料ゴールドブースト月2回（ゴールドショーケース選択時に適用）・GAVELON Care ₩2,000割引（月2回まで、3回目から基本料金 ₩19,000/₩49,000）。生涯パスの特典：相場推移グラフ生涯無制限・生涯VIP出品者バッジ＆翌日優先精算のご案内・ウェルカムゴールドブースト3回（初回1回限り・追加なし）・GAVELON Care ₩2,000割引（年3回まで、4回目から基本料金）。出品者手数料はVIPでも5%（最低₩1,000）のままです。マイタブのVIPメンバーシップカードや相場グラフのロック表示からパスを選んで、いつでも変更・解約できます。', '会员方案：① 月度会员 ₩9,900/月（卖家推广实惠型）② 终身会员 ₩99,000（一次付费 · 行情·尊享终身通票）。月度会员权益：行情走势图（7·30·90·365日）全部解锁 · VIP 卖家徽章 & 次日优先结算说明 · 每月 2 次免费黄金推广（选择黄金橱窗时应用）· GAVELON Care 优惠 ₩2,000（每月限 2 次，第 3 次起按原价 ₩19,000/₩49,000）。终身会员权益：行情走势图终身无限 · 终身 VIP 卖家徽章 & 次日优先结算说明 · 3 次欢迎黄金推广（仅限首次，不补充）· GAVELON Care 优惠 ₩2,000（每年限 3 次，第 4 次起按原价）。VIP 的卖家手续费同样为 5%（最低 ₩1,000）。可在“我的”页面的 VIP 会员卡或行情走势图的锁定区域选择会员方案，并随时更改或关闭。') + '</span></div>'
     + '<div class="rule"><b>' + L('시세 변화 그래프', 'Market price trend', '相場推移グラフ', '行情走势图') + '</b><span>' + L('외부 참고 시세(점선)와 GAVELON 입찰·낙찰(실선)을 비교합니다. 시세 변화 그래프(7·30·90·365일)는 VIP 전용 기능입니다. 참고용 시세 정보로 실제 거래 가격과 다를 수 있습니다.', 'Compares the external reference price (dashed) with GAVELON bids & sales (solid). Market price charts (7·30·90·365 days) are a VIP-only feature. Reference only — actual transaction prices may differ.', '外部参考相場（点線）とGAVELONの入札・落札（実線）を比較します。相場推移グラフ（7・30・90・365日）はVIP専用機能です。参考相場であり、実際の取引価格と異なる場合があります。', '对比外部参考行情（虚线）与 GAVELON 出价·成交（实线）。行情走势图（7·30·90·365日）为 VIP 专享功能。仅供参考，实际成交价可能有所不同。') + '</span></div>'
     + '<div class="rule"><b>' + L('친구 초대 할인 포인트 1% (평생)', '1% invite discount points (lifetime)', '友だち招待割引ポイント1%（生涯）', '邀请好友抵扣积分 1%（终身）') + '</b><span>' + L('초대한 친구가 거래(낙찰 결제·구매확정)를 완료할 때마다 낙찰 금액의 1%가 할인 포인트로 평생 적립됩니다.', 'Earn 1% of the winning price in discount points for life every time an invited friend completes a trade (pays & confirms).', '招待した友だちが取引（落札支払い・購入確定）を完了するたびに、落札金額の1%が割引ポイントとして生涯積み立てられます。', '邀请的好友每完成一笔交易（中标付款并确认收货），成交价的 1% 都会终身计入抵扣积分。') + '</span></div>'
     + '<div class="rule"><b>' + L('할인 포인트 사용 조건', 'Discount points terms', '割引ポイント利用条件', '抵扣积分使用条件') + '</b><span>' + L('앱 내 구매 시(결제 금액 할인), 판매 시(판매자 수수료 5% 차감)에만 사용 가능 · 낙찰가 ₩30,000 이상 거래에서만 사용 가능 · 1회 낙찰가의 1% 이내 · 월 최대 20,000P · 유상 충전 없는 무상 적립 · 현금 출금·환불·양도 불가 · 유효기간 1년.', 'Usable only for in-app purchases (payment discount) and sales (seller fee 5% offset) · only on sales of ₩30,000 or more · up to 1% of the winning price per use · max 20,000P per month · Free-accrued with no paid top-up · No cash withdrawal, refund or transfer · Valid 1 year.', 'アプリ内の購入時（支払金額の割引）、販売時（出品者手数料5%に充当）にのみ利用可能 · 落札価格 ₩30,000 以上の取引のみ · 1回あたり落札価格の1%以内 · 月最大 20,000P · 有償チャージなしの無償積立 · 現金出金・返金・譲渡不可 · 有効期限1年。', '仅限用于应用内购买（抵扣支付金额）及销售（抵扣卖家手续费 5%）· 仅限成交价 ₩30,000 以上交易 · 单次不超过成交价的 1% · 每月最多 20,000P · 无付费充值的免费积分 · 不可提现、退款、转让 · 有效期 1 年。') + '</span></div>'
@@ -5539,6 +5705,10 @@ function completePayment(oid){
   var o = S.orders[oid];
   S.sheet = null;
   if (!o || o.stage !== 'won'){ render(); return; }
+  if (o.care) applyCarePricing(o);
+  if (o.care && o.careVipDiscount > 0 && !o.careVipUsed){
+    if (consumeCareDiscount()){ o.careVipUsed = true; o.careVipPlan = vipCurrentPlan(); }
+  }
   var total = totalOf(o);
   var disc = buyDiscountOf(o);
   var payable = total - disc;
@@ -5853,6 +6023,9 @@ document.addEventListener('click', function(e){
       if (ordBC){
         ordBC.care = !!sheetBC.care;
         applyCarePricing(ordBC);
+        if (ordBC.care && ordBC.careVipDiscount > 0 && !ordBC.careVipUsed){
+          if (consumeCareDiscount()){ ordBC.careVipUsed = true; ordBC.careVipPlan = vipCurrentPlan(); }
+        }
         if (sheetBC.usePoints){
           var capBC = pointsAvailableFor(ordBC.price || 0);
           var availBC = Math.min(pointsBalance(), capBC);
@@ -6207,6 +6380,10 @@ document.addEventListener('click', function(e){
     }
     case 'order-simpay': {
       var os = S.orders[id]; if (!os || os.stage !== 'won') break;
+      if (os.care) applyCarePricing(os);
+      if (os.care && os.careVipDiscount > 0 && !os.careVipUsed){
+        if (consumeCareDiscount()){ os.careVipUsed = true; os.careVipPlan = vipCurrentPlan(); }
+      }
       var tot = totalOf(os) - buyDiscountOf(os);
       os.paidTotal = tot;
       os.stage = 'paid'; os.paidAt = Date.now();
