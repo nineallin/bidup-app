@@ -46,7 +46,7 @@ h1,h2,h3,h4,p,ol,ul{margin:0}
 .sr-only{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; padding:0; margin:-1px; border:0}
 
 /* layout */
-main{max-width:760px; margin:0 auto; padding:calc(12px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom))}
+main{max-width:760px; margin:0 auto; padding:calc(14px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom))}
 .page{display:flex; flex-direction:column; gap:14px; min-width:0}
 .hero{padding:8px 2px 2px; display:flex; flex-direction:column; gap:4px}
 .hero-row{display:flex; align-items:center; gap:10px}
@@ -413,7 +413,7 @@ html[data-wide] .page:not(.page-home){max-width:720px; width:100%; margin:0 auto
 /* amazon-inspired marketplace UI */
 .tabbar{background:var(--card); border-top:1px solid var(--line)}
 .tab.on .glyph{color:var(--accent)}
-.topbar{margin:calc(-1 * (12px + env(safe-area-inset-top))) -16px 0; padding:calc(10px + env(safe-area-inset-top)) 14px 10px; background:var(--header); color:var(--header-text); position:sticky; top:0; z-index:36; box-shadow:0 2px 8px rgb(0 0 0 / .2)}
+.topbar{margin:calc(-1 * (14px + env(safe-area-inset-top))) -16px 0; padding:calc(12px + env(safe-area-inset-top)) 14px 12px; background:var(--header); color:var(--header-text); position:relative; top:auto; z-index:20; box-shadow:0 2px 8px rgb(0 0 0 / .2)}
 html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .topbar-row{display:flex; align-items:center; gap:8px; max-width:940px; margin:0 auto}
 .search-box{flex:1; min-width:0; display:flex; align-items:center; gap:8px; background:#FFFFFF; color:#0F1111; border-radius:10px; padding:0 8px 0 12px; min-height:44px; border:2px solid transparent}
@@ -425,7 +425,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .search-clear{width:44px; height:44px; margin-right:-8px; display:inline-flex; align-items:center; justify-content:center; color:#565959; flex:none}
 .topbar .pref-pill{background:rgb(255 255 255 / .12); color:var(--header-text); border:1px solid rgb(255 255 255 / .18); padding:0 10px; font-size:12px}
 .topbar .pref-sep{color:rgb(255 255 255 / .5)}
-.home-hero{padding:4px 2px 0; display:flex; flex-direction:column; gap:2px}
+.home-hero{padding:10px 2px 0; display:flex; flex-direction:column; gap:4px}
 .home-hero .brand{font-size:22px}
 .cat-strip{display:flex; gap:8px; overflow-x:auto; padding:2px 2px 6px; min-width:0; max-width:100%; scrollbar-width:none}
 .cat-strip::-webkit-scrollbar{display:none}
@@ -812,6 +812,42 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .chart-change.down b{color:var(--green)}
 .chart-change.up b{color:var(--danger)}
 .chart-note{font-size:11px; color:var(--faint); line-height:1.45}
+/* ---------- v1.0.6 Buy Now (즉시구매가) ---------- */
+.buynow-tag{display:inline-flex; align-items:center; gap:4px; font-size:12px; font-weight:700; color:var(--gold-light); background:var(--gold-soft); border:1px solid var(--gold-line); border-radius:999px; padding:4px 9px; white-space:nowrap; letter-spacing:.01em; line-height:1.15}
+.buynow-tag .glyph{color:var(--gold)}
+.item-buynow-row{display:flex; align-items:center; flex-wrap:wrap; gap:6px; margin-top:2px}
+.deal-buynow{display:flex; margin-top:2px}
+.buynow-line{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-top:6px; padding:9px 11px; border:1px solid var(--gold-line); border-radius:12px; background:linear-gradient(135deg, rgb(212 175 55 / .12), rgb(212 175 55 / .03))}
+.buynow-line .bn-lbl{display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:700; color:var(--gold-light); letter-spacing:.04em}
+.buynow-line .bn-lbl .glyph{color:var(--gold)}
+.buynow-line b{font-size:16px; font-weight:800; color:var(--gold-light); white-space:nowrap}
+.buynow-line .bn-sub{flex-basis:100%; font-size:11px; color:var(--quiet); line-height:1.35}
+.bidbar-inner.has-buy{flex-wrap:wrap}
+.bidbar-inner.has-buy .bidbar-price{flex:1 1 100%; flex-direction:row; align-items:baseline; gap:6px; justify-content:flex-start}
+.bidbar-buynow-mini{margin-left:auto; font-size:12px; font-weight:700; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.bidbar-buy{flex:1 1 0; min-height:46px; padding:0 10px; font-size:13px; gap:4px; white-space:nowrap; min-width:0}
+.bidbar-inner.has-buy .bidbar-main{flex:1 1 0; min-width:0; padding:0 10px; font-size:13px}
+.page-item.has-buybar{padding-bottom:128px}
+.buynow-sheet .buynow-hero{display:flex; align-items:center; gap:12px; padding:12px; border-radius:14px; background:linear-gradient(135deg, rgb(212 175 55 / .14), rgb(212 175 55 / .03)); border:1px solid var(--gold-line)}
+.buynow-sheet .buynow-hero b{font-size:14px; line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-width:0}
+.buynow-sheet .buynow-warn{display:flex; align-items:flex-start; gap:6px; font-size:12px; color:var(--gold-light); line-height:1.45}
+.buynow-sheet .buynow-warn .glyph{color:var(--gold); margin-top:1px}
+.reg-buynow-msg{font-size:12px; line-height:1.4; margin:6px 2px 0; color:var(--quiet)}
+.reg-buynow-msg.err{color:var(--danger)}
+.reg-buynow-msg.ok{color:var(--green)}
+.ai-buynow-btn{min-height:44px; padding:0 12px; font-size:12px; align-self:flex-start}
+
+/* ---------- v1.0.6 hero auction cinema (video slot + fallback poster) ---------- */
+.hero-cinema{position:relative; width:100%; aspect-ratio:16 / 9; border-radius:18px; overflow:hidden; background:#07080C; border:1px solid var(--gold-line); box-shadow:0 16px 38px rgb(0 0 0 / .5); isolation:isolate}
+.hero-cinema-fallback{position:absolute; inset:0; z-index:0; background-color:#0B0C10; background-image:linear-gradient(90deg, rgb(7 8 12 / .72), rgb(7 8 12 / .10) 62%), url('veloura-auction-poster.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat}
+.hero-video{position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; display:block; background:transparent}
+.hero-cinema-overlay{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; padding:14px 16px 15px; pointer-events:none; background:linear-gradient(180deg, transparent 40%, rgb(5 6 8 / .84) 100%)}
+.hero-cinema-kicker{font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-light); opacity:.92}
+.hero-cinema-slogan{font-family:var(--serif); font-style:italic; font-size:15px; line-height:1.35; color:#F8F3E6; text-shadow:0 2px 10px rgb(0 0 0 / .7); max-width:84%}
+.hero-cinema-live{position:absolute; top:12px; left:12px; z-index:2; display:inline-flex; align-items:center; gap:5px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); background:rgb(11 12 16 / .72); border:1px solid var(--gold-line); border-radius:999px; padding:5px 9px; pointer-events:none}
+.hero-cinema-live i{width:6px; height:6px; border-radius:999px; background:var(--gold); box-shadow:0 0 8px var(--gold)}
+@media (min-width:700px){.hero-cinema-slogan{font-size:18px}}
+
 </style>
 </head>
 <body>
@@ -1215,7 +1251,7 @@ var DEMO = [
   {
     id: 'd3', cat: 'elec', sub: 'console', illo: 'console', form: 'physical', ship: 'korea', coa: false,
     title: '닌텐도 3DS XL (레드·블랙) 풀박', title_en: 'Nintendo 3DS XL (Red/Black) Complete in Box', title_jp: 'ニンテンドー3DS LL（レッド・ブラック）フルセット', title_zh: '任天堂 3DS XL（红·黑）全套', cond: 'A급',
-    seller: '게임취미', seller_en: 'GameHobby', seller_jp: 'ゲームホビー', seller_zh: '游戏爱好', trust: 4.8, deals: 128, start: 90000, current: 112000, minsLeft: 3, market: 185000,
+    seller: '게임취미', seller_en: 'GameHobby', seller_jp: 'ゲームホビー', seller_zh: '游戏爱好', trust: 4.8, deals: 128, start: 90000, current: 112000, minsLeft: 3, market: 185000, buyNowPrice: 150000,
     desc: '2014년 구매한 3DS XL입니다. 상·하판 액정 무결점, 버튼·스틱 정상 작동.\n충전기, SD카드(16GB), 정품 케이스 포함. 안전결제(에스크로)로 발송합니다.',
     desc_en: 'A 3DS XL bought in 2014. Both screens flawless, buttons and stick work perfectly.\nIncludes charger, 16GB SD card and official case. Shipped with escrow protection.',
     desc_jp: '2014年に購入した3DS LLです。上下画面に傷なし、ボタン・スティックも正常に動作します。\n充電器、SDカード（16GB）、純正ケース付き。安全決済（エスクロー）で発送します。', desc_zh: '2014 年购入的 3DS XL。上下屏无瑕疵，按键·摇杆均正常。\\n含充电器、SD 卡（16GB）及原装保护套。通过安全支付（担保交易）发货。',
@@ -1224,7 +1260,7 @@ var DEMO = [
   {
     id: 'd1', cat: 'elec', sub: 'audio', illo: 'walkman', form: 'physical', ship: 'worldwide', coa: false,
     title: '소니 Walkman NW-A55 (16GB, 스틸 그레이)', title_en: 'Sony Walkman NW-A55 (16GB, Steel Gray)', title_jp: 'ソニー Walkman NW-A55（16GB、スチールグレー）', title_zh: '索尼 Walkman NW-A55（16GB，钢灰色）', cond: 'S급',
-    seller: '음악하는김씨', seller_en: 'Kim Plays Music', seller_jp: '音楽家キム', seller_zh: '音乐人金氏', trust: 4.9, deals: 86, start: 120000, current: 145000, minsLeft: 134, market: 210000,
+    seller: '음악하는김씨', seller_en: 'Kim Plays Music', seller_jp: '音楽家キム', seller_zh: '音乐人金氏', trust: 4.9, deals: 86, start: 120000, current: 145000, minsLeft: 134, market: 210000, buyNowPrice: 185000,
     desc: '2019년 구매 후 거의 쓰지 않았습니다. 배터리 성능 정상, 액정 보호필름 부착 상태.\n구성품: 본체, 실리콘 케이스, USB 케이블, 미개봉 이어폰. Wi-Fi 지원 모델입니다.',
     desc_en: 'Bought in 2019 and barely used. Battery healthy, screen protector applied.\nIncludes body, silicone case, USB cable and unopened earphones. Wi-Fi model.',
     desc_jp: '2019年に購入後、ほとんど使用していません。バッテリー性能は正常、液晶保護フィルム貼付済み。\n付属品：本体、シリコンケース、USBケーブル、未開封のイヤホン。Wi-Fi対応モデルです。', desc_zh: '2019 年购入后几乎未使用。电池性能正常，已贴屏幕保护膜。\\n配件：机身、硅胶套、USB 线、未拆封耳机。支持 Wi-Fi 的型号。',
@@ -1253,7 +1289,7 @@ var DEMO = [
     id: 'd7', cat: 'music', sub: 'beat', illo: 'waveform', form: 'digital', ship: 'digital', coa: true,
     title: 'Lo-fi / Synthwave 독점 비트 마스터 + 상업용 라이선스 (WAV 24bit · 스템 포함)',
     title_en: 'Exclusive Lo-fi / Synthwave Beat Master + Commercial License (24-bit WAV · stems included)', title_jp: 'Lo-fi / Synthwave 限定ビート マスター + 商用ライセンス（WAV 24bit · ステム付き）', title_zh: 'Lo-fi / Synthwave 独家节拍母带 + 商用授权（WAV 24bit · 含分轨）', cond: 'S급',
-    seller: '비트메이커 루나', seller_en: 'Beatmaker Luna', seller_jp: 'ビートメーカー ルナ', seller_zh: '节拍制作人 Luna', trust: 4.8, deals: 63, start: 150000, current: 185000, minsLeft: 95, market: 290000,
+    seller: '비트메이커 루나', seller_en: 'Beatmaker Luna', seller_jp: 'ビートメーカー ルナ', seller_zh: '节拍制作人 Luna', trust: 4.8, deals: 63, start: 150000, current: 185000, minsLeft: 95, market: 290000, buyNowPrice: 250000,
     desc: '미발매 독점 비트 1곡의 마스터 파일(WAV 24bit/48kHz)과 스템 8트랙, 상업용 라이선스 계약서를 낙찰 즉시 전달합니다.\n유튜브·광고·스트리밍 배포 가능(재판매 제외), 저작권 증빙(원본 프로젝트·계약서) 보유. Digital Delivery.',
     desc_en: 'Exclusive unreleased beat: 24-bit/48kHz WAV master, 8 stems and a commercial license agreement, delivered instantly on winning.\nCleared for YouTube, ads and streaming (no resale). Copyright proof on file. Digital Delivery.',
     desc_jp: '未発売の限定ビート1曲のマスターファイル（WAV 24bit/48kHz）、ステム8トラック、商用ライセンス契約書を落札後すぐにお届けします。\nYouTube・広告・ストリーミング配信可能（再販売不可）、著作権証明（元プロジェクト・契約書）あり。Digital Delivery。', desc_zh: '未发行独家节拍 1 首的母带文件（WAV 24bit/48kHz）、8 轨分轨及商用授权合同，中标后即时交付。\\n可用于 YouTube·广告·流媒体分发（禁止转售），持有版权证明（原始工程·合同）。Digital Delivery。',
@@ -1262,7 +1298,7 @@ var DEMO = [
   {
     id: 'd5', cat: 'fashion', sub: 'denim', illo: 'jacket', form: 'physical', ship: 'korea', coa: false,
     title: '리바이스 501 빅 E (1980년대, W32 L30)', title_en: 'Levi’s 501 Big E (1980s, W32 L30)', title_jp: 'リーバイス 501 ビッグE（1980年代、W32 L30）', title_zh: 'Levi\'s 501 Big E（1980 年代，W32 L30）', cond: 'B급',
-    seller: '빈티지옷장', seller_en: 'Vintage Closet', seller_jp: 'ヴィンテージクローゼット', seller_zh: '复古衣橱', trust: 4.6, deals: 152, start: 55000, current: 78000, minsLeft: 540, market: 120000,
+    seller: '빈티지옷장', seller_en: 'Vintage Closet', seller_jp: 'ヴィンテージクローゼット', seller_zh: '复古衣橱', trust: 4.6, deals: 152, start: 55000, current: 78000, minsLeft: 540, market: 120000, buyNowPrice: 99000,
     desc: '1980년대 미국제 빅 E 501입니다. 자연스러운 빈티지 데님 퇴색, 무릎 부분 마모 외 큰 하자 없습니다.\n실측 허리 40cm, 총장 104cm.',
     desc_en: '1980s US-made Big E 501. Natural vintage fading, light knee wear, no major flaws.\nMeasured waist 40cm, total length 104cm.',
     desc_jp: '1980年代のアメリカ製 ビッグE 501です。自然なヴィンテージデニムの色落ち、膝部分の摩耗以外に大きなダメージはありません。\n実寸ウエスト40cm、総丈104cm。', desc_zh: '1980 年代美国产 Big E 501。自然复古丹宁褪色，除膝盖处磨损外无明显瑕疵。\\n实测腰围 40cm，总长 104cm。',
@@ -1319,7 +1355,7 @@ var DEMO = [
   {
     id: 'd12', cat: 'living', sub: 'lighting', illo: 'lamp', form: 'physical', ship: 'worldwide', coa: false,
     title: '루이스 폴센 PH5 펜던트 조명 (화이트, 정품)', title_en: 'Louis Poulsen PH5 Pendant Lamp (White, authentic)', title_jp: 'ルイス・ポルセン PH5 ペンダントライト（ホワイト、正規品）', title_zh: 'Louis Poulsen PH5 吊灯（白色，正品）', cond: 'A급',
-    seller: '노르딕룸', seller_en: 'Nordic Room', seller_jp: 'ノルディックルーム', seller_zh: '北欧之屋', trust: 4.9, deals: 52, start: 100, current: 58000, minsLeft: 60, market: 150000,
+    seller: '노르딕룸', seller_en: 'Nordic Room', seller_jp: 'ノルディックルーム', seller_zh: '北欧之屋', trust: 4.9, deals: 52, start: 100, current: 58000, minsLeft: 60, market: 150000, buyNowPrice: 119000,
     desc: '덴마크 루이스 폴센 PH5 펜던트 조명 화이트 모델입니다. 2019년 정품 구매, 전구 포함 정상 점등 확인.\n미세한 사용감 외 크랙·찍힘 없으며 정품 보증서 사본을 동봉합니다.',
     desc_en: 'Danish Louis Poulsen PH5 pendant lamp in white. Bought new in 2019; tested and working with bulb included.\nOnly light signs of use, no cracks or dents. Copy of the authenticity certificate included.',
     desc_jp: 'デンマークのルイス・ポルセン PH5 ペンダントライト ホワイトです。2019年正規購入、電球付きで点灯確認済み。\nわずかな使用感以外に割れ・へこみはなく、正規保証書のコピーを同封します。', desc_zh: '丹麦 Louis Poulsen PH5 吊灯白色款。2019 年正品购入，含灯泡已确认正常点亮。\\n除轻微使用痕迹外无裂纹·磕碰，附正品保修书复印件。',
@@ -1570,13 +1606,22 @@ function enabledCurrCsv(){
   return CURR_CODES.filter(function(c){ return !S.currEnabled || S.currEnabled[c] !== false; }).join(',');
 }
 function syncRegCurrency(prevCurr){
-  if (!S.reg || !S.reg.start) return;
+  if (!S.reg) return;
   if (prevCurr === curr()) return;
-  var krw = parseInputToKrw(S.reg.start, prevCurr);
-  S.reg.start = isFinite(krw) ? fmtInput(krw) : '';
-  var inp = document.getElementById('reg-start');
-  if (inp) inp.value = S.reg.start;
+  if (S.reg.start){
+    var krw = parseInputToKrw(S.reg.start, prevCurr);
+    S.reg.start = isFinite(krw) ? fmtInput(krw) : '';
+    var inp = document.getElementById('reg-start');
+    if (inp) inp.value = S.reg.start;
+  }
+  if (S.reg.buyNow){
+    var bkrw = parseInputToKrw(S.reg.buyNow, prevCurr);
+    S.reg.buyNow = isFinite(bkrw) ? fmtInput(bkrw) : '';
+    var binp = document.getElementById('reg-buynow');
+    if (binp) binp.value = S.reg.buyNow;
+  }
   refreshFee();
+  refreshBuyNow();
 }
 function numFmt(krw){
   var c = curr();
@@ -1693,7 +1738,7 @@ var S = {
   currEnabled: { KRW: true, USD: true, JPY: true, CNY: true },
   items: {},
   orders: {},
-  reg: { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, worldwide: true, videoUrl: '' },
+  reg: { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', buyNow: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, worldwide: true, videoUrl: '' },
   endConfirm: false,
   resetConfirm: false,
   sheet: null,
@@ -1723,7 +1768,8 @@ function loadStore(now){
       id: d.id, mine: false, cat: d.cat, sub: d.sub || null, illo: d.illo, thumb: null, videoUrl: d.videoUrl || null, title: d.title, title_en: d.title_en || null,
       title_jp: d.title_jp || null, title_zh: d.title_zh || null, desc_en: d.desc_en || null, desc_jp: d.desc_jp || null, desc_zh: d.desc_zh || null,
       seller_en: d.seller_en || null, seller_jp: d.seller_jp || null, seller_zh: d.seller_zh || null, cond: d.cond, desc: d.desc, seller: d.seller,
-      trust: d.trust, deals: d.deals || 0, market: d.market || 0, start: d.start, form: d.form || 'physical', ship: d.ship || 'worldwide', coa: !!d.coa
+      trust: d.trust, deals: d.deals || 0, market: d.market || 0, start: d.start, form: d.form || 'physical', ship: d.ship || 'worldwide', coa: !!d.coa,
+      buyNowPrice: d.buyNowPrice || null
     };
     if (raw && typeof raw === 'object'){
       S.items[d.id] = Object.assign({}, base, {
@@ -1738,6 +1784,8 @@ function loadStore(now){
         winnerName: raw.winnerName || null,
         winnerAmt: raw.winnerAmt || null,
         endedAt: raw.endedAt || null,
+        buyNowPrice: raw.buyNowPrice !== undefined ? (raw.buyNowPrice || null) : (d.buyNowPrice || null),
+        buyNowWinner: !!raw.buyNowWinner,
         sub: raw.sub !== undefined ? raw.sub : (d.sub || null),
         videoUrl: raw.videoUrl !== undefined ? raw.videoUrl : (d.videoUrl || null),
         persisted: true
@@ -1755,6 +1803,8 @@ function loadStore(now){
         winnerName: null,
         winnerAmt: null,
         endedAt: null,
+        buyNowPrice: d.buyNowPrice || null,
+        buyNowWinner: false,
         persisted: false
       });
     }
@@ -1783,7 +1833,7 @@ function loadStore(now){
         extended: !!raw.extended, extCount: raw.extCount || 0, autoMax: raw.autoMax || null,
         winner: raw.winner || null, winnerName: raw.winnerName || null, winnerAmt: raw.winnerAmt || null,
         endedAt: raw.endedAt || null, createdAt: raw.createdAt || now, hours: raw.hours || 48,
-        form: form, ship: ship, coa: !!raw.coa
+        form: form, ship: ship, coa: !!raw.coa, buyNowPrice: (raw.buyNowPrice && raw.buyNowPrice > 0) ? Number(raw.buyNowPrice) : null, buyNowWinner: !!raw.buyNowWinner
       };
     } else if (k.indexOf(KEY_ORDER) === 0){
       var o = lsGet(k);
@@ -1802,14 +1852,17 @@ function saveItem(it){
     current: it.current, bids: it.bids, endsAt: it.endsAt, status: it.status,
     extended: !!it.extended, extCount: it.extCount || 0, autoMax: it.autoMax || null,
     winner: it.winner || null, winnerName: it.winnerName || null, winnerAmt: it.winnerAmt || null,
-    endedAt: it.endedAt || null, sub: it.sub || null, videoUrl: it.videoUrl || null
+    endedAt: it.endedAt || null, sub: it.sub || null, videoUrl: it.videoUrl || null,
+    buyNowPrice: (it.buyNowPrice && it.buyNowPrice > 0) ? Number(it.buyNowPrice) : null,
+    buyNowWinner: !!it.buyNowWinner
   };
   if (it.mine){
     Object.assign(data, {
       mine: true, cat: it.cat, sub: it.sub || null, illo: it.illo || null, thumb: it.thumb || null,
       title: it.title, cond: it.cond, desc: it.desc, start: it.start, seller: it.seller,
       createdAt: it.createdAt || Date.now(), hours: it.hours || 48,
-      form: it.form || 'physical', ship: it.ship || 'worldwide', coa: !!it.coa
+      form: it.form || 'physical', ship: it.ship || 'worldwide', coa: !!it.coa,
+      buyNowPrice: (it.buyNowPrice && it.buyNowPrice > 0) ? Number(it.buyNowPrice) : null
     });
   }
   lsSet(KEY_ITEM + it.id, JSON.stringify(data));
@@ -1834,13 +1887,61 @@ function maybeExtend(it, now){
   return false;
 }
 function extMsg(){ return L('마감 5분 내 입찰 — 종료 시각이 5분 연장되었습니다', 'Bid in the last 5 minutes — closing time extended by 5 minutes'); }
+function buyNowOf(it){
+  if (!it) return null;
+  var p = Number(it.buyNowPrice);
+  return (isFinite(p) && p > 0) ? Math.round(p) : null;
+}
+function buyNowLabel(){ return L('즉시구매가', 'Buy Now price', '即買い価格', '立即购买价'); }
+function buyNowText(krw){
+  return L('즉시구매 ', 'Buy Now ', '即買い ', '立即购买 ') + money(krw);
+}
+function buyNowPurchase(it, opts){
+  opts = opts || {};
+  if (!it) return { ok: false, msg: L('상품을 찾을 수 없습니다.', 'Item not found.', '商品が見つかりません。', '未找到商品。') };
+  if (it.status !== 'live') return { ok: false, msg: L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。') };
+  if (opts.by !== 'other' && it.mine) return { ok: false, msg: L('내가 등록한 경매는 즉시구매할 수 없습니다.', 'You cannot use Buy Now on your own listing.', '自分の出品は即買いできません。', '无法对自己发布的拍卖使用立即购买。') };
+  var bn = buyNowOf(it);
+  if (!bn) return { ok: false, msg: L('즉시구매가 설정되지 않은 상품입니다.', 'Buy Now is not available for this item.', 'この商品には即買い価格が設定されていません。', '该商品未设置立即购买价。') };
+  var now = Date.now();
+  if (now >= it.endsAt && !opts.ignoreTime){
+    endAuction(it, {});
+    return { ok: false, msg: L('마감된 경매입니다.', 'This auction is closed.', '締め切られたオークションです。', '该拍卖已截止。') };
+  }
+  var who = opts.by === 'other' ? (opts.buyerName || '구매***') : 'me';
+  var amt = bn;
+  it.bids.push({ amt: amt, who: who, at: now, auto: false, buyNow: true });
+  it.current = amt;
+  it.status = 'ended';
+  it.endedAt = now;
+  it.winner = who === 'me' ? 'me' : 'other';
+  it.winnerName = who === 'me' ? '나' : who;
+  it.winnerAmt = amt;
+  it.buyNowWinner = true;
+  it.autoMax = null;
+  saveItem(it);
+  var order = null;
+  if (who === 'me' && !it.mine) order = ensureOrder(it, 'buyer', '나');
+  else if (it.mine && who !== 'me') order = ensureOrder(it, 'seller', who);
+  var lines = who === 'me'
+    ? [L('즉시구매 낙찰 완료! ' + money(amt) + '에 낙찰받았습니다', 'Buy Now complete! You won at ' + money(amt), '即買い落札完了！' + money(amt) + ' で落札しました', '立即购买成功！以 ' + money(amt) + ' 中标'),
+       L('거래 탭에서 에스크로 결제를 진행하세요', 'Go to Deals to pay with escrow', '取引タブでエスクロー決済を進めてください', '请在“交易”标签中完成担保交易付款')]
+    : [L("'" + who + "'님이 즉시구매가 " + money(amt) + '에 즉시 낙찰받았습니다', "'" + who + "' bought it now at " + money(amt), "'" + who + "'さんが即買い価格 " + money(amt) + ' で即落札しました', '"' + who + '" 以立即购买价 ' + money(amt) + ' 直接成交')];
+  return { ok: true, order: order, amount: amt, buyNow: true, ended: true, lines: lines };
+}
 function placeMyBid(it, amount){
   var now = Date.now();
   if (it.status !== 'live') return { ok: false, msg: L('종료된 경매입니다.', 'This auction has ended.') };
   if (now >= it.endsAt){ endAuction(it, {}); return { ok: false, msg: L('마감된 경매입니다.', 'This auction is closed.') }; }
   if (it.mine) return { ok: false, msg: L('내가 등록한 경매에는 입찰할 수 없습니다.', 'You cannot bid on your own listing.') };
-  if (isMeTop(it)) return { ok: false, msg: L('이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.', 'You are already the top bidder. Try raising your auto-bid limit.') };
   if (!Number.isFinite(amount)) return { ok: false, msg: L('입찰가를 확인해 주세요.', 'Please check your bid amount.') };
+  var bnNow = buyNowOf(it);
+  if (bnNow && amount >= bnNow){
+    var brNow = buyNowPurchase(it, { by: 'me', ignoreTime: true });
+    if (brNow.ok) return { ok: true, lines: brNow.lines, ext: false, buyNow: true, order: brNow.order };
+    return { ok: false, msg: brNow.msg };
+  }
+  if (isMeTop(it)) return { ok: false, msg: L('이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.', 'You are already the top bidder. Try raising your auto-bid limit.') };
   if (amount < it.current + INC) return { ok: false, msg: L('최소 입찰가는 ' + money(it.current + INC) + '입니다.', 'Minimum bid is ' + money(it.current + INC) + '.', '最低入札額は ' + money(it.current + INC) + 'です。', '最低出价为 ' + money(it.current + INC) + '。') };
   if (amount >= 1000000000) return { ok: false, msg: L('입찰가는 10억 원 미만으로 입력해 주세요.', 'Enter a bid under 1,000,000,000 KRW.') };
   it.bids.push({ amt: amount, who: 'me', at: now, auto: false });
@@ -1866,6 +1967,11 @@ function setAutoBid(it, max){
   var bid = false;
   if (!isMeTop(it)){
     var amt = need;
+    var bnAuto = buyNowOf(it);
+    if (bnAuto && amt >= bnAuto){
+      var brAuto = buyNowPurchase(it, { by: 'me', ignoreTime: true });
+      if (brAuto.ok) return { ok: true, lines: brAuto.lines, ext: false, bid: true, buyNow: true, order: brAuto.order };
+    }
     it.bids.push({ amt: amt, who: 'me', at: now, auto: true });
     it.current = amt;
     ext = maybeExtend(it, now);
@@ -1884,6 +1990,11 @@ function competitorBid(it){
   var pool = ['튜브***','게임***','카드***','빈티***','오디***','레트로***','S***','닌텐***','수집***'].filter(function(n){ return n !== lastWho; });
   var name = pool[Math.floor(Math.random() * pool.length)];
   var amt = it.current + 5000;
+  var bnC = buyNowOf(it);
+  if (bnC && amt >= bnC){
+    var brC = buyNowPurchase(it, { by: 'other', buyerName: name, ignoreTime: true });
+    if (brC.ok) return { ok: true, lines: brC.lines, ext: false, buyNow: true, ended: true, order: brC.order };
+  }
   it.bids.push({ amt: amt, who: name, at: now, auto: false });
   it.current = amt;
   var ext = maybeExtend(it, now);
@@ -1891,6 +2002,13 @@ function competitorBid(it){
   if (it.autoMax){
     if (it.autoMax >= amt + INC){
       var counter = amt + INC;
+      if (bnC && counter >= bnC){
+        var brM = buyNowPurchase(it, { by: 'me', ignoreTime: true });
+        if (brM.ok){
+          lines.push(L('자동입찰 발동 — 즉시구매가 ' + money(brM.amount) + '에 낙찰되었습니다', 'Auto-bid triggered — won via Buy Now at ' + money(brM.amount), '自動入札が発動 — 即買い価格 ' + money(brM.amount) + ' で落札しました', '自动出价触发 — 已按立即购买价 ' + money(brM.amount) + ' 成交'));
+          return { ok: true, lines: lines.concat([brM.lines[0]]), ext: false, buyNow: true, ended: true, order: brM.order };
+        }
+      }
       it.bids.push({ amt: counter, who: 'me', at: now + 1, auto: true });
       it.current = counter;
       ext = maybeExtend(it, now) || ext;
@@ -2051,7 +2169,11 @@ function aiSuggest(title, cat, cond){
   var mid = round1k((lo + hi) / 2);
   var start = round1k(mid * 0.6);
   var fee = Math.round(mid * 0.05);
-  return { lo: lo, hi: hi, mid: mid, start: start, fee: fee };
+  var bnFactor = 1.4 + (((h >>> 3) % 21) / 100);
+  var buyNow = round1k(start * bnFactor);
+  if (buyNow <= start) buyNow = round1k(start * 1.5);
+  if (buyNow <= start) buyNow = start + 1000;
+  return { lo: lo, hi: hi, mid: mid, start: start, fee: fee, buyNow: buyNow };
 }
 function bannedCheck(text){
   var t = String(text || '').toLowerCase();
@@ -2735,6 +2857,7 @@ function itemCardHTML(it){
     + (pct > 0 ? '<span class="deal-pct">-' + pct + '%</span>' : '')
     + '</span>'
     + (mk > it.current && pct > 0 ? '<span class="market-note"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s> · ' + L('시세 대비 절약', 'below market', '相場よりお得') + '</span>' : '')
+    + (live && buyNowOf(it) ? '<span class="item-buynow-row"><span class="buynow-tag">' + ic('bolt', 12) + esc(buyNowText(buyNowOf(it))) + '</span></span>' : '')
     + foot
     + '</span>'
     + '</button>'
@@ -2750,6 +2873,7 @@ function dealCardHTML(it){
     + '<span class="deal-tag">' + ic('bolt', 12) + L('마감 임박', 'Closing soon', 'まもなく終了') + '</span>'
     + '<span class="deal-title">' + esc(itTitle(it)) + '</span>'
     + '<span class="deal-price price">' + priceBHTML(it.current) + '</span>'
+    + (it.status === 'live' && buyNowOf(it) ? '<span class="deal-buynow"><span class="buynow-tag">' + ic('bolt', 11) + esc(buyNowText(buyNowOf(it))) + '</span></span>' : '')
     + '<span class="deal-meta"><span class="deal-cd" data-cdwrap="' + it.id + '">' + ic('timer', 13) + '<span data-cd="' + it.id + '">' + fmtDur(it.endsAt - now) + '</span></span>'
     + '<span class="deal-bids">' + L('입찰 ' + it.bids.length, it.bids.length + ' bids', '入札 ' + it.bids.length, '出价 ' + it.bids.length) + '</span></span>'
     + '<span class="watch"><i class="live-dot"></i><span data-watch="' + it.id + '">' + watchText(it, now) + '</span></span>'
@@ -2810,6 +2934,16 @@ function homeFeedHTML(){
     + '</section>';
   return html;
 }
+function heroCinemaHTML(){
+  return '<section class="hero-cinema" aria-label="' + esc(L('VELOURA 럭셔리 경매 하이라이트', 'VELOURA luxury auction highlight', 'VELOURA ラグジュアリーオークション ハイライト', 'VELOURA 奢华拍卖精彩瞬间')) + '">'
+    + '<div class="hero-cinema-fallback" aria-hidden="true"></div>'
+    + '<video class="hero-video" src="veloura-auction.mp4" poster="veloura-auction-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
+    + '<span class="hero-cinema-live"><i></i>' + L('LIVE AUCTION HOUSE · VELOURA', 'LIVE AUCTION HOUSE · VELOURA', 'LIVE AUCTION HOUSE · VELOURA', 'LIVE AUCTION HOUSE · VELOURA') + '</span>'
+    + '<div class="hero-cinema-overlay"><span class="hero-cinema-kicker">VELOURA · ' + esc(L('프리미엄 경매 하우스', 'PREMIUM AUCTION HOUSE', 'プレミアム・オークションハウス', '尊享拍卖行')) + '</span>'
+    + '<p class="hero-cinema-slogan">' + esc(L('사진 한 장, 당신의 물건이 작품이 되는 경매', 'One Photo. One Stage. True Value.', '一枚の写真で、あなたの品が作品になるオークション', '一张照片，让你的物品成为作品的拍卖')) + '</p>'
+    + '</div>'
+    + '</section>';
+}
 function renderHome(){
   return topBarHTML()
     + exploreTabsHTML()
@@ -2817,7 +2951,7 @@ function renderHome(){
     + '<div class="hero-row"><h1 class="brand"><img class="brand-mark" src="' + LOGO_URI + '" alt="">' + L('VELOURA', 'VELOURA', 'VELOURA', 'VELOURA') + '</h1><span class="pill-test">' + L('테스트 버전', 'Test build', 'テスト版', '测试版') + '</span></div>'
     + '<p class="hero-sub">' + L('사진 한 장, 당신의 물건이 작품이 되는 경매', 'One Photo. One Stage. True Value.', '一枚の写真で、あなたの品が作品になるオークション') + '</p>'
     + '</header>'
-    + inviteBannerHTML()
+    + heroCinemaHTML()
     + categoryStripHTML()
     + subChipsHTML()
     + '<div id="home-feed" class="home-feed">' + homeFeedHTML() + '</div>';
@@ -2997,7 +3131,8 @@ function endConfirmHTML(it){
     + '</div></div>';
 }
 function bidPanelHTML(it, top, min){
-  var qs = [1000, 5000, 10000];
+  var bnPanel = buyNowOf(it);
+  var qs = [1000, 5000, 10000].filter(function(inc){ return !bnPanel || it.current + inc < bnPanel; });
   var quick = qs.map(function(inc){
     return '<button type="button" class="quick-btn" data-action="quick-bid" data-id="' + it.id + '" data-inc="' + inc + '"' + (top ? ' disabled' : '') + '>'
       + '<span class="q-inc">+' + money(inc) + '</span>'
@@ -3007,7 +3142,8 @@ function bidPanelHTML(it, top, min){
   return '<section class="card bid-card">'
     + '<h3 class="sec-title">' + L('입찰하기', 'Place a bid') + '</h3>'
     + '<p class="caption">' + L('VELOURA는 통신판매중개자이며 거래 당사자가 아닙니다.', 'VELOURA is a marketplace intermediary, not a party to the transaction.') + '</p>'
-    + '<div class="quick-bids">' + quick + '</div>'
+    + (quick ? '<div class="quick-bids">' + quick + '</div>' : '')
+    + (bnPanel ? '<p class="caption">' + ic('bolt', 13) + ' ' + L('즉시구매가(' + money(bnPanel) + ') 이상의 입찰은 즉시구매로 전환됩니다.', 'Any bid at or above the Buy Now price (' + money(bnPanel) + ') is converted to a Buy Now purchase.', '即買い価格（' + money(bnPanel) + '）以上の入札は即買いに切り替わります。', '出价达到或超过立即购买价（' + money(bnPanel) + '）时将自动转为立即购买。') + '</p>' : '')
     + '<div class="direct-row">'
     + '<input id="bid-input" class="field" type="' + (curr() === 'USD' ? 'text' : 'text') + '" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="' + esc(L('최소 ' + money(min), 'Min ' + money(min), '最低 ' + money(min), '最低 ' + money(min))) + '" aria-label="' + L('입찰가 직접 입력', 'Enter bid amount') + '"' + (top ? ' disabled' : '') + '>'
     + '<button type="button" class="btn btn-key direct-btn" data-action="direct-bid" data-id="' + it.id + '"' + (top ? ' disabled' : '') + '>' + L('입찰', 'Bid') + '</button>'
@@ -3093,7 +3229,7 @@ function outcomeHTML(it){
       : (o.stage === 'paid' ? (dig ? L('파일·라이선스 전달 등록 진행하기', 'Register file & license delivery') : L('운송장 등록 진행하기', 'Register tracking'))
       : L('거래 상세 보기', 'View deal'));
     return '<section class="card">'
-      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + L('내가 낙찰받았습니다', 'You won this auction') + '</h3><p class="caption">' + L('낙찰가 ' + money(price) + ' · 결제 기한 24시간', 'Winning bid ' + money(price) + ' · 24h to pay', '落札価格 ' + money(price) + ' · 支払期限24時間', '中标价 ' + money(price) + ' · 付款期限 24 小时') + '</p></div></div>'
+      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + (it.buyNowWinner ? L('즉시구매로 낙찰받았습니다', 'You won via Buy Now', '即買いで落札しました', '已通过立即购买中标') : L('내가 낙찰받았습니다', 'You won this auction')) + '</h3><p class="caption">' + L('낙찰가 ' + money(price) + ' · 결제 기한 24시간', 'Winning bid ' + money(price) + ' · 24h to pay', '落札価格 ' + money(price) + ' · 支払期限24時間', '中标价 ' + money(price) + ' · 付款期限 24 小时') + '</p></div></div>'
       + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
       + '<div class="kv"><span>' + L('구매자 수수료 (3%)', 'Buyer fee (3%)') + '</span><b>' + money(buyFee) + '</b></div>'
       + (buyDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>−' + money(buyDisc) + '</b></div>' : '')
@@ -3109,7 +3245,7 @@ function outcomeHTML(it){
       : (o.stage === 'paid' ? (dig ? L('파일·라이선스 전달 등록하기', 'Register file & license delivery') : L('운송장 등록하기', 'Register tracking'))
       : L('거래 상세 보기', 'View deal'));
     return '<section class="card">'
-      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + L('내 경매가 낙찰되었습니다', 'Your auction sold') + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · ' + money(price), 'Winner ' + esc(it.winnerName) + ' · ' + money(price), '落札者 ' + esc(it.winnerName) + ' · ' + money(price), '中标者 ' + esc(it.winnerName) + ' · ' + money(price)) + '</p></div></div>'
+      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + (it.buyNowWinner ? L('즉시구매로 낙찰되었습니다', 'Your item sold via Buy Now', '即買いで落札されました', '已通过立即购买成交') : L('내 경매가 낙찰되었습니다', 'Your auction sold')) + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · ' + money(price), 'Winner ' + esc(it.winnerName) + ' · ' + money(price), '落札者 ' + esc(it.winnerName) + ' · ' + money(price), '中标者 ' + esc(it.winnerName) + ' · ' + money(price)) + '</p></div></div>'
       + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
       + '<div class="kv"><span>' + L('판매자 수수료 (5%)', 'Seller fee (5%)') + '</span><b>−' + money(sellFee) + '</b></div>'
       + (sellDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>+' + money(sellDisc) + '</b></div>' : '')
@@ -3149,10 +3285,15 @@ function detailBidBarHTML(it, top){
       + '<button type="button" class="btn btn-key bidbar-main" data-action="open-share" data-id="' + it.id + '">' + ic('share', 18) + L('공유하기', 'Share', '共有する') + '</button>'
       + '</div></div>';
   }
-  return '<div class="bidbar"><div class="bidbar-inner">'
-    + '<div class="bidbar-price"><span class="caption">' + (top ? L('내가 최고 입찰자', 'You are top bidder', '自分が最高入札者') : L('현재가', 'Current bid', '現在価格')) + '</span><b>' + money(it.current) + '</b></div>'
-    + '<button type="button" class="btn btn-key bidbar-main" data-action="quick-bid" data-id="' + it.id + '" data-inc="' + INC + '"' + (top ? ' disabled' : '') + '>'
-    + ic('bolt', 18) + (top ? L('최고 입찰자', 'Top bidder', '最高入札者') : L('+' + money(INC) + ' 입찰', 'Bid +' + money(INC), '+' + money(INC) + ' 入札', '+' + money(INC) + ' 出价')) + '</button>'
+  var bn = buyNowOf(it);
+  var priceBlock = '<div class="bidbar-price"><span class="caption">' + (top ? L('내가 최고 입찰자', 'You are top bidder', '自分が最高入札者') : L('현재가', 'Current bid', '現在価格')) + '</span><b>' + money(it.current) + '</b>'
+    + (bn ? '<span class="bidbar-buynow-mini">' + esc(buyNowText(bn)) + '</span>' : '')
+    + '</div>';
+  var bidBtn = '<button type="button" class="btn btn-key bidbar-main" data-action="quick-bid" data-id="' + it.id + '" data-inc="' + INC + '"' + (top ? ' disabled' : '') + '>'
+    + ic('bolt', 18) + (top ? L('최고 입찰자', 'Top bidder', '最高入札者') : L('+' + money(INC) + ' 입찰', 'Bid +' + money(INC), '+' + money(INC) + ' 入札', '+' + money(INC) + ' 出价')) + '</button>';
+  var buyBtn = bn ? '<button type="button" class="btn btn-fill bidbar-buy" data-action="ask-buynow" data-id="' + it.id + '">' + ic('bolt', 16) + L('즉시구매', 'Buy Now', '即買い', '立即购买') + '</button>' : '';
+  return '<div class="bidbar"><div class="bidbar-inner' + (bn ? ' has-buy' : '') + '">'
+    + priceBlock + bidBtn + buyBtn
     + '<button type="button" class="btn btn-fill bidbar-icon" data-action="focus-auto" data-id="' + it.id + '" aria-label="' + esc(L('자동입찰 설정', 'Auto-bid', '自動入札')) + '">' + ic('target', 20) + '</button>'
     + '<button type="button" class="btn btn-fill bidbar-icon" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成')) + '">' + ic('share', 20) + '</button>'
     + '</div></div>';
@@ -3167,6 +3308,10 @@ function renderItemView(id){
   var priceLabel = live ? L('현재가', 'Current bid', '現在価格') : (it.winner ? L('낙찰가', 'Final price', '落札価格') : L('시작가', 'Starting price', '開始価格'));
   var pct = savingsPct(it);
   var mk = marketOf(it);
+  var bnP = buyNowOf(it);
+  var bnSub = it.mine ? L('내 등록 상품에는 즉시구매를 사용할 수 없습니다.', 'Buy Now is not available on your own listing.', '自分の出品には即買いを利用できません。', '自己发布的商品无法使用立即购买。')
+    : (live ? L('즉시구매 시 경매가 바로 종료되고 에스크로 결제로 이어집니다.', 'Buy Now ends the auction immediately and continues to escrow payment.', '即買いするとオークションがすぐに終了し、エスクロー決済へ進みます。', '立即购买会马上结束拍卖，并进入担保交易付款。')
+      : L('즉시구매가 설정된 경매입니다.', 'This auction had a Buy Now price.', '即買い価格が設定されたオークションです。', '这是设置了立即购买价的拍卖。'));
   var now = Date.now();
   var flashing = !!(S.bidFlash && S.bidFlash.id === it.id && now < S.bidFlash.until);
 
@@ -3181,6 +3326,7 @@ function renderItemView(id){
   if (live && top) tags.push('<span class="tag me">' + L('내가 최고 입찰자', 'Top bidder') + '</span>');
   if (live && it.autoMax) tags.push('<span class="tag ext">' + L('자동입찰 ' + money(it.autoMax), 'Auto-bid ' + money(it.autoMax), '自動入札 ' + money(it.autoMax), '自动出价 ' + money(it.autoMax)) + '</span>');
   if (flashing) tags.push('<span class="tag ok">' + L('입찰 성공', 'Bid placed') + '</span>');
+  if (it.buyNowWinner) tags.push('<span class="tag ext">' + L('즉시구매 낙찰', 'Buy Now', '即買い落札', '立即购买成交') + '</span>');
 
   var bids = it.bids;
   var historyHTML = bids.length
@@ -3210,6 +3356,7 @@ function renderItemView(id){
     + '<div class="row-between"><span class="caption">' + priceLabel + '</span>' + (pct > 0 ? '<span class="deal-chip">' + ic('bolt', 12) + '-' + pct + '%</span>' : '') + '</div>'
     + '<div class="figure' + (flashing ? ' flash' : '') + '">' + figureHTML(shownPrice) + '</div>'
     + (mk > shownPrice && pct > 0 ? '<div class="market-line"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s><span class="save-pill">' + L('시세 대비 ' + money(mk - shownPrice) + ' 절약', 'Save ' + money(mk - shownPrice) + ' vs market', money(mk - shownPrice) + ' 相場よりお得', '比市价省 ' + money(mk - shownPrice)) + '</span></div>' : '')
+    + (bnP ? '<div class="buynow-line"><span class="bn-lbl">' + ic('bolt', 13) + esc(buyNowLabel()) + '</span><b>' + money(bnP) + '</b><span class="bn-sub">' + esc(bnSub) + '</span></div>' : '')
     + '<div class="sub-row">'
     + '<span class="caption">' + L('시작가 ' + money(it.start) + ' · 입찰 ' + bids.length + '회', 'Start ' + money(it.start) + ' · ' + bids.length + ' bids', '開始価格 ' + money(it.start) + ' · 入札 ' + bids.length + '回', '起拍价 ' + money(it.start) + ' · 出价 ' + bids.length + ' 次') + '</span>'
     + (live
@@ -3681,6 +3828,9 @@ function aiSlotHTML(){
   return '<div class="ai-result">'
     + '<div class="kv"><span>' + L('예상 시세 범위', 'Estimated price range') + '</span><b>' + money(r.lo) + ' ~ ' + money(r.hi) + '</b></div>'
     + '<div class="kv"><span>' + L('추천 시작가', 'Suggested start') + '</span><b>' + money(r.start) + '</b></div>'
+    + (r.buyNow ? '<div class="kv"><span>' + L('추천 즉시구매가', 'Suggested Buy Now', 'おすすめ即買い価格', '建议立即购买价') + '</span><b>' + money(r.buyNow) + '</b></div>'
+      + '<p class="caption">' + L('시작가의 약 1.4~1.6배 · 시세 수준 (참고용)', 'About 1.4–1.6× the start price · market level (reference)', '開始価格の約1.4〜1.6倍・相場水準（参考）', '约为起拍价的 1.4~1.6 倍 · 市价水平（参考）') + '</p>'
+      + '<button type="button" class="btn btn-fill btn-sm ai-buynow-btn" data-action="reg-apply-buynow">' + ic('tag', 15) + L('추천 즉시구매가 적용', 'Apply suggested Buy Now', 'おすすめ即買い価格を適用', '应用建议立即购买价') + '</button>' : '')
     + '<div class="kv"><span>' + L('예상 판매 수수료 (5%)', 'Est. seller fee (5%)') + '</span><b>' + money(r.fee) + '</b></div>'
     + '<p class="caption">' + L('추천 시작가를 시작가 칸에 채웠습니다. 예상 낙찰가 ' + money(r.mid) + ' 기준 · AI 시세 참고 제안(감정 아님)', 'Filled the start price field. Based on an expected final price of ' + money(r.mid) + ' · AI reference only (not an appraisal)', 'おすすめ開始価格を開始価格欄に入れました。予想落札価格 ' + money(r.mid) + ' 基準 · AI相場の参考提案（鑑定ではありません）', '已将建议起拍价填入起拍价栏。基于预计成交价 ' + money(r.mid) + ' · AI 市价参考建议（非鉴定）') + '</p>'
     + '</div>';
@@ -3690,6 +3840,28 @@ function feeText(startStr){
   if (!v || v < 1000) return L('낙찰 시 판매 수수료 5%(VAT 포함 기준)가 차감됩니다.', 'A 5% seller fee (VAT included) is deducted when the item sells.');
   var fee = Math.round(v * 0.05);
   return L('낙찰가의 5%(' + money(fee) + ')를 제외하고 ' + money(v - fee) + '이 정산됩니다. (VAT 포함 기준)', 'After a 5% fee (' + money(fee) + '), you receive ' + money(v - fee) + ' on payout. (VAT included)', '落札価格の5%（' + money(fee) + '）を差し引いた ' + money(v - fee) + ' が精算されます。（VAT込み基準）', '扣除成交价的 5%（' + money(fee) + '）后，将结算 ' + money(v - fee) + '。（含增值税）');
+}
+function buyNowValidation(startKrw, buyNowStr){
+  var raw = String(buyNowStr == null ? '' : buyNowStr).trim();
+  if (!raw) return { state: 'empty', ok: true, krw: null };
+  var bn = parseInputToKrw(raw);
+  if (!isFinite(bn) || isNaN(bn)) return { state: 'error', ok: false, code: 'invalid', msg: L('즉시구매가를 금액으로 입력해 주세요.', 'Enter a Buy Now price as an amount.', '即買い価格を金額で入力してください。', '请输入立即购买价金额。') };
+  var st = Number(startKrw) || 0;
+  if (!isFinite(st) || st < 1000) return { state: 'error', ok: false, code: 'nostart', msg: L('시작가를 먼저 입력해 주세요. (즉시구매가는 시작가보다 높아야 합니다)', 'Enter the starting price first (Buy Now must be higher than the starting price).', '先に開始価格を入力してください（即買い価格は開始価格より高くする必要があります）。', '请先输入起拍价（立即购买价必须高于起拍价）。') };
+  if (bn <= st) return { state: 'error', ok: false, code: 'low', msg: L('즉시구매가는 시작가(' + money(st) + ')보다 커야 합니다.', 'Buy Now price must be higher than the starting price (' + money(st) + ').', '即買い価格は開始価格（' + money(st) + '）より高く設定してください。', '立即购买价必须高于起拍价（' + money(st) + '）。') };
+  if (bn >= 1000000000) return { state: 'error', ok: false, code: 'high', msg: L('즉시구매가는 10억 원 미만으로 입력해 주세요.', 'Enter a Buy Now price under 1,000,000,000 KRW.', '即買い価格は10億ウォン未満で入力してください。', '立即购买价请输入 10 亿韩元以下。') };
+  return { state: 'ok', ok: true, krw: bn, msg: L('즉시구매가 설정: 이 가격에 즉시 낙찰됩니다.', 'Buy Now enabled: a buyer can win instantly at this price.', '即買い設定：この価格で即落札できます。', '已设置立即购买价：可按此价格立即成交。') };
+}
+function buyNowMsgHTML(){
+  var startKrw = parseInputToKrw(S.reg.start);
+  if (!isFinite(startKrw)) startKrw = 0;
+  var v = buyNowValidation(startKrw, S.reg.buyNow);
+  if (v.state === 'empty') return '<p class="reg-buynow-msg">' + L('비워 두면 순수 경매로 등록됩니다. 입력하면 시작가보다 높은 가격에 즉시 낙찰됩니다.', 'Leave blank for a pure auction. If set, a buyer can win instantly at this price (must be above the starting price).', '空欄なら純粋なオークションになります。入力すると開始価格より高い価格で即買い落札できます。', '留空则为纯拍卖。填写后可按高于起拍价的价格立即成交。') + '</p>';
+  return '<p class="reg-buynow-msg ' + (v.ok ? 'ok' : 'err') + '">' + v.msg + '</p>';
+}
+function refreshBuyNow(){
+  var el = document.getElementById('reg-buynow-msg');
+  if (el) el.innerHTML = buyNowMsgHTML();
 }
 function isCreativeCat(c){ return c === 'art' || c === 'music'; }
 function digitalFormLabel(cat){
@@ -3781,6 +3953,12 @@ function renderRegister(){
     + '<span class="input-unit">' + curSuffix() + '</span>'
     + '</div>'
     + '<p class="caption" id="reg-fee-line">' + feeText(r.start) + '</p>'
+    + '<label class="field-label" for="reg-buynow">' + L('즉시구매가 (선택)', 'Buy Now price (optional)', '即買い価格（任意）', '立即购买价（可选）') + '</label>'
+    + '<div class="input-suffix">'
+    + '<input id="reg-buynow" class="field" type="text" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="' + esc(L('예: ', 'e.g. ') + fmtInput(150000)) + '" value="' + esc(r.buyNow || '') + '">'
+    + '<span class="input-unit">' + curSuffix() + '</span>'
+    + '</div>'
+    + '<div id="reg-buynow-msg">' + buyNowMsgHTML() + '</div>'
     + '<div class="field-label">' + L('경매 기간', 'Auction duration') + '</div>'
     + '<div class="chips wrap" role="group" aria-label="' + L('경매 기간', 'Auction duration') + '">'
     + [[24, '24시간', '24h', '24時間', '24 小时'], [48, '48시간', '48h', '48時間', '48 小时'], [72, '72시간', '72h', '72時間', '72 小时']].map(function(h){
@@ -3813,7 +3991,7 @@ function hideStaleSuggest(){
   if (slot) slot.innerHTML = '';
 }
 function resetReg(){
-  S.reg = { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, worldwide: true, videoUrl: '' };
+  S.reg = { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', buyNow: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, worldwide: true, videoUrl: '' };
 }
 function doAiSuggest(){
   var title = S.reg.title.trim();
@@ -3824,6 +4002,7 @@ function doAiSuggest(){
   var inp = document.getElementById('reg-start');
   if (inp) inp.value = S.reg.start;
   refreshFee();
+  refreshBuyNow();
   var slot = document.getElementById('ai-slot');
   if (slot) slot.innerHTML = aiSlotHTML();
   toast(L('추천 시작가 ' + money(r.start) + '을 적용했습니다', 'Applied suggested start ' + money(r.start), 'おすすめ開始価格 ' + money(r.start) + ' を適用しました', '已应用建议起拍价 ' + money(r.start)), 2600);
@@ -3850,6 +4029,14 @@ function submitRegister(){
   if (curr() !== 'KRW' && !isFinite(start)) start = 0;
   if (start < 1000){ toast(L('시작가는 1,000원 이상으로 입력해 주세요.', 'Enter a starting price of at least 1,000 KRW.')); return; }
   if (start >= 100000000){ toast(L('시작가는 1억 원 미만으로 입력해 주세요.', 'Starting price must be under 100,000,000 KRW.')); return; }
+  var bnStr = String(S.reg.buyNow || '').trim();
+  var bnCheck = buyNowValidation(start, bnStr);
+  if (bnStr && !bnCheck.ok){
+    refreshBuyNow();
+    toast(bnCheck.msg, 3200);
+    return;
+  }
+  var buyNow = (bnStr && bnCheck.ok) ? bnCheck.krw : null;
   var hours = S.reg.hours || 48;
   var now = Date.now();
   var id = 'u' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36);
@@ -3862,7 +4049,7 @@ function submitRegister(){
     id: id, mine: true, persisted: false, cat: cat, sub: (S.reg.sub && S.reg.sub !== 'all') ? S.reg.sub : null, illo: null, thumb: S.reg.thumb || null,
     videoUrl: sfReg ? sfReg.url : null,
     title: title, title_en: null, title_jp: null, title_zh: null, desc_en: null, desc_jp: null, desc_zh: null, seller_en: null, seller_jp: null, seller_zh: null, cond: S.reg.cond || 'A급', desc: desc, seller: '나', trust: null,
-    start: start, current: start, market: 0, deals: 0, bids: [],
+    start: start, current: start, market: 0, deals: 0, bids: [], buyNowPrice: buyNow, buyNowWinner: false,
     endsAt: now + hours * 3600000, status: 'live', extended: false, extCount: 0, autoMax: null,
     winner: null, winnerName: null, winnerAmt: null, endedAt: null, createdAt: now, hours: hours,
     form: form, ship: ship, coa: coa
@@ -4151,6 +4338,27 @@ function renderMy(){
 }
 
 /* ---------- sheet ---------- */
+function buyNowSheetHTML(id){
+  var it = S.items[id];
+  if (!it) return '';
+  var bn = buyNowOf(it);
+  if (!bn || it.status !== 'live' || it.mine) return '';
+  var fee = Math.round(bn * 0.03);
+  var total = bn + fee;
+  return '<div class="scrim">'
+    + '<div class="sheet buynow-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('즉시구매 확인', 'Confirm Buy Now', '即買いの確認', '确认立即购买')) + '">'
+    + '<div class="sheet-head"><h2>' + L('즉시구매 확인', 'Confirm Buy Now', '即買いの確認', '确认立即购买') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<div class="buynow-hero"><span class="thumb sm">' + thumbHTML(it) + '</span><b>' + esc(itTitle(it)) + '</b></div>'
+    + '<div class="amount-box">'
+    + '<div class="kv"><span>' + L('즉시구매가', 'Buy Now price', '即買い価格', '立即购买价') + '</span><b>' + money(bn) + '</b></div>'
+    + '<div class="kv"><span>' + L('구매자 수수료 (3%)', 'Buyer fee (3%)', '購入者手数料（3%）', '买家手续费 (3%)') + '</span><b>' + money(fee) + '</b></div>'
+    + '<div class="kv total"><span>' + L('예상 결제금액', 'Estimated total', '予想支払金額', '预计支付金额') + '</span><b>' + money(total) + '</b></div>'
+    + '</div>'
+    + '<p class="buynow-warn">' + ic('bolt', 14) + '<span>' + L('확인하면 경매가 즉시 종료(낙찰 완료)되고 에스크로 결제 화면으로 이동합니다. 할인 포인트는 결제 화면에서 적용할 수 있습니다.', 'Confirm to end the auction immediately as a sale and move to escrow payment. Discount points can be applied on the payment screen.', '確認するとオークションが即時終了（落札完了）し、エスクロー決済画面に移動します。割引ポイントは決済画面で適用できます。', '确认后拍卖将立即结束（成交），并进入担保交易付款页面。抵扣积分可在付款页面使用。') + '</span></p>'
+    + '<button type="button" class="btn btn-key btn-big" id="buynow-confirm-btn" data-action="confirm-buynow" data-id="' + it.id + '">' + ic('bolt', 18) + L(money(bn) + ' 즉시구매 확정', 'Confirm Buy Now ' + money(bn), money(bn) + ' 即買い確定', money(bn) + ' 确认立即购买') + '</button>'
+    + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + L('취소', 'Cancel', 'キャンセル', '取消') + '</button>'
+    + '</div></div>';
+}
 function paySheetHTML(id){
   var o = S.orders[id];
   if (!o) return '';
@@ -4191,6 +4399,8 @@ function renderSheet(){
   if (!S.sheet){ root.innerHTML = ''; return; }
   if (S.sheet.type === 'pay'){
     root.innerHTML = paySheetHTML(S.sheet.id);
+  } else if (S.sheet.type === 'buynow'){
+    root.innerHTML = buyNowSheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'share'){
     root.innerHTML = shareSheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'prefs'){
@@ -4235,7 +4445,9 @@ function render(){
   else if (v.name === 'order') html = renderOrderView(v.id);
   else if (v.name === 'my') html = renderMy();
   else html = renderHome();
-  document.getElementById('view').innerHTML = '<div class="page page-' + S.view.name + '">' + html + '</div>';
+  var pageCls = 'page page-' + S.view.name;
+  if (v.name === 'item' && html.indexOf('bidbar-inner has-buy') >= 0) pageCls += ' has-buybar';
+  document.getElementById('view').innerHTML = '<div class="' + pageCls + '">' + html + '</div>';
   renderTabs();
   renderSheet();
   updateClocks(Date.now());
@@ -4502,6 +4714,7 @@ document.addEventListener('click', function(e){
       var inc = parseInt(el.getAttribute('data-inc'), 10) || 1000;
       var res = placeMyBid(it, it.current + inc);
       if (!res.ok){ toast(res.msg); render(); break; }
+      if (res.buyNow){ S.sheet = null; S.endConfirm = false; S.view = { name: 'order', id: id }; toast(res.lines, 3800); render(); break; }
       bidSuccess(it, res);
       break;
     }
@@ -4512,6 +4725,7 @@ document.addEventListener('click', function(e){
       if (!v){ toast(L('입찰가를 입력해 주세요.', 'Enter a bid amount.')); break; }
       var resd = placeMyBid(itd, v);
       if (!resd.ok){ toast(resd.msg); break; }
+      if (resd.buyNow){ S.sheet = null; S.endConfirm = false; S.view = { name: 'order', id: id }; toast(resd.lines, 3800); render(); break; }
       bidSuccess(itd, resd);
       break;
     }
@@ -4522,6 +4736,7 @@ document.addEventListener('click', function(e){
       if (!va){ toast(L('자동입찰 최대 한도를 입력해 주세요.', 'Enter an auto-bid limit.')); break; }
       var resa = setAutoBid(ita, va);
       if (!resa.ok){ toast(resa.msg); break; }
+      if (resa.buyNow){ S.sheet = null; S.endConfirm = false; S.view = { name: 'order', id: id }; toast(resa.lines, 3800); render(); break; }
       if (resa.bid) { bidSuccess(ita, resa); break; }
       toast(resa.lines, resa.ext ? 3600 : 2800);
       render();
@@ -4539,6 +4754,7 @@ document.addEventListener('click', function(e){
       var itb = S.items[id]; if (!itb) break;
       var resb = competitorBid(itb);
       if (!resb.ok){ toast(resb.msg); render(); break; }
+      if (resb.buyNow){ toast(resb.lines, 3800); render(); break; }
       toast(resb.lines, resb.ext ? 3800 : 2800);
       render();
       break;
@@ -4559,6 +4775,26 @@ document.addEventListener('click', function(e){
       else if (ite.winner === 'me') toast([L('낙찰되었습니다 — 거래 탭에서 에스크로 결제를 진행하세요', 'You won — pay with escrow in Deals'), L('낙찰가 ' + money(ite.winnerAmt), 'Winning bid ' + money(ite.winnerAmt), '落札価格 ' + money(ite.winnerAmt), '中标价 ' + money(ite.winnerAmt))], 3400);
       else if (ite.mine) toast([L('내 경매가 낙찰되었습니다', 'Your auction sold'), L('낙찰자 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), 'Winner ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '落札者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '中标者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt))], 3400);
       else toast([L('경매를 마감했습니다', 'Auction closed'), L('낙찰자 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), 'Winner ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '落札者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '中标者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt))], 3000);
+      render();
+      break;
+    }
+    case 'ask-buynow': {
+      var itbn = S.items[id]; if (!itbn) break;
+      if (itbn.status !== 'live'){ toast(L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。')); break; }
+      if (itbn.mine){ toast(L('내가 등록한 경매는 즉시구매할 수 없습니다.', 'You cannot use Buy Now on your own listing.', '自分の出品は即買いできません。', '无法对自己发布的拍卖使用立即购买。')); break; }
+      if (!buyNowOf(itbn)){ toast(L('즉시구매가 설정되지 않은 상품입니다.', 'Buy Now is not available for this item.', 'この商品には即買い価格が設定されていません。', '该商品未设置立即购买价。')); break; }
+      S.sheet = { type: 'buynow', id: id };
+      renderSheet();
+      break;
+    }
+    case 'confirm-buynow': {
+      var itbc = S.items[id]; if (!itbc) break;
+      S.sheet = null;
+      var resbc = buyNowPurchase(itbc, { by: 'me' });
+      if (!resbc.ok){ toast(resbc.msg); render(); break; }
+      S.endConfirm = false;
+      S.view = { name: 'order', id: id };
+      toast(resbc.lines, 3800);
       render();
       break;
     }
@@ -4821,6 +5057,16 @@ document.addEventListener('click', function(e){
     case 'reg-ai':
       doAiSuggest();
       break;
+    case 'reg-apply-buynow': {
+      var sr = S.reg.suggest;
+      if (!sr || !sr.buyNow) break;
+      S.reg.buyNow = fmtInput(sr.buyNow);
+      var bni = document.getElementById('reg-buynow');
+      if (bni) bni.value = S.reg.buyNow;
+      refreshBuyNow();
+      toast(L('추천 즉시구매가 ' + money(sr.buyNow) + '을 적용했습니다', 'Applied suggested Buy Now ' + money(sr.buyNow), 'おすすめ即買い価格 ' + money(sr.buyNow) + ' を適用しました', '已应用建议立即购买价 ' + money(sr.buyNow)), 2600);
+      break;
+    }
     case 'reg-submit':
       submitRegister();
       break;
@@ -4944,6 +5190,11 @@ document.addEventListener('input', function(e){
     t.value = formatAmountInput(t.value);
     S.reg.start = t.value;
     refreshFee();
+    refreshBuyNow();
+  } else if (t.id === 'reg-buynow'){
+    t.value = formatAmountInput(t.value);
+    S.reg.buyNow = t.value;
+    refreshBuyNow();
   } else if (t.id === 'bid-input'){
     t.value = formatAmountInput(t.value);
   } else if (t.id === 'auto-input'){

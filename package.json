@@ -1,6 +1,6 @@
 {
   "name": "bidup-app",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "private": true,
   "description": "VELOURA C2C Auction App (Android APK)",
   "scripts": {
