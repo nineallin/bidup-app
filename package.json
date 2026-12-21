@@ -1,6 +1,6 @@
 {
   "name": "bidup-app",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "private": true,
   "description": "GAVELON C2C Auction App (Android APK)",
   "scripts": {

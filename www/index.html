@@ -851,16 +851,45 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .reg-buynow-msg.ok{color:var(--green)}
 .ai-buynow-btn{min-height:44px; padding:0 12px; font-size:12px; align-self:flex-start}
 
-/* ---------- v1.0.6 hero auction cinema (video slot + fallback poster) ---------- */
-.hero-cinema{position:relative; width:100%; aspect-ratio:16 / 9; border-radius:18px; overflow:hidden; background:#07080C; border:1px solid var(--gold-line); box-shadow:0 16px 38px rgb(0 0 0 / .5); isolation:isolate}
-.hero-cinema-fallback{position:absolute; inset:0; z-index:0; background-color:#0B0C10; background-image:linear-gradient(90deg, rgb(7 8 12 / .72), rgb(7 8 12 / .10) 62%), url('gavelon-auction-poster.jpg'); background-size:cover; background-position:center; background-repeat:no-repeat}
+/* ---------- v1.0.10 dual market hero (Used / Premium video cards) ---------- */
+.market-dual{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; width:100%; min-width:0}
+.market-card{position:relative; display:block; width:100%; aspect-ratio:4 / 5; padding:0; border:1px solid var(--gold-line); border-radius:18px; overflow:hidden; background:#07080C; box-shadow:0 14px 34px rgb(0 0 0 / .5); isolation:isolate; text-align:left; color:#F8F3E6; font-family:inherit; cursor:pointer; transition:transform 120ms ease-out}
+.market-card:active{transform:scale(.975)}
+.market-card-fallback{position:absolute; inset:0; z-index:0; background-color:#0B0C10; background-size:cover; background-position:center; background-repeat:no-repeat}
+.market-card-fallback.used{background-image:linear-gradient(180deg, rgb(7 8 12 / .16), rgb(7 8 12 / .44)), url('gavelon-used-poster.jpg')}
+.market-card-fallback.premium{background-image:linear-gradient(180deg, rgb(7 8 12 / .16), rgb(7 8 12 / .44)), url('gavelon-auction-poster.jpg')}
+.market-video{position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; display:block; background:transparent}
+.market-card-overlay{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; gap:3px; padding:12px 12px 13px; pointer-events:none; background:linear-gradient(180deg, rgb(5 6 8 / 0) 32%, rgb(5 6 8 / .9) 100%)}
+.market-card-live{position:absolute; top:10px; left:10px; z-index:2; display:inline-flex; align-items:center; gap:5px; max-width:calc(100% - 20px); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); background:rgb(11 12 16 / .74); border:1px solid var(--gold-line); border-radius:999px; padding:4px 8px; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.market-card-live i{width:6px; height:6px; border-radius:999px; background:var(--gold); box-shadow:0 0 8px var(--gold); flex:none}
+.market-card-kicker{font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-light); opacity:.92}
+.market-card-name{font-family:var(--serif); font-weight:700; font-size:18px; line-height:1.2; color:#F8F3E6; text-shadow:0 2px 10px rgb(0 0 0 / .7); letter-spacing:-.01em}
+.market-card-sub{font-size:11px; line-height:1.35; color:rgb(248 243 230 / .9); text-shadow:0 1px 6px rgb(0 0 0 / .7)}
+.market-card-go{display:inline-flex; align-items:center; gap:2px; margin-top:2px; font-size:11px; font-weight:700; color:var(--gold-light)}
+.market-card-go .glyph{width:12px; height:12px; transform:rotate(180deg)}
+@media (min-width:700px){.market-dual{gap:14px} .market-card{aspect-ratio:16 / 10} .market-card-name{font-size:24px} .market-card-sub{font-size:13px} .market-card-go{font-size:13px} .market-card-kicker{font-size:11px}}
+@media (max-width:359px){.market-dual{gap:8px} .market-card{border-radius:14px} .market-card-overlay{padding:9px 9px 10px} .market-card-name{font-size:15px} .market-card-sub{font-size:10px} .market-card-go{font-size:10px} .market-card-live{font-size:8px; padding:3px 6px}}
+
+/* ---------- v1.0.10 dedicated market page (market=used | premium) ---------- */
+.market-banner{position:relative; width:100%; aspect-ratio:16 / 7; min-height:172px; border-radius:20px; overflow:hidden; background:#07080C; border:1px solid var(--gold-line); box-shadow:0 14px 34px rgb(0 0 0 / .5); isolation:isolate}
+.market-banner-fallback{position:absolute; inset:0; z-index:0; background-color:#0B0C10; background-size:cover; background-position:center; background-repeat:no-repeat}
+.market-banner-fallback.used{background-image:linear-gradient(90deg, rgb(7 8 12 / .8), rgb(7 8 12 / .22) 72%), url('gavelon-used-poster.jpg')}
+.market-banner-fallback.premium{background-image:linear-gradient(90deg, rgb(7 8 12 / .8), rgb(7 8 12 / .22) 72%), url('gavelon-auction-poster.jpg')}
 .hero-video{position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; display:block; background:transparent}
-.hero-cinema-overlay{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; gap:5px; padding:14px 16px 15px; pointer-events:none; background:linear-gradient(180deg, transparent 40%, rgb(5 6 8 / .84) 100%)}
-.hero-cinema-kicker{font-size:10px; letter-spacing:.26em; text-transform:uppercase; color:var(--gold-light); opacity:.92}
-.hero-cinema-slogan{font-family:var(--serif); font-style:italic; font-size:15px; line-height:1.35; color:#F8F3E6; text-shadow:0 2px 10px rgb(0 0 0 / .7); max-width:84%}
-.hero-cinema-live{position:absolute; top:12px; left:12px; z-index:2; display:inline-flex; align-items:center; gap:5px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); background:rgb(11 12 16 / .72); border:1px solid var(--gold-line); border-radius:999px; padding:5px 9px; pointer-events:none}
-.hero-cinema-live i{width:6px; height:6px; border-radius:999px; background:var(--gold); box-shadow:0 0 8px var(--gold)}
-@media (min-width:700px){.hero-cinema-slogan{font-size:18px}}
+.market-banner-overlay{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; gap:4px; padding:14px 16px 15px; pointer-events:none; background:linear-gradient(180deg, rgb(5 6 8 / .12) 28%, rgb(5 6 8 / .9) 100%)}
+.market-banner-top{position:absolute; top:10px; left:10px; right:10px; z-index:3; display:flex; align-items:center; justify-content:space-between; gap:8px}
+.market-back-btn{width:44px; height:44px; display:inline-flex; align-items:center; justify-content:center; border-radius:999px; background:rgb(11 12 16 / .78); border:1px solid var(--gold-line); color:var(--gold-light); flex:none; transition:transform 120ms ease-out}
+.market-back-btn:active{transform:scale(.95)}
+.market-banner-tag{display:inline-flex; align-items:center; gap:5px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-light); background:rgb(11 12 16 / .74); border:1px solid var(--gold-line); border-radius:999px; padding:6px 10px; white-space:nowrap}
+.market-banner-tag i{width:6px; height:6px; border-radius:999px; background:var(--gold); box-shadow:0 0 8px var(--gold)}
+.market-banner-kicker{font-size:10px; letter-spacing:.24em; text-transform:uppercase; color:var(--gold-light); opacity:.92}
+.market-banner-title{font-family:var(--serif); font-weight:700; font-size:26px; line-height:1.15; color:#F8F3E6; text-shadow:0 2px 12px rgb(0 0 0 / .7)}
+.market-banner-sub{font-size:12.5px; line-height:1.4; color:rgb(248 243 230 / .9); text-shadow:0 1px 6px rgb(0 0 0 / .7)}
+.market-filters{display:flex; flex-direction:column; gap:2px; min-width:0}
+.market-filter-row{display:flex; align-items:center; gap:8px; min-width:0}
+.market-filter-label{flex:none; font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--quiet); width:48px}
+.market-filter-row .chips{flex:1; min-width:0}
+@media (min-width:700px){.market-banner{aspect-ratio:16 / 6} .market-banner-title{font-size:32px}}
 
 /* ---------- v1.0.7 buyer 0% / seller 5% + boost / GAVELON Care / VIP ---------- */
 .tag.gold-boost{display:inline-flex; align-items:center; gap:4px; color:#0B0C10; background:linear-gradient(135deg,#C9A233,#D4AF37 48%,#F5E6C4); border:1px solid #F5E6C4; font-weight:800; letter-spacing:.06em; font-size:11px; padding:4px 9px; box-shadow:0 3px 10px rgb(212 175 55 / .28)}
@@ -969,6 +998,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 'use strict';
 
 /* ---------- constants ---------- */
+/* v1.0.10: dual market (Used / Premium) — home hero video cards open dedicated market pages. */
 var INC = 1000;
 var EXT_MS = 5 * 60 * 1000;
 var PAY_WINDOW_MS = 24 * 60 * 60 * 1000;
@@ -1837,6 +1867,8 @@ var S = {
   pointsUsed: 0,
   pointsLog: [],
   chartRange: 7,
+  marketCat: 'all',
+  marketSort: 'ending',
   vip: false,
   vipSince: null,
   vipBoostMonth: '',
@@ -2772,7 +2804,7 @@ function tabList(){
 }
 function activeTab(){
   var n = S.view.name;
-  if (n === 'item') return 'home';
+  if (n === 'item' || n === 'market') return 'home';
   if (n === 'order') return 'orders';
   return n;
 }
@@ -3483,14 +3515,177 @@ function homeFeedHTML(){
     + '</section>';
   return html;
 }
-function heroCinemaHTML(){
-  return '<section class="hero-cinema" aria-label="' + esc(L('GAVELON 럭셔리 경매 하이라이트', 'GAVELON luxury auction highlight', 'GAVELON ラグジュアリーオークション ハイライト', 'GAVELON 奢华拍卖精彩瞬间')) + '">'
-    + '<div class="hero-cinema-fallback" aria-hidden="true"></div>'
-    + '<video class="hero-video" src="gavelon-auction.mp4" poster="gavelon-auction-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
-    + '<span class="hero-cinema-live"><i></i>' + L('LIVE AUCTION HOUSE · GAVELON', 'LIVE AUCTION HOUSE · GAVELON', 'LIVE AUCTION HOUSE · GAVELON', 'LIVE AUCTION HOUSE · GAVELON') + '</span>'
-    + '<div class="hero-cinema-overlay"><span class="hero-cinema-kicker">GAVELON · ' + esc(L('프리미엄 경매 하우스', 'PREMIUM AUCTION HOUSE', 'プレミアム・オークションハウス', '尊享拍卖行')) + '</span>'
-    + '<p class="hero-cinema-slogan">' + esc(L('사진과 영상으로 만나는 가장 우아한 경매', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p>'
+/* ---------- v1.0.10 dual market: Used / Premium hero cards + dedicated market pages ---------- */
+var PREMIUM_MARKET_MIN = 200000;
+var MARKET_META = {
+  used: {
+    video: 'gavelon-used.mp4', poster: 'gavelon-used-poster.jpg',
+    name: ['중고 마켓', 'Used Market', '中古マーケット', '二手市场'],
+    sub: ['생활·테크·수집품 · 일반 Care ₩19,000', 'Lifestyle · Tech · Collectibles · General Care ₩19,000', '生活・テック・コレクターズ · 一般 Care ₩19,000', '生活·数码·收藏品 · 普通 Care ₩19,000'],
+    kicker: ['GAVELON · 중고 마켓', 'GAVELON · USED MARKET', 'GAVELON · 中古マーケット', 'GAVELON · 二手市场'],
+    live: 'USED MARKET · GAVELON',
+    go: ['중고 마켓 전용관 보기', 'Shop the Used Market', '中古マーケット専用ページへ', '进入二手市场专区'],
+    aria: ['중고 마켓으로 이동 — 생활·테크·수집품 · 일반 Care ₩19,000', 'Open the Used Market — Lifestyle · Tech · Collectibles · General Care ₩19,000', '中古マーケットへ移動 — 生活・テック・コレクターズ · 一般 Care ₩19,000', '进入二手市场 — 生活·数码·收藏品 · 普通 Care ₩19,000'],
+    desc: ['하이엔드 카테고리와 고가 매물을 제외한 생활·테크·수집품 중심의 중고 마켓입니다. 일반 GAVELON Care(₩19,000)가 적용됩니다.', 'A second-hand market focused on lifestyle, tech and collectibles, excluding high-end categories and high-priced items. General GAVELON Care (₩19,000) applies.', 'ハイエンドカテゴリーと高価格商品を除いた、生活・テック・コレクターズ中心の中古マーケットです。一般 GAVELON Care（₩19,000）が適用されます。', '排除高端品类与高价商品，聚焦生活·数码·收藏品的二手市场。适用普通 GAVELON Care（₩19,000）。']
+  },
+  premium: {
+    video: 'gavelon-auction.mp4', poster: 'gavelon-auction-poster.jpg',
+    name: ['프리미엄 마켓', 'Premium Market', 'プレミアムマーケット', '高端市场'],
+    sub: ['명품·시계·미술품 · 전문 감정 ₩49,000', 'Luxury · Watches · Art · Expert Appraisal ₩49,000', 'ラグジュアリー・時計・アート · 専門鑑定 ₩49,000', '奢侈品·手表·艺术品 · 专业鉴定 ₩49,000'],
+    kicker: ['GAVELON · 프리미엄 마켓', 'GAVELON · PREMIUM MARKET', 'GAVELON · プレミアムマーケット', 'GAVELON · 高端市场'],
+    live: 'LIVE AUCTION HOUSE · GAVELON',
+    go: ['프리미엄 마켓 전용관 보기', 'Shop the Premium Market', 'プレミアムマーケット専用ページへ', '进入高端市场专区'],
+    aria: ['프리미엄 마켓으로 이동 — 명품·시계·미술품 · 전문 감정 ₩49,000', 'Open the Premium Market — Luxury · Watches · Art · Expert Appraisal ₩49,000', 'プレミアムマーケットへ移動 — ラグジュアリー・時計・アート · 専門鑑定 ₩49,000', '进入高端市场 — 奢侈品·手表·艺术品 · 专业鉴定 ₩49,000'],
+    desc: ['미술·명품·시계·주얼리 등 하이엔드 카테고리와 예상 시세 ₩200,000 이상 고가 매물을 모은 프리미엄 마켓입니다. GAVELON Care는 카테고리에 따라 전문 감정(₩49,000) 또는 일반 검수(₩19,000)가 적용됩니다.', 'A curated premium market for high-end categories (art, luxury, watches, jewelry) and high-value items with an estimated market value of ₩200,000 or more. GAVELON Care applies by category: expert appraisal (₩49,000) or general inspection (₩19,000).', 'アート・ラグジュアリー・時計・ジュエリーなどのハイエンドカテゴリーと、予想相場 ₩200,000 以上の高価格商品を集めたプレミアムマーケットです。GAVELON Care はカテゴリーに応じて専門鑑定（₩49,000）または一般検品（₩19,000）が適用されます。', '汇集艺术·奢侈品·手表·珠宝等高端品类，以及预计市价 ₩200,000 以上高价商品的精选高端市场。GAVELON Care 按品类适用专业鉴定（₩49,000）或普通检验（₩19,000）。']
+  }
+};
+var MARKET_SORTS = [
+  { id: 'ending',     ko: '마감 임박순', en: 'Ending soon',       jp: '終了間近順', zh: '即将结束' },
+  { id: 'hot',        ko: '인기순',      en: 'Most watched',      jp: '人気順',     zh: '人气优先' },
+  { id: 'deal30',     ko: '할인율순',    en: 'Biggest discount',  jp: '割引率順',   zh: '折扣优先' },
+  { id: 'price_high', ko: '높은 가격순', en: 'Price: high → low', jp: '価格の高い順', zh: '价格从高到低' },
+  { id: 'price_low',  ko: '낮은 가격순', en: 'Price: low → high', jp: '価格の安い順', zh: '价格从低到高' }
+];
+function marketMeta(m){ return (m === 'premium') ? MARKET_META.premium : MARKET_META.used; }
+function marketMetaText(m, key){
+  var a = marketMeta(m)[key];
+  return L(a[0], a[1], a[2], a[3]);
+}
+function marketIdOf(it){ return (it && it.marketId === 'premium') ? 'premium' : 'used'; }
+function marketIdOfItem(it){
+  if (!it) return 'used';
+  if (isHighEndCare(it.cat, it.sub)) return 'premium';
+  var v = Math.max(Number(it.market) || 0, Number(it.current) || 0, Number(it.buyNowPrice) || 0);
+  return v >= PREMIUM_MARKET_MIN ? 'premium' : 'used';
+}
+function marketGroupOf(it){
+  if (it && it.cat === 'fashion' && (it.sub === 'luxury' || it.sub === 'watch')) return it.sub;
+  return it ? it.cat : '';
+}
+function marketGroupOrder(g){
+  if (g === 'luxury') return 10;
+  if (g === 'watch') return 11;
+  for (var i = 0; i < CAT_LIST.length; i++){ if (CAT_LIST[i][0] === g) return i * 10; }
+  return 99;
+}
+function marketGroupLabel(g){
+  if (g === 'luxury' || g === 'watch') return subLabel('fashion', g);
+  return catName(g);
+}
+function marketSortLabel(id){
+  for (var i = 0; i < MARKET_SORTS.length; i++){
+    if (MARKET_SORTS[i].id === id) return L(MARKET_SORTS[i].ko, MARKET_SORTS[i].en, MARKET_SORTS[i].jp, MARKET_SORTS[i].zh);
+  }
+  return L(MARKET_SORTS[0].ko, MARKET_SORTS[0].en, MARKET_SORTS[0].jp, MARKET_SORTS[0].zh);
+}
+function marketBaseItems(marketId){
+  var m = marketId === 'premium' ? 'premium' : 'used';
+  return Object.values(S.items).filter(function(it){ return marketIdOfItem(it) === m; });
+}
+function marketGroupsOf(marketId){
+  var seen = {}; var out = [];
+  marketBaseItems(marketId).forEach(function(it){
+    var g = marketGroupOf(it);
+    if (g && !seen[g]){ seen[g] = 1; out.push(g); }
+  });
+  out.sort(function(a, b){ return marketGroupOrder(a) - marketGroupOrder(b); });
+  return out;
+}
+function marketFilteredItems(marketId, now){
+  now = now || Date.now();
+  var m = marketId === 'premium' ? 'premium' : 'used';
+  var group = S.marketCat || 'all';
+  var sort = S.marketSort || 'ending';
+  var list = marketBaseItems(m).filter(function(it){
+    return (group === 'all' || marketGroupOf(it) === group) && matchesQuery(it, S.query);
+  });
+  var liveList = list.filter(function(it){ return it.status === 'live'; });
+  var endedList = list.filter(function(it){ return it.status !== 'live'; });
+  liveList.sort(function(a, b){
+    return (boostRank(b) - boostRank(a)) || ((b.mine ? 1 : 0) - (a.mine ? 1 : 0)) || (a.endsAt - b.endsAt);
+  });
+  endedList.sort(function(a, b){ return (b.endedAt || 0) - (a.endedAt || 0); });
+  var out = liveList.concat(endedList);
+  if (sort === 'hot') out.sort(function(a, b){ return (boostRank(b) - boostRank(a)) || (b.bids.length - a.bids.length) || (watchingNow(b, now) - watchingNow(a, now)); });
+  else if (sort === 'deal30') out.sort(function(a, b){ return (boostRank(b) - boostRank(a)) || (savingsPct(b) - savingsPct(a)); });
+  else if (sort === 'price_high') out.sort(function(a, b){ return (Number(b.current) || 0) - (Number(a.current) || 0); });
+  else if (sort === 'price_low') out.sort(function(a, b){ return (Number(a.current) || 0) - (Number(b.current) || 0); });
+  return out;
+}
+function marketFeedHTML(marketId){
+  var m = marketId === 'premium' ? 'premium' : 'used';
+  var now = Date.now();
+  var list = marketFilteredItems(m, now);
+  var heading = marketMetaText(m, 'name') + ' ' + L('경매', 'auctions', 'オークション', '拍卖');
+  var bits = [];
+  if (S.marketCat && S.marketCat !== 'all') bits.push(marketGroupLabel(S.marketCat));
+  bits.push(marketSortLabel(S.marketSort));
+  bits.push(L('경매 ' + list.length + '개', list.length + (list.length === 1 ? ' auction' : ' auctions'), 'オークション ' + list.length + '件', '拍卖 ' + list.length + ' 个'));
+  var emptyMsg = L('조건에 맞는 마켓 상품이 없습니다', 'No items match these filters in this market', '条件に合うマーケット商品がありません', '该市场没有符合条件的商品');
+  return '<section class="home-section">'
+    + '<div class="sec-head"><h2 class="sec-title">' + esc(heading) + '</h2><span class="sec-sub">' + esc(bits.join(' · ')) + '</span></div>'
+    + (list.length
+      ? '<div class="list">' + list.map(itemCardHTML).join('') + '</div>'
+      : '<section class="card empty"><h3>' + emptyMsg + '</h3><p class="caption">' + L('다른 분류나 정렬을 선택하거나 검색어를 지워 보세요.', 'Try another category, sort or clear the search.', '別の分類・並び順を選ぶか、検索語を消してみてください。', '请尝试其他分类、排序或清除搜索词。') + '</p></section>')
+    + '</section>';
+}
+function renderMarket(marketId){
+  var m = marketId === 'premium' ? 'premium' : 'used';
+  var x = marketMeta(m);
+  var name = marketMetaText(m, 'name');
+  var sub = marketMetaText(m, 'sub');
+  var kicker = marketMetaText(m, 'kicker');
+  var desc = marketMetaText(m, 'desc');
+  var curCat = S.marketCat || 'all';
+  var curSort = S.marketSort || 'ending';
+  var groups = marketGroupsOf(m);
+  var catChips = '<button type="button" class="chip' + (curCat === 'all' ? ' sel' : '') + '" data-action="market-cat" data-cat="all" aria-pressed="' + (curCat === 'all') + '">' + L('전체', 'All', 'すべて', '全部') + '</button>'
+    + groups.map(function(g){
+        var on = curCat === g;
+        return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="market-cat" data-cat="' + esc(g) + '" aria-pressed="' + on + '">' + esc(marketGroupLabel(g)) + '</button>';
+      }).join('');
+  var sortChips = MARKET_SORTS.map(function(sr){
+    var on = curSort === sr.id;
+    return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="market-sort" data-sort="' + sr.id + '" aria-pressed="' + on + '">' + esc(L(sr.ko, sr.en, sr.jp, sr.zh)) + '</button>';
+  }).join('');
+  return topBarHTML()
+    + '<section class="market-banner market-banner-' + m + '" aria-label="' + esc(name) + '">'
+    + '<span class="market-banner-fallback ' + m + '" aria-hidden="true"></span>'
+    + '<video class="hero-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
+    + '<div class="market-banner-top"><button type="button" class="market-back-btn" data-action="back" aria-label="' + esc(L('뒤로 가기', 'Back', '戻る', '返回')) + '">' + ic('chevron-left', 24) + '</button>'
+    + '<span class="market-banner-tag"><i></i>' + esc(m === 'premium' ? 'PREMIUM MARKET · GAVELON' : 'USED MARKET · GAVELON') + '</span></div>'
+    + '<div class="market-banner-overlay"><span class="market-banner-kicker">' + esc(kicker) + '</span><h1 class="market-banner-title">' + esc(name) + '</h1><p class="market-banner-sub">' + esc(sub) + '</p></div>'
+    + '</section>'
+    + '<p class="notice">' + esc(desc) + '</p>'
+    + '<div class="market-filters">'
+    + '<div class="market-filter-row"><span class="market-filter-label">' + esc(L('분류', 'Category', '分類', '分类')) + '</span><div class="chips" role="group" aria-label="' + esc(L('마켓 분류', 'Market categories', 'マーケット分類', '市场分类')) + '">' + catChips + '</div></div>'
+    + '<div class="market-filter-row"><span class="market-filter-label">' + esc(L('정렬', 'Sort', '並び順', '排序')) + '</span><div class="chips" role="group" aria-label="' + esc(L('마켓 정렬', 'Market sort', 'マーケット並び順', '市场排序')) + '">' + sortChips + '</div></div>'
     + '</div>'
+    + '<div id="market-feed" class="home-feed">' + marketFeedHTML(m) + '</div>';
+}
+function marketCardHTML(m){
+  var x = marketMeta(m);
+  var title = marketMetaText(m, 'name');
+  var sub = marketMetaText(m, 'sub');
+  var kicker = marketMetaText(m, 'kicker');
+  var go = marketMetaText(m, 'go');
+  var aria = marketMetaText(m, 'aria');
+  return '<button type="button" class="market-card market-card-' + m + '" data-action="open-market" data-market="' + m + '" aria-label="' + esc(aria) + '">'
+    + '<span class="market-card-fallback ' + m + '" aria-hidden="true"></span>'
+    + '<video class="market-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
+    + '<span class="market-card-live"><i></i>' + esc(x.live) + '</span>'
+    + '<span class="market-card-overlay">'
+    + '<span class="market-card-kicker">' + esc(kicker) + '</span>'
+    + '<span class="market-card-name">' + esc(title) + '</span>'
+    + '<span class="market-card-sub">' + esc(sub) + '</span>'
+    + '<span class="market-card-go">' + esc(go) + ic('chevron-left', 12) + '</span>'
+    + '</span>'
+    + '</button>';
+}
+function heroCinemaHTML(){
+  return '<section class="market-dual" aria-label="' + esc(L('GAVELON 듀얼 마켓 — 중고 마켓과 프리미엄 마켓', 'GAVELON dual market — Used Market & Premium Market', 'GAVELON デュアルマーケット — 中古マーケットとプレミアムマーケット', 'GAVELON 双市场 — 二手市场与高端市场')) + '">'
+    + marketCardHTML('used')
+    + marketCardHTML('premium')
     + '</section>';
 }
 function renderHome(){
@@ -5124,6 +5319,7 @@ function render(){
   var html = '';
   if (v.name === 'home') html = renderHome();
   else if (v.name === 'item') html = renderItemView(v.id);
+  else if (v.name === 'market') html = renderMarket(v.id);
   else if (v.name === 'register') html = renderRegister();
   else if (v.name === 'orders') html = renderOrders();
   else if (v.name === 'order') html = renderOrderView(v.id);
@@ -5192,7 +5388,7 @@ function tick(){
       else if (it.bids.some(function(b){ return b.who === 'me'; })) toast([L(itTitle(it) + ' 경매가 종료되었습니다', itTitle(it) + ' ended', itTitle(it) + ' のオークションが終了しました', itTitle(it) + ' 拍卖已结束'), it.winner ? L('낙찰자 ' + it.winnerName + ' · ' + money(it.winnerAmt), 'Winner ' + it.winnerName + ' · ' + money(it.winnerAmt), '落札者 ' + it.winnerName + ' · ' + money(it.winnerAmt), '中标者 ' + it.winnerName + ' · ' + money(it.winnerAmt)) : L('유찰되었습니다', 'No bids')]);
     });
     var vn = S.view.name;
-    if (vn === 'home' || vn === 'item' || vn === 'orders' || vn === 'order' || vn === 'my') render();
+    if (vn === 'home' || vn === 'market' || vn === 'item' || vn === 'orders' || vn === 'order' || vn === 'my') render();
     return;
   }
   if (S.bidFlash && now > S.bidFlash.until){
@@ -5293,6 +5489,8 @@ function resetAll(){
   S.explore = 'all';
   S.cat = 'all';
   S.sub = 'all';
+  S.marketCat = 'all';
+  S.marketSort = 'ending';
   S.chartRange = CHART_FREE_RANGE;
   S.orders = {};
   S.inviteFlash = null;
@@ -5388,6 +5586,22 @@ document.addEventListener('click', function(e){
     }
     case 'set-explore':
       S.explore = el.getAttribute('data-explore') || 'all';
+      render();
+      break;
+    case 'open-market': {
+      var mkid = el.getAttribute('data-market') === 'premium' ? 'premium' : 'used';
+      S.endConfirm = false; S.resetConfirm = false; S.sheet = null;
+      S.marketCat = 'all'; S.marketSort = 'ending'; S.query = '';
+      S.view = { name: 'market', id: mkid };
+      render();
+      break;
+    }
+    case 'market-cat':
+      S.marketCat = el.getAttribute('data-cat') || 'all';
+      render();
+      break;
+    case 'market-sort':
+      S.marketSort = el.getAttribute('data-sort') || 'ending';
       render();
       break;
     case 'open-item':
@@ -5934,6 +6148,8 @@ document.addEventListener('input', function(e){
     S.query = t.value;
     var feed = document.getElementById('home-feed');
     if (feed) feed.innerHTML = homeFeedHTML();
+    var mfeed = document.getElementById('market-feed');
+    if (mfeed) mfeed.innerHTML = marketFeedHTML(S.view && S.view.id);
     var cb = document.getElementById('search-clear');
     if (cb) cb.hidden = !S.query;
     updateClocks(Date.now());
