@@ -884,6 +884,10 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .care-on-row{display:flex; flex-wrap:wrap; gap:6px}
 .care-badge{display:inline-flex; align-items:center; gap:5px; align-self:flex-start; font-size:12px; font-weight:700; color:var(--green); background:var(--green-bg); border:1px solid rgb(147 199 163 / .28); border-radius:999px; padding:5px 10px; white-space:nowrap; line-height:1.2}
 .care-badge .glyph{color:var(--green)}
+.care-refund-note{display:flex; align-items:flex-start; gap:5px; margin-top:2px; color:var(--gold-light); line-height:1.45}
+.care-refund-note .glyph{flex:none; margin-top:2px; color:var(--gold)}
+.detail-care-note{display:flex; align-items:flex-start; gap:5px; line-height:1.45}
+.detail-care-note .glyph{flex:none; margin-top:2px; color:var(--gold)}
 .kv.care-kv span{color:var(--gold-light)}
 .kv.care-kv b{color:var(--gold-light)}
 .card.vip-card{position:relative; overflow:hidden; gap:10px; background:radial-gradient(circle at 92% 0%, rgb(212 175 55 / .22), transparent 52%), linear-gradient(155deg,#1A160D 0%,#0D0E13 58%,#15120B 100%); border:1px solid var(--gold-line)}
@@ -988,14 +992,23 @@ var KEY_POPUP_HIDE_DATE = 'bidup_invite_popup_hide_date';
 var KEY_POPUP_NEVER = 'bidup_invite_popup_never';
 var KEY_VIP = 'bidup_vip';
 var KEY_VIP_BOOST = 'bidup_vip_boost';
+/* v1.0.9 margin-defense structure: seller fee stays 5% for everyone (VIP too) with a ₩1,000
+   minimum; 2-tier GAVELON Care (general 19,000 / high-end 49,000, VIP ₩2,000 off);
+   discount points only on ₩30,000+ (≤1% per use, ₩20,000/month cap); all-in-one boost bundle. */
 var BUYER_FEE_RATE = 0;
 var SELL_FEE_RATE = 0.05;
-var SELL_FEE_VIP_RATE = 0.03;
-var CARE_FEE = 19000;
+var SELL_FEE_MIN = 1000;
+var CARE_FEE_GENERAL = 19000;
+var CARE_FEE_HIGHEND = 49000;
+var CARE_VIP_DISCOUNT = 2000;
 var BOOST_GOLD_FEE = 4900;
 var BOOST_PUSH_FEE = 2900;
+var BOOST_BUNDLE_FEE = 6900;
 var VIP_MONTHLY_FEE = 6900;
 var VIP_FREE_BOOSTS = 2;
+var POINT_MIN_PRICE = 30000;
+var POINT_MAX_RATE = 0.01;
+var POINT_MONTHLY_CAP = 20000;
 var RATES = { KRW: 1, USD: 1380, JPY: 9.2, CNY: 195 };
 var CURR_CODES = ['KRW', 'USD', 'JPY', 'CNY'];
 var LANG_CODES = ['ko', 'en', 'jp', 'zh'];
@@ -1302,7 +1315,7 @@ var CATS = {
   elec:    { name: '전자·레트로', name_en: 'Electronics · Retro', name_jp: '家電・レトロ', name_zh: '电子·复古', color: 'var(--cat-elec)', icon: 'gamepad',
              subs: [['console', '콘솔', 'Console', 'コンソール', '游戏主机'], ['audio', '오디오', 'Audio', 'オーディオ', '音频'], ['camera', '카메라', 'Camera', 'カメラ', '相机'], ['apple', '애플', 'Apple', 'Apple', '苹果']] },
   fashion: { name: '패션·스니커즈', name_en: 'Fashion · Sneakers', name_jp: 'ファッション・スニーカー', name_zh: '时尚·球鞋', color: 'var(--cat-fashion)', icon: 'shirt',
-             subs: [['denim', '빈티지 데님', 'Vintage denim', 'ヴィンテージデニム', '复古牛仔'], ['sneakers', '스니커즈', 'Sneakers', 'スニーカー', '球鞋']] },
+             subs: [['denim', '빈티지 데님', 'Vintage denim', 'ヴィンテージデニム', '复古牛仔'], ['sneakers', '스니커즈', 'Sneakers', 'スニーカー', '球鞋'], ['luxury', '명품', 'Luxury', 'ラグジュアリー', '奢侈品'], ['watch', '시계·주얼리', 'Watches · Jewelry', '時計・ジュエリー', '手表·珠宝']] },
   tcg:     { name: '수집·피규어·TCG', name_en: 'Collectibles · Figures · TCG', name_jp: 'コレクション・フィギュア・TCG', name_zh: '收藏·手办·TCG', color: 'var(--cat-tcg)', icon: 'card',
              subs: [['cards', 'TCG 카드', 'TCG cards', 'TCGカード', 'TCG 卡牌']] },
   art:     { name: '미술·아트', name_en: 'Art', name_jp: '美術・アート', name_zh: '美术·艺术', color: 'var(--cat-art)', icon: 'palette',
@@ -1923,7 +1936,7 @@ function loadStore(now){
         winner: raw.winner || null, winnerName: raw.winnerName || null, winnerAmt: raw.winnerAmt || null,
         endedAt: raw.endedAt || null, createdAt: raw.createdAt || now, hours: raw.hours || 48,
         form: form, ship: ship, coa: !!raw.coa, buyNowPrice: (raw.buyNowPrice && raw.buyNowPrice > 0) ? Number(raw.buyNowPrice) : null, buyNowWinner: !!raw.buyNowWinner,
-        boost: (raw.boost === 'gold' || raw.boost === 'push') ? raw.boost : null, boostFee: Number(raw.boostFee) || 0
+        boost: boostValidType(raw.boost) ? raw.boost : null, boostFee: Number(raw.boostFee) || 0
       };
     } else if (k.indexOf(KEY_ORDER) === 0){
       var o = lsGet(k);
@@ -1935,6 +1948,10 @@ function loadStore(now){
   loadInvite(now || Date.now());
   loadPoints();
   loadVip();
+  Object.keys(S.orders).forEach(function(ok){
+    var oo = S.orders[ok];
+    if (oo && oo.care && oo.careFee == null) applyCarePricing(oo);
+  });
 }
 
 function saveItem(it){
@@ -1946,7 +1963,7 @@ function saveItem(it){
     endedAt: it.endedAt || null, sub: it.sub || null, videoUrl: it.videoUrl || null,
     buyNowPrice: (it.buyNowPrice && it.buyNowPrice > 0) ? Number(it.buyNowPrice) : null,
     buyNowWinner: !!it.buyNowWinner,
-    boost: (it.boost === 'gold' || it.boost === 'push') ? it.boost : null,
+    boost: boostValidType(it.boost) ? it.boost : null,
     boostFee: Number(it.boostFee) || 0
   };
   if (it.mine){
@@ -2119,10 +2136,10 @@ function ensureOrder(it, role, buyerName){
   if (S.orders[it.id]) return S.orders[it.id];
   var digital = (it.form === 'digital' || it.ship === 'digital');
   var o = {
-    v: 1, itemId: it.id, title: it.title, cat: it.cat, price: it.winnerAmt,
+    v: 1, itemId: it.id, title: it.title, cat: it.cat, sub: it.sub || null, price: it.winnerAmt,
     role: role, buyerName: buyerName || '나', sellerName: it.mine ? '나' : it.seller,
     stage: 'won', createdAt: Date.now(), paidAt: null, shippedAt: null, settledAt: null,
-    carrier: '', trackNo: '',
+    carrier: '', trackNo: '', care: false, careBaseFee: 0, careVipDiscount: 0, careFee: 0,
     digital: digital, form: it.form || 'physical', ship: it.ship || (digital ? 'digital' : 'worldwide'),
     deliveryLink: '', licenseConfirmed: false
   };
@@ -2154,7 +2171,9 @@ function totalOf(o){
   return p + buyerFeeOf(p) + careFeeOf(o);
 }
 
-/* ---------- v1.0.7 fees (buyer 0% / seller 5%) + boost / GAVELON Care / VIP ---------- */
+/* ---------- v1.0.9 margin-defense fees (buyer 0% / seller 5% · min ₩1,000) + boost bundle / 2-tier GAVELON Care / VIP ---------- */
+var HIGH_END_CATS = { art: true };
+var HIGH_END_SUBS = { luxury: true, watch: true, jewelry: true };
 function isVip(){ return !!S.vip; }
 function monthKey(now){
   var d = new Date(now || Date.now());
@@ -2197,56 +2216,148 @@ function consumeVipBoost(){
   saveVipBoost();
   return true;
 }
-function sellerFeeRate(){ return isVip() ? SELL_FEE_VIP_RATE : SELL_FEE_RATE; }
-function sellerFeeOf(price){ return Math.round((Number(price) || 0) * sellerFeeRate()); }
+function sellerFeeRate(){ return SELL_FEE_RATE; }
+function sellerFeeOf(price){
+  var p = Number(price) || 0;
+  if (p <= 0) return 0;
+  return Math.max(SELL_FEE_MIN, Math.round(p * SELL_FEE_RATE));
+}
+function sellerFeeMinApplied(price){
+  var p = Number(price) || 0;
+  return p > 0 && Math.round(p * SELL_FEE_RATE) < SELL_FEE_MIN;
+}
 function buyerFeeOf(price){ return Math.round((Number(price) || 0) * BUYER_FEE_RATE); }
-function careFeeOf(o){ return (o && o.care) ? CARE_FEE : 0; }
-function sellerFeePct(){ return isVip() ? 3 : 5; }
+function isHighEndCare(cat, sub){
+  if (HIGH_END_CATS[cat]) return true;
+  if (cat === 'fashion' && sub && HIGH_END_SUBS[sub]) return true;
+  return false;
+}
+function careTierOf(cat, sub){ return isHighEndCare(cat, sub) ? 'highend' : 'general'; }
+function careBaseFeeFor(cat, sub){ return isHighEndCare(cat, sub) ? CARE_FEE_HIGHEND : CARE_FEE_GENERAL; }
+function careDiscountFor(cat, sub){
+  if (!isVip()) return 0;
+  return Math.min(CARE_VIP_DISCOUNT, careBaseFeeFor(cat, sub));
+}
+function carePriceFor(cat, sub){ return Math.max(0, careBaseFeeFor(cat, sub) - careDiscountFor(cat, sub)); }
+function orderCatOf(o){
+  var it = (o && o.itemId && S.items) ? S.items[o.itemId] : null;
+  return (o && o.cat) || (it && it.cat) || '';
+}
+function orderSubOf(o){
+  var it = (o && o.itemId && S.items) ? S.items[o.itemId] : null;
+  if (o && o.sub != null) return o.sub;
+  return (it && it.sub) || null;
+}
+function careBaseOf(o){
+  if (!o || !o.care) return 0;
+  if (o.careBaseFee != null && isFinite(Number(o.careBaseFee))) return Math.max(0, Number(o.careBaseFee));
+  if (o.careFee != null && isFinite(Number(o.careFee))) return Math.max(0, Number(o.careFee));
+  return careBaseFeeFor(orderCatOf(o), orderSubOf(o));
+}
+function careVipDiscountOf(o){
+  if (!o || !o.care) return 0;
+  if (o.careVipDiscount != null && isFinite(Number(o.careVipDiscount))) return Math.max(0, Number(o.careVipDiscount));
+  if (o.careFee != null && isFinite(Number(o.careFee))) return Math.max(0, careBaseOf(o) - Number(o.careFee));
+  return careDiscountFor(orderCatOf(o), orderSubOf(o));
+}
+function careFeeOf(o){
+  if (!o || !o.care) return 0;
+  if (o.careFee != null && isFinite(Number(o.careFee))) return Math.max(0, Number(o.careFee));
+  return carePriceFor(orderCatOf(o), orderSubOf(o));
+}
+function applyCarePricing(o){
+  if (!o) return;
+  if (!o.care){ o.careFee = 0; o.careBaseFee = 0; o.careVipDiscount = 0; return; }
+  var cat = orderCatOf(o);
+  var sub = orderSubOf(o);
+  if (o.cat == null) o.cat = cat;
+  if (o.sub == null) o.sub = sub;
+  var base = careBaseFeeFor(cat, sub);
+  var disc = careDiscountFor(cat, sub);
+  o.careBaseFee = base;
+  o.careVipDiscount = disc;
+  o.careFee = Math.max(0, base - disc);
+  o.careTier = careTierOf(cat, sub);
+}
+function sellerFeePct(){ return 5; }
 function sellerFeeLabel(){
-  return isVip()
-    ? L('판매자 수수료 (3% · VIP 할인)', 'Seller fee (3% · VIP)', '出品者手数料（3%・VIP割引）', '卖家手续费 (3% · VIP 优惠)')
-    : L('판매자 수수료 (5%)', 'Seller fee (5%)', '出品者手数料（5%）', '卖家手续费 (5%)');
+  return L('판매자 수수료 (5% · 최소 ₩1,000)', 'Seller fee (5% · min ₩1,000)', '出品者手数料（5%・最低₩1,000）', '卖家手续费 (5% · 最低 ₩1,000)');
 }
 function buyerFeeLabel(){
   return L('구매자 수수료 (0% · 무료)', 'Buyer fee (0% · Free)', '購入者手数料（0%・無料）', '买家手续费 (0% · 免费)');
 }
+function careNameOf(cat, sub){
+  return isHighEndCare(cat, sub)
+    ? L('GAVELON Care (하이엔드 전문 감정)', 'GAVELON Care (High-end Specialist Appraisal)', 'GAVELON Care（ハイエンド専門鑑定）', 'GAVELON Care（高端专业鉴定）')
+    : L('GAVELON Care (일반 정품·상태 검수)', 'GAVELON Care (General Authenticity & Condition Check)', 'GAVELON Care（一般 正品・状態検品）', 'GAVELON Care（一般 正品·状态检验）');
+}
+function careTierShortLabel(cat, sub){
+  return isHighEndCare(cat, sub)
+    ? L('하이엔드 전문 감정', 'High-end appraisal', 'ハイエンド専門鑑定', '高端专业鉴定')
+    : L('일반 정품·상태 검수', 'General check', '一般 正品・状態検品', '一般 正品·状态检验');
+}
+function careRefundNote(){
+  return L('불합격 시 판매자 착불 반송 · 구매자 Care 100% 환불', 'If it fails inspection, returned to the seller at their expense · Buyer gets a 100% Care refund', '不合格時は出品者着払いで返送・購入者が Care を100%返金', '不合格时卖家到付退回 · 买家 Care 100% 退款');
+}
+function careRefundNoteHTML(){
+  return '<p class="caption care-refund-note">' + ic('rotate-ccw', 12) + ' ' + esc(careRefundNote()) + '</p>';
+}
 function careLabel(){
   return L('GAVELON Care 정품·상태 검수 패스', 'GAVELON Care authenticity & condition check', 'GAVELON Care 正品・状態検品パス', 'GAVELON Care 正品·状态检验卡');
 }
-function careFeeLabel(){
-  return L('GAVELON Care 검수 패스', 'GAVELON Care check pass', 'GAVELON Care 検品パス', 'GAVELON Care 检验卡');
+function careFeeLabel(cat, sub){ return careNameOf(cat, sub); }
+function careRowsHTML(cat, sub, on, base, disc){
+  if (!on) return '';
+  var out = '<div class="kv care-kv"><span>' + esc(careNameOf(cat, sub)) + '</span><b>+' + money(base) + '</b></div>';
+  if (disc > 0) out += '<div class="kv discount"><span>' + L('VIP Care 할인', 'VIP Care discount', 'VIP Care 割引', 'VIP Care 优惠') + '</span><b>−' + money(disc) + '</b></div>'
+    + '<div class="kv care-kv"><span>' + L('Care 최종 금액 (VIP 적용)', 'Final Care price (VIP)', 'Care 最終金額（VIP適用）', 'Care 最终金额（VIP）') + '</span><b>+' + money(Math.max(0, base - disc)) + '</b></div>';
+  return out;
+}
+function careRowsForOrderHTML(o){
+  if (!o || !o.care) return '';
+  return careRowsHTML(orderCatOf(o), orderSubOf(o), true, careBaseOf(o), careVipDiscountOf(o));
 }
 function careBadgeHTML(){
   return '<span class="care-badge">' + ic('shield', 13) + L('정품 감정 · 에스크로 보증', 'Authenticity Checked · Escrow Guaranteed', '正品鑑定・エスクロー保証', '正品鉴定·担保交易保障') + '</span>';
 }
-function careToggleHTML(on){
+function careToggleHTML(on, cat, sub){
+  var base = careBaseFeeFor(cat, sub);
+  var disc = careDiscountFor(cat, sub);
+  var pay = Math.max(0, base - disc);
   return '<div class="care-box' + (on ? ' on' : '') + '" id="care-box">'
-    + '<div class="care-head"><div class="care-title"><b>' + ic('shield', 16) + ' <span>' + L('GAVELON Care 정품·상태 검수 패스 (선택)', 'GAVELON Care authenticity & condition check (optional)', 'GAVELON Care 正品・状態検品パス（任意）', 'GAVELON Care 正品·状态检验卡（可选）') + '</span></b>'
+    + '<div class="care-head"><div class="care-title"><b>' + ic('shield', 16) + ' <span>' + esc(careNameOf(cat, sub)) + ' ' + L('(선택)', '(optional)', '（任意）', '（可选）') + '</span></b>'
     + '<span class="caption">' + L('원할 때만 켜는 선택 검수 · 정품 감정과 상태 점검 후 에스크로 보증으로 발송', 'Optional check you turn on only when you want · authenticity & condition inspection with escrow guarantee', '必要なときだけオンにする任意検品 · 正品鑑定と状態点検後、エスクロー保証で発送', '仅在需要时开启的可选检验 · 正品鉴定与状态检查后以担保交易保障发货') + '</span></div>'
-    + '<button type="button" class="switch-btn" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(L('GAVELON Care 검수 패스', 'GAVELON Care check pass', 'GAVELON Care 検品パス', 'GAVELON Care 检验卡')) + '" data-action="toggle-care"><span class="switch ' + (on ? 'on' : '') + '"><span class="switch-knob"></span></span></button></div>'
-    + '<div class="kv care-kv"><span>' + L('검수 비용', 'Inspection fee', '検品費用', '检验费用') + '</span><b>+' + money(CARE_FEE) + '</b></div>'
+    + '<button type="button" class="switch-btn" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(careNameOf(cat, sub)) + '" data-action="toggle-care"><span class="switch ' + (on ? 'on' : '') + '"><span class="switch-knob"></span></span></button></div>'
+    + '<div class="kv care-kv"><span>' + L('검수 비용', 'Inspection fee', '検品費用', '检验费用') + ' · ' + esc(careTierShortLabel(cat, sub)) + '</span><b>+' + money(base) + '</b></div>'
+    + (disc > 0 ? '<div class="kv discount"><span>' + L('VIP Care 할인', 'VIP Care discount', 'VIP Care 割引', 'VIP Care 优惠') + '</span><b>−' + money(disc) + '</b></div>' : '')
+    + '<div class="kv care-kv"><span>' + L('구매자 부담 Care 금액', 'Your Care price', '購入者負担 Care 金額', '买家承担 Care 金额') + '</span><b>+' + money(pay) + '</b></div>'
+    + careRefundNoteHTML()
     + (on ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' : '')
     + '</div>';
 }
-function boostRank(it){ return (it && it.status === 'live' && it.boost) ? (it.boost === 'gold' ? 2 : 1) : 0; }
-function boostPrice(type){ return type === 'gold' ? BOOST_GOLD_FEE : (type === 'push' ? BOOST_PUSH_FEE : 0); }
+function boostValidType(type){ return type === 'gold' || type === 'push' || type === 'bundle'; }
+function boostRank(it){ return (it && it.status === 'live' && it.boost) ? ((it.boost === 'gold' || it.boost === 'bundle') ? 2 : 1) : 0; }
+function boostPrice(type){ return type === 'gold' ? BOOST_GOLD_FEE : (type === 'push' ? BOOST_PUSH_FEE : (type === 'bundle' ? BOOST_BUNDLE_FEE : 0)); }
 function boostName(type){
   if (type === 'gold') return L('골드 쇼케이스 고정', 'Gold Showcase (fixed top)', 'ゴールドショーケース固定', '黄金橱窗固定');
   if (type === 'push') return L('마감 임박 푸시 부스트', 'Closing-soon Push Boost', '終了間近プッシュブースト', '即将结束推送推广');
+  if (type === 'bundle') return L('올인원 부스트 번들', 'All-in-one Boost Bundle', 'オールインワン・ブーストバンドル', '全能推广套餐');
   return L('선택 안 함', 'None', 'なし', '不使用');
 }
 function boostDesc(type){
   if (type === 'gold') return L('홈·탐색 목록 상단 고정 + GOLD BOOST 골드 배지', 'Pinned to the top of Home/Explore + GOLD BOOST gold badge', 'ホーム・探索一覧の最上部に固定 + GOLD BOOST ゴールドバッジ', '首页·浏览列表顶部固定 + GOLD BOOST 金色徽章');
   if (type === 'push') return L('마감 직전 타임딜 상단 우선 노출 + GOLD BOOST 골드 배지', 'Priority top placement for closing-soon deals + GOLD BOOST gold badge', '終了間近タイムセール上位に優先表示 + GOLD BOOST ゴールドバッジ', '即将结束限时特惠优先置顶 + GOLD BOOST 金色徽章');
+  if (type === 'bundle') return L('골드 쇼케이스 고정 + 마감 임박 푸시 부스트 동시 적용 (₩9,800 → ₩6,900 · ₩900 할인)', 'Gold Showcase + Closing-soon Push Boost together (₩9,800 → ₩6,900 · ₩900 off)', 'ゴールドショーケース固定 + 終了間近プッシュブーストを同時適用（₩9,800 → ₩6,900・₩900 割引）', '黄金橱窗固定 + 即将结束推送推广同时应用（₩9,800 → ₩6,900 · 优惠 ₩900）');
   return L('부스트 없이 기본 노출', 'Standard exposure without boost', 'ブーストなしの通常表示', '不推广，按默认曝光');
 }
 function boostBadgeHTML(it){
   if (!it || !it.boost) return '';
-  return '<span class="tag gold-boost" data-boost="' + esc(it.boost) + '">' + ic('bolt', 12) + 'GOLD BOOST</span>';
+  var txt = it.boost === 'bundle' ? 'GOLD BOOST · PUSH' : 'GOLD BOOST';
+  return '<span class="tag gold-boost" data-boost="' + esc(it.boost) + '">' + ic('bolt', 12) + txt + '</span>';
 }
 function regBoostCost(type){
   if (!type) return 0;
-  if (isVip() && vipFreeBoostLeft() > 0) return 0;
+  if (type === 'gold' && isVip() && vipFreeBoostLeft() > 0) return 0;
   return boostPrice(type);
 }
 function regBoostHTML(){
@@ -2258,6 +2369,7 @@ function regBoostHTML(){
     var priceTxt = '';
     if (type){
       if (cost === 0) priceTxt = L('VIP 무료', 'VIP free', 'VIP無料', 'VIP 免费') + ' · ' + L('이번 달 ' + left + '/' + VIP_FREE_BOOSTS + ' 남음', left + '/' + VIP_FREE_BOOSTS + ' left this month', '今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回', '本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次');
+      else if (type === 'bundle') priceTxt = '+' + money(boostPrice(type)) + ' · ' + L('₩900 할인', '₩900 off', '₩900 割引', '优惠 ₩900');
       else priceTxt = '+' + money(boostPrice(type));
     }
     return '<button type="button" class="boost-opt' + (cur === type ? ' sel' : '') + '" data-action="reg-boost" data-boost="' + type + '" aria-pressed="' + (cur === type) + '">'
@@ -2267,17 +2379,18 @@ function regBoostHTML(){
   return '<section class="card boost-card" id="reg-boost-card">'
     + '<h3 class="sec-title">' + ic('bolt', 16) + ' ' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</h3>'
     + '<p class="caption">' + L('선택한 상품은 홈·탐색 목록에서 GOLD BOOST 골드 배지가 표시되고 상단에 우선 정렬됩니다.', 'Boosted items show a GOLD BOOST gold badge on Home/Explore and are sorted to the top first.', '選択した商品はホーム・探索一覧で GOLD BOOST ゴールドバッジが表示され、上位に優先表示されます。', '所选商品会在首页·浏览列表中显示 GOLD BOOST 金色徽章并优先置顶。') + '</p>'
-    + '<div class="boost-options">' + optHTML('') + optHTML('gold') + optHTML('push') + '</div>'
-    + (isVip() ? '<p class="caption">' + ic('crown', 13) + ' ' + L('VIP 무료 부스트 월 2회 · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회 (부스트 선택 시 1회 무료 적용)', 'VIP free boost 2×/month · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month (1 free applied when you pick a boost)', 'VIP無料ブースト月2回 · 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回（ブースト選択時に1回無料適用）', 'VIP 免费推广每月 2 次 · 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次（选择推广时免费应用 1 次）') + '</p>' : '')
+    + '<div class="boost-options">' + optHTML('') + optHTML('gold') + optHTML('push') + optHTML('bundle') + '</div>'
+    + (isVip() ? '<p class="caption">' + ic('crown', 13) + ' ' + L('VIP 무료 골드 부스트 월 2회 · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회 (골드 쇼케이스 선택 시 1회 무료 적용)', 'VIP free Gold boost 2×/month · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month (1 free applied when you pick Gold Showcase)', 'VIP無料ゴールドブースト月2回 · 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回（ゴールドショーケース選択時に1回無料適用）', 'VIP 免费黄金推广每月 2 次 · 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次（选择黄金橱窗时免费应用 1 次）') + '</p>' : '')
     + '</section>';
 }
 function vipCardHTML(){
   var on = isVip();
   var left = vipFreeBoostLeft();
   var benefits = [
-    L('판매자 수수료 5% → 3% 자동 할인', 'Seller fee 5% → 3% auto-discount', '出品者手数料 5% → 3% 自動割引', '卖家手续费 5% → 3% 自动优惠'),
+    L('무료 골드 부스트 월 2회 (₩9,800 상당) · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회', 'Free Gold boost 2×/month (₩9,800 value) · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month', '無料ゴールドブースト月2回（₩9,800相当）· 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回', '每月 2 次免费黄金推广（价值 ₩9,800）· 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次'),
     L('상품 상세 시세 그래프 ‘1년(365일)’ 잠금 해제', 'Unlock the 365-day market price chart on item details', '商品詳細の相場グラフ「1年（365日）」を解放', '解锁商品详情行情图“1年（365日）”'),
-    L('무료 부스트 월 2회 · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회 (등록 시 1회 무료 적용)', '2 free boosts per month · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month (1 free applied at listing)', '無料ブースト月2回 · 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回（出品時に1回無料適用）', '每月 2 次免费推广 · 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次（发布时免费应用 1 次）')
+    L('GAVELON Care ₩2,000 할인 (일반 ₩19,000→₩17,000 · 하이엔드 ₩49,000→₩47,000)', 'GAVELON Care ₩2,000 off (General ₩19,000→₩17,000 · High-end ₩49,000→₩47,000)', 'GAVELON Care ₩2,000 割引（一般 ₩19,000→₩17,000・ハイエンド ₩49,000→₩47,000）', 'GAVELON Care 优惠 ₩2,000（一般 ₩19,000→₩17,000 · 高端 ₩49,000→₩47,000）'),
+    L('VIP 판매자 배지 & 익일 우선 정산 안내', 'VIP seller badge & next-day priority payout guide', 'VIP 出品者バッジ＆翌日優先精算のご案内', 'VIP 卖家徽章 & 次日优先结算说明')
   ];
   return '<section class="card vip-card' + (on ? ' active' : '') + '" id="vip-card">'
     + '<div class="vip-head"><div class="vip-title">' + ic('crown', 22) + '<div><h3>' + L('GAVELON VIP 멤버십', 'GAVELON VIP membership', 'GAVELON VIP メンバーシップ', 'GAVELON VIP 会员') + '</h3>'
@@ -2287,9 +2400,10 @@ function vipCardHTML(){
     + '<span class="caption">' + L('월 ' + money(VIP_MONTHLY_FEE) + ' (테스트 버전에서는 실제 요금이 청구되지 않습니다)', money(VIP_MONTHLY_FEE) + '/mo (no real charge in this test build)', '月 ' + money(VIP_MONTHLY_FEE) + '（テスト版では実際の請求は発生しません）', '月 ' + money(VIP_MONTHLY_FEE) + '（测试版不会产生实际扣费）') + '</span></div>'
     + '<button type="button" class="switch-btn" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(L('GAVELON VIP 멤버십 체험 토글', 'GAVELON VIP membership trial toggle', 'GAVELON VIP メンバーシップ体験トグル', 'GAVELON VIP 会员体验开关')) + '" data-action="toggle-vip"><span class="switch ' + (on ? 'on' : '') + '"><span class="switch-knob"></span></span></button></div>'
     + '<div class="vip-benefits">' + benefits.map(function(b){ return '<div class="vip-benefit">' + ic('check', 15) + '<span>' + b + '</span></div>'; }).join('') + '</div>'
-    + '<p class="caption">' + L('혜택은 켜는 즉시 적용되며 언제든 끌 수 있습니다. VIP ON 시 판매자 수수료가 3%로 자동 할인됩니다.', 'Benefits apply instantly when turned on and can be turned off anytime. With VIP ON, the seller fee is automatically reduced to 3%.', '特典はオンにすると即時適用され、いつでもオフにできます。VIP ON のとき出品者手数料は自動で3%に割引されます。', '开启后立即生效，随时可关闭。VIP 开启时卖家手续费自动优惠至 3%。') + '</p>'
+    + '<p class="caption">' + L('혜택은 켜는 즉시 적용되며 언제든 끌 수 있습니다. VIP도 판매자 수수료는 5%(최소 ₩1,000)로 동일합니다.', 'Benefits apply instantly when turned on and can be turned off anytime. VIP keeps the same 5% seller fee (min ₩1,000).', '特典はオンにすると即時適用され、いつでもオフにできます。VIP でも出品者手数料は 5%（最低 ₩1,000）のままです。', '开启后立即生效，随时可关闭。VIP 的卖家手续费同样为 5%（最低 ₩1,000）。') + '</p>'
     + '</section>';
 }
+
 
 /* ---------- v1.0.7 Android back button & history integration ---------- */
 var backStack = [];
@@ -2818,11 +2932,44 @@ function inviteValidReward(now){
   });
   return sum;
 }
+function pointsMonthKey(ts){
+  var d = new Date(ts || Date.now());
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
+}
+function pointsUsedThisMonth(now){
+  var mk = pointsMonthKey(now);
+  var sum = 0;
+  (S.pointsLog || []).forEach(function(e){
+    if (!e || !e.at) return;
+    if (pointsMonthKey(e.at) === mk) sum += Number(e.amt) || 0;
+  });
+  return Math.max(0, sum);
+}
+function pointsMonthRemaining(now){ return Math.max(0, POINT_MONTHLY_CAP - pointsUsedThisMonth(now)); }
+function pointsPerUseCap(price){
+  var p = Number(price) || 0;
+  if (p < POINT_MIN_PRICE) return 0;
+  return Math.floor(p * POINT_MAX_RATE);
+}
 function pointsBalance(){
   return Math.max(0, inviteValidReward(Date.now()) - Math.max(0, Number(S.pointsUsed) || 0));
 }
+function pointsAvailableFor(price, now){
+  var cap = Math.min(pointsPerUseCap(price), pointsMonthRemaining(now));
+  return Math.max(0, Math.min(pointsBalance(), cap));
+}
+function pointsIneligibleReason(price, now){
+  var p = Number(price) || 0;
+  if (p < POINT_MIN_PRICE) return 'min-price';
+  if (pointsMonthRemaining(now) <= 0) return 'month-cap';
+  if (pointsBalance() <= 0) return 'no-balance';
+  return '';
+}
 function pointsUse(amt, kind, orderId){
   amt = Math.max(0, Math.round(Number(amt) || 0));
+  if (!amt) return 0;
+  var remain = pointsMonthRemaining();
+  if (amt > remain) amt = remain;
   if (!amt) return 0;
   S.pointsUsed = Math.max(0, Number(S.pointsUsed) || 0) + amt;
   S.pointsLog = S.pointsLog || [];
@@ -2840,8 +2987,11 @@ function pointsRefund(amt, kind, orderId){
   return amt;
 }
 function pointsLabel(){ return L('보유 할인 포인트', 'Discount Points', '保有割引ポイント', '持有抵扣积分'); }
+function pointsGuardrailText(){
+  return L('낙찰가 ₩30,000 이상 거래에서만 사용 가능 · 1회 낙찰가의 1% 이내 · 월 최대 20,000P', 'Usable only on sales of ₩30,000 or more · up to 1% of the winning price per use · max 20,000P per month', '落札価格 ₩30,000 以上の取引のみ利用可能 · 1回あたり落札価格の1%以内 · 月最大 20,000P', '仅限成交价 ₩30,000 以上交易使用 · 单次不超过成交价的 1% · 每月最多 20,000P');
+}
 function pointsUsageText(){
-  return L('구매 시 결제 금액 할인 · 판매 시 판매자 수수료(5%) 차감', 'Purchases: payment discount · Sales: seller fee (5%) offset', '購入時は支払金額を割引 · 販売時は出品者手数料（5%）に充当', '购买时抵扣支付金额 · 销售时抵扣卖家手续费 (5%)');
+  return L('구매 시 결제 금액 할인 · 판매 시 판매자 수수료(5%) 차감 · 낙찰가 ₩30,000 이상 · 1회 낙찰가의 1% 이내 · 월 최대 20,000P', 'Purchases: payment discount · Sales: seller fee (5%) offset · ₩30,000+ sales only · up to 1% of price per use · max 20,000P/month', '購入時は支払金額を割引 · 販売時は出品者手数料（5%）に充当 · 落札価格 ₩30,000 以上 · 1回あたり落札価格の1%以内 · 月最大 20,000P', '购买时抵扣支付金额 · 销售时抵扣卖家手续费 (5%) · 成交价 ₩30,000 以上 · 单次不超过成交价 1% · 每月最多 20,000P');
 }
 function pointsNoticeText(){
   return L('앱 내 구매·판매 시에만 사용 가능 · 현금 출금·환불·양도 불가 · 유효기간 1년', 'In-app purchases & sales only · No cash withdrawal, refund or transfer · Valid 1 year', 'アプリ内の購入・販売にのみ利用可能 · 現金出金・返金・譲渡不可 · 有効期限1年', '仅限应用内购买·销售使用 · 不可提现、退款、转让 · 有效期 1 年');
@@ -3507,7 +3657,7 @@ function chartPanelHTML(it, now){
       + ic('lock', 30)
       + '<b>' + L('1년(365일) 시세 그래프는 VIP 전용입니다', 'The 1-year (365-day) price chart is VIP only', '1年（365日）相場グラフはVIP専用です', '1年（365日）行情图仅限 VIP 查看') + '</b>'
       + '<p class="caption">' + L('GAVELON VIP 멤버십(월 ' + money(VIP_MONTHLY_FEE) + ')을 켜면 1년 시세 추이까지 한눈에 확인할 수 있습니다. 비회원은 7일·30일·90일 그래프를 이용할 수 있습니다.', 'Turn on GAVELON VIP membership (' + money(VIP_MONTHLY_FEE) + '/mo) to unlock the full 1-year price trend. Non-members can use the 7D, 30D and 90D charts.', 'GAVELON VIP メンバーシップ（月 ' + money(VIP_MONTHLY_FEE) + '）をオンにすると、1年分の相場推移まで確認できます。非会員は7日・30日・90日のグラフを利用できます。', '开启 GAVELON VIP 会员（月 ' + money(VIP_MONTHLY_FEE) + '）即可查看完整 1 年行情走势。非会员可使用 7日·30日·90日 图表。') + '</p>'
-      + '<div class="chart-locked-badges"><span class="tag ext">' + L('판매자 수수료 5% → 3%', 'Seller fee 5% → 3%', '出品者手数料 5% → 3%', '卖家手续费 5% → 3%') + '</span><span class="tag ext">' + L('무료 부스트 월 2회', '2 free boosts / month', '無料ブースト月2回', '每月 2 次免费推广') + '</span></div>'
+      + '<div class="chart-locked-badges"><span class="tag ext">' + L('GAVELON Care ₩2,000 할인', 'GAVELON Care ₩2,000 off', 'GAVELON Care ₩2,000 割引', 'GAVELON Care 优惠 ₩2,000') + '</span><span class="tag ext">' + L('무료 골드 부스트 월 2회', '2 free Gold boosts / month', '無料ゴールドブースト月2回', '每月 2 次免费黄金推广') + '</span></div>'
       + '<button type="button" class="btn btn-key btn-big" id="chart-vip-btn" data-action="toggle-vip">' + ic('crown', 16) + L('VIP 체험 켜고 1년 그래프 보기', 'Start VIP trial & unlock 1Y chart', 'VIP体験をオンにして1年グラフを見る', '开启 VIP 体验查看 1年图表') + '</button>'
       + '</div></section>';
   }
@@ -3613,18 +3763,25 @@ function flowText(dig, fromDeals){
 function sellerSettleBoxHTML(o, price, sellFee, sellDisc, settle){
   var bal = pointsBalance();
   var on = !!o.useSellPoints;
+  var priceNum = Number(price) || 0;
+  var cap = Math.min(pointsAvailableFor(priceNum), sellerFeeOf(priceNum));
+  var reason = pointsIneligibleReason(priceNum);
+  var monthLeft = pointsMonthRemaining();
   return '<div class="points-box points-sell">'
     + '<div class="points-row"><span>' + pointsLabel() + '</span><b>' + money(bal) + '</b></div>'
     + '<p class="caption">' + pointsUsageText() + '</p>'
     + '<p class="caption">' + pointsNoticeText() + '</p>'
     + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
     + '<div class="kv"><span>' + sellerFeeLabel() + '</span><b>−' + money(sellFee) + '</b></div>'
-    + (isVip() ? '<div class="kv discount"><span>' + L('VIP 판매자 수수료 할인 (5% → 3%)', 'VIP seller fee discount (5% → 3%)', 'VIP出品者手数料割引（5% → 3%）', 'VIP 卖家手续费优惠 (5% → 3%)') + '</span><b>−' + money(Math.round(price * 0.05) - sellFee) + '</b></div>' : '')
+    + (sellerFeeMinApplied(priceNum) ? '<p class="caption">' + L('소액 거래 최소 판매 수수료 ₩1,000이 적용되었습니다.', 'Minimum seller fee of ₩1,000 applied for this small sale.', '少額取引の最低出品手数料 ₩1,000 が適用されました。', '本笔小额交易适用最低卖家手续费 ₩1,000。') + '</p>' : '')
     + (sellDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>+' + money(sellDisc) + '</b></div>' : '')
     + '<div class="kv total"><span>' + L('정산 예정액', 'Payout due') + '</span><b>' + money(settle) + '</b></div>'
-    + '<button type="button" class="btn ' + (on ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-sell-points" data-id="' + o.itemId + '"' + (!on && bal <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + (on ? L('보유 할인 포인트 할인 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分') : L('보유 할인 포인트로 판매 수수료(' + sellerFeePct() + '%) 할인', 'Offset ' + sellerFeePct() + '% seller fee with discount points', '保有割引ポイントで出品者手数料（' + sellerFeePct() + '%）を割引', '用持有抵扣积分抵扣卖家手续费 (' + sellerFeePct() + '%)')) + '</button>'
+    + '<button type="button" class="btn ' + (on ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-sell-points" data-id="' + o.itemId + '"' + (!on && cap <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + (on ? L('보유 할인 포인트 할인 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分') : L('보유 할인 포인트로 판매 수수료 할인 (최대 ' + money(cap) + ')', 'Offset seller fee with discount points (up to ' + money(cap) + ')', '保有割引ポイントで出品者手数料を割引（最大 ' + money(cap) + '）', '用持有抵扣积分抵扣卖家手续费（最多 ' + money(cap) + '）')) + '</button>'
     + (on && sellDisc > 0 ? '<p class="caption">' + L('판매 수수료 ' + money(sellDisc) + ' 할인 적용 · 잔여 할인 포인트 ' + money(bal) + ' (즉시 차감)', money(sellDisc) + ' seller fee discounted · ' + money(bal) + ' points left (deducted now)', '出品者手数料 ' + money(sellDisc) + ' の割引を適用 · 残りの割引ポイント ' + money(bal) + '（即時差し引き）', '已抵扣卖家手续费 ' + money(sellDisc) + ' · 剩余抵扣积分 ' + money(bal) + '（即时扣除）') + '</p>' : '')
-    + (!on && bal <= 0 ? '<p class="caption">' + L('사용 가능한 할인 포인트가 없습니다. 친구 거래를 시뮬레이션해 적립해 보세요.', 'No discount points available. Simulate a friend trade to earn some.', '利用可能な割引ポイントがありません。友だちの取引をシミュレーションして積み立ててください。', '暂无可用抵扣积分。可模拟好友交易来获得积分。') + '</p>' : '')
+    + (!on && reason === 'min-price' ? '<p class="caption">' + L('낙찰가 ₩30,000 미만 거래는 할인 포인트를 사용할 수 없습니다.', 'Discount points are available only on sales of ₩30,000 or more.', '落札価格 ₩30,000 未満の取引では割引ポイントを利用できません。', '成交价低于 ₩30,000 的交易无法使用抵扣积分。') + '</p>' : '')
+    + (!on && reason === 'month-cap' ? '<p class="caption">' + L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。') + '</p>' : '')
+    + (!on && reason === 'no-balance' ? '<p class="caption">' + L('사용 가능한 할인 포인트가 없습니다. 친구 거래를 시뮬레이션해 적립해 보세요.', 'No discount points available. Simulate a friend trade to earn some.', '利用可能な割引ポイントがありません。友だちの取引をシミュレーションして積み立ててください。', '暂无可用抵扣积分。可模拟好友交易来获得积分。') + '</p>' : '')
+    + (!on && monthLeft > 0 && reason === '' ? '<p class="caption">' + L('이 거래 사용 한도: 낙찰가의 1% 이내 · 이번 달 남은 한도 ' + money(monthLeft) + ' / ' + money(POINT_MONTHLY_CAP), 'Cap for this sale: up to 1% of price · left this month ' + money(monthLeft) + ' / ' + money(POINT_MONTHLY_CAP), 'この取引の利用上限：落札価格の1%以内 · 今月の残り ' + money(monthLeft) + ' / ' + money(POINT_MONTHLY_CAP), '本笔交易可用上限：成交价的 1% 以内 · 本月剩余 ' + money(monthLeft) + ' / ' + money(POINT_MONTHLY_CAP)) + '</p>' : '')
     + '</div>';
 }
 function outcomeHTML(it){
@@ -3633,6 +3790,8 @@ function outcomeHTML(it){
   var buyFee = buyerFeeOf(price);
   var sellFee = sellerFeeOf(price);
   var careFee = careFeeOf(o);
+  var careRows = (o && o.care) ? careRowsForOrderHTML(o) : '';
+  var careNote = (o && o.care) ? careRefundNoteHTML() : '';
   var buyDisc = o ? buyDiscountOf(o) : 0;
   var sellDisc = o ? sellDiscountOf(o) : 0;
   var dig = o ? !!o.digital : (it.form === 'digital' || it.ship === 'digital');
@@ -3651,10 +3810,10 @@ function outcomeHTML(it){
       + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + (it.buyNowWinner ? L('즉시구매로 낙찰받았습니다', 'You won via Buy Now', '即買いで落札しました', '已通过立即购买中标') : L('내가 낙찰받았습니다', 'You won this auction')) + '</h3><p class="caption">' + L('낙찰가 ' + money(price) + ' · 결제 기한 24시간', 'Winning bid ' + money(price) + ' · 24h to pay', '落札価格 ' + money(price) + ' · 支払期限24時間', '中标价 ' + money(price) + ' · 付款期限 24 小时') + '</p></div></div>'
       + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
       + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(buyFee) + '</b></div>'
-      + (careFee > 0 ? '<div class="kv care-kv"><span>' + careFeeLabel() + '</span><b>+' + money(careFee) + '</b></div>' : '')
+      + careRows
       + (buyDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>−' + money(buyDisc) + '</b></div>' : '')
       + '<div class="kv total"><span>' + L('총 결제금액', 'Total to pay') + '</span><b>' + money(price + buyFee + careFee - buyDisc) + '</b></div>'
-      + (o && o.care ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' : '')
+      + (o && o.care ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' + careNote : '')
       + '<button type="button" class="btn btn-key btn-big" data-action="go-order" data-id="' + it.id + '">' + btnB + '</button>'
       + '<p class="caption">' + (doneB ? L('정산까지 완료된 거래입니다.', 'This deal is settled.') : flowText(dig, false)) + '</p>'
       + '<p class="caption invite-note">' + ic('gift', 13) + ' ' + L('초대 할인 포인트 1% (평생): 이 거래가 구매확정되면 초대한 친구에게 낙찰가의 1%(' + money(inviteRewardOf(price)) + ')가 할인 포인트로 적립됩니다.', 'Invite discount points 1% (lifetime): once this deal is confirmed, 1% of the winning price (' + money(inviteRewardOf(price)) + ') is credited to the inviter as discount points.', '招待割引ポイント1%（生涯）: この取引が購入確定されると、招待した友だちに落札価格の1%（' + money(inviteRewardOf(price)) + '）が割引ポイントとして積み立てられます。', '邀请抵扣积分 1%（终身）：本交易确认收货后，将向邀请人计入成交价的 1%（' + money(inviteRewardOf(price)) + '）抵扣积分。') + '</p>'
@@ -3669,7 +3828,7 @@ function outcomeHTML(it){
       + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + (it.buyNowWinner ? L('즉시구매로 낙찰되었습니다', 'Your item sold via Buy Now', '即買いで落札されました', '已通过立即购买成交') : L('내 경매가 낙찰되었습니다', 'Your auction sold')) + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · ' + money(price), 'Winner ' + esc(it.winnerName) + ' · ' + money(price), '落札者 ' + esc(it.winnerName) + ' · ' + money(price), '中标者 ' + esc(it.winnerName) + ' · ' + money(price)) + '</p></div></div>'
       + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
       + '<div class="kv"><span>' + sellerFeeLabel() + '</span><b>−' + money(sellFee) + '</b></div>'
-      + (isVip() ? '<div class="kv discount"><span>' + L('VIP 판매자 수수료 할인 (5% → 3%)', 'VIP seller fee discount (5% → 3%)', 'VIP出品者手数料割引（5% → 3%）', 'VIP 卖家手续费优惠 (5% → 3%)') + '</span><b>−' + money(Math.round(price * 0.05) - sellFee) + '</b></div>' : '')
+      + (sellerFeeMinApplied(price) ? '<p class="caption">' + L('소액 거래 최소 판매 수수료 ₩1,000이 적용되었습니다.', 'Minimum seller fee of ₩1,000 applied for this small sale.', '少額取引の最低出品手数料 ₩1,000 が適用されました。', '本笔小额交易适用最低卖家手续费 ₩1,000。') + '</p>' : '')
       + (sellDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>+' + money(sellDisc) + '</b></div>' : '')
       + '<div class="kv total"><span>' + L('정산 예정액', 'Payout due') + '</span><b>' + money(price - sellFee + sellDisc) + '</b></div>'
       + '<button type="button" class="btn btn-key btn-big" data-action="go-order" data-id="' + it.id + '">' + btnS + '</button>'
@@ -3787,6 +3946,7 @@ function renderItemView(id){
       : '<span class="caption">' + (it.winner ? L('낙찰자 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), 'Winner ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '落札者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '中标者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName)) : L('유찰', 'No bids')) + '</span>')
     + '</div>'
     + '<p class="caption detail-fee" id="detail-fee-note">' + ic('shield', 13) + ' ' + buyerFeeLabel() + ' · ' + sellerFeeLabel() + '</p>'
+    + '<p class="caption detail-care-note" id="detail-care-note">' + ic('shield', 13) + ' ' + esc(careNameOf(it.cat, it.sub)) + ' ' + money(careBaseFeeFor(it.cat, it.sub)) + (isVip() ? ' → VIP ' + money(carePriceFor(it.cat, it.sub)) : '') + ' · ' + esc(careRefundNote()) + '</p>'
     + (live ? '<div class="watch-row">' + watchHTML(it) + '</div>' : '')
     + '<div class="tags-row">' + tags.join('') + '</div>'
     + '</section>'
@@ -4265,18 +4425,20 @@ function aiSlotHTML(){
     + (r.buyNow ? '<div class="kv"><span>' + L('추천 즉시구매가', 'Suggested Buy Now', 'おすすめ即買い価格', '建议立即购买价') + '</span><b>' + money(r.buyNow) + '</b></div>'
       + '<p class="caption">' + L('시작가의 약 1.4~1.6배 · 시세 수준 (참고용)', 'About 1.4–1.6× the start price · market level (reference)', '開始価格の約1.4〜1.6倍・相場水準（参考）', '约为起拍价的 1.4~1.6 倍 · 市价水平（参考）') + '</p>'
       + '<button type="button" class="btn btn-fill btn-sm ai-buynow-btn" data-action="reg-apply-buynow">' + ic('tag', 15) + L('추천 즉시구매가 적용', 'Apply suggested Buy Now', 'おすすめ即買い価格を適用', '应用建议立即购买价') + '</button>' : '')
-    + '<div class="kv"><span>' + L('예상 판매 수수료 (' + sellerFeePct() + '%)', 'Est. seller fee (' + sellerFeePct() + '%)', '予想出品者手数料（' + sellerFeePct() + '%）', '预计卖家手续费 (' + sellerFeePct() + '%)') + '</span><b>' + money(sellerFeeOf(r.mid)) + '</b></div>'
+    + '<div class="kv"><span>' + L('예상 판매 수수료 (' + sellerFeePct() + '% · 최소 ₩1,000)', 'Est. seller fee (' + sellerFeePct() + '% · min ₩1,000)', '予想出品者手数料（' + sellerFeePct() + '%・最低₩1,000）', '预计卖家手续费 (' + sellerFeePct() + '% · 最低 ₩1,000)') + '</span><b>' + money(sellerFeeOf(r.mid)) + '</b></div>'
     + '<p class="caption">' + L('추천 시작가를 시작가 칸에 채웠습니다. 예상 낙찰가 ' + money(r.mid) + ' 기준 · AI 시세 참고 제안(감정 아님)', 'Filled the start price field. Based on an expected final price of ' + money(r.mid) + ' · AI reference only (not an appraisal)', 'おすすめ開始価格を開始価格欄に入れました。予想落札価格 ' + money(r.mid) + ' 基準 · AI相場の参考提案（鑑定ではありません）', '已将建议起拍价填入起拍价栏。基于预计成交价 ' + money(r.mid) + ' · AI 市价参考建议（非鉴定）') + '</p>'
     + '</div>';
 }
 function feeText(startStr){
   var v = parseInputToKrw(startStr);
   var pct = sellerFeePct();
-  if (!v || v < 1000) return isVip()
-    ? L('구매자 수수료 0%(무료) · 낙찰 시 판매자 수수료 3%(VIP · VAT 포함 기준)가 차감됩니다.', 'Buyer fee 0% (free) · A 3% seller fee (VIP · VAT included) is deducted when the item sells.', '購入者手数料0%（無料）· 落札時に出品者手数料3%（VIP・VAT込み基準）が差し引かれます。', '买家手续费 0%（免费）· 成交时将扣除卖家手续费 3%（VIP · 含增值税）。')
-    : L('구매자 수수료 0%(무료) · 낙찰 시 판매자 수수료 5%(VAT 포함 기준)가 차감됩니다.', 'Buyer fee 0% (free) · A 5% seller fee (VAT included) is deducted when the item sells.', '購入者手数料0%（無料）· 落札時に出品者手数料5%（VAT込み基準）が差し引かれます。', '买家手续费 0%（免费）· 成交时将扣除卖家手续费 5%（含增值税）。');
+  if (!v || v < 1000) return L('구매자 수수료 0%(무료) · 낙찰 시 판매자 수수료 5%(최소 ₩1,000 · VAT 포함 기준)가 차감됩니다.', 'Buyer fee 0% (free) · A 5% seller fee (min ₩1,000 · VAT included) is deducted when the item sells.', '購入者手数料0%（無料）· 落札時に出品者手数料5%（最低₩1,000・VAT込み基準）が差し引かれます。', '买家手续费 0%（免费）· 成交时将扣除卖家手续费 5%（最低 ₩1,000 · 含增值税）。');
   var fee = sellerFeeOf(v);
-  return L('구매자 수수료 0%(무료) · 낙찰가의 ' + pct + '%(' + money(fee) + ')를 제외하고 ' + money(v - fee) + '이 정산됩니다. (VAT 포함 기준)', 'Buyer fee 0% (free) · After a ' + pct + '% seller fee (' + money(fee) + '), you receive ' + money(v - fee) + ' on payout. (VAT included)', '購入者手数料0%（無料）· 落札価格の' + pct + '%（' + money(fee) + '）を差し引いた ' + money(v - fee) + ' が精算されます。（VAT込み基準）', '买家手续费 0%（免费）· 扣除成交价的 ' + pct + '%（' + money(fee) + '）后，将结算 ' + money(v - fee) + '。（含增值税）');
+  var minNote = sellerFeeMinApplied(v) ? L(' 최소 수수료 ₩1,000 적용.', ' Minimum fee of ₩1,000 applied.', ' 最低手数料 ₩1,000 適用。', ' 适用最低手续费 ₩1,000。') : '';
+  return L('구매자 수수료 0%(무료) · 낙찰가의 ' + pct + '%(' + money(fee) + ')를 제외하고 ' + money(v - fee) + '이 정산됩니다. (VAT 포함 기준 · 최소 ₩1,000)' + minNote,
+    'Buyer fee 0% (free) · After a ' + pct + '% seller fee (' + money(fee) + '), you receive ' + money(v - fee) + ' on payout. (VAT included · min ₩1,000)' + minNote,
+    '購入者手数料0%（無料）· 落札価格の' + pct + '%（' + money(fee) + '）を差し引いた ' + money(v - fee) + ' が精算されます。（VAT込み基準・最低₩1,000）' + minNote,
+    '买家手续费 0%（免费）· 扣除成交价的 ' + pct + '%（' + money(fee) + '）后，将结算 ' + money(v - fee) + '。（含增值税 · 最低 ₩1,000）' + minNote);
 }
 function buyNowValidation(startKrw, buyNowStr){
   var raw = String(buyNowStr == null ? '' : buyNowStr).trim();
@@ -4406,7 +4568,7 @@ function renderRegister(){
     + '</section>'
     + regBoostHTML()
     + '<button type="button" id="reg-submit-btn" class="btn btn-key btn-big ' + (b ? 'is-blocked' : '') + '" data-action="reg-submit">' + (b ? L('금지품목 — 등록할 수 없음', 'Banned item — cannot list') : L('경매 등록하기', 'List this auction')) + '</button>'
-    + '<p class="notice">' + L('GAVELON은 통신판매중개자이며 거래 당사자가 아닙니다. 구매자 수수료는 0%(무료), 판매자 부담 수수료는 낙찰가의 5%(VAT 포함 기준 · VIP 3%)입니다.', 'GAVELON is a marketplace intermediary and not a party to the transaction. Buyer fee is 0% (free); the seller fee is 5% of the final price (VAT included · VIP 3%).', 'GAVELONは通信販売仲介者であり取引の当事者ではありません。購入者手数料は0%（無料）、出品者の負担手数料は落札価格の5%（VAT込み基準・VIP 3%）です。', 'GAVELON 是通信销售中介，并非交易当事方。买家手续费为 0%（免费），卖家承担的手续费为成交价的 5%（含增值税 · VIP 3%）。') + '</p>';
+    + '<p class="notice">' + L('GAVELON은 통신판매중개자이며 거래 당사자가 아닙니다. 구매자 수수료는 0%(무료), 판매자 부담 수수료는 낙찰가의 5%(VAT 포함 기준 · 최소 ₩1,000)입니다.', 'GAVELON is a marketplace intermediary and not a party to the transaction. Buyer fee is 0% (free); the seller fee is 5% of the final price (VAT included · min ₩1,000).', 'GAVELONは通信販売仲介者であり取引の当事者ではありません。購入者手数料は0%（無料）、出品者の負担手数料は落札価格の5%（VAT込み基準・最低₩1,000）です。', 'GAVELON 是通信销售中介，并非交易当事方。买家手续费为 0%（免费），卖家承担的手续费为成交价的 5%（含增值税 · 最低 ₩1,000）。') + '</p>';
 }
 function refreshBan(){
   var slot = document.getElementById('ban-slot');
@@ -4475,9 +4637,9 @@ function submitRegister(){
     return;
   }
   var buyNow = (bnStr && bnCheck.ok) ? bnCheck.krw : null;
-  var boostType = (S.reg.boost === 'gold' || S.reg.boost === 'push') ? S.reg.boost : null;
+  var boostType = boostValidType(S.reg.boost) ? S.reg.boost : null;
   var boostFee = boostType ? regBoostCost(boostType) : 0;
-  var boostFree = !!(boostType && isVip() && boostFee === 0);
+  var boostFree = !!(boostType && boostType === 'gold' && isVip() && boostFee === 0);
   var hours = S.reg.hours || 48;
   var now = Date.now();
   var id = 'u' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36);
@@ -4586,26 +4748,34 @@ function orderViewBody(o){
   var payable = total - buyDisc;
   var settle = price - sellFee + sellDisc;
   var dig = !!o.digital;
+  var careRows = (o && o.care) ? careRowsForOrderHTML(o) : '';
+  var careNote = (o && o.care) ? careRefundNoteHTML() : '';
 
   if (o.stage === 'won'){
     if (o.role === 'buyer'){
       var onBuy = !!o.useBuyPoints;
       var balB = pointsBalance();
+      var capB = pointsAvailableFor(price);
+      var reasonB = pointsIneligibleReason(price);
+      var ptsMaxB = pointsPerUseCap(price);
       return '<span class="caption">' + L('총 결제금액 (구매자 수수료 0% · 무료)', 'Total to pay (0% buyer fee · free)', 'お支払い総額（購入者手数料0%・無料）', '应付总额（买家手续费 0% · 免费）') + '</span>'
         + '<div class="figure">' + figureHTML(payable) + '</div>'
         + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
         + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(buyFee) + '</b></div>'
-        + (careFee > 0 ? '<div class="kv care-kv"><span>' + careFeeLabel() + '</span><b>+' + money(careFee) + '</b></div>' : '')
-        + (o.care ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' : '')
+        + careRows
+        + (o.care ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' + careNote : '')
         + (buyDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>−' + money(buyDisc) + '</b></div>' : '')
         + '<div class="kv total"><span>' + L('총 결제금액', 'Total to pay') + '</span><b>' + money(payable) + '</b></div>'
         + '<div class="points-box points-buy">'
         +   '<div class="points-row"><span>' + pointsLabel() + '</span><b data-points-balance="buy">' + money(balB) + '</b></div>'
         +   '<p class="caption">' + pointsUsageText() + '</p>'
         +   '<p class="caption">' + pointsNoticeText() + '</p>'
-        +   '<button type="button" class="btn ' + (onBuy ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-buy-points" data-id="' + o.itemId + '"' + (!onBuy && balB <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + (onBuy ? L('보유 할인 포인트 사용 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分') : L('보유 할인 포인트 사용', 'Use discount points', '保有割引ポイントを使う', '使用持有抵扣积分')) + '</button>'
+        +   '<button type="button" class="btn ' + (onBuy ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-buy-points" data-id="' + o.itemId + '"' + (!onBuy && capB <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + (onBuy ? L('보유 할인 포인트 사용 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分') : (capB > 0 ? L('보유 할인 포인트 사용 (최대 ' + money(capB) + ')', 'Use discount points (up to ' + money(capB) + ')', '保有割引ポイントを使う（最大 ' + money(capB) + '）', '使用持有抵扣积分（最多 ' + money(capB) + '）') : L('보유 할인 포인트 사용', 'Use discount points', '保有割引ポイントを使う', '使用持有抵扣积分'))) + '</button>'
         +   (buyDisc > 0 ? '<p class="caption">' + L('이번 결제에 ' + money(buyDisc) + ' 사용 · 잔여 할인 포인트 ' + money(balB) + ' (즉시 차감)', 'Using ' + money(buyDisc) + ' on this payment · ' + money(balB) + ' points left (deducted now)', '今回の支払いに ' + money(buyDisc) + ' を利用 · 残りの割引ポイント ' + money(balB) + '（即時差し引き）', '本次支付使用 ' + money(buyDisc) + ' · 剩余抵扣积分 ' + money(balB) + '（即时扣除）') + '</p>' : '')
-        +   (!onBuy && balB <= 0 ? '<p class="caption">' + L('사용 가능한 할인 포인트가 없습니다. 친구 거래를 시뮬레이션해 적립해 보세요.', 'No discount points available. Simulate a friend trade to earn some.', '利用可能な割引ポイントがありません。友だちの取引をシミュレーションして積み立ててください。', '暂无可用抵扣积分。可模拟好友交易来获得积分。') + '</p>' : '')
+        +   (!onBuy && reasonB === 'min-price' ? '<p class="caption">' + L('낙찰가 ₩30,000 미만 거래는 할인 포인트를 사용할 수 없습니다.', 'Discount points are available only on purchases of ₩30,000 or more.', '落札価格 ₩30,000 未満の取引では割引ポイントを利用できません。', '成交价低于 ₩30,000 的交易无法使用抵扣积分。') + '</p>' : '')
+        +   (!onBuy && reasonB === 'month-cap' ? '<p class="caption">' + L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。') + '</p>' : '')
+        +   (!onBuy && reasonB === 'no-balance' ? '<p class="caption">' + L('사용 가능한 할인 포인트가 없습니다. 친구 거래를 시뮬레이션해 적립해 보세요.', 'No discount points available. Simulate a friend trade to earn some.', '利用可能な割引ポイントがありません。友だちの取引をシミュレーションして積み立ててください。', '暂无可用抵扣积分。可模拟好友交易来获得积分。') + '</p>' : '')
+        +   (ptsMaxB > 0 && reasonB !== 'month-cap' ? '<p class="caption">' + L('사용 한도: 낙찰가의 1% = ' + money(ptsMaxB) + ' · 월 최대 ' + money(POINT_MONTHLY_CAP), 'Cap: 1% of price = ' + money(ptsMaxB) + ' · max ' + money(POINT_MONTHLY_CAP) + '/month', '利用上限：落札価格の1% = ' + money(ptsMaxB) + ' · 月最大 ' + money(POINT_MONTHLY_CAP), '可用上限：成交价的 1% = ' + money(ptsMaxB) + ' · 每月最多 ' + money(POINT_MONTHLY_CAP)) + '</p>' : '')
         + '</div>'
         + '<p class="caption">' + L('결제 기한 ', 'Pay by ') + '<b data-deadline="' + o.itemId + '"></b>' + L(' · 24시간 내 미결제 시 낙찰이 취소되고 차순위 입찰자에게 승계됩니다.', ' · If unpaid within 24 hours, the win is cancelled and offered to the next bidder.') + '</p>'
         + '<div class="fill info-box"><b>' + L('에스크로 안전결제', 'Escrow protection') + '</b><p class="caption">' + L('결제대금은 구매확정 전까지 PG(토스페이먼츠) 에스크로에 예치되며, GAVELON은 대금을 직접 보관하지 않습니다. 에스크로 이용을 권장합니다.', 'Funds are held in the PG (Toss Payments) escrow until you confirm, and GAVELON never holds the money itself. Escrow is recommended.') + '</p></div>'
@@ -4621,8 +4791,8 @@ function orderViewBody(o){
     var paidHead = '<div class="alert ok"><span class="glyph-wrap">' + ic('check-circle', 20) + '</span><div><b>' + L('에스크로 결제 완료', 'Escrow payment complete') + '</b><p>' + L('대금 ' + money(payable) + '이 PG 에스크로에 예치되어 있습니다. 구매확정 시 판매자에게 ' + money(settle) + '이 정산됩니다.', 'Funds of ' + money(payable) + ' are held in PG escrow. ' + money(settle) + ' will be released to the seller on confirmation.', '代金 ' + money(payable) + ' がPGエスクローに預けられています。購入確定時に出品者へ ' + money(settle) + ' が精算されます。', '货款 ' + money(payable) + ' 已保管在 PG 担保交易账户中。确认收货时将向卖家结算 ' + money(settle) + '。') + '</p></div></div>'
       + '<div class="kv"><span>' + L('구매자 결제금액', 'Buyer paid') + '</span><b>' + money(payable) + '</b></div>'
       + '<div class="kv"><span>' + L('낙찰가 + 구매자 수수료 0%(무료)', 'Winning bid + 0% buyer fee (free)', '落札価格 + 購入者手数料0%（無料）', '中标价 + 买家手续费 0%（免费）') + '</span><b>' + money(price) + ' + ' + money(buyFee) + '</b></div>'
-      + (careFee > 0 ? '<div class="kv care-kv"><span>' + careFeeLabel() + '</span><b>+' + money(careFee) + '</b></div>' : '')
-      + (o.care ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' : '')
+      + careRows
+      + (o.care ? '<div class="care-on-row">' + careBadgeHTML() + '</div>' + careNote : '')
       + (buyDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>−' + money(buyDisc) + '</b></div>' : '')
       + '<div class="kv invite-kv"><span>' + L('초대 할인 포인트 1% (평생)', 'Invite discount points 1% (lifetime)', '招待割引ポイント1%（生涯）', '邀请抵扣积分 1%（终身）') + '</span><b>+' + money(inviteRewardOf(price)) + '</b></div>'
       + '<p class="caption">' + L('구매확정 시 판매자 정산과 함께 초대 할인 포인트가 적립됩니다. 초대한 친구가 거래를 완료할 때마다 낙찰 금액의 1%를 평생 적립!', 'On confirmation, the invite discount points are credited alongside the seller payout. Earn 1% of the winning price in discount points for life every time an invited friend completes a trade!', '購入確定時に出品者への精算とあわせて招待割引ポイントが積み立てられます。招待した友だちが取引を完了するたびに落札金額の1%を生涯積立！', '确认收货时将在卖家结算的同时计入邀请抵扣积分。受邀好友每完成一笔交易，终身获得成交价 1% 的抵扣积分！') + '</p>';
@@ -4680,11 +4850,12 @@ function orderViewBody(o){
   return '<div class="alert ok"><span class="glyph-wrap">' + ic('check-circle', 20) + '</span><div><b>' + L('정산 완료', 'Settlement complete') + '</b><p>' + L('구매확정에 따라 PG 에스크로 대금이 판매자에게 지급되었습니다 (지급대행).', 'On confirmation, the PG escrow funds were paid out to the seller (payout agent).') + '</p></div></div>'
     + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
     + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(buyFee) + '</b></div>'
-    + (careFee > 0 ? '<div class="kv care-kv"><span>' + careFeeLabel() + '</span><b>+' + money(careFee) + '</b></div>' : '')
+    + careRows
+    + (o.care ? careNote : '')
     + (buyDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용 (구매자)', 'Discount points applied (buyer)', '割引ポイント利用（購入者）', '使用抵扣积分（买家）') + '</span><b>−' + money(buyDisc) + '</b></div>' : '')
     + '<div class="kv"><span>' + L('구매자 결제금액', 'Buyer paid') + '</span><b>' + money(payable) + '</b></div>'
     + '<div class="kv"><span>' + sellerFeeLabel() + '</span><b>−' + money(sellFee) + '</b></div>'
-    + (isVip() ? '<div class="kv discount"><span>' + L('VIP 판매자 수수료 할인 (5% → 3%)', 'VIP seller fee discount (5% → 3%)', 'VIP出品者手数料割引（5% → 3%）', 'VIP 卖家手续费优惠 (5% → 3%)') + '</span><b>−' + money(Math.round(price * 0.05) - sellFee) + '</b></div>' : '')
+    + (sellerFeeMinApplied(price) ? '<p class="caption">' + L('소액 거래 최소 판매 수수료 ₩1,000이 적용되었습니다.', 'Minimum seller fee of ₩1,000 applied for this small sale.', '少額取引の最低出品手数料 ₩1,000 が適用されました。', '本笔小额交易适用最低卖家手续费 ₩1,000。') + '</p>' : '')
     + (sellDisc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용 (판매자)', 'Discount points applied (seller)', '割引ポイント利用（出品者）', '使用抵扣积分（卖家）') + '</span><b>+' + money(sellDisc) + '</b></div>' : '')
     + '<div class="settle-row"><span class="caption">' + L('판매자 정산액', 'Seller payout') + '</span><div class="figure">' + figureHTML(settle) + '</div></div>'
     + '<div class="kv invite-kv"><span>' + L('초대 할인 포인트 1% 적립 (평생)', 'Invite discount points 1% credited (lifetime)', '招待割引ポイント1% 積立（生涯）', '邀请抵扣积分 1% 已计入（终身）') + '</span><b>+' + money(inviteRewardOf(price)) + '</b></div>'
@@ -4771,13 +4942,13 @@ function renderMy(){
     + '</section>'
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('서비스 규칙', 'Service rules') + '</h3>'
-    + '<div class="rule"><b>' + L('수수료 — 구매자 0% (무료) · 판매자 5%', 'Fees — 0% buyer (free) · 5% seller', '手数料 — 購入者 0%（無料）・出品者 5%', '手续费 — 买家 0%（免费）· 卖家 5%') + '</b><span>' + L('구매자 수수료는 0%로 무료입니다. 판매자 수수료는 낙찰가의 5%(VAT 포함 기준)이며, GAVELON VIP 멤버십 이용 시 3%로 자동 할인됩니다.', 'Buyer fee is 0% (free). The seller fee is 5% of the final price (VAT included), automatically reduced to 3% with GAVELON VIP membership.', '購入者手数料は0%（無料）です。出品者手数料は落札価格の5%（VAT込み基準）で、GAVELON VIP メンバーシップ利用時は3%に自動割引されます。', '买家手续费为 0%（免费）。卖家手续费为成交价的 5%（含增值税），使用 GAVELON VIP 会员时自动优惠至 3%。') + '</span></div>'
-    + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900) 또는 마감 임박 푸시 부스트(+₩2,900)를 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다. VIP는 무료 부스트 월 2회.', 'Choose Gold Showcase (+₩4,900) or Closing-soon Push Boost (+₩2,900) when listing to appear first on Home/Explore with a GOLD BOOST gold badge. VIP gets 2 free boosts per month.', '出品時にゴールドショーケース固定（+₩4,900）または終了間近プッシュブースト（+₩2,900）を選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。VIPは無料ブースト月2回。', '发布商品时选择黄金橱窗固定（+₩4,900）或即将结束推送推广（+₩2,900），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。VIP 每月 2 次免费推广。') + '</span></div>'
-    + '<div class="rule"><b>' + L('GAVELON Care 정품·상태 검수 패스 (+₩19,000)', 'GAVELON Care authenticity & condition check (+₩19,000)', 'GAVELON Care 正品・状態検品パス（+₩19,000）', 'GAVELON Care 正品·状态检验卡（+₩19,000）') + '</b><span>' + L('결제·에스크로 주문 시트(및 즉시구매 확인 시트)에서 구매자가 원할 때만 켜는 선택 토글로, 켜면 주문 합계에 +₩19,000이 추가되고 정품 감정·에스크로 보증 배지가 표시됩니다.', 'An optional toggle the buyer turns on only when wanted in the escrow payment sheet (and Buy Now confirm sheet). When on, +₩19,000 is added to the order total and an authenticity-checked · escrow-guaranteed badge is shown.', '決済・エスクロー注文シート（および即買い確認シート）で購入者が希望時のみオンにする任意トグルです。オンにすると注文合計に+₩19,000が加算され、正品鑑定・エスクロー保証バッジが表示されます。', '在支付·担保交易订单面板（及立即购买确认面板）中由买家按需开启的可选开关。开启后订单总额增加 +₩19,000，并显示正品鉴定·担保交易保障徽章。') + '</span></div>'
-    + '<div class="rule"><b>' + L('GAVELON VIP 멤버십 (월 ₩6,900)', 'GAVELON VIP membership (₩6,900/mo)', 'GAVELON VIP メンバーシップ（月 ₩6,900）', 'GAVELON VIP 会员（月 ₩6,900）') + '</b><span>' + L('혜택: ① 판매자 수수료 5% → 3% 자동 할인 ② 상품 상세 시세 그래프 ‘1년(365일)’ 탭 잠금 해제 ③ 무료 부스트 월 2회(등록 시 1회 무료 적용). 마이 탭의 VIP 멤버십 카드에서 체험 토글을 켜고 끌 수 있습니다.', 'Benefits: ① seller fee 5% → 3% auto-discount ② 365-day market chart tab unlocked ③ 2 free boosts per month (1 free applied at listing). Toggle the trial in the VIP membership card on My.', '特典：① 出品者手数料 5% → 3% 自動割引 ② 商品詳細の相場グラフ「1年（365日）」タブのロック解除 ③ 無料ブースト月2回（出品時に1回無料適用）。マイタブのVIPメンバーシップカードで体験トグルをオン・オフできます。', '优惠：① 卖家手续费 5% → 3% 自动优惠 ② 解锁商品详情行情图“1年（365日）”标签 ③ 每月 2 次免费推广（发布时免费应用 1 次）。可在“我的”标签的 VIP 会员卡中开关体验。') + '</span></div>'
+    + '<div class="rule"><b>' + L('수수료 — 구매자 0% (무료) · 판매자 5% (최소 ₩1,000)', 'Fees — 0% buyer (free) · 5% seller (min ₩1,000)', '手数料 — 購入者 0%（無料）・出品者 5%（最低₩1,000）', '手续费 — 买家 0%（免费）· 卖家 5%（最低 ₩1,000）') + '</b><span>' + L('구매자 수수료는 0%로 무료입니다. 판매자 수수료는 낙찰가의 5%(VAT 포함 기준 · 5%가 ₩1,000 미만인 소액 거래는 최소 ₩1,000)로 고정되며, GAVELON VIP 멤버십도 판매자 수수료 5%가 동일합니다.', 'Buyer fee is 0% (free). The seller fee is 5% of the final price (VAT included; minimum ₩1,000 when 5% is below ₩1,000) and stays 5% with GAVELON VIP membership too.', '購入者手数料は0%（無料）です。出品者手数料は落札価格の5%（VAT込み基準・5%が₩1,000未満の少額取引は最低₩1,000）に固定され、GAVELON VIP メンバーシップでも出品者手数料は5%のままです。', '买家手续费为 0%（免费）。卖家手续费固定为成交价的 5%（含增值税 · 5% 低于 ₩1,000 的小额交易按最低 ₩1,000），GAVELON VIP 会员的卖家手续费同样为 5%。') + '</span></div>'
+    + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900), 마감 임박 푸시 부스트(+₩2,900), 올인원 부스트 번들(+₩6,900 · ₩900 할인: 쇼케이스+푸시 동시 적용) 중 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다. VIP는 무료 골드 부스트 월 2회(골드 쇼케이스 선택 시 1회 무료 적용).', 'Choose Gold Showcase (+₩4,900), Closing-soon Push Boost (+₩2,900), or the All-in-one Boost Bundle (+₩6,900 · ₩900 off: Showcase + Push together) when listing to appear first on Home/Explore with a GOLD BOOST gold badge. VIP gets 2 free Gold boosts per month (1 free applied when picking Gold Showcase).', '出品時にゴールドショーケース固定（+₩4,900）、終了間近プッシュブースト（+₩2,900）、オールインワン・ブーストバンドル（+₩6,900・₩900割引：ショーケース+プッシュ同時適用）から選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。VIPは無料ゴールドブースト月2回（ゴールドショーケース選択時に1回無料適用）。', '发布商品时选择黄金橱窗固定（+₩4,900）、即将结束推送推广（+₩2,900）或全能推广套餐（+₩6,900 · 优惠 ₩900：橱窗+推送同时应用），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。VIP 每月 2 次免费黄金推广（选择黄金橱窗时免费应用 1 次）。') + '</span></div>'
+    + '<div class="rule"><b>' + L('GAVELON Care 2단계 검수 패스 (일반 ₩19,000 · 하이엔드 ₩49,000)', 'GAVELON Care 2-tier check pass (General ₩19,000 · High-end ₩49,000)', 'GAVELON Care 2段階検品パス（一般 ₩19,000・ハイエンド ₩49,000）', 'GAVELON Care 两级检验卡（一般 ₩19,000 · 高端 ₩49,000）') + '</b><span>' + L('결제·에스크로 주문 시트(및 즉시구매 확인 시트)에서 구매자가 원할 때만 켜는 선택 토글입니다. 일반 카테고리(전자·가전, 수집품·피규어, 스니커즈, 음악·LP 등)는 GAVELON Care (일반 정품·상태 검수) ₩19,000, 하이엔드 카테고리(미술·아트, 명품·시계·주얼리)는 GAVELON Care (하이엔드 전문 감정) ₩49,000이며, VIP는 ₩2,000 할인(₩17,000 / ₩47,000)이 적용됩니다. 불합격 시 판매자 착불 반송 · 구매자 Care 100% 환불.', 'An optional toggle the buyer turns on only when wanted in the escrow payment sheet (and Buy Now confirm sheet). General categories (electronics, collectibles & figures, sneakers, music/LP, etc.) use GAVELON Care (General Authenticity & Condition Check) ₩19,000; high-end categories (art, luxury, watches & jewelry) use GAVELON Care (High-end Specialist Appraisal) ₩49,000. VIP gets ₩2,000 off (₩17,000 / ₩47,000). If it fails inspection, returned to the seller at their expense · Buyer gets a 100% Care refund.', '決済・エスクロー注文シート（および即買い確認シート）で購入者が希望時のみオンにする任意トグルです。一般カテゴリー（家電、コレクション・フィギュア、スニーカー、音楽・LPなど）は GAVELON Care（一般 正品・状態検品）₩19,000、ハイエンドカテゴリー（美術・アート、ラグジュアリー・時計・ジュエリー）は GAVELON Care（ハイエンド専門鑑定）₩49,000で、VIPは₩2,000割引（₩17,000 / ₩47,000）が適用されます。不合格時は出品者着払いで返送・購入者が Care を100%返金。', '在支付·担保交易订单面板（及立即购买确认面板）中由买家按需开启的可选开关。一般分类（电子·家电、收藏品·手办、球鞋、音乐·LP 等）为 GAVELON Care（一般 正品·状态检验）₩19,000，高端分类（美术·艺术、奢侈品·手表·珠宝）为 GAVELON Care（高端专业鉴定）₩49,000，VIP 可享 ₩2,000 优惠（₩17,000 / ₩47,000）。不合格时卖家到付退回 · 买家 Care 100% 退款。') + '</span></div>'
+    + '<div class="rule"><b>' + L('GAVELON VIP 멤버십 (월 ₩6,900)', 'GAVELON VIP membership (₩6,900/mo)', 'GAVELON VIP メンバーシップ（月 ₩6,900）', 'GAVELON VIP 会员（月 ₩6,900）') + '</b><span>' + L('혜택: ① 무료 골드 부스트 월 2회(₩9,800 상당) ② 상품 상세 시세 그래프 ‘1년(365일)’ 잠금 해제 ③ GAVELON Care ₩2,000 할인(일반 ₩19,000→₩17,000 · 하이엔드 ₩49,000→₩47,000) ④ VIP 판매자 배지 & 익일 우선 정산 안내. 판매자 수수료는 VIP도 5%(최소 ₩1,000)로 동일합니다. 마이 탭의 VIP 멤버십 카드에서 체험 토글을 켜고 끌 수 있습니다.', 'Benefits: ① 2 free Gold boosts per month (₩9,800 value) ② 365-day market chart unlocked ③ GAVELON Care ₩2,000 off (General ₩19,000→₩17,000 · High-end ₩49,000→₩47,000) ④ VIP seller badge & next-day priority payout guide. The seller fee stays 5% with VIP too (min ₩1,000). Toggle the trial in the VIP membership card on My.', '特典：① 無料ゴールドブースト月2回（₩9,800相当）② 商品詳細の相場グラフ「1年（365日）」のロック解除 ③ GAVELON Care ₩2,000割引（一般 ₩19,000→₩17,000・ハイエンド ₩49,000→₩47,000）④ VIP出品者バッジ＆翌日優先精算のご案内。出品者手数料はVIPでも5%（最低₩1,000）のままです。マイタブのVIPメンバーシップカードで体験トグルをオン・オフできます。', '优惠：① 每月 2 次免费黄金推广（价值 ₩9,800）② 解锁商品详情行情图“1年（365日）” ③ GAVELON Care 优惠 ₩2,000（一般 ₩19,000→₩17,000 · 高端 ₩49,000→₩47,000）④ VIP 卖家徽章 & 次日优先结算说明。VIP 的卖家手续费同样为 5%（最低 ₩1,000）。可在“我的”标签的 VIP 会员卡中开关体验。') + '</span></div>'
     + '<div class="rule"><b>' + L('시세 변화 그래프', 'Market price trend', '相場推移グラフ', '行情走势图') + '</b><span>' + L('외부 참고 시세(점선)와 GAVELON 입찰·낙찰(실선)을 비교합니다. 참고용 시세 정보로 실제 거래 가격과 다를 수 있습니다.', 'Compares the external reference price (dashed) with GAVELON bids & sales (solid). Reference only — actual transaction prices may differ.', '外部参考相場（点線）とGAVELONの入札・落札（実線）を比較します。参考相場であり、実際の取引価格と異なる場合があります。', '对比外部参考行情（虚线）与 GAVELON 出价·成交（实线）。仅供参考，实际成交价可能有所不同。') + '</span></div>'
     + '<div class="rule"><b>' + L('친구 초대 할인 포인트 1% (평생)', '1% invite discount points (lifetime)', '友だち招待割引ポイント1%（生涯）', '邀请好友抵扣积分 1%（终身）') + '</b><span>' + L('초대한 친구가 거래(낙찰 결제·구매확정)를 완료할 때마다 낙찰 금액의 1%가 할인 포인트로 평생 적립됩니다.', 'Earn 1% of the winning price in discount points for life every time an invited friend completes a trade (pays & confirms).', '招待した友だちが取引（落札支払い・購入確定）を完了するたびに、落札金額の1%が割引ポイントとして生涯積み立てられます。', '邀请的好友每完成一笔交易（中标付款并确认收货），成交价的 1% 都会终身计入抵扣积分。') + '</span></div>'
-    + '<div class="rule"><b>' + L('할인 포인트 사용 조건', 'Discount points terms', '割引ポイント利用条件', '抵扣积分使用条件') + '</b><span>' + L('앱 내 구매 시(결제 금액 할인), 판매 시(판매자 수수료 5% 차감)에만 사용 가능 · 유상 충전 없는 무상 적립 · 현금 출금·환불·양도 불가 · 유효기간 1년.', 'Usable only for in-app purchases (payment discount) and sales (seller fee 5% offset) · Free-accrued with no paid top-up · No cash withdrawal, refund or transfer · Valid 1 year.', 'アプリ内の購入時（支払金額の割引）、販売時（出品者手数料5%に充当）にのみ利用可能 · 有償チャージなしの無償積立 · 現金出金・返金・譲渡不可 · 有効期限1年。', '仅限用于应用内购买（抵扣支付金额）及销售（抵扣卖家手续费 5%）· 无付费充值的免费积分 · 不可提现、退款、转让 · 有效期 1 年。') + '</span></div>'
+    + '<div class="rule"><b>' + L('할인 포인트 사용 조건', 'Discount points terms', '割引ポイント利用条件', '抵扣积分使用条件') + '</b><span>' + L('앱 내 구매 시(결제 금액 할인), 판매 시(판매자 수수료 5% 차감)에만 사용 가능 · 낙찰가 ₩30,000 이상 거래에서만 사용 가능 · 1회 낙찰가의 1% 이내 · 월 최대 20,000P · 유상 충전 없는 무상 적립 · 현금 출금·환불·양도 불가 · 유효기간 1년.', 'Usable only for in-app purchases (payment discount) and sales (seller fee 5% offset) · only on sales of ₩30,000 or more · up to 1% of the winning price per use · max 20,000P per month · Free-accrued with no paid top-up · No cash withdrawal, refund or transfer · Valid 1 year.', 'アプリ内の購入時（支払金額の割引）、販売時（出品者手数料5%に充当）にのみ利用可能 · 落札価格 ₩30,000 以上の取引のみ · 1回あたり落札価格の1%以内 · 月最大 20,000P · 有償チャージなしの無償積立 · 現金出金・返金・譲渡不可 · 有効期限1年。', '仅限用于应用内购买（抵扣支付金额）及销售（抵扣卖家手续费 5%）· 仅限成交价 ₩30,000 以上交易 · 单次不超过成交价的 1% · 每月最多 20,000P · 无付费充值的免费积分 · 不可提现、退款、转让 · 有效期 1 年。') + '</span></div>'
     + '<div class="rule"><b>' + L('5분 자동 연장', '5-minute auto extension') + '</b><span>' + L('마감 5분 내 입찰이 들어오면 종료 시각이 5분 뒤로 연장됩니다.', 'Any bid in the last 5 minutes pushes the closing time 5 minutes later.') + '</span></div>'
     + '<div class="rule"><b>' + L('에스크로 결제', 'Escrow payment') + '</b><span>' + L('PG(토스페이먼츠) 에스크로 예치 → 구매확정 → 판매자 정산. 플랫폼은 대금을 직접 보관하지 않습니다.', 'Held in PG (Toss Payments) escrow → buyer confirms → seller payout. The platform never holds funds itself.') + '</span></div>'
     + '<div class="rule"><b>' + L('디지털 전달·라이선스', 'Digital delivery & license') + '</b><span>' + L('미술품·음악의 디지털 상품은 낙찰 후 운송장 대신 파일·라이선스 전달 등록으로 정산까지 진행됩니다.', 'Digital art and music items settle via file & license delivery registration instead of tracking.') + '</span></div>'
@@ -4800,12 +4971,22 @@ function buyNowSheetHTML(id){
   if (!bn || it.status !== 'live' || it.mine) return '';
   var fee = buyerFeeOf(bn);
   var care = !!(S.sheet && S.sheet.care);
-  var careFee = care ? CARE_FEE : 0;
+  var careBase = careBaseFeeFor(it.cat, it.sub);
+  var careDisc = care ? careDiscountFor(it.cat, it.sub) : 0;
+  var careFee = care ? Math.max(0, careBase - careDisc) : 0;
+  var careRows = care ? careRowsHTML(it.cat, it.sub, true, careBase, careDisc) : '';
+  var careNote = care ? careRefundNoteHTML() : '';
   var usePts = !!(S.sheet && S.sheet.usePoints);
   var bal = pointsBalance();
+  var ptsCap = pointsAvailableFor(bn);
+  var ptsReason = pointsIneligibleReason(bn);
+  var ptsMax = pointsPerUseCap(bn);
   var gross = bn + fee + careFee;
-  var disc = usePts ? Math.min(bal, gross) : 0;
+  var disc = usePts ? Math.min(ptsCap, gross) : 0;
   var total = gross - disc;
+  var ptsBtnLabel = usePts
+    ? L('보유 할인 포인트 사용 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分')
+    : (ptsCap > 0 ? L('보유 할인 포인트 사용 (최대 ' + money(ptsCap) + ')', 'Use discount points (up to ' + money(ptsCap) + ')', '保有割引ポイントを使う（最大 ' + money(ptsCap) + '）', '使用持有抵扣积分（最多 ' + money(ptsCap) + '）') : L('보유 할인 포인트 사용', 'Use discount points', '保有割引ポイントを使う', '使用持有抵扣积分'));
   return '<div class="scrim">'
     + '<div class="sheet buynow-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('즉시구매 결제', 'Buy Now checkout', '即買い決済', '立即购买结算')) + '">'
     + '<div class="sheet-head"><h2>' + L('즉시구매 결제', 'Buy Now checkout', '即買い決済', '立即购买结算') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
@@ -4813,18 +4994,23 @@ function buyNowSheetHTML(id){
     + '<div class="amount-box">'
     + '<div class="kv"><span>' + L('즉시구매가', 'Buy Now price', '即買い価格', '立即购买价') + '</span><b>' + money(bn) + '</b></div>'
     + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(fee) + '</b></div>'
-    + (careFee > 0 ? '<div class="kv care-kv"><span>' + careFeeLabel() + '</span><b>+' + money(careFee) + '</b></div>' : '')
+    + careRows
     + (disc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>−' + money(disc) + '</b></div>' : '')
     + '<div class="kv total"><span>' + L('최종 결제 금액', 'Final total', '最終支払金額', '最终支付金额') + '</span><b data-care-total="1">' + money(total) + '</b></div>'
     + '</div>'
-    + careToggleHTML(care)
+    + careToggleHTML(care, it.cat, it.sub)
     + '<div class="points-box points-buy">'
     +   '<div class="points-row"><span>' + pointsLabel() + '</span><b data-points-balance="buynow">' + money(bal) + '</b></div>'
     +   '<p class="caption">' + pointsUsageText() + '</p>'
     +   '<p class="caption">' + pointsNoticeText() + '</p>'
-    +   '<button type="button" class="btn ' + (usePts ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-buynow-points"' + (!usePts && bal <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + (usePts ? L('보유 할인 포인트 사용 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分') : L('보유 할인 포인트 사용', 'Use discount points', '保有割引ポイントを使う', '使用持有抵扣积分')) + '</button>'
+    +   '<button type="button" class="btn ' + (usePts ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-buynow-points"' + (!usePts && ptsCap <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + ptsBtnLabel + '</button>'
     +   (disc > 0 ? '<p class="caption">' + L('이번 결제에 ' + money(disc) + ' 사용 · 잔여 할인 포인트 ' + money(Math.max(0, bal - disc)) + ' (결제 시 즉시 차감)', 'Using ' + money(disc) + ' on this payment · ' + money(Math.max(0, bal - disc)) + ' points left (deducted on payment)', '今回の支払いに ' + money(disc) + ' を利用 · 残りの割引ポイント ' + money(Math.max(0, bal - disc)) + '（決済時に即時差し引き）', '本次支付使用 ' + money(disc) + ' · 剩余抵扣积分 ' + money(Math.max(0, bal - disc)) + '（支付时立即扣除）') + '</p>' : '')
+    +   (!usePts && ptsReason === 'min-price' ? '<p class="caption">' + L('낙찰가 ₩30,000 미만 거래는 할인 포인트를 사용할 수 없습니다.', 'Discount points are available only on purchases of ₩30,000 or more.', '落札価格 ₩30,000 未満の取引では割引ポイントを利用できません。', '成交价低于 ₩30,000 的交易无法使用抵扣积分。') + '</p>' : '')
+    +   (!usePts && ptsReason === 'month-cap' ? '<p class="caption">' + L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。') + '</p>' : '')
+    +   (!usePts && ptsReason === 'no-balance' ? '<p class="caption">' + L('사용 가능한 할인 포인트가 없습니다. 친구 거래를 시뮬레이션해 적립해 보세요.', 'No discount points available. Simulate a friend trade to earn some.', '利用可能な割引ポイントがありません。友だちの取引をシミュレーションして積み立ててください。', '暂无可用抵扣积分。可模拟好友交易来获得积分。') + '</p>' : '')
+    +   (ptsMax > 0 && ptsReason !== 'month-cap' ? '<p class="caption">' + L('이 거래 사용 한도: 낙찰가의 1% = ' + money(ptsMax) + ' · 이번 달 남은 한도 ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP), 'Cap for this purchase: 1% of price = ' + money(ptsMax) + ' · left this month ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP), 'この取引の利用上限：落札価格の1% = ' + money(ptsMax) + ' · 今月の残り ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP), '本笔交易可用上限：成交价的 1% = ' + money(ptsMax) + ' · 本月剩余 ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP)) + '</p>' : '')
     + '</div>'
+    + careNote
     + '<p class="buynow-warn">' + ic('bolt', 14) + '<span>' + L('결제하기를 누르면 경매가 즉시 종료(낙찰 완료)되고 에스크로 결제까지 한 번에 완료되어 거래 상세(결제 완료 · 배송/전달 대기)로 이동합니다.', 'Tap Pay to end the auction immediately as a sale and complete escrow payment in one step, then go to the deal screen (paid · awaiting shipment/delivery).', '支払いを押すとオークションが即時終了（落札完了）し、エスクロー決済まで一度に完了して取引詳細（支払い完了・発送/配信待ち）へ移動します。', '点击付款后拍卖立即结束（成交），并一次性完成担保交易付款，进入交易详情（付款完成 · 等待发货/交付）。') + '</span></p>'
     + '<button type="button" class="btn btn-key btn-big" id="buynow-confirm-btn" data-action="confirm-buynow" data-id="' + it.id + '">' + ic('bolt', 18) + L(money(total) + ' 결제하기 · 즉시구매', 'Pay ' + money(total) + ' · Buy Now', money(total) + ' 支払う・即買い', money(total) + ' 付款 · 立即购买') + '</button>'
     + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + L('취소', 'Cancel', 'キャンセル', '取消') + '</button>'
@@ -4836,13 +5022,24 @@ function paySheetHTML(id){
   var p = o.price || 0;
   var buyFee = buyerFeeOf(p);
   var care = !!(S.sheet && S.sheet.care);
-  var careFee = care ? CARE_FEE : 0;
+  var cat = orderCatOf(o), sub = orderSubOf(o);
+  var careBase = careBaseFeeFor(cat, sub);
+  var careDisc = care ? careDiscountFor(cat, sub) : 0;
+  var careFee = care ? Math.max(0, careBase - careDisc) : 0;
+  var careRows = care ? careRowsHTML(cat, sub, true, careBase, careDisc) : '';
+  var careNote = care ? careRefundNoteHTML() : '';
   var total = p + buyFee + careFee;
   var disc = buyDiscountOf(o);
   var payable = total - disc;
   var on = !!o.useBuyPoints;
   var bal = pointsBalance();
+  var ptsCap = pointsAvailableFor(p);
+  var ptsReason = pointsIneligibleReason(p);
+  var ptsMax = pointsPerUseCap(p);
   var agreed = !!(S.sheet && S.sheet.agreed);
+  var ptsBtnLabel = on
+    ? L('보유 할인 포인트 사용 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分')
+    : (ptsCap > 0 ? L('보유 할인 포인트 사용 (최대 ' + money(ptsCap) + ')', 'Use discount points (up to ' + money(ptsCap) + ')', '保有割引ポイントを使う（最大 ' + money(ptsCap) + '）', '使用持有抵扣积分（最多 ' + money(ptsCap) + '）') : L('보유 할인 포인트 사용', 'Use discount points', '保有割引ポイントを使う', '使用持有抵扣积分'));
   return '<div class="scrim">'
     + '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + L('에스크로 결제', 'Escrow payment') + '">'
     + '<div class="sheet-head"><h2>' + L('에스크로 결제', 'Escrow payment') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close') + '">' + ic('x', 22) + '</button></div>'
@@ -4850,17 +5047,22 @@ function paySheetHTML(id){
     + '<div class="amount-box">'
     + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(p) + '</b></div>'
     + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(buyFee) + '</b></div>'
-    + (careFee > 0 ? '<div class="kv care-kv"><span>' + careFeeLabel() + '</span><b>+' + money(careFee) + '</b></div>' : '')
+    + careRows
     + (disc > 0 ? '<div class="kv discount"><span>' + L('할인 포인트 사용', 'Discount points applied', '割引ポイント利用', '使用抵扣积分') + '</span><b>−' + money(disc) + '</b></div>' : '')
     + '<div class="kv total"><span>' + L('총 결제금액', 'Total to pay') + '</span><b data-care-total="1">' + money(payable) + '</b></div>'
     + '</div>'
-    + careToggleHTML(care)
+    + careToggleHTML(care, cat, sub)
     + '<div class="points-box points-buy">'
     +   '<div class="points-row"><span>' + pointsLabel() + '</span><b data-points-balance="pay">' + money(bal) + '</b></div>'
     +   '<p class="caption">' + pointsUsageText() + '</p>'
     +   '<p class="caption">' + pointsNoticeText() + '</p>'
-    +   '<button type="button" class="btn ' + (on ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-buy-points" data-id="' + id + '"' + (!on && bal <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + (on ? L('보유 할인 포인트 사용 해제', 'Stop using discount points', '割引ポイントの利用を解除', '取消使用抵扣积分') : L('보유 할인 포인트 사용', 'Use discount points', '保有割引ポイントを使う', '使用持有抵扣积分')) + '</button>'
+    +   '<button type="button" class="btn ' + (on ? 'btn-key' : 'btn-fill') + ' btn-sm" data-action="toggle-buy-points" data-id="' + id + '"' + (!on && ptsCap <= 0 ? ' disabled' : '') + '>' + ic('gift', 16) + ptsBtnLabel + '</button>'
+    +   (!on && ptsReason === 'min-price' ? '<p class="caption">' + L('낙찰가 ₩30,000 미만 거래는 할인 포인트를 사용할 수 없습니다.', 'Discount points are available only on purchases of ₩30,000 or more.', '落札価格 ₩30,000 未満の取引では割引ポイントを利用できません。', '成交价低于 ₩30,000 的交易无法使用抵扣积分。') + '</p>' : '')
+    +   (!on && ptsReason === 'month-cap' ? '<p class="caption">' + L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。') + '</p>' : '')
+    +   (!on && ptsReason === 'no-balance' ? '<p class="caption">' + L('사용 가능한 할인 포인트가 없습니다. 친구 거래를 시뮬레이션해 적립해 보세요.', 'No discount points available. Simulate a friend trade to earn some.', '利用可能な割引ポイントがありません。友だちの取引をシミュレーションして積み立ててください。', '暂无可用抵扣积分。可模拟好友交易来获得积分。') + '</p>' : '')
+    +   (ptsMax > 0 && ptsReason !== 'month-cap' ? '<p class="caption">' + L('이 거래 사용 한도: 낙찰가의 1% = ' + money(ptsMax) + ' · 이번 달 남은 한도 ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP), 'Cap for this purchase: 1% of price = ' + money(ptsMax) + ' · left this month ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP), 'この取引の利用上限：落札価格の1% = ' + money(ptsMax) + ' · 今月の残り ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP), '本笔交易可用上限：成交价的 1% = ' + money(ptsMax) + ' · 本月剩余 ' + money(pointsMonthRemaining()) + ' / ' + money(POINT_MONTHLY_CAP)) + '</p>' : '')
     + '</div>'
+    + careNote
     + '<div class="pay-method"><span>' + L('결제 수단', 'Payment method') + '</span><b>' + L('신한카드 •••• 4821', 'Shinhan Card •••• 4821') + '</b></div>'
     + '<label class="check"><input type="checkbox" id="agree"' + (agreed ? ' checked' : '') + '><span>' + L('에스크로 결제 안내와 통신판매중개자 고지(GAVELON은 거래 당사자가 아닙니다)를 확인했습니다.', 'I have read the escrow notice and the intermediary disclosure (GAVELON is not a party to the transaction).') + '</span></label>'
     + '<p class="caption">' + L('결제대금은 구매확정 전까지 PG 에스크로에 예치되며, GAVELON은 대금을 직접 보관하지 않습니다. 구매확정 전까지는 취소·환불 절차를 통해 보호받을 수 있습니다.', 'Funds are held in PG escrow until confirmation, and GAVELON never holds the money itself. Before confirmation you are protected by cancellation and refund procedures.') + '</p>'
@@ -5274,9 +5476,9 @@ document.addEventListener('click', function(e){
       var ordBC = resbc.order || S.orders[id];
       if (ordBC){
         ordBC.care = !!sheetBC.care;
-        ordBC.careFee = ordBC.care ? CARE_FEE : 0;
+        applyCarePricing(ordBC);
         if (sheetBC.usePoints){
-          var capBC = totalOf(ordBC);
+          var capBC = pointsAvailableFor(ordBC.price || 0);
           var availBC = Math.min(pointsBalance(), capBC);
           if (availBC > 0){
             ordBC.useBuyPoints = true;
@@ -5299,6 +5501,14 @@ document.addEventListener('click', function(e){
     }
     case 'toggle-buynow-points': {
       if (!S.sheet || S.sheet.type !== 'buynow') break;
+      if (!S.sheet.usePoints){
+        var itbp = S.items[S.sheet.id];
+        var bnbp = itbp ? buyNowOf(itbp) : 0;
+        var reasonBP = pointsIneligibleReason(bnbp);
+        if (reasonBP === 'min-price'){ toast(L('낙찰가 ₩30,000 이상 거래에서만 할인 포인트를 사용할 수 있습니다.', 'Discount points are available only on purchases of ₩30,000 or more.', '落札価格 ₩30,000 以上の取引でのみ割引ポイントを利用できます。', '仅限成交价 ₩30,000 以上的交易使用抵扣积分。'), 2800); break; }
+        if (reasonBP === 'month-cap'){ toast(L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。'), 2800); break; }
+        if (reasonBP === 'no-balance'){ toast(L('사용 가능한 할인 포인트가 없습니다.', 'No discount points available.', '利用可能な割引ポイントがありません。', '暂无可用抵扣积分。'), 2400); break; }
+      }
       S.sheet.usePoints = !S.sheet.usePoints;
       render();
       break;
@@ -5576,10 +5786,13 @@ document.addEventListener('click', function(e){
     case 'reg-submit':
       submitRegister();
       break;
-    case 'order-pay':
-      S.sheet = { type: 'pay', id: id, agreed: false, care: !!(S.orders[id] && S.orders[id].care) };
+    case 'order-pay': {
+      var opayO = S.orders[id];
+      if (opayO && opayO.care){ applyCarePricing(opayO); saveOrder(opayO); }
+      S.sheet = { type: 'pay', id: id, agreed: false, care: !!(opayO && opayO.care) };
       renderSheet();
       break;
+    }
     case 'toggle-care': {
       if (!S.sheet) break;
       S.sheet.care = !S.sheet.care;
@@ -5587,7 +5800,7 @@ document.addEventListener('click', function(e){
         var ocare = S.orders[S.sheet.id];
         if (ocare){
           ocare.care = !!S.sheet.care;
-          ocare.careFee = ocare.care ? CARE_FEE : 0;
+          applyCarePricing(ocare);
           saveOrder(ocare);
         }
       }
@@ -5598,8 +5811,12 @@ document.addEventListener('click', function(e){
       S.vip = !S.vip;
       S.vipSince = S.vip ? Date.now() : null;
       saveVip();
-      if (S.vip) toast([L('GAVELON VIP 체험을 시작했습니다', 'GAVELON VIP trial started', 'GAVELON VIP 体験を開始しました', '已开启 GAVELON VIP 体验'), L('판매자 수수료 3% 자동 할인 · 1년 시세 그래프 잠금 해제 · 무료 부스트 월 2회', '3% seller fee auto-discount · 365-day chart unlocked · 2 free boosts per month', '出品者手数料3%自動割引・1年相場グラフ解放・無料ブースト月2回', '卖家手续费自动降至 3% · 解锁 1 年行情图 · 每月 2 次免费推广')], 3000);
-      else toast(L('GAVELON VIP 체험을 해지했습니다 — 판매자 수수료 5%로 돌아갑니다', 'GAVELON VIP trial ended — seller fee returns to 5%', 'GAVELON VIP 体験を終了しました — 出品者手数料は5%に戻ります', '已结束 GAVELON VIP 体验 — 卖家手续费恢复为 5%'), 2600);
+      Object.keys(S.orders).forEach(function(k){
+        var ov = S.orders[k];
+        if (ov && ov.care && ov.stage !== 'settled'){ applyCarePricing(ov); saveOrder(ov); }
+      });
+      if (S.vip) toast([L('GAVELON VIP 체험을 시작했습니다', 'GAVELON VIP trial started', 'GAVELON VIP 体験を開始しました', '已开启 GAVELON VIP 体验'), L('무료 골드 부스트 월 2회 · 365일 시세 그래프 잠금 해제 · GAVELON Care ₩2,000 할인 · VIP 판매자 배지', '2 free Gold boosts/month · 365-day chart unlocked · GAVELON Care ₩2,000 off · VIP seller badge', '無料ゴールドブースト月2回・365日相場グラフ解放・GAVELON Care ₩2,000 割引・VIP出品者バッジ', '每月 2 次免费黄金推广 · 解锁 365 天行情图 · GAVELON Care 优惠 ₩2,000 · VIP 卖家徽章')], 3000);
+      else toast(L('GAVELON VIP 체험을 해지했습니다 — VIP 혜택이 종료됩니다', 'GAVELON VIP trial ended — VIP benefits are now off', 'GAVELON VIP 体験を終了しました — VIP特典が終了します', '已结束 GAVELON VIP 体验 — VIP 权益已关闭'), 2600);
       render();
       break;
     }
@@ -5638,7 +5855,10 @@ document.addEventListener('click', function(e){
         toast(L('할인 포인트 사용을 해제했습니다 — 보유 ' + money(pointsBalance()), 'Discount points released — ' + money(pointsBalance()) + ' available', '割引ポイントの利用を解除しました — 保有 ' + money(pointsBalance()), '已取消使用抵扣积分 — 持有 ' + money(pointsBalance())), 2600);
         render(); renderSheet();
       } else {
-        var capB = totalOf(optO);
+        var reasonBO = pointsIneligibleReason(optO.price);
+        if (reasonBO === 'min-price'){ toast(L('낙찰가 ₩30,000 이상 거래에서만 할인 포인트를 사용할 수 있습니다.', 'Discount points are available only on purchases of ₩30,000 or more.', '落札価格 ₩30,000 以上の取引でのみ割引ポイントを利用できます。', '仅限成交价 ₩30,000 以上的交易使用抵扣积分。'), 2800); break; }
+        if (reasonBO === 'month-cap'){ toast(L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。'), 2800); break; }
+        var capB = pointsAvailableFor(optO.price);
         var availB = Math.min(pointsBalance(), capB);
         if (availB <= 0){ toast(L('사용 가능한 할인 포인트가 없습니다.', 'No discount points available.', '利用可能な割引ポイントがありません。', '暂无可用抵扣积分。'), 2400); break; }
         optO.useBuyPoints = true; optO.pointsUsedBuy = availB;
@@ -5663,7 +5883,10 @@ document.addEventListener('click', function(e){
         toast(L('판매 수수료 할인을 해제했습니다 — 보유 ' + money(pointsBalance()), 'Fee discount removed — ' + money(pointsBalance()) + ' available', '出品者手数料の割引を解除しました — 保有 ' + money(pointsBalance()), '已取消手续费抵扣 — 持有 ' + money(pointsBalance())), 2600);
         render();
       } else {
-        var capS = sellerFeeOf(optS.price || 0);
+        var reasonSO = pointsIneligibleReason(optS.price);
+        if (reasonSO === 'min-price'){ toast(L('낙찰가 ₩30,000 이상 거래에서만 할인 포인트를 사용할 수 있습니다.', 'Discount points are available only on sales of ₩30,000 or more.', '落札価格 ₩30,000 以上の取引でのみ割引ポイントを利用できます。', '仅限成交价 ₩30,000 以上的交易使用抵扣积分。'), 2800); break; }
+        if (reasonSO === 'month-cap'){ toast(L('이번 달 할인 포인트 한도(₩20,000)를 모두 사용했습니다.', 'The monthly discount points cap (₩20,000) is fully used.', '今月の割引ポイント上限（₩20,000）をすべて使用しました。', '本月抵扣积分上限（₩20,000）已全部使用。'), 2800); break; }
+        var capS = Math.min(pointsAvailableFor(optS.price), sellerFeeOf(optS.price || 0));
         var availS = Math.min(pointsBalance(), capS);
         if (availS <= 0){ toast(L('사용 가능한 할인 포인트가 없습니다.', 'No discount points available.', '利用可能な割引ポイントがありません。', '暂无可用抵扣积分。'), 2400); break; }
         optS.useSellPoints = true; optS.pointsUsedSell = availS;
