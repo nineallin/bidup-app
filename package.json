@@ -1,8 +1,8 @@
 {
   "name": "bidup-app",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "private": true,
-  "description": "VELOURA C2C Auction App (Android APK)",
+  "description": "GAVELON C2C Auction App (Android APK)",
   "scripts": {
     "sync": "cap sync android",
     "build:debug": "cd android && ./gradlew assembleDebug"
