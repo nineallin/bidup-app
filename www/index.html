@@ -200,6 +200,15 @@ a.btn{text-decoration:none}
 .invite-code span{font-size:11px; color:rgb(255 255 255 / .72)}
 .invite-code b{font-size:17px; font-weight:800; letter-spacing:.04em; user-select:text; -webkit-user-select:text}
 .invite-card .btn-key{background:#FFFFFF; color:#111214; flex:none; min-height:44px; padding:0 14px}
+.invite-reward{display:flex; flex-direction:column; gap:2px; background:rgb(255 255 255 / .12); border-radius:12px; padding:10px 12px}
+.invite-reward > span{font-size:11px; color:rgb(255 255 255 / .72)}
+.invite-reward .figure{color:#FFFFFF}
+.invite-reward .figure .num{font-size:28px}
+.invite-reward .figure .unit{color:rgb(255 255 255 / .82)}
+.invite-stats{font-size:12px !important; color:rgb(255 255 255 / .78) !important}
+.invite-link b{font-size:12px !important; font-weight:600 !important; letter-spacing:0 !important; word-break:break-all; line-height:1.3}
+.invite-card .btn-fill{background:rgb(255 255 255 / .16); color:#FFFFFF; flex:none; min-height:44px; padding:0 12px}
+.invite-card .row-2 .btn{width:100%; padding:0 8px; font-size:13px; gap:4px}
 
 /* bid panel */
 .quick-bids{display:grid; grid-template-columns:repeat(3,1fr); gap:8px}
@@ -371,6 +380,34 @@ html[data-wide] .page:not(.page-home){max-width:720px; width:100%; margin:0 auto
 .pref-now b{font-weight:700}
 .sheet .chip{background:var(--fill)}
 .sheet .chip.sel{background:var(--key); color:var(--on-key)}
+.scrim.popup{align-items:center; padding:18px}
+.sheet.popup{border-radius:20px; max-width:440px; width:100%; gap:12px; max-height:88dvh}
+.popup-hero{display:flex; align-items:center; gap:10px; background:var(--fill); border-radius:14px; padding:14px}
+.popup-hero .glyph{flex:none; color:var(--accent)}
+.popup-hero h3{font-size:17px; font-weight:800; line-height:1.35; letter-spacing:-0.01em; text-wrap:balance}
+.popup-actions .btn{width:100%; padding:0 8px}
+.btn-link{display:inline-flex; align-items:center; justify-content:center; min-height:44px; font-size:13px; color:var(--quiet); text-decoration:underline; background:none; border:0; cursor:pointer}
+.invite-sheet-reward{display:flex; flex-direction:column; gap:2px; background:var(--fill); border-radius:12px; padding:12px}
+.invite-sheet-reward .figure .num{font-size:30px}
+.invite-friend-list{display:flex; flex-direction:column; gap:8px}
+.invite-friend{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--fill); border-radius:12px; padding:10px 12px}
+.invite-friend-main{display:flex; flex-direction:column; gap:2px; min-width:0}
+.invite-friend-main b{font-size:14px; font-weight:600}
+.invite-friend-main span{font-size:12px; color:var(--quiet)}
+.invite-friend-side{display:flex; flex-direction:column; align-items:flex-end; gap:4px; flex:none}
+.invite-friend-side b{font-size:13px; font-weight:700}
+.invite-account{display:flex; align-items:center; gap:8px; background:var(--fill); border-radius:12px; padding:10px 12px}
+.invite-account .grow{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
+.invite-account span{font-size:11px; color:var(--quiet)}
+.invite-account b{font-size:15px; font-weight:700; word-break:break-all; user-select:text; -webkit-user-select:text}
+.invite-account.link b{font-size:12px; font-weight:600; line-height:1.35}
+.invite-account .btn{flex:none; padding:0 10px; white-space:nowrap}
+.invite-kv b{color:var(--green)}
+.invite-note{display:flex; align-items:flex-start; gap:6px}
+.invite-note .glyph{flex:none; margin-top:2px}
+.code-strong{letter-spacing:.04em}
+.ref-auto{display:flex; align-items:center; gap:6px}
+.auth-ref-msg{display:flex; flex-direction:column; gap:6px}
 .chip.curr-active{box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--green)}
 .curr-flag{font-size:11px; font-weight:600; padding:2px 6px; border-radius:999px; background:rgb(255 255 255 / .18)}
 .chip:not(.sel) .curr-flag{background:var(--fill)}
@@ -615,15 +652,21 @@ var KEY_PREF_CURR = 'bidup_pref_curr';
 var KEY_PREF_CURR_AUTO = 'bidup_pref_curr_auto';
 var KEY_PREF_CURR_ENABLED = 'bidup_pref_curr_enabled';
 var INVITE_CODE = 'JAEMIN59';
+var INVITE_RATE = 0.01;
 var SHARE_HOST = 'bidup.app';
-var RATES = { KRW: 1, USD: 1380, JPY: 9.2 };
-var CURR_CODES = ['KRW', 'USD', 'JPY'];
-var LANG_CODES = ['ko', 'en', 'jp'];
-var LANG_CURR = { ko: 'KRW', en: 'USD', jp: 'JPY' };
-var LANG_HTML = { ko: 'ko', en: 'en', jp: 'ja' };
+var KEY_USER = 'bidup_user';
+var KEY_INVITE = 'bidup_invite';
+var KEY_POPUP_HIDE_DATE = 'bidup_invite_popup_hide_date';
+var KEY_POPUP_NEVER = 'bidup_invite_popup_never';
+var RATES = { KRW: 1, USD: 1380, JPY: 9.2, CNY: 195 };
+var CURR_CODES = ['KRW', 'USD', 'JPY', 'CNY'];
+var LANG_CODES = ['ko', 'en', 'jp', 'zh'];
+var LANG_CURR = { ko: 'KRW', en: 'USD', jp: 'JPY', zh: 'CNY' };
+var LANG_HTML = { ko: 'ko', en: 'en', jp: 'ja', zh: 'zh-CN' };
 var CARRIERS = ['CJ대한통운', '한진택배', '롯데택배', '우체국택배', 'GS25 편의점택배'];
 var CARRIER_EN = { 'CJ대한통운': 'CJ Logistics', '한진택배': 'Hanjin', '롯데택배': 'Lotte Global Logistics', '우체국택배': 'Korea Post', 'GS25 편의점택배': 'GS25 Parcel' };
 var CARRIER_JP = { 'CJ대한통운': 'CJ Logistics', '한진택배': 'ハンジン宅配', '롯데택배': 'ロッテ宅配', '우체국택배': '韓国郵便局宅配', 'GS25 편의점택배': 'GS25コンビニ宅配' };
+var CARRIER_ZH = { 'CJ대한통운': 'CJ Logistics', '한진택배': '韩进快递', '롯데택배': '乐天快递', '우체국택배': '韩国邮政快递', 'GS25 편의점택배': 'GS25 便利店快递' };
 var JA = {
   "방금 전": "たった今",
   "마감 5분 내 입찰 — 종료 시각이 5분 연장되었습니다": "終了5分前の入札 — 終了時刻が5分延長されました",
@@ -648,8 +691,6 @@ var JA = {
   "마이": "マイ",
   "언어": "言語",
   "표시 통화": "表示通貨",
-  "친구 초대하고 첫 낙찰 수수료 0%": "友だちを招待して初回落札手数料0%",
-  "친구가 내 초대 코드로 첫 낙찰하면 나와 친구 모두 첫 낙찰 수수료 0% (Fee-Free Pass)": "友だちが招待コードで初めて落札すると、あなたも友だちも初回落札手数料0% (Fee-Free Pass)",
   "초대 코드": "招待コード",
   "코드 복사": "コードをコピー",
   "마감 임박": "まもなく終了",
@@ -731,7 +772,6 @@ var JA = {
   "비드업은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 비드업은 거래내역 등 자료 제공에 협조합니다.": "BidUpは通信販売仲介者であり、取引の当事者ではありません。商品と取引の責任は出品者と購入者にあり、紛争発生時はBidUpが取引履歴などの資料提供に協力します。",
   "마감까지 ": "終了まで ",
   "경매 종료": "オークション終了",
-  "첫 낙찰 수수료 0%": "初回落札手数料0%",
   "공유 카드": "共有カード",
   "닫기": "閉じる",
   "인스타 스토리·X·카카오톡에 올리기 좋은 4:5 카드입니다.": "Instagramストーリー・X・KakaoTalkに投稿しやすい4:5カードです。",
@@ -918,23 +958,25 @@ var JA = {
   "비드업 테스트": "BidUp テスト"
 };
 
+var ZH = {"방금 전": "刚刚", "마감 5분 내 입찰 — 종료 시각이 5분 연장되었습니다": "结束前 5 分钟内的出价 — 结束时间已延长 5 分钟", "종료된 경매입니다.": "该拍卖已结束。", "마감된 경매입니다.": "该拍卖已截止。", "내가 등록한 경매에는 입찰할 수 없습니다.": "无法对自己发布的拍卖出价。", "이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.": "您已是最高出价者。请尝试提高自动出价上限。", "입찰가를 확인해 주세요.": "请确认出价金额。", "입찰가는 10억 원 미만으로 입력해 주세요.": "出价金额请输入 10 亿韩元以下。", "내가 등록한 경매에는 자동입찰을 설정할 수 없습니다.": "无法对自己发布的拍卖设置自动出价。", "한도는 10억 원 미만으로 입력해 주세요.": "上限请输入 10 亿韩元以下。", "디지털 즉시 전달 (Digital Instant)": "数字即时交付 (Digital Instant)", "국내 배송만 가능 (Korea Only)": "仅限韩国国内配送 (Korea Only)", "전 세계 배송 (Worldwide)": "全球配送 (Worldwide)", "보증서(COA) 포함": "附证书 (COA)", "저작권·라이선스 증빙": "版权·授权证明", "등록된 설명이 없습니다.": "暂无描述。", "나": "我", "경매": "拍卖", "등록": "发布", "거래": "交易", "마이": "我的", "주요 메뉴": "主菜单", "언어·화폐 설정": "语言·货币设置", "자동 적용이 꺼져 있습니다. 아래에서 표시 통화를 켜고 끌 수 있습니다.": "自动匹配已关闭。可在下方开启或关闭显示货币。", "표시 중": "显示中", "표시 통화 켜기/끄기": "显示货币开关", "표시 통화": "显示货币", "켜진 통화 중 선택한 통화로 금액이 환산됩니다. 통화를 탭해 선택하고, 표시 중인 통화를 다시 탭하면 끌 수 있습니다. (최소 1개는 켜 둡니다)": "金额会换算为已开启货币中所选的货币。点击货币即可选择，再次点击显示中的货币即可关闭。（至少保留 1 种）", "언어": "语言", "언어에 맞는 화폐 자동 적용": "按语言自动匹配货币", "현재 표시": "当前显示", "자동 적용": "自动匹配", "수동": "手动", "환율 기준: 1 USD = 1,380원 · 100 JPY = 920원 · 1 CNY = 195원": "汇率基准：1 USD = 1,380 韩元 · 100 JPY = 920 韩元 · 1 CNY = 195 韩元", "언어 · 화폐": "语言 · 货币", "닫기": "关闭", "언어를 바꾸고, 언어에 맞는 화폐 자동 적용을 켜거나 끌 수 있습니다.": "可更改语言，并开启或关闭按语言自动匹配货币。", "완료": "完成", "초대 코드": "邀请码", "코드 복사": "复制邀请码", "에스크로": "担保交易", "에스크로 안전결제": "担保交易 安全支付", "내 등록": "我的发布", "신규 판매자": "新卖家", "전체": "全部", "경매 탐색 탭": "拍卖浏览标签", "카테고리": "分类", "세부 태그": "细分标签", "상품·카테고리·판매자 검색": "搜索商品、分类、卖家", "검색": "搜索", "검색어 지우기": "清除搜索", "마감 임박": "即将结束", "5분 자동 연장": "自动延长 5 分钟", "내가 최고 입찰자": "我已领先", "내가 낙찰": "我中标了", "낙찰 완료": "已成交", "유찰": "流拍", "예상 시세 ": "预计市价 ", "시세 대비 절약": "低于市价", "공유 카드 만들기": "生成分享卡片", "마감 임박 타임딜": "即将结束 限时特惠", "Closing Soon": "即将结束", "전체 경매": "全部拍卖", "인기순": "人气优先", "할인율순": "折扣优先", "마감 임박순": "即将结束优先", "검색 결과가 없습니다": "没有搜索结果", "조건에 맞는 경매가 없습니다": "没有符合条件的拍卖", "이 카테고리의 경매가 없습니다": "该分类下暂无拍卖", "다른 검색어를 입력하거나 카테고리를 바꿔 보세요.": "请尝试其他关键词或切换分类。", "다른 카테고리를 보거나 탐색 탭을 바꿔 보세요.": "请尝试其他分类或切换浏览标签。", "비드업": "BidUp", "테스트 버전": "测试版", "사진 한 장으로 시작하는 중고 경매": "一张照片即可开始的二手拍卖", "아직 입찰자가 없습니다. 지금 마감하면 유찰 처리됩니다.": "还没有人出价。现在截止将按流拍处理。", "즉시 마감 테스트": "立即截止（测试）", "취소": "取消", "마감 처리": "截止处理", "입찰하기": "出价", "비드업은 통신판매중개자이며 거래 당사자가 아닙니다.": "BidUp 是通信销售中介，并非交易当事方。", "입찰가 직접 입력": "直接输入出价", "입찰": "出价", "현재 최고 입찰자입니다. 경쟁 입찰은 아래 테스트 도구로 확인해 보세요.": "您目前是最高出价者。可用下方测试工具模拟竞争出价。", "자동입찰": "自动出价", "최대 한도 비공개": "上限不公开", "설정된 한도": "已设上限", "자동입찰 최대 한도": "自动出价最高上限", "변경": "修改", "설정": "设置", "자동입찰 해제": "关闭自动出价", "테스트 도구": "测试工具", "1인 테스트 환경에서 경쟁 입찰과 마감을 시뮬레이션합니다.": "在单人测试环境中模拟竞争出价和截止。", "남은 시간이 5분 이내일 때 입찰이 들어오면 종료 시각이 5분 연장됩니다.": "剩余时间不足 5 分钟时若有人出价，结束时间将延长 5 分钟。", "내가 등록한 경매입니다": "这是您发布的拍卖", "다른 유저 입찰을 시뮬레이션하거나 즉시 마감해서 낙찰·에스크로·정산 흐름을 확인해 보세요.": "可模拟其他用户出价或立即截止，体验中标·担保交易·结算流程。", "유찰되었습니다": "已流拍", "입찰자가 없어 경매가 종료되었습니다.": "无人出价，拍卖已结束。", "등록 탭에서 같은 상품으로 다시 경매를 열어 볼 수 있습니다.": "可在“发布”标签中用同一商品重新开启拍卖。", "에스크로 결제하기": "进行担保交易付款", "파일·라이선스 전달 등록 진행하기": "前往登记文件·授权交付", "운송장 등록 진행하기": "前往登记快递单号", "거래 상세 보기": "查看交易详情", "내가 낙찰받았습니다": "您已中标", "낙찰가": "中标价", "구매자 수수료 (3%)": "买家手续费 (3%)", "총 결제금액": "应付总额", "정산까지 완료된 거래입니다.": "该交易已完成结算。", "거래 진행하기 (구매자 결제 대기)": "进行交易（等待买家付款）", "파일·라이선스 전달 등록하기": "登记文件·授权交付", "운송장 등록하기": "登记快递单号", "내 경매가 낙찰되었습니다": "您的拍卖已成交", "판매자 수수료 (5%)": "卖家手续费 (5%)", "정산 예정액": "预计结算额", "경매가 종료되었습니다": "拍卖已结束", "아쉽게 낙찰을 놓쳤습니다. 홈에서 다른 경매를 둘러보세요.": "很遗憾未能中标。去首页看看其他拍卖吧。", "휴대폰 본인인증 완료 · 에스크로 결제 시 구매확정 전까지 대금이 안전하게 보관됩니다.": "已完成手机实名认证 · 使用担保交易付款时，货款会安全保管至确认收货。", "현재가": "当前价", "공유하기": "分享", "최고 입찰자": "最高出价者", "자동입찰 설정": "自动出价设置", "시작가": "起拍价", "입찰 성공": "出价成功", "자동": "自动", "아직 입찰이 없습니다. 첫 입찰자가 되어 보세요.": "还没有出价。快来成为第一位出价者吧。", "상품 형태": "商品形式", "디지털 전달·라이선스": "数字交付·授权", "실물 배송": "实物配送", "증빙": "证明", "뒤로 가기": "返回", "경매 상세": "拍卖详情", "공유 카드로 친구에게 알리기": "用分享卡片告诉好友", "공유 문구 복사": "复制分享文案", "입찰 내역": "出价记录", "상품 정보": "商品信息", "상태 등급": "状态等级", "배송 범위": "配送范围", "비드업은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 비드업은 거래내역 등 자료 제공에 협조합니다.": "BidUp 是通信销售中介，并非交易当事方。商品与交易的责任由卖家和买家承担，发生纠纷时 BidUp 会协助提供交易记录等资料。", "마감까지 ": "距结束 ", "경매 종료": "拍卖结束", "평생 1% 초대 리워드": "终身 1% 邀请返佣", "인스타 릴스": "Instagram 短视频", "유튜브 쇼츠": "YouTube 短视频", "딥링크": "深度链接", "PNG 이미지를 저장했습니다": "已保存 PNG 图片", "PNG 저장에 실패했습니다 — SVG 저장을 이용해 주세요.": "PNG 保存失败 — 请使用 SVG 保存。", "숏폼 영상 연동": "短视频关联", "릴스·쇼츠에 올릴 9:16 세로 카드 미리보기입니다.": "用于发布到短视频的 9:16 竖版卡片预览。", "영상 링크 열기": "打开视频链接", "9:16 카드로 공유": "以 9:16 卡片分享", "연결 해제": "解除关联", "숏폼 영상 (릴스·쇼츠) URL": "短视频（Reels·Shorts）URL", "인스타 릴스 / 유튜브 쇼츠 URL (선택)": "Instagram 短视频 / YouTube 短视频 URL（可选）", "숏폼 URL 연결": "关联短视频 URL", "연결하면 상세 화면과 9:16 공유 카드에 숏폼 영상 배지가 표시됩니다.": "关联后，详情页和 9:16 分享卡片上会显示短视频徽标。", "인스타 릴스·유튜브 쇼츠·틱톡에 올리기 좋은 9:16 세로 카드입니다.": "适合发布到 Instagram 短视频、YouTube 短视频和 TikTok 的 9:16 竖版卡片。", "인스타 스토리·X·카카오톡에 올리기 좋은 4:5 카드입니다.": "适合发布到 Instagram 快拍、X 和 KakaoTalk 的 4:5 卡片。", "공유 카드": "分享卡片", "카드 형식": "卡片样式", "기본 카드": "标准卡片", "📱 9:16 릴스·쇼츠 세로 카드": "📱 9:16 短视频竖版卡片", "연결된 숏폼 영상이 이 카드에 표시됩니다.": "已关联的短视频会显示在这张卡片上。", "링크 미리보기 ": "链接预览 ", "캡션·해시태그 복사": "复制文案·话题标签", "문구 복사": "复制文案", "SVG 카드 저장": "保存 SVG 卡片", "PNG 이미지로 저장": "保存为 PNG 图片", "등록할 수 없는 품목입니다": "该商品无法发布", "금지품목 1차 필터 통과": "已通过禁售商品初筛", "예상 시세 범위": "预计市价范围", "추천 시작가": "建议起拍价", "예상 판매 수수료 (5%)": "预计卖家手续费 (5%)", "낙찰 시 판매 수수료 5%(VAT 포함 기준)가 차감됩니다.": "成交时将扣除成交价 5% 的卖家手续费（含增值税）。", "디지털 아트 (파일 전달)": "数字艺术（文件交付）", "낙찰 시 운송장 대신 파일·라이선스 전달 등록으로 정산이 진행됩니다.": "中标后以文件·授权交付登记代替快递单号进行结算。", "해외 배송 가능 (Worldwide shipping)": "可海外配送 (Worldwide shipping)", "작가 보증서(COA) 보유": "持有艺术家证书 (COA)", "저작권·라이선스 증빙 보유": "持有版权·授权证明", "상품 사진 미리보기": "商品照片预览", "사진 변경": "更换照片", "삭제": "删除", "사진 추가": "添加照片", "선택 사항 · 사진을 넣으면 목록 썸네일로 쓰입니다.": "可选 · 添加照片后将用作列表缩略图。", "경매 등록": "发布拍卖", "사진 한 장으로 시작하는 경매 · AI 시세 참고 제안(감정 아님)": "一张照片即可开始的拍卖 · AI 市价参考建议（非鉴定）", "상품명": "商品名", "예: 소니 워크맨 NW-A55 16GB": "例：索尼 Walkman NW-A55 16GB", "금지품목 1차 필터가 제목·설명을 검사합니다. '위스키'나 '전자담배'를 넣어 차단을 확인해 보세요.": "禁售商品初筛会检查标题和描述。可输入“威士忌”或“电子烟”查看拦截效果。", "세부 태그 (선택)": "细分标签（可选）", "선택 안 함": "不选择", "S급 새것 같은 상태 · A급 사용감 적음 · B급 사용감 있음 · C급 하자 있음": "S 级 如新 · A 级 使用痕迹少 · B 级 有使用痕迹 · C 级 有瑕疵", "설명 (선택)": "描述（可选）", "사용감, 구성품, 하자 등을 적어 주세요.": "请填写使用痕迹、配件、瑕疵等。", "숏폼 영상 URL (선택) — 인스타 릴스 / 유튜브 쇼츠": "短视频URL（可选）— Instagram 短视频 / YouTube 短视频", "선택 입력입니다. 연결하면 상세 화면과 9:16 공유 카드에 숏폼 프리뷰가 표시됩니다.": "选填。关联后，详情页和 9:16 分享卡片上会显示短视频预览。", "시작가·기간": "起拍价·期限", "AI 시세·시작가 제안": "AI 市价·起拍价建议", "상품명·카테고리·상태 등급으로 예상 시세 범위와 추천 시작가를 계산합니다.": "根据商品名、分类和状态等级计算预计市价范围和建议起拍价。", "AI 시세·시작가 제안받기": "获取 AI 市价·起拍价建议", "예: ": "例：", "경매 기간": "拍卖期限", "마감 5분 내 입찰이 들어오면 종료 시각이 5분 자동 연장됩니다.": "结束前 5 分钟内有人出价，结束时间将自动延长 5 分钟。", "금지품목 — 등록할 수 없음": "禁售商品 — 无法发布", "경매 등록하기": "发布拍卖", "비드업은 통신판매중개자이며 거래 당사자가 아닙니다. 판매자 부담 수수료는 낙찰가의 5%(VAT 포함 기준)입니다.": "BidUp 是通信销售中介，并非交易当事方。卖家承担的手续费为成交价的 5%（含增值税）。", "상품명을 먼저 입력해 주세요.": "请先输入商品名。", "상품명을 입력해 주세요.": "请输入商品名。", "숏폼 URL 형식을 확인해 주세요": "请确认短视频 URL 格式", "인스타 릴스(instagram.com/reel/…) 또는 유튜브 쇼츠(youtube.com/shorts/…) URL만 연결할 수 있습니다.": "仅可关联 Instagram 短视频（instagram.com/reel/…）或 YouTube 短视频（youtube.com/shorts/…）URL。", "시작가는 1,000원 이상으로 입력해 주세요.": "起拍价请输入 1,000 韩元以上。", "시작가는 1억 원 미만으로 입력해 주세요.": "起拍价请输入 1 亿韩元以下。", "다른 유저 입찰 테스트와 즉시 마감으로 거래 흐름을 진행해 보세요": "用其他用户出价测试和立即截止体验交易流程吧", "결제 대기": "等待付款", "구매자 결제 대기": "等待买家付款", "전달 등록 필요": "需登记交付", "판매자 전달 대기": "等待卖家交付", "운송장 등록 필요": "需登记快递单号", "판매자 발송 대기": "等待卖家发货", "전달 확인 대기": "等待确认交付", "전달 완료 · 구매확정 대기": "已交付 · 等待确认收货", "구매확정 대기": "等待确认收货", "배송 중": "配送中", "정산 완료": "结算完成", "구매자": "买家", "판매자": "卖家", "아직 거래가 없습니다": "暂无交易", "경매에서 물건을 낙찰받거나, 등록한 경매가 낙찰되면 여기에서 에스크로 결제·운송장 등록·구매확정·정산을 단계별로 진행할 수 있습니다.": "在拍卖中标或发布的拍卖成交后，可在此按步骤进行担保交易付款、快递单号登记、确认收货和结算。", "경매 둘러보기": "浏览拍卖", "내 거래": "我的交易", "낙찰부터 정산까지 — 에스크로 결제 시뮬레이터": "从中标到结算 — 担保交易付款模拟器", "낙찰": "中标", "결제": "付款", "전달": "交付", "발송": "发货", "구매확정": "确认收货", "정산": "结算", "총 결제금액 (구매자 수수료 3% 포함)": "应付总额（含买家手续费 3%）", "결제 기한 ": "付款期限 ", " · 24시간 내 미결제 시 낙찰이 취소되고 차순위 입찰자에게 승계됩니다.": " · 24 小时内未付款，其中标将被取消并顺延给次高出价者。", "결제대금은 구매확정 전까지 PG(토스페이먼츠) 에스크로에 예치되며, 비드업은 대금을 직접 보관하지 않습니다. 에스크로 이용을 권장합니다.": "货款会保管在 PG（Toss Payments）担保交易账户中直至确认收货，BidUp 不直接保管货款。建议使用担保交易。", " · 결제 완료 후 파일·라이선스 전달을 등록할 수 있습니다.": " · 付款完成后可登记文件·授权交付。", " · 결제 완료 후 운송장을 등록할 수 있습니다.": " · 付款完成后可登记快递单号。", "테스트: 구매자 결제 완료로 처리": "测试：设为买家已付款", "에스크로 결제 완료": "担保交易付款完成", "구매자 결제금액": "买家付款金额", "낙찰가 + 구매자 수수료 3%": "中标价 + 买家手续费 3%", "파일·라이선스 전달 등록": "登记文件·授权交付", "테스트를 위해 구매자가 판매자 단계를 대신 진행합니다. 실제 서비스에서는 판매자가 마스터 파일과 라이선스 계약서를 전달합니다.": "测试中由买家代替卖家完成该步骤。实际服务中由卖家交付母带文件和授权合同。", "마스터 파일 전달 링크(또는 파일 해시)와 라이선스 조건을 확인하고 등록해 주세요.": "请确认母带文件交付链接（或文件哈希值）和授权条件后进行登记。", "전달 링크 또는 파일 해시": "交付链接或文件哈希值", "예: bidup.files/beat-master-8f3a… 또는 SHA-256 해시": "例：bidup.files/beat-master-8f3a… 或 SHA-256 哈希值", "라이선스 계약 조건(사용 범위·상업적 이용·재판매 금지)을 확인했습니다.": "我已确认授权合同条件（使用范围·商业用途·禁止转售）。", "전달 등록 후 구매자가 구매확정하면 판매자 정산이 진행됩니다. (미확정 시 영업일 3일 후 자동 구매확정)": "登记交付后，买家确认收货时将向卖家结算。（未确认时，3 个工作日后自动确认收货）", "판매자 발송 · 운송장 등록": "卖家发货 · 登记快递单号", "테스트를 위해 구매자가 판매자 단계를 대신 진행합니다. 실제 서비스에서는 판매자가 운송장을 등록합니다.": "测试中由买家代替卖家完成该步骤。实际服务中由卖家登记快递单号。", "상품 발송 후 운송장을 등록해 주세요.": "发货后请登记快递单号。", "택배사": "快递公司", "운송장 번호": "快递单号", "예: 123456789012": "例：123456789012", "운송장 등록": "登记快递单号", "운송장 등록 후 구매자가 구매확정하면 판매자 정산이 진행됩니다. (미확정 시 영업일 3일 후 자동 구매확정)": "登记快递单号后，买家确认收货时将向卖家结算。（未确认时，3 个工作日后自动确认收货）", "파일·라이선스 전달 완료": "文件·授权交付完成", "전달 링크/해시: ": "交付链接/哈希值：", "라이선스 조건 확인 완료": "已确认授权条件", "구매자 구매확정": "买家确认收货", "구매자 구매확정 대기": "等待买家确认收货", "파일과 라이선스를 확인하셨다면 구매확정을 눌러 주세요. 구매확정 시 에스크로 대금이 판매자에게 정산됩니다.": "如已确认文件和授权，请点击确认收货。确认收货后，担保交易货款将结算给卖家。", "구매자가 구매확정하면 정산이 진행됩니다. 미확정 시 영업일 3일 후 자동 구매확정됩니다.": "买家确认收货后将进行结算。未确认时，3 个工作日后自动确认收货。", "테스트: 구매자 구매확정 처리": "测试：设为买家已确认收货", "구매확정 후에는 에스크로 대금이 판매자에게 지급되며 취소할 수 없습니다.": "确认收货后，担保交易货款将支付给卖家且无法撤销。", "운송장 ": "快递单号 ", "상품을 받으셨다면 구매확정을 눌러 주세요. 구매확정 시 에스크로 대금이 판매자에게 정산됩니다.": "收到商品后请点击确认收货。确认收货后，担保交易货款将结算给卖家。", "구매확정에 따라 PG 에스크로 대금이 판매자에게 지급되었습니다 (지급대행).": "根据确认收货，PG 担保交易货款已支付给卖家（代付）。", "판매자 정산액": "卖家结算额", "거래 상세": "交易详情", "비드업은 통신판매중개자이며 거래 당사자가 아닙니다. 결제대금은 PG 에스크로에 예치되며 구매확정 후 판매자에게 정산됩니다.": "BidUp 是通信销售中介，并非交易当事方。货款会保管在 PG 担保交易账户中，确认收货后结算给卖家。", "테스트 데이터를 초기화할까요?": "要重置测试数据吗？", "내 입찰, 등록한 경매, 진행 중인 거래가 모두 삭제되고 처음 상태로 돌아갑니다. 되돌릴 수 없습니다.": "我的出价、发布的拍卖和进行中的交易都将被删除，并恢复到初始状态。无法撤销。", "초기화": "重置", "테스트 데이터 초기화": "重置测试数据", "비드업 테스트 버전": "BidUp 测试版", "테스트 현황": "测试概况", "내가 최고 입찰자인 진행 경매": "我领先的进行中拍卖", "내가 등록한 경매": "我发布的拍卖", "진행 중인 거래": "进行中的交易", "완료된 거래": "已完成的交易", "서비스 규칙": "服务规则", "수수료 8%": "手续费 8%", "낙찰가의 판매자 5% + 구매자 3% (VAT 포함 기준)": "成交价的卖家 5% + 买家 3%（含增值税）", "마감 5분 내 입찰이 들어오면 종료 시각이 5분 뒤로 연장됩니다.": "结束前 5 分钟内有人出价，结束时间将延后 5 分钟。", "에스크로 결제": "担保交易付款", "PG(토스페이먼츠) 에스크로 예치 → 구매확정 → 판매자 정산. 플랫폼은 대금을 직접 보관하지 않습니다.": "存入 PG（Toss Payments）担保交易账户 → 确认收货 → 结算给卖家。平台不直接保管货款。", "미술품·음악의 디지털 상품은 낙찰 후 운송장 대신 파일·라이선스 전달 등록으로 정산까지 진행됩니다.": "艺术品·音乐类的数字商品在中标后，以文件·授权交付登记代替快递单号完成结算。", "금지품목 필터": "禁售商品过滤", "주류·담배·의약품 등은 등록 시 자동 차단됩니다.": "酒类·烟草·药品等在发布时会自动拦截。", "노쇼 방지": "防止不付款", "낙찰 후 24시간 내 결제. 미결제 시 낙찰 취소·차순위 승계.": "中标后 24 小时内付款。未付款时取消中标并顺延给次高出价者。", "테스트 데이터": "测试数据", "입찰·등록·거래 기록은 이 미니앱의 저장소에만 보관됩니다. 언제든 처음 데모 상태로 되돌릴 수 있습니다.": "出价·发布·交易记录仅保存在本小应用的存储中。可随时恢复到初始演示状态。", "비드업은 통신판매중개자이며 거래 당사자가 아닙니다. 이 화면은 2026.12.20 사업계획서를 바탕으로 만든 테스트 버전이며 실제 결제·거래는 이루어지지 않습니다.": "BidUp 是通信销售中介，并非交易当事方。本页面是基于 2026.12.20 商业计划书制作的测试版，不会发生实际付款·交易。", "토스페이먼츠 테스트 결제 · 실제 금액은 청구되지 않습니다": "Toss Payments 测试付款 · 不会产生实际扣款", "결제 수단": "支付方式", "신한카드 •••• 4821": "新韩卡 •••• 4821", "에스크로 결제 안내와 통신판매중개자 고지(비드업은 거래 당사자가 아닙니다)를 확인했습니다.": "我已阅读担保交易说明和通信销售中介告知（BidUp 并非交易当事方）。", "결제대금은 구매확정 전까지 PG 에스크로에 예치되며, 비드업은 대금을 직접 보관하지 않습니다. 구매확정 전까지는 취소·환불 절차를 통해 보호받을 수 있습니다.": "货款在确认收货前保管在 PG 担保交易账户中，BidUp 不直接保管货款。确认收货前可通过取消·退款流程获得保障。", "비드업 테스트": "BidUp 测试", "종료": "结束", "기한 만료": "已过期", "경매가 종료되었습니다 — 낙찰받았습니다": "拍卖已结束 — 您已中标", "거래 탭에서 에스크로 결제를 진행하세요": "请在“交易”标签中完成担保交易付款", "에스크로 결제가 완료되었습니다": "担保交易付款已完成", "운송장 번호를 6자리 이상 입력해 주세요.": "请输入 6 位以上的快递单号。", "운송장이 등록되었습니다 — 배송이 시작되었습니다": "快递单号已登记 — 配送已开始", "전달 링크 또는 파일 해시를 입력해 주세요.": "请输入交付链接或文件哈希值。", "라이선스 계약 조건 확인에 체크해 주세요.": "请勾选确认授权合同条件。", "파일·라이선스 전달이 등록되었습니다 — 라이선스 계약이 확인되었습니다": "文件·授权交付已登记 — 授权合同已确认", "구매확정 완료 — 정산이 진행되었습니다": "确认收货完成 — 正在进行结算", "테스트 데이터를 초기화했습니다 — 처음 상태로 돌아왔습니다": "测试数据已重置 — 已恢复初始状态", "이미지 파일만 선택할 수 있습니다.": "只能选择图片文件。", "사진이 추가되었습니다": "已添加照片", "사진을 처리하지 못했습니다.": "无法处理照片。", "이미지를 열 수 없습니다.": "无法打开图片。", "사진을 읽지 못했습니다.": "无法读取照片。", "PNG 이미지를 준비 중입니다 — 잠시 후 다시 눌러 주세요.": "正在准备 PNG 图片 — 请稍后再点击。", "입찰가를 입력해 주세요.": "请输入出价金额。", "자동입찰 최대 한도를 입력해 주세요.": "请输入自动出价最高上限。", "자동입찰을 해제했습니다.": "已关闭自动出价。", "경매를 마감했습니다 — 입찰자가 없어 유찰되었습니다.": "拍卖已截止 — 无人出价，已流拍。", "낙찰되었습니다 — 거래 탭에서 에스크로 결제를 진행하세요": "已中标 — 请在“交易”标签中完成担保交易付款", "경매를 마감했습니다": "拍卖已截止", "릴스·쇼츠 캡션과 해시태그를 복사했습니다": "已复制短视频文案和话题标签", "문구를 복사하지 못했습니다 — 아래 문구를 길게 눌러 선택해 주세요.": "复制失败 — 请长按下方文案进行选择。", "숏폼 링크 연결을 해제했습니다": "已解除短视频链接关联", "공유 문구를 복사했습니다": "已复制分享文案", "자동 적용을 껐습니다 · 원화(KRW)로 표시합니다": "已关闭自动匹配 · 以韩元 (KRW) 显示", "최소 한 개의 통화는 켜 둬야 합니다.": "至少需保留一种货币开启。", "결제 승인 중…": "正在确认付款…", "(테스트) 구매자 결제가 완료되었습니다": "（测试）买家付款已完成"};
+
 var CATS = {
-  elec:    { name: '전자·레트로', name_en: 'Electronics · Retro', name_jp: '家電・レトロ', color: 'var(--cat-elec)', icon: 'gamepad',
-             subs: [['console', '콘솔', 'Console', 'コンソール'], ['audio', '오디오', 'Audio', 'オーディオ'], ['camera', '카메라', 'Camera', 'カメラ'], ['apple', '애플', 'Apple', 'Apple']] },
-  fashion: { name: '패션·스니커즈', name_en: 'Fashion · Sneakers', name_jp: 'ファッション・スニーカー', color: 'var(--cat-fashion)', icon: 'shirt',
-             subs: [['denim', '빈티지 데님', 'Vintage denim', 'ヴィンテージデニム'], ['sneakers', '스니커즈', 'Sneakers', 'スニーカー']] },
-  tcg:     { name: '수집·피규어·TCG', name_en: 'Collectibles · Figures · TCG', name_jp: 'コレクション・フィギュア・TCG', color: 'var(--cat-tcg)', icon: 'card',
-             subs: [['cards', 'TCG 카드', 'TCG cards', 'TCGカード']] },
-  art:     { name: '미술·아트', name_en: 'Art', name_jp: '美術・アート', color: 'var(--cat-art)', icon: 'palette',
-             subs: [['print', '판화·원화', 'Prints · Originals', '版画・原画']] },
-  music:   { name: '음악·음반·악기', name_en: 'Music · Records · Instruments', name_jp: '音楽・レコード・楽器', color: 'var(--cat-music)', icon: 'music',
-             subs: [['lp', 'LP·음반', 'LP · Records', 'LP・レコード'], ['beat', '비트·라이선스', 'Beats · Licenses', 'ビート・ライセンス']] },
-  living:  { name: '리빙·디자인', name_en: 'Living · Design', name_jp: 'リビング・デザイン', color: 'var(--cat-living)', icon: 'home',
-             subs: [['lighting', '조명', 'Lighting', '照明']] },
-  hobby:   { name: '취미·스포츠', name_en: 'Hobby · Sports', name_jp: 'ホビー・スポーツ', color: 'var(--cat-hobby)', icon: 'trophy',
-             subs: [['camping', '캠핑', 'Camping', 'キャンプ']] },
-  bundle:  { name: '번들·미스터리', name_en: 'Bundles · Mystery', name_jp: 'バンドル・ミステリー', color: 'var(--cat-bundle)', icon: 'gift',
-             subs: [['mystery', '랜덤 박스', 'Mystery box', 'ランダムボックス']] }
+  elec:    { name: '전자·레트로', name_en: 'Electronics · Retro', name_jp: '家電・レトロ', name_zh: '电子·复古', color: 'var(--cat-elec)', icon: 'gamepad',
+             subs: [['console', '콘솔', 'Console', 'コンソール', '游戏主机'], ['audio', '오디오', 'Audio', 'オーディオ', '音频'], ['camera', '카메라', 'Camera', 'カメラ', '相机'], ['apple', '애플', 'Apple', 'Apple', '苹果']] },
+  fashion: { name: '패션·스니커즈', name_en: 'Fashion · Sneakers', name_jp: 'ファッション・スニーカー', name_zh: '时尚·球鞋', color: 'var(--cat-fashion)', icon: 'shirt',
+             subs: [['denim', '빈티지 데님', 'Vintage denim', 'ヴィンテージデニム', '复古牛仔'], ['sneakers', '스니커즈', 'Sneakers', 'スニーカー', '球鞋']] },
+  tcg:     { name: '수집·피규어·TCG', name_en: 'Collectibles · Figures · TCG', name_jp: 'コレクション・フィギュア・TCG', name_zh: '收藏·手办·TCG', color: 'var(--cat-tcg)', icon: 'card',
+             subs: [['cards', 'TCG 카드', 'TCG cards', 'TCGカード', 'TCG 卡牌']] },
+  art:     { name: '미술·아트', name_en: 'Art', name_jp: '美術・アート', name_zh: '美术·艺术', color: 'var(--cat-art)', icon: 'palette',
+             subs: [['print', '판화·원화', 'Prints · Originals', '版画・原画', '版画·原画']] },
+  music:   { name: '음악·음반·악기', name_en: 'Music · Records · Instruments', name_jp: '音楽・レコード・楽器', name_zh: '音乐·唱片·乐器', color: 'var(--cat-music)', icon: 'music',
+             subs: [['lp', 'LP·음반', 'LP · Records', 'LP・レコード', 'LP·唱片'], ['beat', '비트·라이선스', 'Beats · Licenses', 'ビート・ライセンス', '节拍·授权']] },
+  living:  { name: '리빙·디자인', name_en: 'Living · Design', name_jp: 'リビング・デザイン', name_zh: '家居·设计', color: 'var(--cat-living)', icon: 'home',
+             subs: [['lighting', '조명', 'Lighting', '照明', '照明']] },
+  hobby:   { name: '취미·스포츠', name_en: 'Hobby · Sports', name_jp: 'ホビー・スポーツ', name_zh: '爱好·运动', color: 'var(--cat-hobby)', icon: 'trophy',
+             subs: [['camping', '캠핑', 'Camping', 'キャンプ', '露营']] },
+  bundle:  { name: '번들·미스터리', name_en: 'Bundles · Mystery', name_jp: 'バンドル・ミステリー', name_zh: '套装·盲盒', color: 'var(--cat-bundle)', icon: 'gift',
+             subs: [['mystery', '랜덤 박스', 'Mystery box', 'ランダムボックス', '随机盒']] }
 };
 var CAT_LIST = [['elec', '전자·레트로'], ['fashion', '패션·스니커즈'], ['tcg', '수집·피규어·TCG'], ['art', '미술·아트'], ['music', '음악·음반·악기'], ['living', '리빙·디자인'], ['hobby', '취미·스포츠'], ['bundle', '번들·미스터리']];
 var COND_LIST = ['S급', 'A급', 'B급', 'C급'];
@@ -942,150 +984,150 @@ var COND_LIST = ['S급', 'A급', 'B급', 'C급'];
 var DEMO = [
   {
     id: 'd3', cat: 'elec', sub: 'console', illo: 'console', form: 'physical', ship: 'korea', coa: false,
-    title: '닌텐도 3DS XL (레드·블랙) 풀박', title_en: 'Nintendo 3DS XL (Red/Black) Complete in Box', title_jp: 'ニンテンドー3DS LL（レッド・ブラック）フルセット', cond: 'A급',
-    seller: '게임취미', seller_en: 'GameHobby', seller_jp: 'ゲームホビー', trust: 4.8, deals: 128, start: 90000, current: 112000, minsLeft: 3, market: 185000,
+    title: '닌텐도 3DS XL (레드·블랙) 풀박', title_en: 'Nintendo 3DS XL (Red/Black) Complete in Box', title_jp: 'ニンテンドー3DS LL（レッド・ブラック）フルセット', title_zh: '任天堂 3DS XL（红·黑）全套', cond: 'A급',
+    seller: '게임취미', seller_en: 'GameHobby', seller_jp: 'ゲームホビー', seller_zh: '游戏爱好', trust: 4.8, deals: 128, start: 90000, current: 112000, minsLeft: 3, market: 185000,
     desc: '2014년 구매한 3DS XL입니다. 상·하판 액정 무결점, 버튼·스틱 정상 작동.\n충전기, SD카드(16GB), 정품 케이스 포함. 안전결제(에스크로)로 발송합니다.',
     desc_en: 'A 3DS XL bought in 2014. Both screens flawless, buttons and stick work perfectly.\nIncludes charger, 16GB SD card and official case. Shipped with escrow protection.',
-    desc_jp: '2014年に購入した3DS LLです。上下画面に傷なし、ボタン・スティックも正常に動作します。\n充電器、SDカード（16GB）、純正ケース付き。安全決済（エスクロー）で発送します。',
+    desc_jp: '2014年に購入した3DS LLです。上下画面に傷なし、ボタン・スティックも正常に動作します。\n充電器、SDカード（16GB）、純正ケース付き。安全決済（エスクロー）で発送します。', desc_zh: '2014 年购入的 3DS XL。上下屏无瑕疵，按键·摇杆均正常。\\n含充电器、SD 卡（16GB）及原装保护套。通过安全支付（担保交易）发货。',
     bids: [[90000,'게임***',400],[95000,'닌텐***',360],[100000,'레트로***',300],[106000,'게임***',250],[112000,'닌텐***',190]]
   },
   {
     id: 'd1', cat: 'elec', sub: 'audio', illo: 'walkman', form: 'physical', ship: 'worldwide', coa: false,
-    title: '소니 Walkman NW-A55 (16GB, 스틸 그레이)', title_en: 'Sony Walkman NW-A55 (16GB, Steel Gray)', title_jp: 'ソニー Walkman NW-A55（16GB、スチールグレー）', cond: 'S급',
-    seller: '음악하는김씨', seller_en: 'Kim Plays Music', seller_jp: '音楽家キム', trust: 4.9, deals: 86, start: 120000, current: 145000, minsLeft: 134, market: 210000,
+    title: '소니 Walkman NW-A55 (16GB, 스틸 그레이)', title_en: 'Sony Walkman NW-A55 (16GB, Steel Gray)', title_jp: 'ソニー Walkman NW-A55（16GB、スチールグレー）', title_zh: '索尼 Walkman NW-A55（16GB，钢灰色）', cond: 'S급',
+    seller: '음악하는김씨', seller_en: 'Kim Plays Music', seller_jp: '音楽家キム', seller_zh: '音乐人金氏', trust: 4.9, deals: 86, start: 120000, current: 145000, minsLeft: 134, market: 210000,
     desc: '2019년 구매 후 거의 쓰지 않았습니다. 배터리 성능 정상, 액정 보호필름 부착 상태.\n구성품: 본체, 실리콘 케이스, USB 케이블, 미개봉 이어폰. Wi-Fi 지원 모델입니다.',
     desc_en: 'Bought in 2019 and barely used. Battery healthy, screen protector applied.\nIncludes body, silicone case, USB cable and unopened earphones. Wi-Fi model.',
-    desc_jp: '2019年に購入後、ほとんど使用していません。バッテリー性能は正常、液晶保護フィルム貼付済み。\n付属品：本体、シリコンケース、USBケーブル、未開封のイヤホン。Wi-Fi対応モデルです。',
+    desc_jp: '2019年に購入後、ほとんど使用していません。バッテリー性能は正常、液晶保護フィルム貼付済み。\n付属品：本体、シリコンケース、USBケーブル、未開封のイヤホン。Wi-Fi対応モデルです。', desc_zh: '2019 年购入后几乎未使用。电池性能正常，已贴屏幕保护膜。\\n配件：机身、硅胶套、USB 线、未拆封耳机。支持 Wi-Fi 的型号。',
     bids: [[120000,'튜브***',186],[122000,'S***',171],[125000,'음악***',150],[128000,'튜브***',122],[133000,'가전***',95],[139000,'S***',64],[145000,'튜브***',38]]
   },
   {
     id: 'd2', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'worldwide', coa: false,
-    title: '포켓몬 리자몽 1st Edition PSA 9 (영문)', title_en: 'Pokémon Charizard 1st Edition PSA 9 (English)', title_jp: 'ポケモン リザードン 1st Edition PSA 9（英語版）', cond: 'PSA 9',
-    seller: '카드마스터', seller_en: 'CardMaster', seller_jp: 'カードマスター', trust: 4.7, deals: 214, start: 850000, current: 1120000, minsLeft: 340, market: 1650000,
+    title: '포켓몬 리자몽 1st Edition PSA 9 (영문)', title_en: 'Pokémon Charizard 1st Edition PSA 9 (English)', title_jp: 'ポケモン リザードン 1st Edition PSA 9（英語版）', title_zh: '宝可梦 喷火龙 1st Edition PSA 9（英文版）', cond: 'PSA 9',
+    seller: '카드마스터', seller_en: 'CardMaster', seller_jp: 'カードマスター', seller_zh: '卡牌大师', trust: 4.7, deals: 214, start: 850000, current: 1120000, minsLeft: 340, market: 1650000,
     desc: '1999년 베이스 세트 1st Edition 리자몽 PSA 9 등급입니다.\n케이스 스크래치 없으며 슬랩번호 검색 가능합니다. 안전결제(에스크로)만 진행합니다.',
     desc_en: '1999 Base Set 1st Edition Charizard, PSA 9.\nNo scratches on the slab and the cert number is searchable. Escrow only.',
-    desc_jp: '1999年ベースセット 1st Edition リザードン PSA 9 グレードです。\nケースに傷はなく、スラブ番号も検索可能です。安全決済（エスクロー）のみ対応します。',
+    desc_jp: '1999年ベースセット 1st Edition リザードン PSA 9 グレードです。\nケースに傷はなく、スラブ番号も検索可能です。安全決済（エスクロー）のみ対応します。', desc_zh: '1999 年基础系列 1st Edition 喷火龙 PSA 9 等级。\\n评级壳无划痕，可通过认证编号查询。仅支持安全支付（担保交易）。',
     bids: [[850000,'TCG***',330],[870000,'포켓***',300],[890000,'카드***',271],[910000,'TCG***',240],[940000,'포켓***',210],[970000,'카드***',179],[1000000,'TCG***',150],[1030000,'포켓***',121],[1060000,'카드***',90],[1080000,'TCG***',61],[1100000,'포켓***',32],[1120000,'카드***',11]]
   },
   {
     id: 'd6', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'worldwide', coa: true,
     title: '작가 친필 에디션 실크스크린 원화 「Blue Hour」 (에디션 3/30 · COA 포함)',
-    title_en: 'Hand-signed Silkscreen Original “Blue Hour” (Edition 3/30 · COA included)', title_jp: '作家直筆サイン入り シルクスクリーン原画「Blue Hour」（エディション 3/30 · COA付き）', cond: 'S급',
-    seller: '스튜디오 모노', seller_en: 'Studio Mono', seller_jp: 'スタジオ モノ', trust: 4.9, deals: 47, start: 350000, current: 420000, minsLeft: 245, market: 650000,
+    title_en: 'Hand-signed Silkscreen Original “Blue Hour” (Edition 3/30 · COA included)', title_jp: '作家直筆サイン入り シルクスクリーン原画「Blue Hour」（エディション 3/30 · COA付き）', title_zh: '艺术家亲笔签名 丝网版原画《Blue Hour》（版数 3/30 · 含 COA）', cond: 'S급',
+    seller: '스튜디오 모노', seller_en: 'Studio Mono', seller_jp: 'スタジオ モノ', seller_zh: '莫诺工作室', trust: 4.9, deals: 47, start: 350000, current: 420000, minsLeft: 245, market: 650000,
     desc: '작가가 직접 인쇄하고 친필 서명한 실크스크린 원화입니다. 50×70cm, 에디션 3/30.\n작가 보증서(COA)와 서명 확인서 동봉, 전 세계 배송(Worldwide Shipping) 가능합니다. 파손 방지 전용 포장으로 발송합니다.',
     desc_en: 'Hand-pulled and hand-signed silkscreen original. 50×70cm, edition 3/30.\nIncludes the artist’s Certificate of Authenticity (COA) and signed statement. Ships worldwide in protective art packaging.',
-    desc_jp: '作家が自ら刷り、直筆サインしたシルクスクリーン原画です。50×70cm、エディション 3/30。\n作家の証明書（COA）と署名確認書を同封、世界中に配送可能です。破損防止用の専用包装で発送します。',
+    desc_jp: '作家が自ら刷り、直筆サインしたシルクスクリーン原画です。50×70cm、エディション 3/30。\n作家の証明書（COA）と署名確認書を同封、世界中に配送可能です。破損防止用の専用包装で発送します。', desc_zh: '由艺术家亲自印制并亲笔签名的丝网版原画。50×70cm，版数 3/30。\\n附艺术家真品证书（COA）及签名确认书，可全球配送（Worldwide Shipping）。采用防破损专用包装发货。',
     bids: [[350000,'아트***',320],[370000,'갤러***',280],[390000,'아트***',220],[405000,'컬렉***',150],[420000,'아트***',40]]
   },
   {
     id: 'd7', cat: 'music', sub: 'beat', illo: 'waveform', form: 'digital', ship: 'digital', coa: true,
     title: 'Lo-fi / Synthwave 독점 비트 마스터 + 상업용 라이선스 (WAV 24bit · 스템 포함)',
-    title_en: 'Exclusive Lo-fi / Synthwave Beat Master + Commercial License (24-bit WAV · stems included)', title_jp: 'Lo-fi / Synthwave 限定ビート マスター + 商用ライセンス（WAV 24bit · ステム付き）', cond: 'S급',
-    seller: '비트메이커 루나', seller_en: 'Beatmaker Luna', seller_jp: 'ビートメーカー ルナ', trust: 4.8, deals: 63, start: 150000, current: 185000, minsLeft: 95, market: 290000,
+    title_en: 'Exclusive Lo-fi / Synthwave Beat Master + Commercial License (24-bit WAV · stems included)', title_jp: 'Lo-fi / Synthwave 限定ビート マスター + 商用ライセンス（WAV 24bit · ステム付き）', title_zh: 'Lo-fi / Synthwave 独家节拍母带 + 商用授权（WAV 24bit · 含分轨）', cond: 'S급',
+    seller: '비트메이커 루나', seller_en: 'Beatmaker Luna', seller_jp: 'ビートメーカー ルナ', seller_zh: '节拍制作人 Luna', trust: 4.8, deals: 63, start: 150000, current: 185000, minsLeft: 95, market: 290000,
     desc: '미발매 독점 비트 1곡의 마스터 파일(WAV 24bit/48kHz)과 스템 8트랙, 상업용 라이선스 계약서를 낙찰 즉시 전달합니다.\n유튜브·광고·스트리밍 배포 가능(재판매 제외), 저작권 증빙(원본 프로젝트·계약서) 보유. Digital Delivery.',
     desc_en: 'Exclusive unreleased beat: 24-bit/48kHz WAV master, 8 stems and a commercial license agreement, delivered instantly on winning.\nCleared for YouTube, ads and streaming (no resale). Copyright proof on file. Digital Delivery.',
-    desc_jp: '未発売の限定ビート1曲のマスターファイル（WAV 24bit/48kHz）、ステム8トラック、商用ライセンス契約書を落札後すぐにお届けします。\nYouTube・広告・ストリーミング配信可能（再販売不可）、著作権証明（元プロジェクト・契約書）あり。Digital Delivery。',
+    desc_jp: '未発売の限定ビート1曲のマスターファイル（WAV 24bit/48kHz）、ステム8トラック、商用ライセンス契約書を落札後すぐにお届けします。\nYouTube・広告・ストリーミング配信可能（再販売不可）、著作権証明（元プロジェクト・契約書）あり。Digital Delivery。', desc_zh: '未发行独家节拍 1 首的母带文件（WAV 24bit/48kHz）、8 轨分轨及商用授权合同，中标后即时交付。\\n可用于 YouTube·广告·流媒体分发（禁止转售），持有版权证明（原始工程·合同）。Digital Delivery。',
     bids: [[150000,'비트***',140],[160000,'루프***',110],[170000,'비트***',80],[185000,'사운***',25]]
   },
   {
     id: 'd5', cat: 'fashion', sub: 'denim', illo: 'jacket', form: 'physical', ship: 'korea', coa: false,
-    title: '리바이스 501 빅 E (1980년대, W32 L30)', title_en: 'Levi’s 501 Big E (1980s, W32 L30)', title_jp: 'リーバイス 501 ビッグE（1980年代、W32 L30）', cond: 'B급',
-    seller: '빈티지옷장', seller_en: 'Vintage Closet', seller_jp: 'ヴィンテージクローゼット', trust: 4.6, deals: 152, start: 55000, current: 78000, minsLeft: 540, market: 120000,
+    title: '리바이스 501 빅 E (1980년대, W32 L30)', title_en: 'Levi’s 501 Big E (1980s, W32 L30)', title_jp: 'リーバイス 501 ビッグE（1980年代、W32 L30）', title_zh: 'Levi\'s 501 Big E（1980 年代，W32 L30）', cond: 'B급',
+    seller: '빈티지옷장', seller_en: 'Vintage Closet', seller_jp: 'ヴィンテージクローゼット', seller_zh: '复古衣橱', trust: 4.6, deals: 152, start: 55000, current: 78000, minsLeft: 540, market: 120000,
     desc: '1980년대 미국제 빅 E 501입니다. 자연스러운 빈티지 데님 퇴색, 무릎 부분 마모 외 큰 하자 없습니다.\n실측 허리 40cm, 총장 104cm.',
     desc_en: '1980s US-made Big E 501. Natural vintage fading, light knee wear, no major flaws.\nMeasured waist 40cm, total length 104cm.',
-    desc_jp: '1980年代のアメリカ製 ビッグE 501です。自然なヴィンテージデニムの色落ち、膝部分の摩耗以外に大きなダメージはありません。\n実寸ウエスト40cm、総丈104cm。',
+    desc_jp: '1980年代のアメリカ製 ビッグE 501です。自然なヴィンテージデニムの色落ち、膝部分の摩耗以外に大きなダメージはありません。\n実寸ウエスト40cm、総丈104cm。', desc_zh: '1980 年代美国产 Big E 501。自然复古丹宁褪色，除膝盖处磨损外无明显瑕疵。\\n实测腰围 40cm，总长 104cm。',
     bids: [[55000,'빈티***',240],[59000,'리바***',200],[63000,'빈티***',160],[68000,'데님***',120],[73000,'빈티***',80],[78000,'리바***',30]]
   },
   {
     id: 'd8', cat: 'music', sub: 'lp', illo: 'vinyl', form: 'physical', ship: 'worldwide', coa: false,
     title: 'Miles Davis 「Kind of Blue」 1959 미국 오리지널 모노 LP (6-eye)',
-    title_en: 'Miles Davis “Kind of Blue” 1959 US Original Mono LP (6-eye)', title_jp: 'マイルス・デイヴィス「Kind of Blue」1959年 米国オリジナル モノラル LP（6-eye）', cond: 'B급',
-    seller: '레코드룸', seller_en: 'Record Room', seller_jp: 'レコードルーム', trust: 4.7, deals: 91, start: 88000, current: 112000, minsLeft: 410, market: 170000,
+    title_en: 'Miles Davis “Kind of Blue” 1959 US Original Mono LP (6-eye)', title_jp: 'マイルス・デイヴィス「Kind of Blue」1959年 米国オリジナル モノラル LP（6-eye）', title_zh: 'Miles Davis《Kind of Blue》1959 美国原版单声道 LP（6-eye）', cond: 'B급',
+    seller: '레코드룸', seller_en: 'Record Room', seller_jp: 'レコードルーム', seller_zh: '唱片室', trust: 4.7, deals: 91, start: 88000, current: 112000, minsLeft: 410, market: 170000,
     desc: '1959년 미국 오리지널 모노 프레싱(6-eye 라벨)입니다. 커버 VG, 음반 VG+ 수준으로 재생 시 큰 노이즈 없습니다.\n전 세계 배송 가능하며 LP 전용 크라프트 박스로 발송합니다.',
     desc_en: '1959 US original mono pressing (6-eye label). Sleeve VG, vinyl VG+ with no major noise.\nShips worldwide in a dedicated kraft LP mailer.',
-    desc_jp: '1959年の米国オリジナル モノラル盤（6-eyeラベル）です。ジャケット VG、盤 VG+ で再生時の大きなノイズはありません。\n世界中に配送可能で、LP専用クラフトボックスで発送します。',
+    desc_jp: '1959年の米国オリジナル モノラル盤（6-eyeラベル）です。ジャケット VG、盤 VG+ で再生時の大きなノイズはありません。\n世界中に配送可能で、LP専用クラフトボックスで発送します。', desc_zh: '1959 年美国原版单声道压制（6-eye 标签）。封套 VG，唱片 VG+，播放时无明显噪音。\\n可全球配送，使用 LP 专用牛皮纸盒发货。',
     bids: [[88000,'레코***',360],[95000,'재즈***',300],[102000,'레코***',200],[108000,'바이***',120],[112000,'재즈***',45]]
   },
   {
     id: 'd4', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false,
-    title: '젠하이저 HD600 (신형 이어패드 교체)', title_en: 'Sennheiser HD600 (new ear pads fitted)', title_jp: 'ゼンハイザー HD600（新品イヤーパッド交換済み）', cond: 'A급',
-    seller: '헤드폰연구소', seller_en: 'Headphone Lab', seller_jp: 'ヘッドホン研究所', trust: 4.9, deals: 173, start: 180000, current: 210000, minsLeft: 1320, market: 320000,
+    title: '젠하이저 HD600 (신형 이어패드 교체)', title_en: 'Sennheiser HD600 (new ear pads fitted)', title_jp: 'ゼンハイザー HD600（新品イヤーパッド交換済み）', title_zh: '森海塞尔 HD600（已更换新耳罩）', cond: 'A급',
+    seller: '헤드폰연구소', seller_en: 'Headphone Lab', seller_jp: 'ヘッドホン研究所', seller_zh: '耳机研究所', trust: 4.9, deals: 173, start: 180000, current: 210000, minsLeft: 1320, market: 320000,
     desc: '2021년 구매, 이어패드·헤드밴드 패드를 새것으로 교체했습니다.\n드라이버 정상, 좌우 밸런스 이상 없음. 6.35mm 변환잭과 케이블 2종 포함.',
     desc_en: 'Bought in 2021, ear pads and headband pad replaced with new ones.\nDrivers healthy, no channel imbalance. Includes 6.35mm adapter and two cables.',
-    desc_jp: '2021年購入、イヤーパッド・ヘッドバンドパッドを新品に交換しました。\nドライバーは正常、左右のバランス異常なし。6.35mm変換ジャックとケーブル2種付き。',
+    desc_jp: '2021年購入、イヤーパッド・ヘッドバンドパッドを新品に交換しました。\nドライバーは正常、左右のバランス異常なし。6.35mm変換ジャックとケーブル2種付き。', desc_zh: '2021 年购入，耳罩和头梁垫已更换为新件。\\n单元正常，左右平衡无异常。含 6.35mm 转接头和 2 条线材。',
     bids: [[180000,'오디***',600],[190000,'HD***',480],[200000,'오디***',300],[210000,'헤드***',140]]
   },
   {
     id: 'd9', cat: 'elec', sub: 'camera', illo: 'camera', form: 'physical', ship: 'worldwide', coa: false,
-    title: '캐논 AE-1 + FD 50mm f/1.8 필름 카메라 (점검 완료)', title_en: 'Canon AE-1 + FD 50mm f/1.8 Film Camera (serviced)', title_jp: 'キヤノン AE-1 + FD 50mm f/1.8 フィルムカメラ（整備済み）', cond: 'B급',
-    seller: '필름사진관', seller_en: 'Film Photo Lab', seller_jp: 'フィルム写真館', trust: 4.8, deals: 74, start: 80000, current: 126000, minsLeft: 48, market: 220000,
+    title: '캐논 AE-1 + FD 50mm f/1.8 필름 카메라 (점검 완료)', title_en: 'Canon AE-1 + FD 50mm f/1.8 Film Camera (serviced)', title_jp: 'キヤノン AE-1 + FD 50mm f/1.8 フィルムカメラ（整備済み）', title_zh: '佳能 AE-1 + FD 50mm f/1.8 胶片相机（已检修）', cond: 'B급',
+    seller: '필름사진관', seller_en: 'Film Photo Lab', seller_jp: 'フィルム写真館', seller_zh: '胶片照相馆', trust: 4.8, deals: 74, start: 80000, current: 126000, minsLeft: 48, market: 220000,
     videoUrl: 'https://www.instagram.com/reel/C1a2B3c4D5e/',
     desc: '1978년산 캐논 AE-1 블랙 바디와 FD 50mm f/1.8 렌즈 세트입니다.\n셔터·노출계 정상 작동, 최근 밝은상 수리 완료. 가죽 케이스와 렌즈캡 포함합니다.',
     desc_en: '1978 Canon AE-1 black body with FD 50mm f/1.8 lens.\nShutter and meter work properly; recently serviced with new light seals. Includes leather case and lens cap.',
-    desc_jp: '1978年製キヤノン AE-1 ブラックボディと FD 50mm f/1.8 レンズのセットです。\nシャッター・露出計は正常作動、先日モルト交換済み。革ケースとレンズキャップ付き。',
+    desc_jp: '1978年製キヤノン AE-1 ブラックボディと FD 50mm f/1.8 レンズのセットです。\nシャッター・露出計は正常作動、先日モルト交換済み。革ケースとレンズキャップ付き。', desc_zh: '1978 年产的佳能 AE-1 黑色机身与 FD 50mm f/1.8 镜头套装。\\n快门·测光表工作正常，近期已更换遮光海绵。含皮套和镜头盖。',
     bids: [[80000,'필름***',420],[88000,'카메***',380],[96000,'렌즈***',330],[106000,'필름***',280],[116000,'카메***',200],[126000,'렌즈***',120]]
   },
   {
     id: 'd10', cat: 'elec', sub: 'apple', illo: 'ipod', form: 'physical', ship: 'korea', coa: false,
-    title: '애플 iPod classic 160GB (5세대, 블랙)', title_en: 'Apple iPod classic 160GB (5th generation, Black)', title_jp: 'Apple iPod classic 160GB（第5世代、ブラック）', cond: 'A급',
-    seller: '애플리퍼', seller_en: 'Apple ReFur', seller_jp: 'アップルリファー', trust: 4.7, deals: 118, start: 100, current: 41000, minsLeft: 22, market: 98000,
+    title: '애플 iPod classic 160GB (5세대, 블랙)', title_en: 'Apple iPod classic 160GB (5th generation, Black)', title_jp: 'Apple iPod classic 160GB（第5世代、ブラック）', title_zh: 'Apple iPod classic 160GB（第 5 代，黑色）', cond: 'A급',
+    seller: '애플리퍼', seller_en: 'Apple ReFur', seller_jp: 'アップルリファー', seller_zh: '苹果翻新', trust: 4.7, deals: 118, start: 100, current: 41000, minsLeft: 22, market: 98000,
     desc: '5세대 iPod classic 160GB 블랙 모델입니다. 배터리 타임 정상(약 12시간 재생 확인).\n30핀 케이블, 이어폰, 실리콘 케이스 포함. 액정 무결점입니다.',
     desc_en: '5th-generation iPod classic 160GB in black. Battery health normal (about 12 hours of playback confirmed).\nIncludes 30-pin cable, earphones and silicone case. Screen is flawless.',
-    desc_jp: '第5世代 iPod classic 160GB ブラックです。バッテリーは正常（約12時間再生を確認）。\n30ピンケーブル、イヤホン、シリコンケース付き。液晶は無傷です。',
+    desc_jp: '第5世代 iPod classic 160GB ブラックです。バッテリーは正常（約12時間再生を確認）。\n30ピンケーブル、イヤホン、シリコンケース付き。液晶は無傷です。', desc_zh: '第 5 代 iPod classic 160GB 黑色款。电池续航正常（确认约可播放 12 小时）。\\n含 30 针数据线、耳机和硅胶套。屏幕无瑕疵。',
     bids: [[100,'레트***',300],[1100,'애플***',270],[3100,'레트***',240],[6100,'음악***',200],[11000,'애플***',160],[16000,'레트***',120],[21000,'음악***',90],[26000,'애플***',70],[31000,'레트***',50],[36000,'음악***',35],[41000,'애플***',20]]
   },
   {
     id: 'd11', cat: 'fashion', sub: 'sneakers', illo: 'sneaker', form: 'physical', ship: 'worldwide', coa: false,
-    title: '나이키 에어 조던 1 레트로 하이 OG "시카고" (2015, 270mm)', title_en: 'Nike Air Jordan 1 Retro High OG “Chicago” (2015, US 9)', title_jp: 'ナイキ エア ジョーダン 1 レトロ ハイ OG「シカゴ」（2015年、27cm）', cond: 'A급',
-    seller: '스니커헤드', seller_en: 'Sneakerhead', seller_jp: 'スニーカーヘッド', trust: 4.8, deals: 96, start: 80000, current: 132000, minsLeft: 40, market: 210000,
+    title: '나이키 에어 조던 1 레트로 하이 OG "시카고" (2015, 270mm)', title_en: 'Nike Air Jordan 1 Retro High OG “Chicago” (2015, US 9)', title_jp: 'ナイキ エア ジョーダン 1 レトロ ハイ OG「シカゴ」（2015年、27cm）', title_zh: '耐克 Air Jordan 1 Retro High OG “Chicago”（2015，270mm）', cond: 'A급',
+    seller: '스니커헤드', seller_en: 'Sneakerhead', seller_jp: 'スニーカーヘッド', seller_zh: '球鞋发烧友', trust: 4.8, deals: 96, start: 80000, current: 132000, minsLeft: 40, market: 210000,
     videoUrl: 'https://www.youtube.com/shorts/aBcD1eFgHiJ',
     desc: '2015년 발매된 에어 조던 1 하이 OG "시카고" 270mm(US 9)입니다.\n굽 마모 적고 갑피 크리즈는 자연스러운 수준, 신발끈·오리지널 박스 포함입니다.',
     desc_en: '2015 Air Jordan 1 Retro High OG “Chicago” in US 9 (270mm).\nLight outsole wear and natural leather creasing. Includes laces and original box.',
-    desc_jp: '2015年発売のエア ジョーダン 1 ハイ OG「シカゴ」27cm（US 9）です。\nソールの摩耗は少なく、アッパーのシワは自然な範囲です。靴紐・純正ボックス付き。',
+    desc_jp: '2015年発売のエア ジョーダン 1 ハイ OG「シカゴ」27cm（US 9）です。\nソールの摩耗は少なく、アッパーのシワは自然な範囲です。靴紐・純正ボックス付き。', desc_zh: '2015 年发售的 Air Jordan 1 High OG “Chicago” 270mm（US 9）。\\n鞋底磨损较少，鞋面褶皱自然。含鞋带和原装鞋盒。',
     bids: [[80000,'스니***',360],[90000,'조던***',320],[100000,'스니***',280],[110000,'하입***',240],[118000,'조던***',190],[124000,'스니***',150],[128000,'하입***',100],[132000,'조던***',60]]
   },
   {
     id: 'd12', cat: 'living', sub: 'lighting', illo: 'lamp', form: 'physical', ship: 'worldwide', coa: false,
-    title: '루이스 폴센 PH5 펜던트 조명 (화이트, 정품)', title_en: 'Louis Poulsen PH5 Pendant Lamp (White, authentic)', title_jp: 'ルイス・ポルセン PH5 ペンダントライト（ホワイト、正規品）', cond: 'A급',
-    seller: '노르딕룸', seller_en: 'Nordic Room', seller_jp: 'ノルディックルーム', trust: 4.9, deals: 52, start: 100, current: 58000, minsLeft: 60, market: 150000,
+    title: '루이스 폴센 PH5 펜던트 조명 (화이트, 정품)', title_en: 'Louis Poulsen PH5 Pendant Lamp (White, authentic)', title_jp: 'ルイス・ポルセン PH5 ペンダントライト（ホワイト、正規品）', title_zh: 'Louis Poulsen PH5 吊灯（白色，正品）', cond: 'A급',
+    seller: '노르딕룸', seller_en: 'Nordic Room', seller_jp: 'ノルディックルーム', seller_zh: '北欧之屋', trust: 4.9, deals: 52, start: 100, current: 58000, minsLeft: 60, market: 150000,
     desc: '덴마크 루이스 폴센 PH5 펜던트 조명 화이트 모델입니다. 2019년 정품 구매, 전구 포함 정상 점등 확인.\n미세한 사용감 외 크랙·찍힘 없으며 정품 보증서 사본을 동봉합니다.',
     desc_en: 'Danish Louis Poulsen PH5 pendant lamp in white. Bought new in 2019; tested and working with bulb included.\nOnly light signs of use, no cracks or dents. Copy of the authenticity certificate included.',
-    desc_jp: 'デンマークのルイス・ポルセン PH5 ペンダントライト ホワイトです。2019年正規購入、電球付きで点灯確認済み。\nわずかな使用感以外に割れ・へこみはなく、正規保証書のコピーを同封します。',
+    desc_jp: 'デンマークのルイス・ポルセン PH5 ペンダントライト ホワイトです。2019年正規購入、電球付きで点灯確認済み。\nわずかな使用感以外に割れ・へこみはなく、正規保証書のコピーを同封します。', desc_zh: '丹麦 Louis Poulsen PH5 吊灯白色款。2019 年正品购入，含灯泡已确认正常点亮。\\n除轻微使用痕迹外无裂纹·磕碰，附正品保修书复印件。',
     bids: [[100,'조명***',400],[5000,'노르***',350],[12000,'인테***',300],[24000,'조명***',230],[40000,'노르***',150],[58000,'인테***',70]]
   },
   {
     id: 'd13', cat: 'hobby', sub: 'camping', illo: 'camp', form: 'physical', ship: 'worldwide', coa: false,
-    title: '스노우피크 미니호즈키 랜턴 (미개봉)', title_en: 'Snow Peak Mini Hozuki Lantern (unopened)', title_jp: 'スノーピーク ミニほおずきランタン（未開封）', cond: 'S급',
-    seller: '캠핑창고', seller_en: 'Camping Depot', seller_jp: 'キャンプ倉庫', trust: 4.7, deals: 61, start: 30000, current: 56000, minsLeft: 110, market: 88000,
+    title: '스노우피크 미니호즈키 랜턴 (미개봉)', title_en: 'Snow Peak Mini Hozuki Lantern (unopened)', title_jp: 'スノーピーク ミニほおずきランタン（未開封）', title_zh: 'Snow Peak Mini Hozuki 营灯（未开封）', cond: 'S급',
+    seller: '캠핑창고', seller_en: 'Camping Depot', seller_jp: 'キャンプ倉庫', seller_zh: '露营仓库', trust: 4.7, deals: 61, start: 30000, current: 56000, minsLeft: 110, market: 88000,
     desc: '스노우피크 미니호즈키 랜턴 미개봉 정품입니다. 단종된 아이보리 컬러입니다.\n케이스·설명서·보증서 모두 포함되어 있으며 전 세계 배송 가능합니다.',
     desc_en: 'Unopened authentic Snow Peak Mini Hozuki lantern in the discontinued ivory color.\nIncludes case, manual and warranty card. Ships worldwide.',
-    desc_jp: 'スノーピーク ミニほおずきランタンの未開封正規品です。廃盤のアイボリーカラー。\nケース・説明書・保証書付きで、世界中に配送可能です。',
+    desc_jp: 'スノーピーク ミニほおずきランタンの未開封正規品です。廃盤のアイボリーカラー。\nケース・説明書・保証書付きで、世界中に配送可能です。', desc_zh: 'Snow Peak Mini Hozuki 灯笼未开封正品。已停产的象牙白色。\\n含收纳盒·说明书·保修卡，可全球配送。',
     bids: [[30000,'캠핑***',300],[36000,'아웃***',220],[42000,'캠핑***',160],[48000,'등산***',100],[56000,'아웃***',40]]
   },
   {
     id: 'd14', cat: 'bundle', sub: 'mystery', illo: 'mystery', form: 'physical', ship: 'korea', coa: false,
-    title: '레트로 게임 5종 랜덤 미스터리 박스 (게임보이·패미컴 등)', title_en: 'Retro Games 5-pack Mystery Box (Game Boy, Famicom, etc.)', title_jp: 'レトロゲーム5本ランダム ミステリーボックス（ゲームボーイ・ファミコン他）', cond: 'B급',
-    seller: '레트로박스', seller_en: 'Retro Box', seller_jp: 'レトロボックス', trust: 4.6, deals: 203, start: 100, current: 14000, minsLeft: 90, market: 45000,
+    title: '레트로 게임 5종 랜덤 미스터리 박스 (게임보이·패미컴 등)', title_en: 'Retro Games 5-pack Mystery Box (Game Boy, Famicom, etc.)', title_jp: 'レトロゲーム5本ランダム ミステリーボックス（ゲームボーイ・ファミコン他）', title_zh: '复古游戏 5 款随机盲盒（Game Boy·红白机等）', cond: 'B급',
+    seller: '레트로박스', seller_en: 'Retro Box', seller_jp: 'レトロボックス', seller_zh: '复古盒子', trust: 4.6, deals: 203, start: 100, current: 14000, minsLeft: 90, market: 45000,
     desc: '레트로 게임 5종을 랜덤으로 담아 보내는 미스터리 박스입니다. 게임보이·패미컴·슈퍼패미컴·메가드라이브 등에서 무작위로 5종이 들어갑니다.\n모든 카트리지는 동작 테스트를 거쳤으며 중복 없이 발송됩니다. (멀티카트·비인가 카트리지 제외)',
     desc_en: 'A mystery box with five randomly picked retro games from Game Boy, Famicom, Super Famicom, Mega Drive and more.\nEvery cartridge is tested and sent without duplicates. (No multicarts or bootlegs.)',
-    desc_jp: 'レトロゲーム5本をランダムに入れてお届けするミステリーボックスです。ゲームボーイ・ファミコン・スーパーファミコン・メガドライブなどから5本を無作為に厳選します。\n全カートリッジは動作確認済みで、重複なしで発送します。（マルチカート・非正規品は除く）',
+    desc_jp: 'レトロゲーム5本をランダムに入れてお届けするミステリーボックスです。ゲームボーイ・ファミコン・スーパーファミコン・メガドライブなどから5本を無作為に厳選します。\n全カートリッジは動作確認済みで、重複なしで発送します。（マルチカート・非正規品は除く）', desc_zh: '随机装入 5 款复古游戏的盲盒，从 Game Boy·红白机·超级任天堂·Mega Drive 等中随机挑选 5 款。\\n所有卡带均经过运行测试，不重复发货。（不含烧录卡·非授权卡带）',
     bids: [[100,'게임***',260],[1100,'박스***',230],[3100,'레트***',190],[5100,'게임***',150],[8100,'박스***',110],[11000,'레트***',70],[14000,'게임***',30]]
   }
 ];
 
 var BANNED = [
-  { cat: '주류', cat_en: 'Alcohol', law: '주세법 — 통신판매 금지', law_en: 'Liquor Tax Act — online sale banned', cat_jp: '酒類', law_jp: '酒税法 — 通信販売禁止', words: ['소주','맥주','와인','위스키','막걸리','사케','보드카','브랜디','데킬라','하이볼','무알콜','주류','칵테일','whisky','whiskey','vodka','beer','wine'] },
-  { cat: '담배·전자담배', cat_en: 'Tobacco · Vape', law: '담배사업법·청소년보호법', law_en: 'Tobacco Business Act · Youth Protection Act', cat_jp: 'たばこ・電子たばこ', law_jp: 'たばこ事業法・青少年保護法', words: ['담배','전자담배','니코틴','아이코스','릴솔리드','릴하이브리드','궐련','시가담배','vape','액상','e-cigarette','cigarette'] },
-  { cat: '의약품', cat_en: 'Medicine', law: '약사법', law_en: 'Pharmaceutical Affairs Act', cat_jp: '医薬品', law_jp: '薬事法', words: ['감기약','진통제','두통약','다이어트약','처방약','의약품','타이레놀','아스피린','수면제','항생제','소화제'] },
-  { cat: '의료기기', cat_en: 'Medical devices', law: '의료기기법', law_en: 'Medical Devices Act', cat_jp: '医療機器', law_jp: '医療機器法', words: ['임신테스트기','콘택트렌즈','원데이렌즈','체온계','혈압계','의료기기'] },
-  { cat: '건강기능식품·식품', cat_en: 'Supplements · Food', law: '건강기능식품법·식품위생법', law_en: 'Health Functional Food Act · Food Sanitation Act', cat_jp: '健康機能食品・食品', law_jp: '健康機能食品法・食品衛生法', words: ['홍삼','비타민','영양제','유산균','건강기능식품','수제식품'] },
-  { cat: '무기·위험물', cat_en: 'Weapons · Hazards', law: '총포도검화약류단속법', law_en: 'Firearms, Swords and Explosives Control Act', cat_jp: '武器・危険物', law_jp: '銃砲刀剣類所持等取締法', words: ['권총','소총','총기','가스건','비비탄총','모의총포','도검','칼날','화약','폭죽'] },
-  { cat: '마약·유해물질', cat_en: 'Narcotics', law: '마약류관리법', law_en: 'Narcotics Control Act', cat_jp: '麻薬・有害物質', law_jp: '麻薬類管理法', words: ['마약','대마초','필로폰','환각제'] },
-  { cat: '음란물·성인용품', cat_en: 'Adult content', law: '정보통신망법 등', law_en: 'Information Network Act, etc.', cat_jp: 'わいせつ物・成人用品', law_jp: '情報通信網法など', words: ['성인용품','음란물','몰래카메라'] },
-  { cat: '디지털 자산', cat_en: 'Digital assets', law: '플랫폼 거래 제한 정책', law_en: 'Platform restricted-item policy', cat_jp: 'デジタル資産', law_jp: 'プラットフォーム取引制限ポリシー', words: ['게임계정','계정판매','아이템판매','상품권','기프티콘','현금교환','환전'] },
-  { cat: '동물·식물', cat_en: 'Animals · Plants', law: '동물보호법·종자산업법', law_en: 'Animal Protection Act · Seed Industry Act', cat_jp: '動物・植物', law_jp: '動物保護法・種子産業法', words: ['강아지','고양이','반려동물','보호종'] },
-  { cat: '위조품·안전', cat_en: 'Counterfeits · Safety', law: '상표법·전기용품법', law_en: 'Trademark Act · Electrical Appliances Act', cat_jp: '偽造品・安全', law_jp: '商標法・電気用品法', words: ['레플리카','짝퉁','위조','미인증'] },
-  { cat: '자체 정책', cat_en: 'Platform policy', law: '플랫폼 거래 제한 정책', law_en: 'Platform restricted-item policy', cat_jp: '自主ポリシー', law_jp: 'プラットフォーム取引制限ポリシー', words: ['금괴','골드바'] }
+  { cat: '주류', cat_en: 'Alcohol', law: '주세법 — 통신판매 금지', law_en: 'Liquor Tax Act — online sale banned', cat_jp: '酒類', law_jp: '酒税法 — 通信販売禁止', cat_zh: '酒类', law_zh: '酒税法 — 禁止网络销售', words: ['소주','맥주','와인','위스키','막걸리','사케','보드카','브랜디','데킬라','하이볼','무알콜','주류','칵테일','whisky','whiskey','vodka','beer','wine'] },
+  { cat: '담배·전자담배', cat_en: 'Tobacco · Vape', law: '담배사업법·청소년보호법', law_en: 'Tobacco Business Act · Youth Protection Act', cat_jp: 'たばこ・電子たばこ', law_jp: 'たばこ事業法・青少年保護法', cat_zh: '烟草·电子烟', law_zh: '烟草事业法·青少年保护法', words: ['담배','전자담배','니코틴','아이코스','릴솔리드','릴하이브리드','궐련','시가담배','vape','액상','e-cigarette','cigarette'] },
+  { cat: '의약품', cat_en: 'Medicine', law: '약사법', law_en: 'Pharmaceutical Affairs Act', cat_jp: '医薬品', law_jp: '薬事法', cat_zh: '药品', law_zh: '药师法', words: ['감기약','진통제','두통약','다이어트약','처방약','의약품','타이레놀','아스피린','수면제','항생제','소화제'] },
+  { cat: '의료기기', cat_en: 'Medical devices', law: '의료기기법', law_en: 'Medical Devices Act', cat_jp: '医療機器', law_jp: '医療機器法', cat_zh: '医疗器械', law_zh: '医疗器械法', words: ['임신테스트기','콘택트렌즈','원데이렌즈','체온계','혈압계','의료기기'] },
+  { cat: '건강기능식품·식품', cat_en: 'Supplements · Food', law: '건강기능식품법·식품위생법', law_en: 'Health Functional Food Act · Food Sanitation Act', cat_jp: '健康機能食品・食品', law_jp: '健康機能食品法・食品衛生法', cat_zh: '保健功能食品·食品', law_zh: '保健功能食品法·食品卫生法', words: ['홍삼','비타민','영양제','유산균','건강기능식품','수제식품'] },
+  { cat: '무기·위험물', cat_en: 'Weapons · Hazards', law: '총포도검화약류단속법', law_en: 'Firearms, Swords and Explosives Control Act', cat_jp: '武器・危険物', law_jp: '銃砲刀剣類所持等取締法', cat_zh: '武器·危险品', law_zh: '枪炮刀剑火药类管制法', words: ['권총','소총','총기','가스건','비비탄총','모의총포','도검','칼날','화약','폭죽'] },
+  { cat: '마약·유해물질', cat_en: 'Narcotics', law: '마약류관리법', law_en: 'Narcotics Control Act', cat_jp: '麻薬・有害物質', law_jp: '麻薬類管理法', cat_zh: '毒品·有害物质', law_zh: '毒品类管理法', words: ['마약','대마초','필로폰','환각제'] },
+  { cat: '음란물·성인용품', cat_en: 'Adult content', law: '정보통신망법 등', law_en: 'Information Network Act, etc.', cat_jp: 'わいせつ物・成人用品', law_jp: '情報通信網法など', cat_zh: '淫秽物·成人用品', law_zh: '信息通信网法 等', words: ['성인용품','음란물','몰래카메라'] },
+  { cat: '디지털 자산', cat_en: 'Digital assets', law: '플랫폼 거래 제한 정책', law_en: 'Platform restricted-item policy', cat_jp: 'デジタル資産', law_jp: 'プラットフォーム取引制限ポリシー', cat_zh: '数字资产', law_zh: '平台交易限制政策', words: ['게임계정','계정판매','아이템판매','상품권','기프티콘','현금교환','환전'] },
+  { cat: '동물·식물', cat_en: 'Animals · Plants', law: '동물보호법·종자산업법', law_en: 'Animal Protection Act · Seed Industry Act', cat_jp: '動物・植物', law_jp: '動物保護法・種子産業法', cat_zh: '动物·植物', law_zh: '动物保护法·种子产业法', words: ['강아지','고양이','반려동물','보호종'] },
+  { cat: '위조품·안전', cat_en: 'Counterfeits · Safety', law: '상표법·전기용품법', law_en: 'Trademark Act · Electrical Appliances Act', cat_jp: '偽造品・安全', law_jp: '商標法・電気用品法', cat_zh: '仿冒品·安全', law_zh: '商标法·电气用品法', words: ['레플리카','짝퉁','위조','미인증'] },
+  { cat: '자체 정책', cat_en: 'Platform policy', law: '플랫폼 거래 제한 정책', law_en: 'Platform restricted-item policy', cat_jp: '自主ポリシー', law_jp: 'プラットフォーム取引制限ポリシー', cat_zh: '平台政策', law_zh: '平台交易限制政策', words: ['금괴','골드바'] }
 ];
 
 /* ---------- inline SVG illustrations ---------- */
@@ -1229,7 +1271,8 @@ function esc(s){
 }
 function withCommas(s){ return String(s).replace(/\B(?=(?:\d{3})+(?!\d))/g, ','); }
 function pad2(n){ return String(n).padStart(2, '0'); }
-function L(ko, en, jp){
+function L(ko, en, jp, zh){
+  if (S.lang === 'zh') return zh != null ? zh : (Object.prototype.hasOwnProperty.call(ZH, ko) ? ZH[ko] : en);
   if (S.lang === 'jp') return jp != null ? jp : (Object.prototype.hasOwnProperty.call(JA, ko) ? JA[ko] : en);
   if (S.lang === 'en') return en;
   return ko;
@@ -1237,13 +1280,14 @@ function L(ko, en, jp){
 function langLabel(code){
   if (code === 'en') return 'English';
   if (code === 'jp') return '日本語';
+  if (code === 'zh') return '中文';
   return '한국어';
 }
 function fmtDur(ms){
   if (ms < 0) ms = 0;
   var s = Math.floor(ms / 1000);
   var d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-  if (d > 0) return d + (S.lang === 'en' ? 'd ' : (S.lang === 'jp' ? '日 ' : '일 ')) + pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
+  if (d > 0) return d + (S.lang === 'en' ? 'd ' : (S.lang === 'jp' ? '日 ' : (S.lang === 'zh' ? '天 ' : '일 '))) + pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
   if (h > 0) return pad2(h) + ':' + pad2(m) + ':' + pad2(sec);
   return pad2(m) + ':' + pad2(sec);
 }
@@ -1251,16 +1295,17 @@ function timeAgo(ts){
   var diff = Date.now() - ts;
   if (diff < 60000) return L('방금 전', 'just now');
   var min = Math.floor(diff / 60000);
-  if (min < 60) return L(min + '분 전', min + 'm ago', min + '分前');
+  if (min < 60) return L(min + '분 전', min + 'm ago', min + '分前', min + '分钟前');
   var hr = Math.floor(min / 60);
-  if (hr < 24) return L(hr + '시간 전', hr + 'h ago', hr + '時間前');
-  return L(Math.floor(hr / 24) + '일 전', Math.floor(hr / 24) + 'd ago', Math.floor(hr / 24) + '日前');
+  if (hr < 24) return L(hr + '시간 전', hr + 'h ago', hr + '時間前', hr + '小时前');
+  return L(Math.floor(hr / 24) + '일 전', Math.floor(hr / 24) + 'd ago', Math.floor(hr / 24) + '日前', Math.floor(hr / 24) + '天前');
 }
 function fmtDateTime(ts){
   if (!ts) return '';
   try {
     if (S.lang === 'en') return new Date(ts).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     if (S.lang === 'jp') return new Date(ts).toLocaleString('ja-JP', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+    if (S.lang === 'zh') return new Date(ts).toLocaleString('zh-CN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
     return new Date(ts).toLocaleString('ko-KR', { month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit' });
   } catch (e) { return ''; }
 }
@@ -1282,11 +1327,13 @@ function curr(){
   if (S.currEnabled && S.currEnabled[S.curr] !== false) return S.curr;
   if (!S.currEnabled || S.currEnabled.KRW !== false) return 'KRW';
   if (S.currEnabled.USD !== false) return 'USD';
-  return 'JPY';
+  if (S.currEnabled.JPY !== false) return 'JPY';
+  return 'CNY';
 }
 function currLabelOf(c){
   if (c === 'USD') return 'USD $';
   if (c === 'JPY') return 'JPY ¥';
+  if (c === 'CNY') return 'CNY ¥';
   return 'KRW ₩';
 }
 function enabledCurrCsv(){
@@ -1304,8 +1351,9 @@ function syncRegCurrency(prevCurr){
 function numFmt(krw){
   var c = curr();
   var n = Number(krw) || 0;
-  if (c === 'USD'){
-    var v = Math.round(n / RATES.USD * 100) / 100;
+  if (c === 'USD' || c === 'CNY'){
+    var rate = c === 'CNY' ? RATES.CNY : RATES.USD;
+    var v = Math.round(n / rate * 100) / 100;
     var p = v.toFixed(2).split('.');
     return withCommas(p[0]) + '.' + p[1];
   }
@@ -1315,13 +1363,14 @@ function numFmt(krw){
 function money(krw){
   var c = curr();
   if (c === 'USD') return '$' + numFmt(krw);
-  if (c === 'JPY') return '¥' + numFmt(krw);
+  if (c === 'JPY' || c === 'CNY') return '¥' + numFmt(krw);
   return S.lang === 'ko' ? numFmt(krw) + '원' : '₩' + numFmt(krw);
 }
 function curSuffix(){
   var c = curr();
   if (c === 'USD') return 'USD';
   if (c === 'JPY') return 'JPY';
+  if (c === 'CNY') return 'CNY';
   return S.lang === 'ko' ? '원' : 'KRW';
 }
 function currLabel(){ return currLabelOf(curr()); }
@@ -1329,28 +1378,30 @@ function figureHTML(krw){
   var c = curr();
   if (c === 'USD') return '<span class="unit pre">$</span><span class="num">' + numFmt(krw) + '</span>';
   if (c === 'JPY') return '<span class="unit pre">¥</span><span class="num">' + numFmt(krw) + '</span>';
+  if (c === 'CNY') return '<span class="unit pre">¥</span><span class="num">' + numFmt(krw) + '</span>';
   if (S.lang !== 'ko') return '<span class="unit pre">₩</span><span class="num">' + numFmt(krw) + '</span>';
   return '<span class="num">' + numFmt(krw) + '</span><span class="unit">원</span>';
 }
 function priceInlineHTML(krw){
   var c = curr();
   if (c === 'USD') return '<small>$</small>' + numFmt(krw);
-  if (c === 'JPY') return '<small>¥</small>' + numFmt(krw);
+  if (c === 'JPY' || c === 'CNY') return '<small>¥</small>' + numFmt(krw);
   if (S.lang !== 'ko') return '<small>₩</small>' + numFmt(krw);
   return numFmt(krw) + '<small>원</small>';
 }
 function priceBHTML(krw){
   var c = curr();
   if (c === 'USD') return '<b>$' + numFmt(krw) + '</b>';
-  if (c === 'JPY') return '<b>¥' + numFmt(krw) + '</b>';
+  if (c === 'JPY' || c === 'CNY') return '<b>¥' + numFmt(krw) + '</b>';
   if (S.lang !== 'ko') return '<b>₩' + numFmt(krw) + '</b>';
   return '<b>' + numFmt(krw) + '</b><span class="unit">원</span>';
 }
 function fmtInput(krw){
   var c = curr();
   var n = Number(krw) || 0;
-  if (c === 'USD'){
-    var p = (Math.round(n / RATES.USD * 100) / 100).toFixed(2).split('.');
+  if (c === 'USD' || c === 'CNY'){
+    var rate = c === 'CNY' ? RATES.CNY : RATES.USD;
+    var p = (Math.round(n / rate * 100) / 100).toFixed(2).split('.');
     return withCommas(p[0]) + '.' + p[1];
   }
   if (c === 'JPY') return withCommas(String(Math.round(n / RATES.JPY)));
@@ -1361,19 +1412,19 @@ function parseInputToKrw(str, curCode){
   var s = String(str == null ? '' : str).replace(/,/g, '').trim();
   if (!s) return NaN;
   if (c === 'KRW'){ var d = s.replace(/\D/g, ''); return d ? parseInt(d, 10) : NaN; }
-  if (c === 'USD'){
+  if (c === 'USD' || c === 'CNY'){
     var m = s.replace(/[^0-9.]/g, '');
     if (!m || m === '.') return NaN;
     var f = parseFloat(m);
     if (!isFinite(f)) return NaN;
-    return Math.round(f * RATES.USD);
+    return Math.round(f * (c === 'CNY' ? RATES.CNY : RATES.USD));
   }
   var j = s.replace(/\D/g, '');
   return j ? Math.round(parseInt(j, 10) * RATES.JPY) : NaN;
 }
 function formatAmountInput(v){
   var c = curr();
-  if (c === 'USD'){
+  if (c === 'USD' || c === 'CNY'){
     var s = String(v == null ? '' : v).replace(/[^0-9.]/g, '');
     var parts = s.split('.');
     var ip = parts[0].slice(0, 9);
@@ -1409,7 +1460,7 @@ var S = {
   lang: 'ko',
   curr: 'KRW',
   currAuto: true,
-  currEnabled: { KRW: true, USD: true, JPY: true },
+  currEnabled: { KRW: true, USD: true, JPY: true, CNY: true },
   items: {},
   orders: {},
   reg: { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, worldwide: true, videoUrl: '' },
@@ -1421,7 +1472,13 @@ var S = {
   delivLink: '',
   delivAgree: false,
   bidFlash: null,
-  lastKey: null
+  lastKey: null,
+  inviteFlash: null,
+  user: { signedUp: false, name: '', code: null, invitedBy: null, joinedAt: null },
+  popupNever: false,
+  authName: '',
+  authRef: '',
+  refFromUrl: ''
 };
 
 function loadStore(now){
@@ -1431,8 +1488,8 @@ function loadStore(now){
     var raw = lsGet(KEY_ITEM + d.id);
     var base = {
       id: d.id, mine: false, cat: d.cat, sub: d.sub || null, illo: d.illo, thumb: null, videoUrl: d.videoUrl || null, title: d.title, title_en: d.title_en || null,
-      title_jp: d.title_jp || null, desc_en: d.desc_en || null, desc_jp: d.desc_jp || null,
-      seller_en: d.seller_en || null, seller_jp: d.seller_jp || null, cond: d.cond, desc: d.desc, seller: d.seller,
+      title_jp: d.title_jp || null, title_zh: d.title_zh || null, desc_en: d.desc_en || null, desc_jp: d.desc_jp || null, desc_zh: d.desc_zh || null,
+      seller_en: d.seller_en || null, seller_jp: d.seller_jp || null, seller_zh: d.seller_zh || null, cond: d.cond, desc: d.desc, seller: d.seller,
       trust: d.trust, deals: d.deals || 0, market: d.market || 0, start: d.start, form: d.form || 'physical', ship: d.ship || 'worldwide', coa: !!d.coa
     };
     if (raw && typeof raw === 'object'){
@@ -1484,7 +1541,7 @@ function loadStore(now){
       S.items[id] = {
         id: id, mine: true, persisted: true,
         cat: catSaved, sub: raw.sub || null, illo: raw.illo || null, thumb: raw.thumb || null, videoUrl: raw.videoUrl || null,
-        title: raw.title, title_en: null, title_jp: null, desc_en: null, desc_jp: null, seller_en: null, seller_jp: null, cond: raw.cond || 'A급', desc: raw.desc || '', seller: '나', trust: null,
+        title: raw.title, title_en: null, title_jp: null, title_zh: null, desc_en: null, desc_jp: null, desc_zh: null, seller_en: null, seller_jp: null, seller_zh: null, cond: raw.cond || 'A급', desc: raw.desc || '', seller: '나', trust: null,
         start: raw.start || 0, market: raw.market || 0, deals: raw.deals || 0,
         current: raw.current != null ? raw.current : (raw.start || 0),
         bids: Array.isArray(raw.bids) ? raw.bids : [],
@@ -1502,6 +1559,7 @@ function loadStore(now){
       S.orders[oid] = Object.assign({}, o, { itemId: oid });
     }
   });
+  loadInvite(now || Date.now());
 }
 
 function saveItem(it){
@@ -1549,14 +1607,14 @@ function placeMyBid(it, amount){
   if (it.mine) return { ok: false, msg: L('내가 등록한 경매에는 입찰할 수 없습니다.', 'You cannot bid on your own listing.') };
   if (isMeTop(it)) return { ok: false, msg: L('이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.', 'You are already the top bidder. Try raising your auto-bid limit.') };
   if (!Number.isFinite(amount)) return { ok: false, msg: L('입찰가를 확인해 주세요.', 'Please check your bid amount.') };
-  if (amount < it.current + INC) return { ok: false, msg: L('최소 입찰가는 ' + money(it.current + INC) + '입니다.', 'Minimum bid is ' + money(it.current + INC) + '.', '最低入札額は ' + money(it.current + INC) + 'です。') };
+  if (amount < it.current + INC) return { ok: false, msg: L('최소 입찰가는 ' + money(it.current + INC) + '입니다.', 'Minimum bid is ' + money(it.current + INC) + '.', '最低入札額は ' + money(it.current + INC) + 'です。', '最低出价为 ' + money(it.current + INC) + '。') };
   if (amount >= 1000000000) return { ok: false, msg: L('입찰가는 10억 원 미만으로 입력해 주세요.', 'Enter a bid under 1,000,000,000 KRW.') };
   it.bids.push({ amt: amount, who: 'me', at: now, auto: false });
   it.current = amount;
   if (it.autoMax && amount >= it.autoMax) it.autoMax = null;
   var ext = maybeExtend(it, now);
   saveItem(it);
-  var lines = [L('입찰 성공! ' + money(amount) + '으로 최고 입찰자가 되었습니다', 'Bid placed! You are the top bidder at ' + money(amount), '入札成功！' + money(amount) + 'で最高入札者になりました')];
+  var lines = [L('입찰 성공! ' + money(amount) + '으로 최고 입찰자가 되었습니다', 'Bid placed! You are the top bidder at ' + money(amount), '入札成功！' + money(amount) + 'で最高入札者になりました', '出价成功！' + money(amount) + ' 已成为最高出价者')];
   if (ext) lines.push(extMsg());
   return { ok: true, lines: lines, ext: ext };
 }
@@ -1566,10 +1624,10 @@ function setAutoBid(it, max){
   if (now >= it.endsAt){ endAuction(it, {}); return { ok: false, msg: L('마감된 경매입니다.', 'This auction is closed.') }; }
   if (it.mine) return { ok: false, msg: L('내가 등록한 경매에는 자동입찰을 설정할 수 없습니다.', 'You cannot set auto-bid on your own listing.') };
   var need = it.current + INC;
-  if (!Number.isFinite(max) || max < need) return { ok: false, msg: L('자동입찰 한도는 최소 ' + money(need) + ' 이상이어야 합니다.', 'Auto-bid limit must be at least ' + money(need) + '.', '自動入札の上限は最低 ' + money(need) + ' 以上にしてください。') };
+  if (!Number.isFinite(max) || max < need) return { ok: false, msg: L('자동입찰 한도는 최소 ' + money(need) + ' 이상이어야 합니다.', 'Auto-bid limit must be at least ' + money(need) + '.', '自動入札の上限は最低 ' + money(need) + ' 以上にしてください。', '自动出价上限至少需为 ' + money(need) + '。') };
   if (max >= 1000000000) return { ok: false, msg: L('한도는 10억 원 미만으로 입력해 주세요.', 'Enter a limit under 1,000,000,000 KRW.') };
   it.autoMax = max;
-  var lines = [L('자동입찰 한도를 ' + money(max) + '(비공개)으로 설정했습니다', 'Auto-bid limit set to ' + money(max) + ' (private)', '自動入札の上限を ' + money(max) + '（非公開）に設定しました')];
+  var lines = [L('자동입찰 한도를 ' + money(max) + '(비공개)으로 설정했습니다', 'Auto-bid limit set to ' + money(max) + ' (private)', '自動入札の上限を ' + money(max) + '（非公開）に設定しました', '已将自动出价上限设为 ' + money(max) + '（不公开）')];
   var ext = false;
   var bid = false;
   if (!isMeTop(it)){
@@ -1578,7 +1636,7 @@ function setAutoBid(it, max){
     it.current = amt;
     ext = maybeExtend(it, now);
     bid = true;
-    lines.push(L('지금 ' + money(amt) + '으로 입찰했습니다', 'Bid placed at ' + money(amt) + ' now', '現在 ' + money(amt) + ' で入札しました'));
+    lines.push(L('지금 ' + money(amt) + '으로 입찰했습니다', 'Bid placed at ' + money(amt) + ' now', '現在 ' + money(amt) + ' で入札しました', '已按 ' + money(amt) + ' 出价'));
     if (ext) lines.push(extMsg());
   }
   saveItem(it);
@@ -1595,16 +1653,16 @@ function competitorBid(it){
   it.bids.push({ amt: amt, who: name, at: now, auto: false });
   it.current = amt;
   var ext = maybeExtend(it, now);
-  var lines = [L("'" + name + "'님이 " + money(amt) + '으로 입찰했습니다', "'" + name + "' bid " + money(amt), "'" + name + "'さんが " + money(amt) + ' で入札しました')];
+  var lines = [L("'" + name + "'님이 " + money(amt) + '으로 입찰했습니다', "'" + name + "' bid " + money(amt), "'" + name + "'さんが " + money(amt) + ' で入札しました', '"' + name + "' 以 " + money(amt) + ' 出价')];
   if (it.autoMax){
     if (it.autoMax >= amt + INC){
       var counter = amt + INC;
       it.bids.push({ amt: counter, who: 'me', at: now + 1, auto: true });
       it.current = counter;
       ext = maybeExtend(it, now) || ext;
-      lines.push(L('자동입찰 발동 — ' + money(counter) + '으로 재입찰했습니다', 'Auto-bid triggered — re-bid at ' + money(counter), '自動入札が発動 — ' + money(counter) + ' で再入札しました'));
+      lines.push(L('자동입찰 발동 — ' + money(counter) + '으로 재입찰했습니다', 'Auto-bid triggered — re-bid at ' + money(counter), '自動入札が発動 — ' + money(counter) + ' で再入札しました', '自动出价触发 — 已重新出价至 ' + money(counter)));
     } else {
-      lines.push(L('자동입찰 한도(' + money(it.autoMax) + ')를 넘어 밀렸습니다', 'Outbid beyond your auto-bid limit (' + money(it.autoMax) + ')', '自動入札の上限（' + money(it.autoMax) + '）を超えて競り負けました'));
+      lines.push(L('자동입찰 한도(' + money(it.autoMax) + ')를 넘어 밀렸습니다', 'Outbid beyond your auto-bid limit (' + money(it.autoMax) + ')', '自動入札の上限（' + money(it.autoMax) + '）を超えて競り負けました', '已被超出自动出价上限（' + money(it.autoMax) + '）'));
       it.autoMax = null;
     }
   }
@@ -1673,13 +1731,13 @@ function isHot(it){
 function watchText(it, now){
   if (it.status !== 'live') return '';
   var n = watchingNow(it, now);
-  return L('지금 ' + n + '명 보는 중', n + ' watching now', '今 ' + n + '人が閲覧中');
+  return L('지금 ' + n + '명 보는 중', n + ' watching now', '今 ' + n + '人が閲覧中', '当前 ' + n + ' 人正在浏览');
 }
 function shipBadge(ship){
   var s = ship || 'worldwide';
-  if (s === 'digital') return S.lang === 'jp' ? 'デジタル即時' : 'Digital Instant';
-  if (s === 'korea') return S.lang === 'jp' ? '韓国国内のみ' : 'Korea Only';
-  return S.lang === 'jp' ? '海外配送' : 'Worldwide';
+  if (s === 'digital') return S.lang === 'jp' ? 'デジタル即時' : (S.lang === 'zh' ? '数字即时' : 'Digital Instant');
+  if (s === 'korea') return S.lang === 'jp' ? '韓国国内のみ' : (S.lang === 'zh' ? '仅限韩国' : 'Korea Only');
+  return S.lang === 'jp' ? '海外配送' : (S.lang === 'zh' ? '全球配送' : 'Worldwide');
 }
 function shipDesc(ship){
   var s = ship || 'worldwide';
@@ -1769,7 +1827,7 @@ function bannedCheck(text){
     for (var j = 0; j < g.words.length; j++){
       var w = g.words[j];
       if (t.indexOf(w.toLowerCase()) >= 0){
-        if (!best || w.length > best.word.length) best = { word: w, cat: g.cat, cat_en: g.cat_en, cat_jp: g.cat_jp || g.cat, law: g.law, law_en: g.law_en, law_jp: g.law_jp || g.law };
+        if (!best || w.length > best.word.length) best = { word: w, cat: g.cat, cat_en: g.cat_en, cat_jp: g.cat_jp || g.cat, cat_zh: g.cat_zh || g.cat, law: g.law, law_en: g.law_en, law_jp: g.law_jp || g.law, law_zh: g.law_zh || g.law };
       }
     }
   }
@@ -1803,32 +1861,37 @@ function catName(c){
   var x = CATS[c] || CATS.elec;
   if (S.lang === 'en') return x.name_en;
   if (S.lang === 'jp') return x.name_jp || x.name;
+  if (S.lang === 'zh') return x.name_zh || x.name;
   return x.name;
 }
 function catColor(c){ return (CATS[c] || CATS.elec).color; }
 function condLabel(c){
-  var m = { 'S급': ['S급', 'Grade S', 'S級'], 'A급': ['A급', 'Grade A', 'A級'], 'B급': ['B급', 'Grade B', 'B級'], 'C급': ['C급', 'Grade C', 'C級'] };
-  return m[c] ? L(m[c][0], m[c][1], m[c][2]) : c;
+  var m = { 'S급': ['S급', 'Grade S', 'S級', 'S级'], 'A급': ['A급', 'Grade A', 'A級', 'A级'], 'B급': ['B급', 'Grade B', 'B級', 'B级'], 'C급': ['C급', 'Grade C', 'C級', 'C级'] };
+  return m[c] ? L(m[c][0], m[c][1], m[c][2], m[c][3]) : c;
 }
 function itTitle(it){
   if (S.lang === 'en' && it.title_en) return it.title_en;
   if (S.lang === 'jp' && it.title_jp) return it.title_jp;
+  if (S.lang === 'zh' && it.title_zh) return it.title_zh;
   return it.title;
 }
 function itDesc(it){
   if (S.lang === 'en' && it.desc_en) return it.desc_en;
   if (S.lang === 'jp' && it.desc_jp) return it.desc_jp;
+  if (S.lang === 'zh' && it.desc_zh) return it.desc_zh;
   return it.desc || L('등록된 설명이 없습니다.', 'No description provided.');
 }
 function sellerDisplay(it){
-  if (it.mine) return L('나', 'You', '自分');
+  if (it.mine) return L('나', 'You', '自分', '我');
   if (S.lang === 'en' && it.seller_en) return it.seller_en;
   if (S.lang === 'jp' && it.seller_jp) return it.seller_jp;
+  if (S.lang === 'zh' && it.seller_zh) return it.seller_zh;
   return it.seller;
 }
 function carrierLabel(c){
   if (S.lang === 'en' && CARRIER_EN[c]) return CARRIER_EN[c];
   if (S.lang === 'jp' && CARRIER_JP[c]) return CARRIER_JP[c];
+  if (S.lang === 'zh' && CARRIER_ZH[c]) return CARRIER_ZH[c];
   return c;
 }
 
@@ -1856,20 +1919,20 @@ function renderTabs(){
   }).join('');
 }
 
-function langShort(){ return S.lang === 'en' ? 'EN' : (S.lang === 'jp' ? 'JP' : 'KO'); }
+function langShort(){ return S.lang === 'en' ? 'EN' : (S.lang === 'jp' ? 'JP' : (S.lang === 'zh' ? 'ZH' : 'KO')); }
 function prefPillHTML(){
   return '<button type="button" class="pref-pill" data-action="open-prefs" aria-label="' + L('언어·화폐 설정', 'Language & currency settings', '言語・通貨の設定') + '">'
     + ic('globe', 18) + '<span>' + langShort() + '</span><span class="pref-sep">·</span><span>' + currLabel() + '</span></button>';
 }
 function prefControlsHTML(){
-  var langBtns = [['ko', '한국어'], ['en', 'English'], ['jp', '日本語']].map(function(x){
+  var langBtns = [['ko', '한국어'], ['en', 'English'], ['jp', '日本語'], ['zh', '中文']].map(function(x){
     return '<button type="button" class="chip ' + (S.lang === x[0] ? 'sel' : '') + '" data-action="set-lang" data-lang="' + x[0] + '" aria-pressed="' + (S.lang === x[0]) + '">' + x[1] + '</button>';
   }).join('');
   var autoCurr = LANG_CURR[S.lang] || 'KRW';
   var autoDesc = S.currAuto
     ? L('선택한 언어에 맞춰 표시 통화가 자동으로 바뀝니다. (' + langLabel(S.lang) + ' → ' + currLabelOf(autoCurr) + ')',
         'The display currency follows the language automatically. (' + langLabel(S.lang) + ' → ' + currLabelOf(autoCurr) + ')',
-        '選択した言語に合わせて表示通貨が自動で切り替わります。（' + langLabel(S.lang) + ' → ' + currLabelOf(autoCurr) + '）')
+        '選択した言語に合わせて表示通貨が自動で切り替わります。（' + langLabel(S.lang) + ' → ' + currLabelOf(autoCurr) + '）', '显示货币会随所选语言自动切换。（' + langLabel(S.lang) + ' → ' + currLabelOf(autoCurr) + '）')
     : L('자동 적용이 꺼져 있습니다. 아래에서 표시 통화를 켜고 끌 수 있습니다.',
         'Auto matching is off. Turn display currencies on or off below.',
         '自動適用がオフです。下から表示通貨をオン・オフできます。');
@@ -1903,7 +1966,7 @@ function prefControlsHTML(){
     + '<span class="tag ' + (S.currAuto ? 'ok' : '') + '">' + (S.currAuto ? L('자동 적용', 'Auto', '自動適用') : L('수동', 'Manual', '手動')) + '</span></div>'
     + '</div>'
     + currBlock
-    + '<p class="caption pref-rate">' + L('환율 기준: 1 USD = 1,380원 · 100 JPY = 920원', 'Rates: 1 USD = 1,380 KRW · 100 JPY = 920 KRW', '為替レート: 1 USD = 1,380ウォン · 100 JPY = 920ウォン') + '</p>';
+    + '<p class="caption pref-rate">' + L('환율 기준: 1 USD = 1,380원 · 100 JPY = 920원 · 1 CNY = 195원', 'Rates: 1 USD = 1,380 KRW · 100 JPY = 920 KRW · 1 CNY = 195 KRW', '為替レート: 1 USD = 1,380ウォン · 100 JPY = 920ウォン · 1 CNY = 195ウォン', '汇率基准：1 USD = 1,380 韩元 · 100 JPY = 920 韩元 · 1 CNY = 195 韩元') + '</p>';
 }
 function prefsSheetHTML(){
   return '<div class="scrim">'
@@ -1915,15 +1978,280 @@ function prefsSheetHTML(){
     + '</div></div>';
 }
 
+var INVITE_FRIENDS = [
+  { id: 'f1', name: '김민수', name_en: 'Kim Minsu', name_jp: 'キム・ミンス', name_zh: '金民秀', joinedDaysAgo: 6, trades: [] },
+  { id: 'f2', name: '이서연', name_en: 'Lee Seoyeon', name_jp: 'イ・ソヨン', name_zh: '李书妍', joinedDaysAgo: 5, trades: [{ amt: 120000, daysAgo: 3 }] },
+  { id: 'f3', name: '박지훈', name_en: 'Park Jihoon', name_jp: 'パク・ジフン', name_zh: '朴志勋', joinedDaysAgo: 2, trades: [] },
+  { id: 'f4', name: '최유나', name_en: 'Choi Yuna', name_jp: 'チェ・ユナ', name_zh: '崔俞娜', joinedDaysAgo: 1, trades: [{ amt: 250000, daysAgo: 1 }, { amt: 80000, daysAgo: 1 }] }
+];
+var INVITE_SIM_AMTS = [150000, 92000, 240000, 118000, 360000, 76000, 210000, 145000];
+
+function defaultInvite(now){
+  return {
+    friends: INVITE_FRIENDS.map(function(f){
+      return {
+        id: f.id,
+        joinedAt: now - (f.joinedDaysAgo || 0) * 86400000,
+        trades: f.trades.map(function(t){ return { amt: t.amt, at: now - (t.daysAgo || 0) * 86400000 }; })
+      };
+    })
+  };
+}
+function loadInvite(now){
+  now = now || Date.now();
+  var raw = lsGet(KEY_INVITE);
+  var base = defaultInvite(now);
+  if (raw && typeof raw === 'object' && Array.isArray(raw.friends) && raw.friends.length){
+    var saved = {};
+    raw.friends.forEach(function(f){ if (f && f.id && Array.isArray(f.trades)) saved[f.id] = f; });
+    S.invite = { friends: base.friends.map(function(f){
+      var sf = saved[f.id] || f;
+      return { id: f.id, joinedAt: sf.joinedAt || f.joinedAt, trades: (sf.trades || []).map(function(t){ return { amt: Number(t.amt) || 0, at: t.at || now }; }) };
+    }) };
+  } else {
+    S.invite = base;
+  }
+}
+function saveInvite(){ lsSet(KEY_INVITE, JSON.stringify({ v: 1, friends: S.invite.friends })); }
+function inviteFriendDef(id){ for (var i = 0; i < INVITE_FRIENDS.length; i++){ if (INVITE_FRIENDS[i].id === id) return INVITE_FRIENDS[i]; } return null; }
+function inviteFriendName(f){
+  var d = inviteFriendDef(f.id);
+  if (!d) return '';
+  if (S.lang === 'en') return d.name_en;
+  if (S.lang === 'jp') return d.name_jp;
+  if (S.lang === 'zh') return d.name_zh;
+  return d.name;
+}
+function inviteRewardOf(amt){ return Math.round((Number(amt) || 0) * INVITE_RATE); }
+function inviteFriendReward(f){
+  var sum = 0;
+  (f.trades || []).forEach(function(t){ sum += inviteRewardOf(t.amt); });
+  return sum;
+}
+function inviteTotalReward(){
+  var sum = 0;
+  ((S.invite && S.invite.friends) || []).forEach(function(f){ sum += inviteFriendReward(f); });
+  return sum;
+}
+function inviteTradeCount(){
+  var n = 0;
+  ((S.invite && S.invite.friends) || []).forEach(function(f){ n += (f.trades || []).length; });
+  return n;
+}
+function inviteTradedFriends(){
+  return ((S.invite && S.invite.friends) || []).filter(function(f){ return f.trades && f.trades.length; }).length;
+}
+function inviteFriendCount(){ return ((S.invite && S.invite.friends) || []).length; }
+function inviteMessage(){
+  return L(
+    '[비드업] 친구 초대 리워드 · 평생 1% — 내 초대 코드 ' + myCode() + ' / 초대 링크 ' + inviteLink() + ' · 친구가 거래를 완료할 때마다 낙찰 금액의 1%를 평생 리워드로 받아요!',
+    '[BidUp] Friend invite reward · Lifetime 1% — my code ' + myCode() + ' / invite link ' + inviteLink() + ' · Get 1% of the winning price for life every time a friend completes a trade!',
+    '[BidUp] 友だち招待リワード · 生涯1% — 私の招待コード ' + myCode() + ' / 招待リンク ' + inviteLink() + ' · 友だちが取引を完了するたびに落札金額の1%を生涯リワードで受け取れます！',
+    '[BidUp] 邀请好友返佣 · 终身 1% — 我的邀请码 ' + myCode() + ' / 邀请链接 ' + inviteLink() + ' · 好友每完成一笔交易，终身可获成交价的 1% 返佣！'
+  );
+}
+function simulateInviteTrade(){
+  if (!S.invite || !S.invite.friends || !S.invite.friends.length) loadInvite(Date.now());
+  var total = inviteTradeCount();
+  var friend = S.invite.friends[total % S.invite.friends.length];
+  var amt = INVITE_SIM_AMTS[total % INVITE_SIM_AMTS.length];
+  var reward = inviteRewardOf(amt);
+  var now = Date.now();
+  friend.trades = friend.trades || [];
+  friend.trades.push({ amt: amt, at: now });
+  saveInvite();
+  S.inviteFlash = now + 2200;
+  var fname = inviteFriendName(friend);
+  toast([
+    L('친구 거래 완료! 1% 리워드가 적립되었습니다', 'Friend trade completed! 1% reward credited', '友だちの取引完了！1%リワードが積み立てられました', '好友交易完成！1% 返佣已到账'),
+    L(fname + '님 낙찰가 ' + money(amt) + ' → 리워드 +' + money(reward) + ' 적립 (평생 1%)', fname + ' won at ' + money(amt) + ' → reward +' + money(reward) + ' credited (lifetime 1%)', fname + 'さんの落札価格 ' + money(amt) + ' → リワード +' + money(reward) + ' 積立（生涯1%）', fname + ' 中标价 ' + money(amt) + ' → 返佣 +' + money(reward) + ' 已到账（终身 1%）')
+  ], 3200);
+  render();
+}
+
 function inviteBannerHTML(){
+  var total = inviteTotalReward();
+  var flash = !!(S.inviteFlash && Date.now() < S.inviteFlash);
   return '<section class="card invite-card">'
-    + '<div class="invite-title">' + ic('gift', 22) + '<h2>' + L('친구 초대하고 첫 낙찰 수수료 0%', 'Invite friends, get 0% fee on your first win') + '</h2></div>'
-    + '<p class="caption">' + L('친구가 내 초대 코드로 첫 낙찰하면 나와 친구 모두 첫 낙찰 수수료 0% (Fee-Free Pass)', 'When a friend wins their first auction with your code, you both get a 0% fee on your first win (Fee-Free Pass).') + '</p>'
+    + '<div class="invite-title">' + ic('gift', 22) + '<h2>' + L('친구 초대 리워드 · 평생 1%', 'Invite Reward · Lifetime 1%', '友だち招待リワード · 生涯1%', '邀请好友返佣 · 终身 1%') + '</h2></div>'
+    + '<p class="caption">' + L('초대한 친구가 거래(낙찰 결제·구매확정)를 완료할 때마다 낙찰 금액의 1%를 평생 적립!', 'Earn 1% of the winning price for life every time an invited friend completes a trade (pays & confirms)!', '招待した友だちが取引（落札支払い・購入確定）を完了するたびに、落札金額の1%を生涯にわたって積み立て！', '邀请的好友每完成一笔交易（中标付款并确认收货），即可终身获得成交价的 1% 返佣！') + '</p>'
+    + '<div class="invite-reward">'
+    +   '<span>' + L('내 누적 리워드 (평생 1%)', 'My lifetime reward (1%)', '自分の累計リワード（生涯1%）', '我的累计返佣（终身 1%）') + '</span>'
+    +   '<div class="figure' + (flash ? ' flash' : '') + '">' + figureHTML(total) + '</div>'
+    +   '<span class="invite-stats">' + L('초대 친구 ' + inviteFriendCount() + '명 · 거래 완료 ' + inviteTradedFriends() + '명', inviteFriendCount() + ' invited · ' + inviteTradedFriends() + ' traded', '招待 ' + inviteFriendCount() + '人 · 取引完了 ' + inviteTradedFriends() + '人', '已邀请 ' + inviteFriendCount() + ' 人 · 已完成交易 ' + inviteTradedFriends() + ' 人') + '</span>'
+    + '</div>'
     + '<div class="invite-row">'
-    + '<div class="invite-code"><span>' + L('초대 코드', 'Invite code') + '</span><b>' + INVITE_CODE + '</b></div>'
-    + '<button type="button" class="btn btn-key btn-sm" data-action="copy-invite">' + L('코드 복사', 'Copy code') + '</button>'
+    +   '<div class="invite-code"><span>' + L('초대 코드', 'Invite code') + '</span><b>' + esc(myCode()) + '</b></div>'
+    +   '<button type="button" class="btn btn-key btn-sm" data-action="copy-invite">' + L('코드 복사', 'Copy code') + '</button>'
+    + '</div>'
+    + '<div class="invite-row">'
+    +   '<div class="invite-code invite-link"><span>' + L('초대 링크', 'Invite link', '招待リンク', '邀请链接') + '</span><b>' + esc(inviteLink()) + '</b></div>'
+    +   '<button type="button" class="btn btn-fill btn-sm" data-action="copy-invite-link">' + L('링크 복사', 'Copy link', 'リンクをコピー', '复制链接') + '</button>'
+    + '</div>'
+    + '<div class="row-2">'
+    +   '<button type="button" class="btn btn-key btn-sm" data-action="simulate-invite-trade">' + ic('bolt', 15) + L('친구 거래 완료 1건 시뮬레이션', 'Simulate 1 friend trade', '友だちの取引完了を1件シミュレーション', '模拟 1 笔好友交易完成') + '</button>'
+    +   '<button type="button" class="btn btn-fill btn-sm" data-action="open-invite">' + L('초대 현황 보기', 'View invites', '招待状況を見る', '查看邀请情况') + '</button>'
     + '</div>'
     + '</section>';
+}
+
+function inviteFriendsHTML(){
+  var list = ((S.invite && S.invite.friends) || []).map(function(f){
+    var n = (f.trades || []).length;
+    var r = inviteFriendReward(f);
+    return '<div class="invite-friend">'
+      + '<div class="invite-friend-main"><b>' + esc(inviteFriendName(f)) + '</b>'
+      + '<span>' + L('가입 완료', 'Joined', '登録済み', '已注册') + (n > 0 ? ' · ' + L('거래 완료 ' + n + '건', n + (n === 1 ? ' trade' : ' trades'), '取引完了 ' + n + '件', '已完成交易 ' + n + ' 笔') : ' · ' + L('거래 전', 'No trades yet', '取引前', '尚未交易')) + '</span></div>'
+      + '<div class="invite-friend-side"><span class="tag ' + (n > 0 ? 'ok' : '') + '">' + (n > 0 ? L('거래 완료', 'Traded', '取引完了', '已交易') : L('가입 완료', 'Joined', '登録済み', '已注册')) + '</span>'
+      + '<b>' + (r > 0 ? '+' + money(r) : money(0)) + '</b></div>'
+      + '</div>';
+  }).join('');
+  return '<div class="invite-friend-list">' + list + '</div>';
+}
+
+function inviteSheetHTML(){
+  var total = inviteTotalReward();
+  var flash = !!(S.inviteFlash && Date.now() < S.inviteFlash);
+  return '<div class="scrim">'
+    + '<div class="sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('친구 초대 리워드', 'Friend Invite Rewards', '友だち招待リワード', '邀请好友返佣')) + '">'
+    + '<div class="sheet-head"><h2>' + ic('gift', 20) + ' ' + L('친구 초대 리워드', 'Friend Invite Rewards', '友だち招待リワード', '邀请好友返佣') + ' <span class="tag ok">' + L('평생 1%', 'Lifetime 1%', '生涯1%', '终身 1%') + '</span></h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<p class="caption">' + L('친구가 내 초대 코드나 초대 링크로 가입한 뒤 경매에서 낙찰 결제·구매확정(거래 완료)을 할 때마다 낙찰 금액의 1%가 내 리워드로 평생 적립됩니다.', 'Whenever a friend who joined with your invite code or link completes a trade (pays for a winning bid and confirms), 1% of the winning price is credited to your reward — for life.', '友だちが招待コードや招待リンクから登録した後、オークションで落札支払い・購入確定（取引完了）をするたびに、落札金額の1%が自分のリワードとして生涯積み立てられます。', '好友通过我的邀请码或邀请链接注册后，每在拍卖中完成一笔交易（中标付款并确认收货），成交价的 1% 都会终身计入我的返佣。') + '</p>'
+    + '<div class="invite-sheet-reward"><span class="caption">' + L('내 누적 리워드 (평생 1%)', 'My lifetime reward (1%)', '自分の累計リワード（生涯1%）', '我的累计返佣（终身 1%）') + '</span><div class="figure' + (flash ? ' flash' : '') + '">' + figureHTML(total) + '</div><span class="caption">' + L('초대 친구 ' + inviteFriendCount() + '명 · 거래 완료 ' + inviteTradedFriends() + '명 · 총 ' + inviteTradeCount() + '건', inviteFriendCount() + ' invited · ' + inviteTradedFriends() + ' traded · ' + inviteTradeCount() + ' trades', '招待 ' + inviteFriendCount() + '人 · 取引完了 ' + inviteTradedFriends() + '人 · 計 ' + inviteTradeCount() + '件', '已邀请 ' + inviteFriendCount() + ' 人 · 已完成交易 ' + inviteTradedFriends() + ' 人 · 共 ' + inviteTradeCount() + ' 笔') + '</span></div>'
+    + '<div class="invite-account"><div class="grow"><span>' + L('초대 코드', 'Invite code') + '</span><b>' + esc(myCode()) + '</b></div><button type="button" class="btn btn-fill btn-sm" data-action="copy-invite">' + L('코드 복사', 'Copy code') + '</button></div>'
+    + '<div class="invite-account link"><div class="grow"><span>' + L('초대 링크', 'Invite link', '招待リンク', '邀请链接') + '</span><b>' + esc(inviteLink()) + '</b></div><button type="button" class="btn btn-fill btn-sm" data-action="copy-invite-link">' + L('링크 복사', 'Copy link', 'リンクをコピー', '复制链接') + '</button></div>'
+    + '<button type="button" class="btn btn-fill btn-sm" data-action="copy-invite-msg">' + ic('link', 16) + L('초대 문구 복사', 'Copy invite message', '招待文面をコピー', '复制邀请文案') + '</button>'
+    + '<h3 class="sec-title">' + L('초대한 친구 현황', 'Invited friends', '招待した友だちの状況', '邀请好友情况') + '</h3>'
+    + inviteFriendsHTML()
+    + '<button type="button" class="btn btn-key btn-big" data-action="simulate-invite-trade">' + ic('bolt', 18) + L('친구 거래 완료 1건 시뮬레이션', 'Simulate 1 friend trade', '友だちの取引完了を1件シミュレーション', '模拟 1 笔好友交易完成') + '</button>'
+    + '<p class="caption">' + L('데모: 버튼을 누르면 초대한 친구가 거래를 완료한 것으로 반영되어 1% 리워드가 즉시 적립됩니다.', 'Demo: tap the button to simulate an invited friend completing a trade — the 1% reward is credited instantly.', 'デモ: ボタンを押すと招待した友だちが取引を完了したものとして反映され、1%リワードがすぐに積み立てられます。', '演示：点击按钮即模拟一位受邀好友完成交易，1% 返佣立即到账。') + '</p>'
+    + '<button type="button" class="btn btn-fill btn-sm" data-action="show-invite-popup">' + L('초대 리워드 팝업 다시 보기', 'Open invite reward popup again', '招待リワードのポップアップをもう一度見る', '再次查看邀请返佣弹窗') + '</button>'
+    + '</div></div>';
+}
+
+/* ---------- invite reward entry popup & signup ---------- */
+function todayStr(){ var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+function invitePopupAllowed(){
+  if (S.popupNever) return false;
+  if (prefGet(KEY_POPUP_HIDE_DATE, '') === todayStr()) return false;
+  return true;
+}
+function invitePopupHTML(){
+  return '<div class="scrim popup">'
+    + '<div class="sheet popup" role="dialog" aria-modal="true" aria-label="' + esc(L('친구 초대 리워드', 'Friend Invite Rewards', '友だち招待リワード', '邀请好友返佣')) + '">'
+    + '<div class="sheet-head"><h2>' + ic('gift', 20) + ' ' + L('친구 초대 리워드', 'Friend Invite Rewards', '友だち招待リワード', '邀请好友返佣') + '</h2><button type="button" class="icon-btn" data-action="invite-popup-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<div class="popup-hero">' + ic('gift', 28) + '<h3>' + L('친구 초대하면 친구 거래마다 평생 1% 리워드', 'Invite friends — lifetime 1% reward on every friend trade', '友だちを招待すると、友だちの取引ごとに生涯1%リワード', '邀请好友，好友每笔交易完成即享终身 1% 返佣') + '</h3></div>'
+    + '<p class="caption">' + L('초대한 친구가 거래(낙찰 결제·구매확정)를 완료할 때마다 낙찰 금액의 1%를 평생 적립!', 'Earn 1% of the winning price for life every time an invited friend completes a trade (pays & confirms)!', '招待した友だちが取引（落札支払い・購入確定）を完了するたびに、落札金額の1%を生涯にわたって積み立て！', '邀请的好友每完成一笔交易（中标付款并确认收货），即可终身获得成交价的 1% 返佣！') + '</p>'
+    + '<div class="invite-account"><div class="grow"><span>' + L('내 초대 코드', 'My invite code', '私の招待コード', '我的邀请码') + '</span><b>' + esc(myCode()) + '</b></div><button type="button" class="btn btn-fill btn-sm" data-action="copy-invite">' + L('코드 복사', 'Copy code') + '</button></div>'
+    + '<div class="invite-account link"><div class="grow"><span>' + L('초대 링크', 'Invite link', '招待リンク', '邀请链接') + '</span><b>' + esc(inviteLink()) + '</b></div><button type="button" class="btn btn-fill btn-sm" data-action="copy-invite-link">' + L('링크 복사', 'Copy link', 'リンクをコピー', '复制链接') + '</button></div>'
+    + '<div class="row-2 popup-actions">'
+    +   '<button type="button" class="btn btn-fill btn-sm" data-action="invite-popup-today">' + L('오늘 하루 보지 않기', "Don't show again today", '今日はもう表示しない', '今天不再显示') + '</button>'
+    +   '<button type="button" class="btn btn-key btn-sm" data-action="invite-popup-close">' + L('닫기', 'Close', '閉じる', '关闭') + '</button>'
+    + '</div>'
+    + '<button type="button" class="btn-link" data-action="invite-popup-never">' + L('다시 보지 않기', "Don't show again", '今後表示しない', '不再显示') + '</button>'
+    + '<button type="button" class="btn btn-fill btn-sm" data-action="open-invite">' + L('초대 현황 보기', 'View invites', '招待状況を見る', '查看邀请情况') + '</button>'
+    + '</div></div>';
+}
+
+function parseRefCode(){
+  try {
+    var loc = (typeof window !== 'undefined' && window.location) ? window.location : null;
+    if (!loc) return '';
+    var q = String(loc.search || '') + '&' + String(loc.hash || '');
+    var m = q.match(/[?&#]ref=([A-Za-z0-9]{2,16})/i);
+    return m ? m[1].toUpperCase() : '';
+  } catch (e) { return ''; }
+}
+function loadUser(){
+  var raw = null;
+  try { raw = lsGet(KEY_USER); } catch (e) { raw = null; }
+  if (raw && typeof raw === 'object' && raw.code){
+    S.user = { signedUp: true, name: raw.name || '', code: String(raw.code).toUpperCase(), invitedBy: raw.invitedBy || null, joinedAt: raw.joinedAt || null };
+  } else {
+    S.user = { signedUp: false, name: '', code: null, invitedBy: null, joinedAt: null };
+  }
+}
+function saveUser(){
+  lsSet(KEY_USER, JSON.stringify({ v: 1, name: S.user.name, code: S.user.code, invitedBy: S.user.invitedBy, joinedAt: S.user.joinedAt }));
+}
+function authRefStatus(raw){
+  var c = String(raw || '').trim().toUpperCase();
+  if (!c) return { state: 'empty', code: '' };
+  if (!/^[A-Z0-9]{4,12}$/.test(c)) return { state: 'invalid', code: c };
+  if (S.user && S.user.signedUp && c === myCode()) return { state: 'self', code: c };
+  return { state: 'ok', code: c };
+}
+function authRefMsgInnerHTML(){
+  var st = authRefStatus(S.authRef);
+  var guide = L('초대 코드를 등록하면 초대한 친구에게 내 거래(낙찰 결제·구매확정)마다 낙찰 금액의 1%를 평생 리워드로 적립해 줍니다.', 'With an invite code, the friend who invited you earns a lifetime 1% reward on every trade you complete (pay & confirm).', '招待コードを登録すると、招待した友だちに自分の取引（落札支払い・購入確定）ごとに落札金額の1%が生涯リワードとして積み立てられます。', '填写邀请码后，邀请你的好友会在你每完成一笔交易（中标付款并确认收货）时，终身获得成交价 1% 的返佣。');
+  if (st.state === 'ok'){
+    return '<div class="alert ok">' + ic('check-circle', 20) + '<div><b>' + L('사용 가능한 초대 코드예요', 'Invite code looks good', '利用可能な招待コードです', '邀请码可用') + '</b><p>' + guide + '</p></div></div>';
+  }
+  if (st.state === 'invalid'){
+    return '<div class="alert danger">' + ic('alert-circle', 20) + '<div><b>' + L('초대 코드 형식을 확인해 주세요 (영문·숫자 4~12자)', 'Check the invite code format (letters & numbers, 4–12 chars)', '招待コードの形式を確認してください（英数字4〜12文字）', '请确认邀请码格式（英文·数字 4~12 位）') + '</b><p>' + guide + '</p></div></div>';
+  }
+  if (st.state === 'self'){
+    return '<div class="alert danger">' + ic('alert-circle', 20) + '<div><b>' + L('본인의 초대 코드는 입력할 수 없어요.', 'You cannot use your own invite code.', '自分の招待コードは入力できません。', '不能填写自己的邀请码。') + '</b></div></div>';
+  }
+  return '<p class="caption">' + guide + '</p>';
+}
+function authSheetHTML(){
+  var st = authRefStatus(S.authRef);
+  var autoNote = (S.refFromUrl && String(S.authRef || '').toUpperCase() === S.refFromUrl && st.state !== 'empty')
+    ? '<p class="caption ref-auto">' + ic('link', 14) + ' ' + L('초대 링크로 접속했어요 — 초대 코드가 자동 입력되었습니다.', 'Opened via an invite link — the invite code was filled in automatically.', '招待リンクからアクセスしました — 招待コードが自動入力されました。', '已通过邀请链接访问 — 邀请码已自动填写。') + '</p>' : '';
+  return '<div class="scrim popup">'
+    + '<div class="sheet popup" role="dialog" aria-modal="true" aria-label="' + esc(L('비드업 시작하기', 'Welcome to BidUp', 'BidUp を始める', '开始使用 BidUp')) + '">'
+    + '<div class="sheet-head"><h2>' + L('비드업 시작하기', 'Welcome to BidUp', 'BidUp を始める', '开始使用 BidUp') + '</h2><button type="button" class="icon-btn" data-action="auth-skip" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<p class="caption">' + L('닉네임을 입력하고 시작하세요. 초대 코드가 있으면 입력해 주세요. (선택)', 'Enter a nickname to get started. Add an invite code if you have one. (optional)', 'ニックネームを入力して始めましょう。招待コードがあれば入力してください。（任意）', '输入昵称即可开始。如有邀请码请填写。（可选）') + '</p>'
+    + autoNote
+    + '<label class="field-label" for="auth-name">' + L('닉네임', 'Nickname', 'ニックネーム', '昵称') + '</label>'
+    + '<input id="auth-name" class="field" type="text" maxlength="20" autocomplete="off" placeholder="' + esc(L('예: 재민', 'e.g. Jaemin', '例: ジェミン', '例：小明')) + '" value="' + esc(S.authName || '') + '">'
+    + '<label class="field-label" for="auth-ref">' + L('초대 코드 (선택)', 'Invite code (optional)', '招待コード（任意）', '邀请码（可选）') + '</label>'
+    + '<input id="auth-ref" class="field" type="text" maxlength="12" autocomplete="off" placeholder="' + esc(L('초대 코드를 입력해 주세요', 'Enter an invite code', '招待コードを入力してください', '请输入邀请码')) + '" value="' + esc(S.authRef || '') + '">'
+    + '<div id="auth-ref-msg" class="auth-ref-msg">' + authRefMsgInnerHTML() + '</div>'
+    + '<button type="button" id="auth-submit-btn" class="btn btn-key btn-big" data-action="auth-submit">' + L('가입하고 시작하기', 'Sign up and start', '登録して始める', '注册并开始') + '</button>'
+    + '<p class="caption">' + L('가입하면 내 전용 초대 코드가 자동으로 발급됩니다.', 'On sign-up, your own invite code is issued automatically.', '登録すると自分専用の招待コードが自動発行されます。', '完成注册后，将自动发放你的专属邀请码。') + '</p>'
+    + '</div></div>';
+}
+function genInviteCode(){
+  var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  var out = 'BU';
+  for (var i = 0; i < 4; i++) out += chars.charAt(Math.floor(Math.random() * chars.length));
+  return out;
+}
+function issueInviteCode(){
+  var c = genInviteCode(), guard = 0;
+  while ((c === myCode() || c === String(S.authRef || '').toUpperCase()) && guard++ < 5) c = genInviteCode();
+  return c;
+}
+function submitAuth(){
+  var name = String(S.authName || '').trim();
+  if (!name) name = L('회원', 'Member', '会員', '会员');
+  var st = authRefStatus(S.authRef);
+  if (st.state === 'invalid'){
+    toast(L('초대 코드 형식을 확인해 주세요 (영문·숫자 4~12자)', 'Check the invite code format (letters & numbers, 4–12 chars)', '招待コードの形式を確認してください（英数字4〜12文字）', '请确认邀请码格式（英文·数字 4~12 位）'), 2800);
+    return;
+  }
+  if (st.state === 'self'){
+    toast(L('본인의 초대 코드는 입력할 수 없어요.', 'You cannot use your own invite code.', '自分の招待コードは入力できません。', '不能填写自己的邀请码。'), 2600);
+    return;
+  }
+  S.user = { signedUp: true, name: name, code: issueInviteCode(), invitedBy: st.state === 'ok' ? st.code : null, joinedAt: Date.now() };
+  saveUser();
+  S.authName = '';
+  S.sheet = null;
+  render();
+  toast([
+    L('가입 완료! 내 전용 초대 코드가 발급되었어요', 'Welcome! Your own invite code is ready', '登録完了！自分専用の招待コードが発行されました', '注册完成！已发放你的专属邀请码'),
+    L('내 초대 코드: ' + myCode(), 'My invite code: ' + myCode(), '私の招待コード: ' + myCode(), '我的邀请码：' + myCode())
+  ], 3400);
+  if (invitePopupAllowed()){ S.sheet = { type: 'invite-popup' }; renderSheet(); }
+}
+function maybeShowEntryModals(){
+  if (!S.user.signedUp){
+    if (!S.sheet){ S.sheet = { type: 'auth' }; renderSheet(); }
+    return;
+  }
+  if (invitePopupAllowed() && !S.sheet){ S.sheet = { type: 'invite-popup' }; renderSheet(); }
 }
 
 /* ---------- render: home ---------- */
@@ -1947,7 +2275,7 @@ function trustLineHTML(it){
   var parts = '';
   if (isFinite(trust) && trust > 0){
     parts += starsHTML(trust) + '<b>' + trust.toFixed(1) + '</b>'
-      + (deals > 0 ? '<span class="dotsep">·</span><span>' + L('거래 ' + deals + '회', deals + ' deals', '取引 ' + deals + '件') + '</span>' : '');
+      + (deals > 0 ? '<span class="dotsep">·</span><span>' + L('거래 ' + deals + '회', deals + ' deals', '取引 ' + deals + '件', '交易 ' + deals + ' 次') + '</span>' : '');
   } else if (it.mine){
     parts += '<b>' + L('내 등록', 'My listing', '自分の出品') + '</b>';
   } else {
@@ -1968,11 +2296,11 @@ function savingsPct(it){
   return Math.max(0, Math.min(95, pct));
 }
 function itemSearchText(it){
-  var parts = [it.title, it.title_en, it.title_jp, it.desc, it.desc_en, it.desc_jp, it.seller, it.seller_en, it.seller_jp, condLabel(it.cond)];
+  var parts = [it.title, it.title_en, it.title_jp, it.title_zh, it.desc, it.desc_en, it.desc_jp, it.desc_zh, it.seller, it.seller_en, it.seller_jp, it.seller_zh, condLabel(it.cond)];
   var cc = CATS[it.cat];
   if (cc){
-    parts.push(cc.name, cc.name_en, cc.name_jp);
-    if (cc.subs) cc.subs.forEach(function(sb){ parts.push(sb[1], sb[2], sb[3]); });
+    parts.push(cc.name, cc.name_en, cc.name_jp, cc.name_zh);
+    if (cc.subs) cc.subs.forEach(function(sb){ parts.push(sb[1], sb[2], sb[3], sb[4]); });
   }
   return parts.filter(Boolean).join(' ').toLowerCase();
 }
@@ -1988,22 +2316,22 @@ function subLabel(cat, sub){
   if (!c || !c.subs) return '';
   for (var i = 0; i < c.subs.length; i++){
     var sb = c.subs[i];
-    if (sb[0] === sub) return S.lang === 'en' ? sb[2] : (S.lang === 'jp' ? sb[3] : sb[1]);
+    if (sb[0] === sub) return S.lang === 'en' ? sb[2] : (S.lang === 'jp' ? sb[3] : (S.lang === 'zh' ? sb[4] : sb[1]));
   }
   return '';
 }
 var EXPLORE_TABS = [
-  { id: 'all',      ko: '전체',          en: 'All',                  jp: 'すべて' },
-  { id: 'ending',   ko: '🔥 마감 임박',   en: '🔥 Ending soon',       jp: '🔥 終了間近' },
-  { id: 'start100', ko: '💸 100원 시작',  en: '💸 ₩100 Start',        jp: '💸 100ウォン開始' },
-  { id: 'hot',      ko: '👀 실시간 인기', en: '👀 Trending now',      jp: '👀 リアルタイム人気' },
-  { id: 'deal30',   ko: '💎 시세 -30%↓',  en: '💎 30%+ below market', jp: '💎 相場 -30%↓' }
+  { id: 'all',      ko: '전체',          en: 'All',                  jp: 'すべて',               zh: '全部' },
+  { id: 'ending',   ko: '🔥 마감 임박',   en: '🔥 Ending soon',       jp: '🔥 終了間近',          zh: '🔥 即将结束' },
+  { id: 'start100', ko: '💸 100원 시작',  en: '💸 ₩100 Start',        jp: '💸 100ウォン開始',     zh: '💸 100 韩元起拍' },
+  { id: 'hot',      ko: '👀 실시간 인기', en: '👀 Trending now',      jp: '👀 リアルタイム人気',   zh: '👀 实时热门' },
+  { id: 'deal30',   ko: '💎 시세 -30%↓',  en: '💎 30%+ below market', jp: '💎 相場 -30%↓',        zh: '💎 低于市价 30%↓' }
 ];
 function exploreLabel(id){
   for (var i = 0; i < EXPLORE_TABS.length; i++){
-    if (EXPLORE_TABS[i].id === id) return L(EXPLORE_TABS[i].ko, EXPLORE_TABS[i].en, EXPLORE_TABS[i].jp);
+    if (EXPLORE_TABS[i].id === id) return L(EXPLORE_TABS[i].ko, EXPLORE_TABS[i].en, EXPLORE_TABS[i].jp, EXPLORE_TABS[i].zh);
   }
-  return L('전체', 'All', 'すべて');
+  return L('전체', 'All', 'すべて', '全部');
 }
 function matchesExplore(it, mode, now){
   now = now || Date.now();
@@ -2021,7 +2349,7 @@ function exploreTabsHTML(){
   return '<div class="explore-tabs" role="tablist" aria-label="' + esc(L('경매 탐색 탭', 'Auction explore tabs', 'オークション探索タブ')) + '">'
     + EXPLORE_TABS.map(function(t){
         var on = S.explore === t.id;
-        return '<button type="button" role="tab" class="explore-tab ' + (on ? 'sel' : '') + '" data-action="set-explore" data-explore="' + t.id + '" aria-selected="' + on + '">' + esc(L(t.ko, t.en, t.jp)) + '</button>';
+        return '<button type="button" role="tab" class="explore-tab ' + (on ? 'sel' : '') + '" data-action="set-explore" data-explore="' + t.id + '" aria-selected="' + on + '">' + esc(L(t.ko, t.en, t.jp, t.zh)) + '</button>';
       }).join('')
     + '</div>';
 }
@@ -2043,7 +2371,7 @@ function subChipsHTML(){
   var c = CATS[S.cat];
   if (!c || !c.subs || !c.subs.length) return '';
   var chips = [['all', L('전체', 'All', 'すべて')]].concat(c.subs.map(function(sb){
-    return [sb[0], S.lang === 'en' ? sb[2] : (S.lang === 'jp' ? sb[3] : sb[1])];
+    return [sb[0], S.lang === 'en' ? sb[2] : (S.lang === 'jp' ? sb[3] : (S.lang === 'zh' ? sb[4] : sb[1]))];
   }));
   return '<div class="sub-filter">'
     + '<span class="sub-chip-label">' + esc(catName(S.cat)) + ' · ' + esc(L('세부 태그', 'Sub-tags', 'サブタグ')) + '</span>'
@@ -2079,9 +2407,9 @@ function itemCardHTML(it){
       + '<span class="foot-cd" data-cdwrap="' + it.id + '">' + ic('timer', 15) + '<span class="cd" data-cd="' + it.id + '">' + fmtDur(it.endsAt - Date.now()) + '</span></span>'
       + '</span>';
   } else if (it.winner === 'me'){
-    foot = '<span class="item-foot">' + shipTagHTML(it) + coaTagHTML(it) + '<span class="tag ok">' + L('내가 낙찰', 'You won', '自分が落札') + '</span><span class="caption">' + L('낙찰가 ' + money(it.winnerAmt), 'Won at ' + money(it.winnerAmt), '落札価格 ' + money(it.winnerAmt)) + '</span></span>';
+    foot = '<span class="item-foot">' + shipTagHTML(it) + coaTagHTML(it) + '<span class="tag ok">' + L('내가 낙찰', 'You won', '自分が落札') + '</span><span class="caption">' + L('낙찰가 ' + money(it.winnerAmt), 'Won at ' + money(it.winnerAmt), '落札価格 ' + money(it.winnerAmt), '中标价 ' + money(it.winnerAmt)) + '</span></span>';
   } else if (it.winner){
-    foot = '<span class="item-foot">' + shipTagHTML(it) + coaTagHTML(it) + '<span class="tag">' + L('낙찰 완료', 'Sold', '落札済み') + '</span><span class="caption">' + money(it.winnerAmt) + ' · ' + esc(it.winnerName === '나' ? L('나', 'You', '自分') : it.winnerName) + '</span></span>';
+    foot = '<span class="item-foot">' + shipTagHTML(it) + coaTagHTML(it) + '<span class="tag">' + L('낙찰 완료', 'Sold', '落札済み') + '</span><span class="caption">' + money(it.winnerAmt) + ' · ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName) + '</span></span>';
   } else {
     foot = '<span class="item-foot">' + shipTagHTML(it) + '<span class="tag">' + L('유찰', 'No bids', '流札') + '</span></span>';
   }
@@ -2112,7 +2440,7 @@ function dealCardHTML(it){
     + '<span class="deal-title">' + esc(itTitle(it)) + '</span>'
     + '<span class="deal-price price">' + priceBHTML(it.current) + '</span>'
     + '<span class="deal-meta"><span class="deal-cd" data-cdwrap="' + it.id + '">' + ic('timer', 13) + '<span data-cd="' + it.id + '">' + fmtDur(it.endsAt - now) + '</span></span>'
-    + '<span class="deal-bids">' + L('입찰 ' + it.bids.length, it.bids.length + ' bids', '入札 ' + it.bids.length) + '</span></span>'
+    + '<span class="deal-bids">' + L('입찰 ' + it.bids.length, it.bids.length + ' bids', '入札 ' + it.bids.length, '出价 ' + it.bids.length) + '</span></span>'
     + '<span class="watch"><i class="live-dot"></i><span data-watch="' + it.id + '">' + watchText(it, now) + '</span></span>'
     + '</span></button>';
 }
@@ -2147,7 +2475,7 @@ function homeFeedHTML(){
       + '</section>';
   }
   var heading;
-  if (S.query) heading = L('검색 결과 ' + filtered.length, filtered.length + ' results', '検索結果 ' + filtered.length);
+  if (S.query) heading = L('검색 결과 ' + filtered.length, filtered.length + ' results', '検索結果 ' + filtered.length, '搜索结果 ' + filtered.length);
   else if (S.explore !== 'all') heading = exploreLabel(S.explore) + ' ' + L('경매', 'auctions', 'オークション');
   else if (S.cat !== 'all') heading = catName(S.cat) + ' ' + L('경매', 'auctions', 'オークション');
   else heading = L('전체 경매', 'All auctions', 'すべてのオークション');
@@ -2159,7 +2487,7 @@ function homeFeedHTML(){
   var sortLabel = S.explore === 'hot' ? L('인기순', 'Most watched', '人気順')
     : (S.explore === 'deal30' ? L('할인율순', 'Biggest discount', '割引率順') : L('마감 임박순', 'Ending soon first', '終了間近順'));
   bits.push(sortLabel);
-  bits.push(L('경매 ' + filtered.length + '개', filtered.length + (filtered.length === 1 ? ' auction' : ' auctions'), 'オークション ' + filtered.length + '件'));
+  bits.push(L('경매 ' + filtered.length + '개', filtered.length + (filtered.length === 1 ? ' auction' : ' auctions'), 'オークション ' + filtered.length + '件', '拍卖 ' + filtered.length + ' 个'));
   var subText = bits.join(' · ');
   var emptyMsg = S.query ? L('검색 결과가 없습니다', 'No results found', '検索結果がありません')
     : (S.explore !== 'all' ? L('조건에 맞는 경매가 없습니다', 'No auctions match these filters', '条件に合うオークションがありません') : L('이 카테고리의 경매가 없습니다', 'No auctions in this category', 'このカテゴリーのオークションはありません'));
@@ -2189,7 +2517,7 @@ function endConfirmMsg(it){
   var last = it.bids.length ? it.bids[it.bids.length - 1] : null;
   if (!last) return L('아직 입찰자가 없습니다. 지금 마감하면 유찰 처리됩니다.', 'No bids yet. Closing now will end it with no winner.');
   var who = last.who === 'me' ? L('나', 'You') : last.who;
-  return L('지금 마감하면 현재 최고 입찰자(' + who + ')가 ' + money(it.current) + '에 낙찰됩니다.', 'Closing now awards the top bidder (' + who + ') the win at ' + money(it.current) + '.', '今締め切ると現在の最高入札者（' + who + '）が ' + money(it.current) + ' で落札します。');
+  return L('지금 마감하면 현재 최고 입찰자(' + who + ')가 ' + money(it.current) + '에 낙찰됩니다.', 'Closing now awards the top bidder (' + who + ') the win at ' + money(it.current) + '.', '今締め切ると現在の最高入札者（' + who + '）が ' + money(it.current) + ' で落札します。', '现在截止时，当前最高出价者（' + who + '）将以 ' + money(it.current) + ' 中标。');
 }
 function endConfirmHTML(it){
   if (!S.endConfirm) return '<button type="button" class="btn btn-fill" data-action="ask-end" data-id="' + it.id + '">' + L('즉시 마감 테스트', 'End now (test)') + '</button>';
@@ -2213,18 +2541,18 @@ function bidPanelHTML(it, top, min){
     + '<p class="caption">' + L('비드업은 통신판매중개자이며 거래 당사자가 아닙니다.', 'BidUp is a marketplace intermediary, not a party to the transaction.') + '</p>'
     + '<div class="quick-bids">' + quick + '</div>'
     + '<div class="direct-row">'
-    + '<input id="bid-input" class="field" type="' + (curr() === 'USD' ? 'text' : 'text') + '" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="' + esc(L('최소 ' + money(min), 'Min ' + money(min), '最低 ' + money(min))) + '" aria-label="' + L('입찰가 직접 입력', 'Enter bid amount') + '"' + (top ? ' disabled' : '') + '>'
+    + '<input id="bid-input" class="field" type="' + (curr() === 'USD' ? 'text' : 'text') + '" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="' + esc(L('최소 ' + money(min), 'Min ' + money(min), '最低 ' + money(min), '最低 ' + money(min))) + '" aria-label="' + L('입찰가 직접 입력', 'Enter bid amount') + '"' + (top ? ' disabled' : '') + '>'
     + '<button type="button" class="btn btn-key direct-btn" data-action="direct-bid" data-id="' + it.id + '"' + (top ? ' disabled' : '') + '>' + L('입찰', 'Bid') + '</button>'
     + '</div>'
     + '<p class="caption">' + (top
         ? L('현재 최고 입찰자입니다. 경쟁 입찰은 아래 테스트 도구로 확인해 보세요.', 'You are the top bidder. Use the test tools below to simulate competing bids.')
-        : L('최소 입찰가 ' + money(min) + ' (현재가 + ' + money(INC) + ') · 입찰 후 취소할 수 없습니다.', 'Minimum bid ' + money(min) + ' (current + ' + money(INC) + ') · Bids cannot be cancelled.', '最低入札額 ' + money(min) + '（現在価格 + ' + money(INC) + '）· 入札後はキャンセルできません。')) + '</p>'
+        : L('최소 입찰가 ' + money(min) + ' (현재가 + ' + money(INC) + ') · 입찰 후 취소할 수 없습니다.', 'Minimum bid ' + money(min) + ' (current + ' + money(INC) + ') · Bids cannot be cancelled.', '最低入札額 ' + money(min) + '（現在価格 + ' + money(INC) + '）· 入札後はキャンセルできません。', '最低出价 ' + money(min) + '（当前价 + ' + money(INC) + '）· 出价后不可取消。')) + '</p>'
     + '<div class="sub-section">'
     + '<div class="row-between"><h4>' + L('자동입찰', 'Auto-bid') + '</h4><span class="caption">' + L('최대 한도 비공개', 'Max limit stays private') + '</span></div>'
-    + '<p class="caption">' + L('한도를 정하면 다른 사람이 입찰할 때 한도 안에서 자동으로 +' + money(INC) + '씩 다시 입찰합니다.', 'Set a limit and BidUp re-bids +' + money(INC) + ' at a time (within your limit) whenever someone outbids you.', '上限を設定すると、他の人が入札したときに上限まで自動で +' + money(INC) + ' ずつ再入札します。') + '</p>'
+    + '<p class="caption">' + L('한도를 정하면 다른 사람이 입찰할 때 한도 안에서 자동으로 +' + money(INC) + '씩 다시 입찰합니다.', 'Set a limit and BidUp re-bids +' + money(INC) + ' at a time (within your limit) whenever someone outbids you.', '上限を設定すると、他の人が入札したときに上限まで自動で +' + money(INC) + ' ずつ再入札します。', '设置上限后，当他人出价时会在上限内自动以 +' + money(INC) + ' 再次出价。') + '</p>'
     + (it.autoMax ? '<div class="auto-status"><span>' + L('설정된 한도', 'Your limit') + '</span><b>' + money(it.autoMax) + '</b></div>' : '')
     + '<div class="direct-row">'
-    + '<input id="auto-input" class="field" type="text" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="' + esc(L('최대 한도 (최소 ' + money(min) + ')', 'Max limit (min ' + money(min) + ')', '上限（最低 ' + money(min) + '）')) + '" aria-label="' + L('자동입찰 최대 한도', 'Auto-bid max limit') + '">'
+    + '<input id="auto-input" class="field" type="text" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" placeholder="' + esc(L('최대 한도 (최소 ' + money(min) + ')', 'Max limit (min ' + money(min) + ')', '上限（最低 ' + money(min) + '）', '最高上限（最低 ' + money(min) + '）')) + '" aria-label="' + L('자동입찰 최대 한도', 'Auto-bid max limit') + '">'
     + '<button type="button" class="btn btn-fill direct-btn" data-action="set-auto" data-id="' + it.id + '">' + (it.autoMax ? L('변경', 'Update') : L('설정', 'Set')) + '</button>'
     + '</div>'
     + (it.autoMax ? '<button type="button" class="btn btn-fill btn-sm" data-action="clear-auto" data-id="' + it.id + '">' + L('자동입찰 해제', 'Turn off auto-bid') + '</button>' : '')
@@ -2232,7 +2560,7 @@ function bidPanelHTML(it, top, min){
     + '<div class="fill test-block">'
     + '<div class="row-between"><h4>' + L('테스트 도구', 'Test tools') + '</h4></div>'
     + '<p class="caption">' + L('1인 테스트 환경에서 경쟁 입찰과 마감을 시뮬레이션합니다.', 'Simulate competing bids and closing in this single-user test.') + '</p>'
-    + '<button type="button" class="btn btn-fill" data-action="competitor-bid" data-id="' + it.id + '">' + L('다른 유저 +' + money(5000) + ' 입찰 테스트', 'Simulate another bidder +' + money(5000), '他ユーザー +' + money(5000) + ' 入札テスト') + '</button>'
+    + '<button type="button" class="btn btn-fill" data-action="competitor-bid" data-id="' + it.id + '">' + L('다른 유저 +' + money(5000) + ' 입찰 테스트', 'Simulate another bidder +' + money(5000), '他ユーザー +' + money(5000) + ' 入札テスト', '其他用户 +' + money(5000) + ' 出价测试') + '</button>'
     + endConfirmHTML(it)
     + '<p class="caption">' + L('남은 시간이 5분 이내일 때 입찰이 들어오면 종료 시각이 5분 연장됩니다.', 'Any bid in the last 5 minutes extends the closing time by 5 minutes.') + '</p>'
     + '</div>'
@@ -2242,7 +2570,7 @@ function ownerPanelHTML(it){
   return '<section class="card">'
     + '<div class="fill info-box"><b>' + L('내가 등록한 경매입니다', 'This is your listing') + '</b><p class="caption">' + L('다른 유저 입찰을 시뮬레이션하거나 즉시 마감해서 낙찰·에스크로·정산 흐름을 확인해 보세요.', 'Simulate another bidder or end now to walk through winning, escrow and payout.') + '</p></div>'
     + '<div class="fill test-block">'
-    + '<button type="button" class="btn btn-fill" data-action="competitor-bid" data-id="' + it.id + '">' + L('다른 유저 +' + money(5000) + ' 입찰 테스트', 'Simulate another bidder +' + money(5000), '他ユーザー +' + money(5000) + ' 入札テスト') + '</button>'
+    + '<button type="button" class="btn btn-fill" data-action="competitor-bid" data-id="' + it.id + '">' + L('다른 유저 +' + money(5000) + ' 입찰 테스트', 'Simulate another bidder +' + money(5000), '他ユーザー +' + money(5000) + ' 入札テスト', '其他用户 +' + money(5000) + ' 出价测试') + '</button>'
     + endConfirmHTML(it)
     + '<p class="caption">' + L('남은 시간이 5분 이내일 때 입찰이 들어오면 종료 시각이 5분 연장됩니다.', 'Any bid in the last 5 minutes extends the closing time by 5 minutes.') + '</p>'
     + '</div>'
@@ -2255,6 +2583,9 @@ function flowText(dig, fromDeals){
   }
   if (S.lang === 'jp'){
     return (fromDeals ? '取引タブで続ける: ' : '取引タブへ: ') + 'エスクロー決済 → ' + (dig ? 'ファイル・ライセンスの配信' : '送り状登録') + ' → 購入確定 → 精算へ進みます。';
+  }
+  if (S.lang === 'zh'){
+    return (fromDeals ? '在“交易”标签继续：' : '前往“交易”标签：') + '担保交易付款 → ' + (dig ? '文件·授权交付' : '登记快递单号') + ' → 确认收货 → 结算。';
   }
   return '거래 탭에서 에스크로 결제 → ' + (dig ? '파일·라이선스 전달' : '운송장 등록') + ' → 구매확정 → 정산까지 진행합니다.';
 }
@@ -2276,12 +2607,13 @@ function outcomeHTML(it){
       : (o.stage === 'paid' ? (dig ? L('파일·라이선스 전달 등록 진행하기', 'Register file & license delivery') : L('운송장 등록 진행하기', 'Register tracking'))
       : L('거래 상세 보기', 'View deal'));
     return '<section class="card">'
-      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + L('내가 낙찰받았습니다', 'You won this auction') + '</h3><p class="caption">' + L('낙찰가 ' + money(price) + ' · 결제 기한 24시간', 'Winning bid ' + money(price) + ' · 24h to pay', '落札価格 ' + money(price) + ' · 支払期限24時間') + '</p></div></div>'
+      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + L('내가 낙찰받았습니다', 'You won this auction') + '</h3><p class="caption">' + L('낙찰가 ' + money(price) + ' · 결제 기한 24시간', 'Winning bid ' + money(price) + ' · 24h to pay', '落札価格 ' + money(price) + ' · 支払期限24時間', '中标价 ' + money(price) + ' · 付款期限 24 小时') + '</p></div></div>'
       + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
       + '<div class="kv"><span>' + L('구매자 수수료 (3%)', 'Buyer fee (3%)') + '</span><b>' + money(buyFee) + '</b></div>'
       + '<div class="kv total"><span>' + L('총 결제금액', 'Total to pay') + '</span><b>' + money(price + buyFee) + '</b></div>'
       + '<button type="button" class="btn btn-key btn-big" data-action="go-order" data-id="' + it.id + '">' + btnB + '</button>'
       + '<p class="caption">' + (doneB ? L('정산까지 완료된 거래입니다.', 'This deal is settled.') : flowText(dig, false)) + '</p>'
+      + '<p class="caption invite-note">' + ic('gift', 13) + ' ' + L('초대 리워드 1% (평생): 이 거래가 구매확정되면 초대한 친구에게 낙찰가의 1%(' + money(inviteRewardOf(price)) + ')가 적립됩니다.', 'Invite reward 1% (lifetime): once this deal is confirmed, 1% of the winning price (' + money(inviteRewardOf(price)) + ') is credited to the inviter.', '招待リワード1%（生涯）: この取引が購入確定されると、招待した友だちに落札価格の1%（' + money(inviteRewardOf(price)) + '）が積み立てられます。', '邀请返佣 1%（终身）：本交易确认收货后，将向邀请人计入成交价的 1%（' + money(inviteRewardOf(price)) + '）。') + '</p>'
       + '</section>';
   }
   if (it.mine){
@@ -2290,17 +2622,18 @@ function outcomeHTML(it){
       : (o.stage === 'paid' ? (dig ? L('파일·라이선스 전달 등록하기', 'Register file & license delivery') : L('운송장 등록하기', 'Register tracking'))
       : L('거래 상세 보기', 'View deal'));
     return '<section class="card">'
-      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + L('내 경매가 낙찰되었습니다', 'Your auction sold') + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · ' + money(price), 'Winner ' + esc(it.winnerName) + ' · ' + money(price), '落札者 ' + esc(it.winnerName) + ' · ' + money(price)) + '</p></div></div>'
+      + '<div class="outcome-head"><span class="outcome-icon ok">' + ic('check-circle', 24) + '</span><div><h3>' + L('내 경매가 낙찰되었습니다', 'Your auction sold') + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · ' + money(price), 'Winner ' + esc(it.winnerName) + ' · ' + money(price), '落札者 ' + esc(it.winnerName) + ' · ' + money(price), '中标者 ' + esc(it.winnerName) + ' · ' + money(price)) + '</p></div></div>'
       + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
       + '<div class="kv"><span>' + L('판매자 수수료 (5%)', 'Seller fee (5%)') + '</span><b>−' + money(sellFee) + '</b></div>'
       + '<div class="kv total"><span>' + L('정산 예정액', 'Payout due') + '</span><b>' + money(price - sellFee) + '</b></div>'
       + '<button type="button" class="btn btn-key btn-big" data-action="go-order" data-id="' + it.id + '">' + btnS + '</button>'
       + '<p class="caption">' + (doneS ? L('정산까지 완료된 거래입니다.', 'This deal is settled.') : flowText(dig, false)) + '</p>'
+      + '<p class="caption invite-note">' + ic('gift', 13) + ' ' + L('초대 리워드 1% (평생): 이 거래가 구매확정되면 초대한 친구에게 낙찰가의 1%(' + money(inviteRewardOf(price)) + ')가 적립됩니다.', 'Invite reward 1% (lifetime): once this deal is confirmed, 1% of the winning price (' + money(inviteRewardOf(price)) + ') is credited to the inviter.', '招待リワード1%（生涯）: この取引が購入確定されると、招待した友だちに落札価格の1%（' + money(inviteRewardOf(price)) + '）が積み立てられます。', '邀请返佣 1%（终身）：本交易确认收货后，将向邀请人计入成交价的 1%（' + money(inviteRewardOf(price)) + '）。') + '</p>'
       + '</section>';
   }
   var iBid = it.bids.some(function(b){ return b.who === 'me'; });
   return '<section class="card">'
-    + '<div class="outcome-head"><span class="outcome-icon">' + ic('flag', 24) + '</span><div><h3>' + L('경매가 종료되었습니다', 'Auction ended') + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · 낙찰가 ' + money(price), 'Winner ' + esc(it.winnerName) + ' · Final price ' + money(price), '落札者 ' + esc(it.winnerName) + ' · 落札価格 ' + money(price)) + '</p></div></div>'
+    + '<div class="outcome-head"><span class="outcome-icon">' + ic('flag', 24) + '</span><div><h3>' + L('경매가 종료되었습니다', 'Auction ended') + '</h3><p class="caption">' + L('낙찰자 ' + esc(it.winnerName) + ' · 낙찰가 ' + money(price), 'Winner ' + esc(it.winnerName) + ' · Final price ' + money(price), '落札者 ' + esc(it.winnerName) + ' · 落札価格 ' + money(price), '中标者 ' + esc(it.winnerName) + ' · 中标价 ' + money(price)) + '</p></div></div>'
     + (iBid ? '<p class="caption">' + L('아쉽게 낙찰을 놓쳤습니다. 홈에서 다른 경매를 둘러보세요.', 'You were outbid. Explore other auctions on Home.') + '</p>' : '')
     + '</section>';
 }
@@ -2308,7 +2641,7 @@ function sellerTrustHTML(it){
   var trust = Number(it.trust);
   var deals = Number(it.deals) || 0;
   var ratingHTML = (isFinite(trust) && trust > 0)
-    ? starsHTML(trust) + '<b>' + trust.toFixed(1) + '</b>' + (deals > 0 ? '<span class="dotsep">·</span><span>' + L('거래 ' + deals + '회', deals + ' deals', '取引 ' + deals + '件') + '</span>' : '')
+    ? starsHTML(trust) + '<b>' + trust.toFixed(1) + '</b>' + (deals > 0 ? '<span class="dotsep">·</span><span>' + L('거래 ' + deals + '회', deals + ' deals', '取引 ' + deals + '件', '交易 ' + deals + ' 次') + '</span>' : '')
     : '<b>' + (it.mine ? L('내 등록', 'My listing', '自分の出品') : L('신규 판매자', 'New seller', '新規出品者')) + '</b>';
   return '<section class="card trust-card">'
     + '<div class="trust-head">'
@@ -2330,7 +2663,7 @@ function detailBidBarHTML(it, top){
   return '<div class="bidbar"><div class="bidbar-inner">'
     + '<div class="bidbar-price"><span class="caption">' + (top ? L('내가 최고 입찰자', 'You are top bidder', '自分が最高入札者') : L('현재가', 'Current bid', '現在価格')) + '</span><b>' + money(it.current) + '</b></div>'
     + '<button type="button" class="btn btn-key bidbar-main" data-action="quick-bid" data-id="' + it.id + '" data-inc="' + INC + '"' + (top ? ' disabled' : '') + '>'
-    + ic('bolt', 18) + (top ? L('최고 입찰자', 'Top bidder', '最高入札者') : L('+' + money(INC) + ' 입찰', 'Bid +' + money(INC), '+' + money(INC) + ' 入札')) + '</button>'
+    + ic('bolt', 18) + (top ? L('최고 입찰자', 'Top bidder', '最高入札者') : L('+' + money(INC) + ' 입찰', 'Bid +' + money(INC), '+' + money(INC) + ' 入札', '+' + money(INC) + ' 出价')) + '</button>'
     + '<button type="button" class="btn btn-fill bidbar-icon" data-action="focus-auto" data-id="' + it.id + '" aria-label="' + esc(L('자동입찰 설정', 'Auto-bid', '自動入札')) + '">' + ic('target', 20) + '</button>'
     + '<button type="button" class="btn btn-fill bidbar-icon" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成')) + '">' + ic('share', 20) + '</button>'
     + '</div></div>';
@@ -2357,7 +2690,7 @@ function renderItemView(id){
   tags.push('<span class="tag near" data-near="' + it.id + '" hidden>' + L('마감 임박', 'Ending soon') + '</span>');
   if (it.extended) tags.push('<span class="tag ext">' + L('5분 자동 연장', 'Extended +5m') + (it.extCount > 1 ? ' ×' + it.extCount : '') + '</span>');
   if (live && top) tags.push('<span class="tag me">' + L('내가 최고 입찰자', 'Top bidder') + '</span>');
-  if (live && it.autoMax) tags.push('<span class="tag ext">' + L('자동입찰 ' + money(it.autoMax), 'Auto-bid ' + money(it.autoMax), '自動入札 ' + money(it.autoMax)) + '</span>');
+  if (live && it.autoMax) tags.push('<span class="tag ext">' + L('자동입찰 ' + money(it.autoMax), 'Auto-bid ' + money(it.autoMax), '自動入札 ' + money(it.autoMax), '自动出价 ' + money(it.autoMax)) + '</span>');
   if (flashing) tags.push('<span class="tag ok">' + L('입찰 성공', 'Bid placed') + '</span>');
 
   var bids = it.bids;
@@ -2387,12 +2720,12 @@ function renderItemView(id){
     + '<section class="card price-card">'
     + '<div class="row-between"><span class="caption">' + priceLabel + '</span>' + (pct > 0 ? '<span class="deal-chip">' + ic('bolt', 12) + '-' + pct + '%</span>' : '') + '</div>'
     + '<div class="figure' + (flashing ? ' flash' : '') + '">' + figureHTML(shownPrice) + '</div>'
-    + (mk > shownPrice && pct > 0 ? '<div class="market-line"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s><span class="save-pill">' + L('시세 대비 ' + money(mk - shownPrice) + ' 절약', 'Save ' + money(mk - shownPrice) + ' vs market', money(mk - shownPrice) + ' 相場よりお得') + '</span></div>' : '')
+    + (mk > shownPrice && pct > 0 ? '<div class="market-line"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s><span class="save-pill">' + L('시세 대비 ' + money(mk - shownPrice) + ' 절약', 'Save ' + money(mk - shownPrice) + ' vs market', money(mk - shownPrice) + ' 相場よりお得', '比市价省 ' + money(mk - shownPrice)) + '</span></div>' : '')
     + '<div class="sub-row">'
-    + '<span class="caption">' + L('시작가 ' + money(it.start) + ' · 입찰 ' + bids.length + '회', 'Start ' + money(it.start) + ' · ' + bids.length + ' bids', '開始価格 ' + money(it.start) + ' · 入札 ' + bids.length + '回') + '</span>'
+    + '<span class="caption">' + L('시작가 ' + money(it.start) + ' · 입찰 ' + bids.length + '회', 'Start ' + money(it.start) + ' · ' + bids.length + ' bids', '開始価格 ' + money(it.start) + ' · 入札 ' + bids.length + '回', '起拍价 ' + money(it.start) + ' · 出价 ' + bids.length + ' 次') + '</span>'
     + (live
       ? '<span class="cd-box" data-cdwrap="' + it.id + '">' + ic('timer', 18) + '<span class="cd" data-cd="' + it.id + '">' + fmtDur(it.endsAt - now) + '</span></span>'
-      : '<span class="caption">' + (it.winner ? L('낙찰자 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分') : it.winnerName), 'Winner ' + esc(it.winnerName === '나' ? L('나', 'You', '自分') : it.winnerName), '落札者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分') : it.winnerName)) : L('유찰', 'No bids')) + '</span>')
+      : '<span class="caption">' + (it.winner ? L('낙찰자 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), 'Winner ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '落札者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '中标者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName)) : L('유찰', 'No bids')) + '</span>')
     + '</div>'
     + (live ? '<div class="watch-row">' + watchHTML(it) + '</div>' : '')
     + '<div class="tags-row">' + tags.join('') + '</div>'
@@ -2405,7 +2738,7 @@ function renderItemView(id){
     + shortformCardHTML(it, now)
     + actionHTML
     + '<section class="card">'
-    + '<h3 class="sec-title">' + L('입찰 내역', 'Bid history', '入札履歴') + ' <span class="sec-sub">' + L(bids.length + '건', String(bids.length), bids.length + '件') + '</span></h3>'
+    + '<h3 class="sec-title">' + L('입찰 내역', 'Bid history', '入札履歴') + ' <span class="sec-sub">' + L(bids.length + '건', String(bids.length), bids.length + '件', bids.length + ' 件') + '</span></h3>'
     + historyHTML
     + '</section>'
     + '<section class="card">'
@@ -2421,19 +2754,24 @@ function renderItemView(id){
 }
 
 /* ---------- viral: share card ---------- */
-function shareLink(){ return SHARE_HOST + '/j/' + INVITE_CODE; }
+function myCode(){ return (S.user && S.user.code) ? S.user.code : INVITE_CODE; }
+function shareLink(){ return SHARE_HOST + '/j/' + myCode() + '?ref=' + myCode(); }
+function inviteLink(){ return 'https://' + shareLink(); }
 function shareText(it, now){
   now = now || Date.now();
   var t = itTitle(it);
   var price = money((it.status !== 'live' && it.winnerAmt) ? it.winnerAmt : it.current);
   var rem = fmtDur(Math.max(0, it.endsAt - now));
   if (S.lang === 'en'){
-    return '[BidUp] "' + t + '" — now ' + price + '! Ends in ' + rem + '. Bid with my invite link and we both get 0% fee on our first win → ' + shareLink();
+    return '[BidUp] "' + t + '" — now ' + price + '! Ends in ' + rem + '. Bid with my invite link — lifetime 1% reward on every friend trade → ' + shareLink();
   }
   if (S.lang === 'jp'){
-    return '[BidUp] "' + t + '" 現在 ' + price + '！終了まで ' + rem + ' · 私の招待リンクから入札して、初回落札手数料0%を受け取ろう → ' + shareLink();
+    return '[BidUp] "' + t + '" 現在 ' + price + '！終了まで ' + rem + ' · 私の招待リンクから入札して、友だちの取引完了ごとに生涯1%リワード → ' + shareLink();
   }
-  return '[비드업] "' + t + '" 지금 ' + price + '! 마감까지 ' + rem + ' · 내 초대 링크로 입찰하고 첫 낙찰 수수료 0% 받아가세요 → ' + shareLink();
+  if (S.lang === 'zh'){
+    return '[BidUp] “' + t + '” 现价 ' + price + '！距结束 ' + rem + ' · 用我的邀请链接出价，好友每完成一笔交易即享终身 1% 返佣 → ' + shareLink();
+  }
+  return '[비드업] "' + t + '" 지금 ' + price + '! 마감까지 ' + rem + ' · 내 초대 링크로 입찰하고 친구 거래 완료마다 평생 1% 리워드 받아가세요 → ' + shareLink();
 }
 function shareIllo(it){
   var s = illoFor(it);
@@ -2510,8 +2848,8 @@ function shareSvg(it, now){
     + '<text x="90" y="1104" fill="#FFFFFF" font-size="96" font-weight="800" font-family="' + FONT + '">' + esc(priceStr) + '</text>'
     + '<rect x="90" y="1186" width="900" height="104" rx="32" fill="#FFFFFF" fill-opacity="0.10"/>'
     + '<text x="126" y="1230" fill="#B6BAC4" font-size="24" font-weight="600" font-family="' + FONT + '">' + esc(L('초대 코드', 'INVITE CODE')) + '</text>'
-    + '<text x="126" y="1274" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="2" font-family="' + FONT + '">' + esc(INVITE_CODE) + '</text>'
-    + '<text x="954" y="1234" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="end" font-family="' + FONT + '">' + esc(L('첫 낙찰 수수료 0%', '0% fee on first win')) + '</text>'
+    + '<text x="126" y="1274" fill="#FFFFFF" font-size="40" font-weight="800" letter-spacing="2" font-family="' + FONT + '">' + esc(myCode()) + '</text>'
+    + '<text x="954" y="1234" fill="#FFFFFF" font-size="28" font-weight="700" text-anchor="end" font-family="' + FONT + '">' + esc(L('평생 1% 초대 리워드', 'Lifetime 1% invite reward', '生涯1% 招待リワード', '终身 1% 邀请返佣')) + '</text>'
     + '<text x="954" y="1272" fill="#B6BAC4" font-size="24" text-anchor="end" font-family="' + FONT + '">' + esc(shareLink()) + '</text>'
     + '</svg>';
 }
@@ -2525,42 +2863,43 @@ function parseShortform(raw){
   var host = m[1].toLowerCase();
   var path = (m[2] || '').toLowerCase();
   if (/(^|\.)instagram\.com$/.test(host) && /\/reels?(\/|$|\?)/.test(path)){
-    return { platform: 'reels', url: u, label: L('인스타 릴스', 'Instagram Reels', 'インスタ リール') };
+    return { platform: 'reels', url: u, label: L('인스타 릴스', 'Instagram Reels', 'インスタ リール', 'Instagram 短视频') };
   }
   if (/(^|\.)youtube\.com$/.test(host) && /\/shorts(\/|$|\?)/.test(path)){
-    return { platform: 'shorts', url: u, label: L('유튜브 쇼츠', 'YouTube Shorts', 'YouTube ショーツ') };
+    return { platform: 'shorts', url: u, label: L('유튜브 쇼츠', 'YouTube Shorts', 'YouTube ショーツ', 'YouTube 短视频') };
   }
   return null;
 }
 function shortformHashtags(it){
   var tagMap = {
-    elec: ['전자레트로', 'RetroElectronics', 'レトロ家電'],
-    fashion: ['패션스니커즈', 'FashionSneakers', 'ファッションスニーカー'],
-    tcg: ['수집TCG', 'CollectiblesTCG', 'コレクションTCG'],
-    art: ['미술아트', 'Art', '美術アート'],
-    music: ['음악음반악기', 'MusicRecords', '音楽レコード'],
-    living: ['리빙인테리어', 'HomeDecor', 'インテリア'],
-    hobby: ['취미스포츠', 'HobbySports', 'ホビースポーツ'],
-    bundle: ['미스터리박스', 'MysteryBox', 'ミステリーボックス']
+    elec: ['전자레트로', 'RetroElectronics', 'レトロ家電', '复古数码'],
+    fashion: ['패션스니커즈', 'FashionSneakers', 'ファッションスニーカー', '时尚球鞋'],
+    tcg: ['수집TCG', 'CollectiblesTCG', 'コレクションTCG', '收藏卡牌'],
+    art: ['미술아트', 'Art', '美術アート', '艺术美术'],
+    music: ['음악음반악기', 'MusicRecords', '音楽レコード', '音乐唱片'],
+    living: ['리빙인테리어', 'HomeDecor', 'インテリア', '家居设计'],
+    hobby: ['취미스포츠', 'HobbySports', 'ホビースポーツ', '爱好运动'],
+    bundle: ['미스터리박스', 'MysteryBox', 'ミステリーボックス', '盲盒惊喜']
   };
   var subTagMap = {
-    console: ['콘솔게임', 'RetroConsole', 'レトロゲーム'],
-    audio: ['오디오', 'AudioGear', 'オーディオ'],
-    camera: ['카메라', 'FilmCamera', 'フィルムカメラ'],
-    apple: ['애플', 'Apple', 'アップル'],
-    denim: ['빈티지데님', 'VintageDenim', 'ヴィンテージデニム'],
-    sneakers: ['스니커즈', 'Sneakers', 'スニーカー'],
-    cards: ['TCG카드', 'TCGCards', 'TCGカード'],
-    print: ['판화', 'ArtPrint', '版画'],
-    lp: ['LP음반', 'VinylRecords', 'レコード'],
-    beat: ['비트라이선스', 'BeatLicense', 'ビートライセンス'],
-    lighting: ['조명', 'DesignLighting', '照明'],
-    camping: ['캠핑', 'Camping', 'キャンプ'],
-    mystery: ['랜덤박스', 'MysteryBox', 'ランダムボックス']
+    console: ['콘솔게임', 'RetroConsole', 'レトロゲーム', '复古游戏机'],
+    audio: ['오디오', 'AudioGear', 'オーディオ', '音频设备'],
+    camera: ['카메라', 'FilmCamera', 'フィルムカメラ', '胶片相机'],
+    apple: ['애플', 'Apple', 'アップル', '苹果'],
+    denim: ['빈티지데님', 'VintageDenim', 'ヴィンテージデニム', '复古牛仔'],
+    sneakers: ['스니커즈', 'Sneakers', 'スニーカー', '球鞋'],
+    cards: ['TCG카드', 'TCGCards', 'TCGカード', 'TCG卡牌'],
+    print: ['판화', 'ArtPrint', '版画', '版画'],
+    lp: ['LP음반', 'VinylRecords', 'レコード', '黑胶唱片'],
+    beat: ['비트라이선스', 'BeatLicense', 'ビートライセンス', '节拍授权'],
+    lighting: ['조명', 'DesignLighting', '照明', '照明'],
+    camping: ['캠핑', 'Camping', 'キャンプ', '露营'],
+    mystery: ['랜덤박스', 'MysteryBox', 'ランダムボックス', '盲盒']
   };
-  var idx = S.lang === 'en' ? 1 : (S.lang === 'jp' ? 2 : 0);
+  var idx = S.lang === 'en' ? 1 : (S.lang === 'jp' ? 2 : (S.lang === 'zh' ? 3 : 0));
   var common = S.lang === 'en' ? ['#BidUp', '#SecondhandAuction', '#Deal', '#Shorts', '#Reels']
-    : (S.lang === 'jp' ? ['#BidUp', '#オークション', '#中古', '#ショーツ', '#リール'] : ['#비드업', '#BidUp', '#중고경매', '#경매', '#쇼츠', '#릴스']);
+    : (S.lang === 'jp' ? ['#BidUp', '#オークション', '#中古', '#ショーツ', '#リール']
+    : (S.lang === 'zh' ? ['#BidUp', '#二手拍卖', '#好价', '#短视频', '#Reels'] : ['#비드업', '#BidUp', '#중고경매', '#경매', '#쇼츠', '#릴스']));
   var extra = [];
   var cm = tagMap[it.cat];
   if (cm) extra.push('#' + cm[idx]);
@@ -2588,6 +2927,12 @@ function reelsCaption(it, now){
       + (live ? '⏱ 終了まで ' + rem + '\n' : '')
       + '🔗 ' + itemDeepLink(it) + '\n\n' + tags;
   }
+  if (S.lang === 'zh'){
+    return '🔥 [BidUp] ' + t + ' — 现价 ' + money(price) + '！\n'
+      + (pct > 0 ? '💎 低于预计市价 ' + money(marketOf(it)) + ' 约 -' + pct + '%\n' : '')
+      + (live ? '⏱ 距结束 ' + rem + '\n' : '')
+      + '🔗 ' + itemDeepLink(it) + '\n\n' + tags;
+  }
   return '🔥 [비드업] ' + t + ' — 지금 ' + money(price) + '!\n'
     + (pct > 0 ? '💎 예상 시세 ' + money(marketOf(it)) + ' 대비 -' + pct + '%\n' : '')
     + (live ? '⏱ 마감까지 ' + rem + '\n' : '')
@@ -2608,12 +2953,12 @@ function verticalCardHTML(it, now){
     + '<div class="share-body">'
     +   '<span class="share-cat">' + esc(catLine) + '</span>'
     +   '<span class="share-title">' + esc(itTitle(it)) + '</span>'
-    +   (pct > 0 ? '<span class="share-discount">' + L('시세 대비 -' + pct + '%', '-' + pct + '% vs market', '相場より -' + pct + '%') + '</span>' : '')
+    +   (pct > 0 ? '<span class="share-discount">' + L('시세 대비 -' + pct + '%', '-' + pct + '% vs market', '相場より -' + pct + '%', '较市价 -' + pct + '%') + '</span>' : '')
     +   '<span class="share-price">' + priceInlineHTML(price) + '</span>'
     +   (live ? '<span class="share-cd">' + ic('timer', 12) + L('마감까지 ', 'Ends in ', '終了まで ') + fmtDur(Math.max(0, it.endsAt - now)) + '</span>' : '<span class="share-cd">' + L('경매 종료', 'Auction ended', 'オークション終了') + '</span>')
     +   (mk > 0 ? '<span class="share-market">' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</span>' : '')
     + '</div>'
-    + '<div class="share-foot"><div style="min-width:0"><span>' + L('딥링크', 'Deep link', 'ディープリンク') + '</span><b>' + esc(itemDeepLink(it)) + '</b></div><em>' + L('초대코드 ' + INVITE_CODE, 'Code ' + INVITE_CODE, 'コード ' + INVITE_CODE) + '</em></div>'
+    + '<div class="share-foot"><div style="min-width:0"><span>' + L('딥링크', 'Deep link', 'ディープリンク') + '</span><b>' + esc(itemDeepLink(it)) + '</b></div><em>' + L('초대코드 ' + myCode(), 'Code ' + myCode(), 'コード ' + myCode(), '邀请码 ' + myCode()) + '</em></div>'
     + '</div>';
 }
 function basicCardHTML(it, now){
@@ -2633,7 +2978,7 @@ function basicCardHTML(it, now){
           ? '<span class="share-cd">' + ic('timer', 14) + L('마감까지 ', 'Ends in ', '終了まで ') + fmtDur(Math.max(0, it.endsAt - now)) + '</span>'
           : '<span class="share-cd">' + L('경매 종료', 'Auction ended', 'オークション終了') + '</span>')
     + '</div>'
-    + '<div class="share-foot"><div><span>' + L('초대 코드', 'Invite code', '招待コード') + '</span><b>' + INVITE_CODE + '</b></div><em>' + L('첫 낙찰 수수료 0%', '0% fee on first win', '初回落札手数料0%') + '</em></div>'
+    + '<div class="share-foot"><div><span>' + L('초대 코드', 'Invite code', '招待コード') + '</span><b>' + myCode() + '</b></div><em>' + L('평생 1% 초대 리워드', 'Lifetime 1% invite reward', '生涯1% 招待リワード', '终身 1% 邀请返佣') + '</em></div>'
     + '</div>';
 }
 function shareVerticalSvg(it, now){
@@ -2660,7 +3005,7 @@ function shareVerticalSvg(it, now){
   var media = it.thumb
     ? '<image href="' + esc(it.thumb) + '" x="90" y="210" width="900" height="820" preserveAspectRatio="xMidYMid slice" clip-path="url(#scv-clip)"/>'
     : '<g transform="translate(270, 350) scale(4.5)">' + shareIllo(it) + '</g>';
-  var discTxt = L('시세 대비 -' + pct + '%', '-' + pct + '% vs market', '相場より -' + pct + '%');
+  var discTxt = L('시세 대비 -' + pct + '%', '-' + pct + '% vs market', '相場より -' + pct + '%', '较市价 -' + pct + '%');
   var discountBadge = pct > 0
     ? '<rect x="90" y="1310" width="' + Math.max(320, 100 + discTxt.length * 26) + '" height="82" rx="41" fill="#4ADE80"/>'
       + '<text x="126" y="1364" fill="#08110C" font-size="44" font-weight="800" font-family="' + FONT + '">' + esc(discTxt) + '</text>'
@@ -2693,7 +3038,7 @@ function shareVerticalSvg(it, now){
     + '<text x="90" y="1702" fill="#9AA0A8" font-size="38" font-weight="600" font-family="' + FONT + '">' + esc(marketTxt) + '</text>'
     + '<rect x="90" y="1760" width="900" height="104" rx="32" fill="#FFFFFF" fill-opacity="0.10"/>'
     + '<text x="126" y="1826" fill="#FFFFFF" font-size="42" font-weight="800" font-family="' + FONT + '">' + esc(itemDeepLink(it)) + '</text>'
-    + '<text x="954" y="1826" fill="#B6BAC4" font-size="30" font-weight="700" text-anchor="end" font-family="' + FONT + '">' + esc(L('초대코드 ' + INVITE_CODE, 'Code ' + INVITE_CODE, 'コード ' + INVITE_CODE)) + '</text>'
+    + '<text x="954" y="1826" fill="#B6BAC4" font-size="30" font-weight="700" text-anchor="end" font-family="' + FONT + '">' + esc(L('초대코드 ' + myCode(), 'Code ' + myCode(), 'コード ' + myCode(), '邀请码 ' + myCode())) + '</text>'
     + '</svg>';
 }
 function saveCardPng(svg, w, h, filename){
@@ -2833,7 +3178,7 @@ function copyText(text){
 function banSlotHTML(){
   var b = bannedCheck(S.reg.title + ' ' + S.reg.desc);
   if (b){
-    return '<div class="alert danger">' + ic('alert-circle', 20) + '<div><b>' + L('등록할 수 없는 품목입니다', 'This item cannot be listed') + '</b><p>\'' + esc(b.word) + '\' · ' + L(b.cat, b.cat_en, b.cat_jp || b.cat) + ' — ' + L(b.law, b.law_en, b.law_jp || b.law) + '</p></div></div>';
+    return '<div class="alert danger">' + ic('alert-circle', 20) + '<div><b>' + L('등록할 수 없는 품목입니다', 'This item cannot be listed') + '</b><p>\'' + esc(b.word) + '\' · ' + L(b.cat, b.cat_en, b.cat_jp || b.cat, b.cat_zh || b.cat) + ' — ' + L(b.law, b.law_en, b.law_jp || b.law, b.law_zh || b.law) + '</p></div></div>';
   }
   if (S.reg.title.trim().length >= 2){
     return '<div class="alert ok">' + ic('check-circle', 20) + '<div><b>' + L('금지품목 1차 필터 통과', 'Passed the banned-item filter') + '</b></div></div>';
@@ -2847,14 +3192,14 @@ function aiSlotHTML(){
     + '<div class="kv"><span>' + L('예상 시세 범위', 'Estimated price range') + '</span><b>' + money(r.lo) + ' ~ ' + money(r.hi) + '</b></div>'
     + '<div class="kv"><span>' + L('추천 시작가', 'Suggested start') + '</span><b>' + money(r.start) + '</b></div>'
     + '<div class="kv"><span>' + L('예상 판매 수수료 (5%)', 'Est. seller fee (5%)') + '</span><b>' + money(r.fee) + '</b></div>'
-    + '<p class="caption">' + L('추천 시작가를 시작가 칸에 채웠습니다. 예상 낙찰가 ' + money(r.mid) + ' 기준 · AI 시세 참고 제안(감정 아님)', 'Filled the start price field. Based on an expected final price of ' + money(r.mid) + ' · AI reference only (not an appraisal)', 'おすすめ開始価格を開始価格欄に入れました。予想落札価格 ' + money(r.mid) + ' 基準 · AI相場の参考提案（鑑定ではありません）') + '</p>'
+    + '<p class="caption">' + L('추천 시작가를 시작가 칸에 채웠습니다. 예상 낙찰가 ' + money(r.mid) + ' 기준 · AI 시세 참고 제안(감정 아님)', 'Filled the start price field. Based on an expected final price of ' + money(r.mid) + ' · AI reference only (not an appraisal)', 'おすすめ開始価格を開始価格欄に入れました。予想落札価格 ' + money(r.mid) + ' 基準 · AI相場の参考提案（鑑定ではありません）', '已将建议起拍价填入起拍价栏。基于预计成交价 ' + money(r.mid) + ' · AI 市价参考建议（非鉴定）') + '</p>'
     + '</div>';
 }
 function feeText(startStr){
   var v = parseInputToKrw(startStr);
   if (!v || v < 1000) return L('낙찰 시 판매 수수료 5%(VAT 포함 기준)가 차감됩니다.', 'A 5% seller fee (VAT included) is deducted when the item sells.');
   var fee = Math.round(v * 0.05);
-  return L('낙찰가의 5%(' + money(fee) + ')를 제외하고 ' + money(v - fee) + '이 정산됩니다. (VAT 포함 기준)', 'After a 5% fee (' + money(fee) + '), you receive ' + money(v - fee) + ' on payout. (VAT included)', '落札価格の5%（' + money(fee) + '）を差し引いた ' + money(v - fee) + ' が精算されます。（VAT込み基準）');
+  return L('낙찰가의 5%(' + money(fee) + ')를 제외하고 ' + money(v - fee) + '이 정산됩니다. (VAT 포함 기준)', 'After a 5% fee (' + money(fee) + '), you receive ' + money(v - fee) + ' on payout. (VAT included)', '落札価格の5%（' + money(fee) + '）を差し引いた ' + money(v - fee) + ' が精算されます。（VAT込み基準）', '扣除成交价的 5%（' + money(fee) + '）后，将结算 ' + money(v - fee) + '。（含增值税）');
 }
 function isCreativeCat(c){ return c === 'art' || c === 'music'; }
 function digitalFormLabel(cat){
@@ -2913,7 +3258,7 @@ function renderRegister(){
           + '<div class="chips wrap" role="group" aria-label="' + esc(L('세부 태그', 'Sub-tag', 'サブタグ')) + '">'
           + '<button type="button" class="chip ' + ((!r.sub || r.sub === 'all') ? 'sel' : '') + '" data-action="reg-sub" data-sub="all" aria-pressed="' + (!r.sub || r.sub === 'all') + '">' + L('선택 안 함', 'None', 'なし') + '</button>'
           + cc.subs.map(function(sb){
-              var lb = S.lang === 'en' ? sb[2] : (S.lang === 'jp' ? sb[3] : sb[1]);
+              var lb = S.lang === 'en' ? sb[2] : (S.lang === 'jp' ? sb[3] : (S.lang === 'zh' ? sb[4] : sb[1]));
               return '<button type="button" class="chip ' + (r.sub === sb[0] ? 'sel' : '') + '" data-action="reg-sub" data-sub="' + sb[0] + '" aria-pressed="' + (r.sub === sb[0]) + '">' + esc(lb) + '</button>';
             }).join('')
           + '</div>';
@@ -2948,8 +3293,8 @@ function renderRegister(){
     + '<p class="caption" id="reg-fee-line">' + feeText(r.start) + '</p>'
     + '<div class="field-label">' + L('경매 기간', 'Auction duration') + '</div>'
     + '<div class="chips wrap" role="group" aria-label="' + L('경매 기간', 'Auction duration') + '">'
-    + [[24, '24시간', '24h', '24時間'], [48, '48시간', '48h', '48時間'], [72, '72시간', '72h', '72時間']].map(function(h){
-        return '<button type="button" class="chip ' + (r.hours === h[0] ? 'sel' : '') + '" data-action="reg-hours" data-hours="' + h[0] + '" aria-pressed="' + (r.hours === h[0]) + '">' + L(h[1], h[2], h[3]) + '</button>';
+    + [[24, '24시간', '24h', '24時間', '24 小时'], [48, '48시간', '48h', '48時間', '48 小时'], [72, '72시간', '72h', '72時間', '72 小时']].map(function(h){
+        return '<button type="button" class="chip ' + (r.hours === h[0] ? 'sel' : '') + '" data-action="reg-hours" data-hours="' + h[0] + '" aria-pressed="' + (r.hours === h[0]) + '">' + L(h[1], h[2], h[3], h[4]) + '</button>';
       }).join('')
     + '</div>'
     + '<p class="caption">' + L('마감 5분 내 입찰이 들어오면 종료 시각이 5분 자동 연장됩니다.', 'A bid in the last 5 minutes automatically extends closing by 5 minutes.') + '</p>'
@@ -2991,14 +3336,14 @@ function doAiSuggest(){
   refreshFee();
   var slot = document.getElementById('ai-slot');
   if (slot) slot.innerHTML = aiSlotHTML();
-  toast(L('추천 시작가 ' + money(r.start) + '을 적용했습니다', 'Applied suggested start ' + money(r.start), 'おすすめ開始価格 ' + money(r.start) + ' を適用しました'), 2600);
+  toast(L('추천 시작가 ' + money(r.start) + '을 적용했습니다', 'Applied suggested start ' + money(r.start), 'おすすめ開始価格 ' + money(r.start) + ' を適用しました', '已应用建议起拍价 ' + money(r.start)), 2600);
 }
 function submitRegister(){
   var title = S.reg.title.trim();
   var desc = S.reg.desc.trim();
   var b = bannedCheck(title + ' ' + desc);
   if (b){
-    toast(['\'' + b.word + '\' — ' + L('등록할 수 없는 품목입니다', 'This item cannot be listed'), L(b.cat + ' (' + b.law + ')', b.cat_en + ' (' + b.law_en + ')', (b.cat_jp || b.cat) + ' (' + (b.law_jp || b.law) + ')')], 3400);
+    toast(['\'' + b.word + '\' — ' + L('등록할 수 없는 품목입니다', 'This item cannot be listed'), L(b.cat + ' (' + b.law + ')', b.cat_en + ' (' + b.law_en + ')', (b.cat_jp || b.cat) + ' (' + (b.law_jp || b.law) + ')', (b.cat_zh || b.cat) + ' (' + (b.law_zh || b.law) + ')')], 3400);
     return;
   }
   if (title.length < 2){ toast(L('상품명을 입력해 주세요.', 'Enter a title.')); return; }
@@ -3026,7 +3371,7 @@ function submitRegister(){
   var it = {
     id: id, mine: true, persisted: false, cat: cat, sub: (S.reg.sub && S.reg.sub !== 'all') ? S.reg.sub : null, illo: null, thumb: S.reg.thumb || null,
     videoUrl: sfReg ? sfReg.url : null,
-    title: title, title_en: null, title_jp: null, desc_en: null, desc_jp: null, seller_en: null, seller_jp: null, cond: S.reg.cond || 'A급', desc: desc, seller: '나', trust: null,
+    title: title, title_en: null, title_jp: null, title_zh: null, desc_en: null, desc_jp: null, desc_zh: null, seller_en: null, seller_jp: null, seller_zh: null, cond: S.reg.cond || 'A급', desc: desc, seller: '나', trust: null,
     start: start, current: start, market: 0, deals: 0, bids: [],
     endsAt: now + hours * 3600000, status: 'live', extended: false, extCount: 0, autoMax: null,
     winner: null, winnerName: null, winnerAmt: null, endedAt: null, createdAt: now, hours: hours,
@@ -3037,7 +3382,7 @@ function submitRegister(){
   resetReg();
   S.endConfirm = false;
   S.view = { name: 'item', id: id };
-  toast([L('경매가 등록되었습니다 — ' + hours + '시간 경매', 'Auction listed — ' + hours + 'h auction', 'オークションを出品しました — ' + hours + '時間オークション'), L('다른 유저 입찰 테스트와 즉시 마감으로 거래 흐름을 진행해 보세요', 'Use competing bid tests and End now to walk through the deal flow')], 3400);
+  toast([L('경매가 등록되었습니다 — ' + hours + '시간 경매', 'Auction listed — ' + hours + 'h auction', 'オークションを出品しました — ' + hours + '時間オークション', '拍卖已发布 — ' + hours + ' 小时拍卖'), L('다른 유저 입찰 테스트와 즉시 마감으로 거래 흐름을 진행해 보세요', 'Use competing bid tests and End now to walk through the deal flow')], 3400);
   render();
 }
 
@@ -3083,10 +3428,10 @@ function renderOrders(){
       + '</section>';
   } else {
     if (active.length){
-      body += '<h4 class="group-title">' + L('진행 중인 거래 ' + active.length, 'Active deals ' + active.length, '進行中の取引 ' + active.length) + '</h4><div class="list">' + active.map(orderCardHTML).join('') + '</div>';
+      body += '<h4 class="group-title">' + L('진행 중인 거래 ' + active.length, 'Active deals ' + active.length, '進行中の取引 ' + active.length, '进行中的交易 ' + active.length) + '</h4><div class="list">' + active.map(orderCardHTML).join('') + '</div>';
     }
     if (done.length){
-      body += '<h4 class="group-title">' + L('완료된 거래 ' + done.length, 'Completed deals ' + done.length, '完了した取引 ' + done.length) + '</h4><div class="list">' + done.map(orderCardHTML).join('') + '</div>';
+      body += '<h4 class="group-title">' + L('완료된 거래 ' + done.length, 'Completed deals ' + done.length, '完了した取引 ' + done.length, '已完成的交易 ' + done.length) + '</h4><div class="list">' + done.map(orderCardHTML).join('') + '</div>';
     }
   }
   return '<header class="page-head">'
@@ -3128,14 +3473,16 @@ function orderViewBody(o){
         + '<p class="caption">' + L('비드업은 통신판매중개자이며 거래 당사자가 아닙니다.', 'BidUp is a marketplace intermediary, not a party to the transaction.') + '</p>'
         + '<button type="button" class="btn btn-key btn-big" data-action="order-pay" data-id="' + o.itemId + '">' + L('에스크로 결제하기', 'Pay with escrow') + '</button>';
     }
-    return '<p class="body-text">' + L('구매자 <b>' + esc(o.buyerName) + '</b>님이 <b>' + money(price) + '</b>에 낙찰받았습니다. 구매자 결제를 기다리고 있습니다.', 'Buyer <b>' + esc(o.buyerName) + '</b> won at <b>' + money(price) + '</b>. Waiting for the buyer to pay.', '購入者 <b>' + esc(o.buyerName) + '</b>が <b>' + money(price) + '</b>で落札しました。購入者の支払いを待っています。') + '</p>'
+    return '<p class="body-text">' + L('구매자 <b>' + esc(o.buyerName) + '</b>님이 <b>' + money(price) + '</b>에 낙찰받았습니다. 구매자 결제를 기다리고 있습니다.', 'Buyer <b>' + esc(o.buyerName) + '</b> won at <b>' + money(price) + '</b>. Waiting for the buyer to pay.', '購入者 <b>' + esc(o.buyerName) + '</b>が <b>' + money(price) + '</b>で落札しました。購入者の支払いを待っています。', '买家 <b>' + esc(o.buyerName) + '</b> 以 <b>' + money(price) + '</b> 中标。正在等待买家付款。') + '</p>'
       + '<p class="caption">' + L('결제 기한 ', 'Pay by ') + '<b data-deadline="' + o.itemId + '"></b>' + (dig ? L(' · 결제 완료 후 파일·라이선스 전달을 등록할 수 있습니다.', ' · After payment you can register the file & license delivery.') : L(' · 결제 완료 후 운송장을 등록할 수 있습니다.', ' · After payment you can register tracking.')) + '</p>'
       + '<button type="button" class="btn btn-fill btn-big" data-action="order-simpay" data-id="' + o.itemId + '">' + L('테스트: 구매자 결제 완료로 처리', 'Test: mark buyer as paid') + '</button>';
   }
   if (o.stage === 'paid'){
-    var paidHead = '<div class="alert ok"><span class="glyph-wrap">' + ic('check-circle', 20) + '</span><div><b>' + L('에스크로 결제 완료', 'Escrow payment complete') + '</b><p>' + L('대금 ' + money(total) + '이 PG 에스크로에 예치되어 있습니다. 구매확정 시 판매자에게 ' + money(settle) + '이 정산됩니다.', 'Funds of ' + money(total) + ' are held in PG escrow. ' + money(settle) + ' will be released to the seller on confirmation.', '代金 ' + money(total) + ' がPGエスクローに預けられています。購入確定時に出品者へ ' + money(settle) + ' が精算されます。') + '</p></div></div>'
+    var paidHead = '<div class="alert ok"><span class="glyph-wrap">' + ic('check-circle', 20) + '</span><div><b>' + L('에스크로 결제 완료', 'Escrow payment complete') + '</b><p>' + L('대금 ' + money(total) + '이 PG 에스크로에 예치되어 있습니다. 구매확정 시 판매자에게 ' + money(settle) + '이 정산됩니다.', 'Funds of ' + money(total) + ' are held in PG escrow. ' + money(settle) + ' will be released to the seller on confirmation.', '代金 ' + money(total) + ' がPGエスクローに預けられています。購入確定時に出品者へ ' + money(settle) + ' が精算されます。', '货款 ' + money(total) + ' 已保管在 PG 担保交易账户中。确认收货时将向卖家结算 ' + money(settle) + '。') + '</p></div></div>'
       + '<div class="kv"><span>' + L('구매자 결제금액', 'Buyer paid') + '</span><b>' + money(total) + '</b></div>'
-      + '<div class="kv"><span>' + L('낙찰가 + 구매자 수수료 3%', 'Winning bid + 3% buyer fee') + '</span><b>' + money(price) + ' + ' + money(buyFee) + '</b></div>';
+      + '<div class="kv"><span>' + L('낙찰가 + 구매자 수수료 3%', 'Winning bid + 3% buyer fee') + '</span><b>' + money(price) + ' + ' + money(buyFee) + '</b></div>'
+      + '<div class="kv invite-kv"><span>' + L('초대 리워드 1% (평생)', 'Invite reward 1% (lifetime)', '招待リワード1%（生涯）', '邀请返佣 1%（终身）') + '</span><b>+' + money(inviteRewardOf(price)) + '</b></div>'
+      + '<p class="caption">' + L('구매확정 시 판매자 정산과 함께 초대 리워드가 적립됩니다. 초대한 친구가 거래를 완료할 때마다 낙찰 금액의 1%를 평생 적립!', 'On confirmation, the invite reward is credited alongside the seller payout. Earn 1% of the winning price for life every time an invited friend completes a trade!', '購入確定時に出品者への精算とあわせて招待リワードが積み立てられます。招待した友だちが取引を完了するたびに落札金額の1%を生涯積立！', '确认收货时将在卖家结算的同时计入邀请返佣。受邀好友每完成一笔交易，终身获得成交价 1% 的返佣！') + '</p>';
     if (dig){
       return paidHead
         + '<h4 class="sub-title">' + L('파일·라이선스 전달 등록', 'Register file & license delivery') + '</h4>'
@@ -3188,7 +3535,9 @@ function orderViewBody(o){
     + '<div class="kv"><span>' + L('구매자 결제금액', 'Buyer paid') + '</span><b>' + money(total) + '</b></div>'
     + '<div class="kv"><span>' + L('판매자 수수료 (5%)', 'Seller fee (5%)') + '</span><b>−' + money(sellFee) + '</b></div>'
     + '<div class="settle-row"><span class="caption">' + L('판매자 정산액', 'Seller payout') + '</span><div class="figure">' + figureHTML(settle) + '</div></div>'
-    + '<p class="caption">' + L('플랫폼 수수료 수입 ' + money(buyFee + sellFee) + ' (VAT 포함 기준 · PG·에스크로 비용 차감 전) · ' + fmtDateTime(o.settledAt) + ' 정산 완료', 'Platform fee revenue ' + money(buyFee + sellFee) + ' (VAT included · before PG/escrow costs) · Settled ' + fmtDateTime(o.settledAt), 'プラットフォーム手数料収入 ' + money(buyFee + sellFee) + '（VAT込み基準 · PG・エスクロー費用控除前）· ' + fmtDateTime(o.settledAt) + ' 精算完了') + '</p>';
+    + '<div class="kv invite-kv"><span>' + L('초대 리워드 1% 적립 (평생)', 'Invite reward 1% credited (lifetime)', '招待リワード1% 積立（生涯）', '邀请返佣 1% 已计入（终身）') + '</span><b>+' + money(inviteRewardOf(price)) + '</b></div>'
+    + '<p class="caption">' + L('이 낙찰 건 기준 1% 리워드입니다. 초대한 친구가 거래(낙찰 결제·구매확정)를 완료할 때마다 매번 평생 적립됩니다.', 'This is the 1% reward for this winning bid. It is credited every time an invited friend completes a trade (pays & confirms) — for life.', 'この落札件の1%リワードです。招待した友だちが取引（落札支払い・購入確定）を完了するたびに、何度でも生涯積み立てられます。', '这是本件中标对应的 1% 返佣。受邀好友每次完成交易（中标付款并确认收货）都会终身累计计入。') + '</p>'
+    + '<p class="caption">' + L('플랫폼 수수료 수입 ' + money(buyFee + sellFee) + ' (VAT 포함 기준 · PG·에스크로 비용 차감 전) · ' + fmtDateTime(o.settledAt) + ' 정산 완료', 'Platform fee revenue ' + money(buyFee + sellFee) + ' (VAT included · before PG/escrow costs) · Settled ' + fmtDateTime(o.settledAt), 'プラットフォーム手数料収入 ' + money(buyFee + sellFee) + '（VAT込み基準 · PG・エスクロー費用控除前）· ' + fmtDateTime(o.settledAt) + ' 精算完了', '平台手续费收入 ' + money(buyFee + sellFee) + '（含增值税 · 扣除 PG·担保交易费用前）· ' + fmtDateTime(o.settledAt) + ' 结算完成') + '</p>';
 }
 function renderOrderView(id){
   var o = S.orders[id];
@@ -3204,7 +3553,7 @@ function renderOrderView(id){
     + '<div class="order-head-main">'
     + '<div class="meta"><i class="dot" style="background:' + catColor(o.cat) + '"></i>' + catName(o.cat) + '<span class="dotsep">·</span>' + (o.role === 'buyer' ? L('구매자', 'Buyer') : L('판매자', 'Seller')) + (o.digital ? '<span class="dotsep">·</span>Digital Instant' : '') + '</div>'
     + '<h2 class="order-title">' + esc(title) + '</h2>'
-    + '<p class="caption">' + L('낙찰가 ' + money(o.price), 'Winning bid ' + money(o.price), '落札価格 ' + money(o.price)) + (o.role === 'seller' ? L(' · 낙찰자 ' + esc(o.buyerName === '나' ? L('나', 'You', '自分') : o.buyerName), ' · Winner ' + esc(o.buyerName === '나' ? L('나', 'You', '自分') : o.buyerName), ' · 落札者 ' + esc(o.buyerName === '나' ? L('나', 'You', '自分') : o.buyerName)) : '') + '</p>'
+    + '<p class="caption">' + L('낙찰가 ' + money(o.price), 'Winning bid ' + money(o.price), '落札価格 ' + money(o.price), '中标价 ' + money(o.price)) + (o.role === 'seller' ? L(' · 낙찰자 ' + esc(o.buyerName === '나' ? L('나', 'You', '自分', '我') : o.buyerName), ' · Winner ' + esc(o.buyerName === '나' ? L('나', 'You', '自分', '我') : o.buyerName), ' · 落札者 ' + esc(o.buyerName === '나' ? L('나', 'You', '自分', '我') : o.buyerName), ' · 中标者 ' + esc(o.buyerName === '나' ? L('나', 'You', '自分', '我') : o.buyerName)) : '') + '</p>'
     + '</div>'
     + '</section>'
     + '<section class="card">'
@@ -3222,7 +3571,7 @@ function renderMy(){
   var myReg = items.filter(function(it){ return it.mine; }).length;
   var active = orders.filter(function(o){ return o.stage !== 'settled'; }).length;
   var done = orders.filter(function(o){ return o.stage === 'settled'; }).length;
-  function cnt(n){ return L(n + '건', String(n), n + '件'); }
+  function cnt(n){ return L(n + '건', String(n), n + '件', n + ' 件'); }
 
   var resetHTML = S.resetConfirm
     ? '<div class="confirm-box fill">'
@@ -3234,8 +3583,27 @@ function renderMy(){
       + '</div></div>'
     : '<button type="button" class="btn btn-fill btn-big" data-action="ask-reset">' + ic('rotate-ccw', 18) + ' ' + L('테스트 데이터 초기화', 'Reset test data') + '</button>';
 
+  var profileHTML = '<section class="card">'
+    + '<h3 class="sec-title">' + L('내 프로필', 'My profile', 'マイプロフィール', '我的资料') + '</h3>'
+    + (S.user.signedUp
+      ? '<div class="kv"><span>' + L('닉네임', 'Nickname', 'ニックネーム', '昵称') + '</span><b>' + esc(S.user.name) + '</b></div>'
+        + '<div class="kv"><span>' + L('내 초대 코드', 'My invite code', '私の招待コード', '我的邀请码') + '</span><b class="code-strong">' + esc(myCode()) + '</b></div>'
+        + '<div class="kv"><span>' + L('가입 초대 코드', 'Invited with code', '登録時の招待コード', '注册邀请码') + '</span><b>' + esc(S.user.invitedBy || L('없음', 'None', 'なし', '无')) + '</b></div>'
+        + '<div class="row-2"><button type="button" class="btn btn-key btn-sm" data-action="copy-invite">' + ic('gift', 16) + L('내 초대 코드 복사', 'Copy my invite code', '自分の招待コードをコピー', '复制我的邀请码') + '</button>'
+        + '<button type="button" class="btn btn-fill btn-sm" data-action="show-invite-popup">' + L('초대 리워드 팝업 보기', 'Invite popup', '招待リワードのポップアップ', '查看邀请返佣弹窗') + '</button></div>'
+      : '<p class="caption">' + L('아직 회원가입을 완료하지 않았습니다. 가입하면 내 전용 초대 코드가 자동으로 발급됩니다.', 'You have not signed up yet. Signing up issues your own invite code automatically.', 'まだ会員登録が完了していません。登録すると自分専用の招待コードが自動発行されます。', '尚未完成注册。注册后将自动发放你的专属邀请码。') + '</p>'
+        + '<button type="button" class="btn btn-key btn-sm" data-action="open-auth">' + L('가입하고 내 초대 코드 받기', 'Sign up and get my code', '登録して招待コードを受け取る', '注册并领取我的邀请码') + '</button>')
+    + '</section>';
+  var popupSettingHTML = '<section class="card">'
+    + '<h3 class="sec-title">' + L('초대 리워드 팝업', 'Invite reward popup', '招待リワードのポップアップ', '邀请返佣弹窗') + '</h3>'
+    + '<div class="pref-toggle-row"><div class="pref-toggle-text"><b>' + L('로그인 시 초대 팝업 자동 표시', 'Show invite popup on launch', '起動時に招待ポップアップを自動表示', '启动时自动显示邀请弹窗') + '</b><span class="caption">' + L('끄면 다시 보지 않기로 저장되며, 아래 버튼으로 언제든 다시 볼 수 있습니다.', 'Turning it off saves “don’t show again”; you can always reopen it with the button below.', 'オフにすると「今後表示しない」として保存され、下のボタンでいつでも再表示できます。', '关闭后将保存为“不再显示”，随时可用下方按钮重新查看。') + '</span></div>'
+    + '<button type="button" class="switch-btn" role="switch" aria-checked="' + (!S.popupNever ? 'true' : 'false') + '" aria-label="' + L('로그인 시 초대 팝업 자동 표시', 'Show invite popup on launch', '起動時に招待ポップアップを自動表示', '启动时自动显示邀请弹窗') + '" data-action="toggle-invite-popup-auto"><span class="switch ' + (!S.popupNever ? 'on' : '') + '"><span class="switch-knob"></span></span></button></div>'
+    + '<button type="button" class="btn btn-fill btn-sm" data-action="show-invite-popup">' + L('초대 리워드 팝업 다시 보기', 'Open invite reward popup again', '招待リワードのポップアップをもう一度見る', '再次查看邀请返佣弹窗') + '</button>'
+    + '</section>';
   return '<header class="page-head"><h1 class="page-title">' + L('마이', 'My') + '</h1><p class="caption">' + L('비드업 테스트 버전', 'BidUp test build') + '</p></header>'
+    + profileHTML
     + inviteBannerHTML()
+    + popupSettingHTML
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('언어 · 화폐', 'Language & currency', '言語・通貨') + '</h3>'
     + prefControlsHTML()
@@ -3250,6 +3618,7 @@ function renderMy(){
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('서비스 규칙', 'Service rules') + '</h3>'
     + '<div class="rule"><b>' + L('수수료 8%', '8% fees') + '</b><span>' + L('낙찰가의 판매자 5% + 구매자 3% (VAT 포함 기준)', '5% seller + 3% buyer on the final price (VAT included)') + '</span></div>'
+    + '<div class="rule"><b>' + L('친구 초대 리워드 1% (평생)', '1% invite reward (lifetime)', '友だち招待リワード1%（生涯）', '邀请好友返佣 1%（终身）') + '</b><span>' + L('초대한 친구가 거래(낙찰 결제·구매확정)를 완료할 때마다 낙찰 금액의 1%를 평생 적립합니다.', 'Earn 1% of the winning price for life every time an invited friend completes a trade (pays & confirms).', '招待した友だちが取引（落札支払い・購入確定）を完了するたびに、落札金額の1%を生涯にわたって積み立てます。', '邀请的好友每完成一笔交易（中标付款并确认收货），即可终身获得成交价的 1% 返佣。') + '</span></div>'
     + '<div class="rule"><b>' + L('5분 자동 연장', '5-minute auto extension') + '</b><span>' + L('마감 5분 내 입찰이 들어오면 종료 시각이 5분 뒤로 연장됩니다.', 'Any bid in the last 5 minutes pushes the closing time 5 minutes later.') + '</span></div>'
     + '<div class="rule"><b>' + L('에스크로 결제', 'Escrow payment') + '</b><span>' + L('PG(토스페이먼츠) 에스크로 예치 → 구매확정 → 판매자 정산. 플랫폼은 대금을 직접 보관하지 않습니다.', 'Held in PG (Toss Payments) escrow → buyer confirms → seller payout. The platform never holds funds itself.') + '</span></div>'
     + '<div class="rule"><b>' + L('디지털 전달·라이선스', 'Digital delivery & license') + '</b><span>' + L('미술품·음악의 디지털 상품은 낙찰 후 운송장 대신 파일·라이선스 전달 등록으로 정산까지 진행됩니다.', 'Digital art and music items settle via file & license delivery registration instead of tracking.') + '</span></div>'
@@ -3284,7 +3653,7 @@ function paySheetHTML(id){
     + '<div class="pay-method"><span>' + L('결제 수단', 'Payment method') + '</span><b>' + L('신한카드 •••• 4821', 'Shinhan Card •••• 4821') + '</b></div>'
     + '<label class="check"><input type="checkbox" id="agree"' + (agreed ? ' checked' : '') + '><span>' + L('에스크로 결제 안내와 통신판매중개자 고지(비드업은 거래 당사자가 아닙니다)를 확인했습니다.', 'I have read the escrow notice and the intermediary disclosure (BidUp is not a party to the transaction).') + '</span></label>'
     + '<p class="caption">' + L('결제대금은 구매확정 전까지 PG 에스크로에 예치되며, 비드업은 대금을 직접 보관하지 않습니다. 구매확정 전까지는 취소·환불 절차를 통해 보호받을 수 있습니다.', 'Funds are held in PG escrow until confirmation, and BidUp never holds the money itself. Before confirmation you are protected by cancellation and refund procedures.') + '</p>'
-    + '<button type="button" class="btn btn-key btn-big" id="sheet-pay-btn" data-action="sheet-pay" data-id="' + id + '"' + (agreed ? '' : ' disabled') + '>' + L(money(total) + ' 결제하기', 'Pay ' + money(total), money(total) + ' を支払う') + '</button>'
+    + '<button type="button" class="btn btn-key btn-big" id="sheet-pay-btn" data-action="sheet-pay" data-id="' + id + '"' + (agreed ? '' : ' disabled') + '>' + L(money(total) + ' 결제하기', 'Pay ' + money(total), money(total) + ' を支払う', money(total) + ' 付款') + '</button>'
     + '</div>'
     + '</div>';
 }
@@ -3297,6 +3666,12 @@ function renderSheet(){
     root.innerHTML = shareSheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'prefs'){
     root.innerHTML = prefsSheetHTML();
+  } else if (S.sheet.type === 'invite'){
+    root.innerHTML = inviteSheetHTML();
+  } else if (S.sheet.type === 'invite-popup'){
+    root.innerHTML = invitePopupHTML();
+  } else if (S.sheet.type === 'auth'){
+    root.innerHTML = authSheetHTML();
   } else {
     root.innerHTML = '';
     return;
@@ -3363,7 +3738,7 @@ function updateClocks(now){
     var o = S.orders[el.getAttribute('data-deadline')];
     if (!o) return;
     var rem = (o.createdAt + PAY_WINDOW_MS) - now;
-    el.textContent = rem > 0 ? L(fmtDur(rem) + ' 남음', fmtDur(rem) + ' left', fmtDur(rem) + ' 残り') : L('기한 만료', 'Overdue');
+    el.textContent = rem > 0 ? L(fmtDur(rem) + ' 남음', fmtDur(rem) + ' left', fmtDur(rem) + ' 残り', fmtDur(rem) + ' 剩余') : L('기한 만료', 'Overdue');
   });
   Array.prototype.forEach.call(document.querySelectorAll('[data-watch]'), function(el){
     var it = S.items[el.getAttribute('data-watch')];
@@ -3387,9 +3762,9 @@ function tick(){
     ended.forEach(function(id){
       var it = S.items[id];
       if (it.winner === 'me') toast([L('경매가 종료되었습니다 — 낙찰받았습니다', 'Auction ended — you won!'), L('거래 탭에서 에스크로 결제를 진행하세요', 'Go to Deals to pay with escrow')], 3600);
-      else if (it.mine && it.winner) toast([L('내 경매가 낙찰되었습니다', 'Your auction sold'), L('낙찰자 ' + it.winnerName + ' · ' + money(it.winnerAmt), 'Winner ' + it.winnerName + ' · ' + money(it.winnerAmt), '落札者 ' + it.winnerName + ' · ' + money(it.winnerAmt))], 3600);
-      else if (it.mine) toast([L(itTitle(it) + ' 경매가 유찰되었습니다', itTitle(it) + ' ended with no bids', itTitle(it) + ' のオークションは流札になりました')]);
-      else if (it.bids.some(function(b){ return b.who === 'me'; })) toast([L(itTitle(it) + ' 경매가 종료되었습니다', itTitle(it) + ' ended', itTitle(it) + ' のオークションが終了しました'), it.winner ? L('낙찰자 ' + it.winnerName + ' · ' + money(it.winnerAmt), 'Winner ' + it.winnerName + ' · ' + money(it.winnerAmt), '落札者 ' + it.winnerName + ' · ' + money(it.winnerAmt)) : L('유찰되었습니다', 'No bids')]);
+      else if (it.mine && it.winner) toast([L('내 경매가 낙찰되었습니다', 'Your auction sold'), L('낙찰자 ' + it.winnerName + ' · ' + money(it.winnerAmt), 'Winner ' + it.winnerName + ' · ' + money(it.winnerAmt), '落札者 ' + it.winnerName + ' · ' + money(it.winnerAmt), '中标者 ' + it.winnerName + ' · ' + money(it.winnerAmt))], 3600);
+      else if (it.mine) toast([L(itTitle(it) + ' 경매가 유찰되었습니다', itTitle(it) + ' ended with no bids', itTitle(it) + ' のオークションは流札になりました', itTitle(it) + ' 拍卖已流拍')]);
+      else if (it.bids.some(function(b){ return b.who === 'me'; })) toast([L(itTitle(it) + ' 경매가 종료되었습니다', itTitle(it) + ' ended', itTitle(it) + ' のオークションが終了しました', itTitle(it) + ' 拍卖已结束'), it.winner ? L('낙찰자 ' + it.winnerName + ' · ' + money(it.winnerAmt), 'Winner ' + it.winnerName + ' · ' + money(it.winnerAmt), '落札者 ' + it.winnerName + ' · ' + money(it.winnerAmt), '中标者 ' + it.winnerName + ' · ' + money(it.winnerAmt)) : L('유찰되었습니다', 'No bids')]);
     });
     var vn = S.view.name;
     if (vn === 'home' || vn === 'item' || vn === 'orders' || vn === 'order' || vn === 'my') render();
@@ -3399,6 +3774,7 @@ function tick(){
     S.bidFlash = null;
     if (S.view.name === 'item'){ render(); return; }
   }
+  if (S.inviteFlash && now > S.inviteFlash && !S.sheet){ S.inviteFlash = null; }
   updateClocks(now);
 }
 
@@ -3414,7 +3790,7 @@ function completePayment(oid){
   var total = totalOf(o);
   o.stage = 'paid'; o.paidAt = Date.now();
   saveOrder(o);
-  toast([L('에스크로 결제가 완료되었습니다', 'Escrow payment complete'), L('결제대금 ' + money(total) + '이 PG 에스크로에 예치되었습니다', 'Funds of ' + money(total) + ' are held in PG escrow', '支払代金 ' + money(total) + ' がPGエスクローに預けられました')], 3400);
+  toast([L('에스크로 결제가 완료되었습니다', 'Escrow payment complete'), L('결제대금 ' + money(total) + '이 PG 에스크로에 예치되었습니다', 'Funds of ' + money(total) + ' are held in PG escrow', '支払代金 ' + money(total) + ' がPGエスクローに預けられました', '货款 ' + money(total) + ' 已存入 PG 担保交易账户')], 3400);
   render();
 }
 function shipOrder(oid){
@@ -3454,7 +3830,7 @@ function confirmOrder(oid){
   o.stage = 'settled';
   o.settledAt = Date.now();
   saveOrder(o);
-  toast([L('구매확정 완료 — 정산이 진행되었습니다', 'Order confirmed — settlement in progress'), L('판매자 정산액 ' + money(p - Math.round(p * 0.05)), 'Seller payout ' + money(p - Math.round(p * 0.05)), '出品者の精算額 ' + money(p - Math.round(p * 0.05)))], 3400);
+  toast([L('구매확정 완료 — 정산이 진행되었습니다', 'Order confirmed — settlement in progress'), L('판매자 정산액 ' + money(p - Math.round(p * 0.05)), 'Seller payout ' + money(p - Math.round(p * 0.05)), '出品者の精算額 ' + money(p - Math.round(p * 0.05)), '卖家结算额 ' + money(p - Math.round(p * 0.05)))], 3400);
   render();
 }
 function resetAll(){
@@ -3479,7 +3855,10 @@ function resetAll(){
   S.cat = 'all';
   S.sub = 'all';
   S.orders = {};
+  S.inviteFlash = null;
   loadStore(Date.now());
+  loadUser();
+  S.popupNever = prefGet(KEY_POPUP_NEVER, '') === '1';
   S.view = { name: 'home' };
   toast(L('테스트 데이터를 초기화했습니다 — 처음 상태로 돌아왔습니다', 'Test data reset — back to the initial state'), 3000);
   render();
@@ -3626,9 +4005,9 @@ document.addEventListener('click', function(e){
       S.endConfirm = false;
       endAuction(ite, { manual: true });
       if (!ite.winner) toast(L('경매를 마감했습니다 — 입찰자가 없어 유찰되었습니다.', 'Auction closed — no bids, so it ended unsold.'), 3000);
-      else if (ite.winner === 'me') toast([L('낙찰되었습니다 — 거래 탭에서 에스크로 결제를 진행하세요', 'You won — pay with escrow in Deals'), L('낙찰가 ' + money(ite.winnerAmt), 'Winning bid ' + money(ite.winnerAmt), '落札価格 ' + money(ite.winnerAmt))], 3400);
-      else if (ite.mine) toast([L('내 경매가 낙찰되었습니다', 'Your auction sold'), L('낙찰자 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), 'Winner ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '落札者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt))], 3400);
-      else toast([L('경매를 마감했습니다', 'Auction closed'), L('낙찰자 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), 'Winner ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '落札者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt))], 3000);
+      else if (ite.winner === 'me') toast([L('낙찰되었습니다 — 거래 탭에서 에스크로 결제를 진행하세요', 'You won — pay with escrow in Deals'), L('낙찰가 ' + money(ite.winnerAmt), 'Winning bid ' + money(ite.winnerAmt), '落札価格 ' + money(ite.winnerAmt), '中标价 ' + money(ite.winnerAmt))], 3400);
+      else if (ite.mine) toast([L('내 경매가 낙찰되었습니다', 'Your auction sold'), L('낙찰자 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), 'Winner ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '落札者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '中标者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt))], 3400);
+      else toast([L('경매를 마감했습니다', 'Auction closed'), L('낙찰자 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), 'Winner ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '落札者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt), '中标者 ' + ite.winnerName + ' · ' + money(ite.winnerAmt))], 3000);
       render();
       break;
     }
@@ -3676,7 +4055,7 @@ document.addEventListener('click', function(e){
       }
       itv.videoUrl = sfv.url;
       saveItem(itv);
-      toast(L(sfv.label + ' 링크를 연결했습니다', sfv.label + ' link attached', sfv.label + ' リンクを連携しました'), 2400);
+      toast(L(sfv.label + ' 링크를 연결했습니다', sfv.label + ' link attached', sfv.label + ' リンクを連携しました', sfv.label + ' 链接已关联'), 2400);
       render();
       break;
     }
@@ -3712,10 +4091,74 @@ document.addEventListener('click', function(e){
       break;
     }
     case 'copy-invite': {
-      if (copyText(INVITE_CODE)) toast(L('초대 코드 ' + INVITE_CODE + '를 복사했습니다', 'Invite code ' + INVITE_CODE + ' copied', '招待コード ' + INVITE_CODE + ' をコピーしました'), 2200);
-      else toast(L('초대 코드 ' + INVITE_CODE + ' — 길게 눌러 복사해 주세요', 'Invite code ' + INVITE_CODE + ' — long-press to copy', '招待コード ' + INVITE_CODE + ' — 長押ししてコピーしてください'), 2600);
+      if (copyText(myCode())) toast(L('초대 코드 ' + myCode() + '를 복사했습니다', 'Invite code ' + myCode() + ' copied', '招待コード ' + myCode() + ' をコピーしました', '已复制邀请码 ' + myCode()), 2200);
+      else toast(L('초대 코드 ' + myCode() + ' — 길게 눌러 복사해 주세요', 'Invite code ' + myCode() + ' — long-press to copy', '招待コード ' + myCode() + ' — 長押ししてコピーしてください', '邀请码 ' + myCode() + ' — 请长按复制'), 2600);
       break;
     }
+    case 'copy-invite-link': {
+      if (copyText(inviteLink())) toast(L('초대 링크를 복사했습니다', 'Invite link copied', '招待リンクをコピーしました', '已复制邀请链接'), 2200);
+      else toast(L('초대 링크 ' + inviteLink() + ' — 길게 눌러 복사해 주세요', 'Invite link ' + inviteLink() + ' — long-press to copy', '招待リンク ' + inviteLink() + ' — 長押ししてコピーしてください', '邀请链接 ' + inviteLink() + ' — 请长按复制'), 2600);
+      break;
+    }
+    case 'copy-invite-msg': {
+      if (copyText(inviteMessage())) toast(L('초대 문구를 복사했습니다', 'Invite message copied', '招待文面をコピーしました', '已复制邀请文案'), 2200);
+      else toast(L('문구를 복사하지 못했습니다 — 길게 눌러 직접 복사해 주세요.', 'Could not copy — long-press to copy manually.', '文面をコピーできませんでした — 長押ししてコピーしてください。', '复制失败 — 请长按手动复制。'), 2800);
+      break;
+    }
+    case 'open-invite':
+      S.sheet = { type: 'invite' };
+      renderSheet();
+      break;
+    case 'simulate-invite-trade':
+      simulateInviteTrade();
+      break;
+    case 'show-invite-popup':
+      S.sheet = { type: 'invite-popup' };
+      renderSheet();
+      break;
+    case 'invite-popup-close':
+      S.sheet = null;
+      renderSheet();
+      break;
+    case 'invite-popup-today':
+      prefSet(KEY_POPUP_HIDE_DATE, todayStr());
+      S.sheet = null;
+      renderSheet();
+      toast(L('오늘 하루 이 팝업을 다시 보지 않습니다', "This popup won't show again today", '今日はこのポップアップを再度表示しません', '今天内不再显示此弹窗'), 2400);
+      break;
+    case 'invite-popup-never':
+      S.popupNever = true;
+      prefSet(KEY_POPUP_NEVER, '1');
+      S.sheet = null;
+      renderSheet();
+      toast(L('다시 보지 않기로 저장했습니다 — 마이페이지에서 언제든 다시 볼 수 있어요', 'Saved “don’t show again” — you can reopen it anytime from My page.', '「今後表示しない」として保存しました — マイページからいつでも再表示できます。', '已保存为“不再显示” — 随时可在“我的”页面重新查看。'), 2800);
+      break;
+    case 'toggle-invite-popup-auto': {
+      if (S.popupNever){
+        S.popupNever = false;
+        prefSet(KEY_POPUP_NEVER, '0');
+        prefSet(KEY_POPUP_HIDE_DATE, '');
+        toast(L('로그인 시 초대 리워드 팝업을 다시 표시합니다', 'Invite reward popup will show on launch again', '起動時に招待リワードのポップアップを再び表示します', '启动时将再次显示邀请返佣弹窗'), 2400);
+      } else {
+        S.popupNever = true;
+        prefSet(KEY_POPUP_NEVER, '1');
+        toast(L('로그인 시 초대 리워드 팝업을 표시하지 않습니다', 'Invite reward popup will not show on launch', '起動時に招待リワードのポップアップを表示しません', '启动时不再显示邀请返佣弹窗'), 2400);
+      }
+      render();
+      break;
+    }
+    case 'open-auth':
+      S.sheet = { type: 'auth' };
+      renderSheet();
+      break;
+    case 'auth-submit':
+      submitAuth();
+      break;
+    case 'auth-skip':
+      S.sheet = null;
+      renderSheet();
+      if (invitePopupAllowed()){ S.sheet = { type: 'invite-popup' }; renderSheet(); }
+      break;
     case 'set-lang': {
       var nl = el.getAttribute('data-lang');
       if (LANG_CODES.indexOf(nl) < 0 || nl === S.lang) break;
@@ -3723,8 +4166,8 @@ document.addEventListener('click', function(e){
       S.lang = nl;
       prefSet(KEY_PREF_LANG, S.lang);
       syncRegCurrency(prevCurrLang);
-      if (S.currAuto) toast(L('언어를 ' + langLabel(nl) + '로 변경했습니다 · ' + currLabel() + ' 자동 적용', 'Language set to ' + langLabel(nl) + ' · ' + currLabel() + ' auto-applied', '言語を' + langLabel(nl) + 'に変更しました · ' + currLabel() + ' を自動適用'), 2200);
-      else toast(L('언어를 ' + langLabel(nl) + '로 변경했습니다', 'Language set to ' + langLabel(nl), '言語を' + langLabel(nl) + 'に変更しました'), 2000);
+      if (S.currAuto) toast(L('언어를 ' + langLabel(nl) + '로 변경했습니다 · ' + currLabel() + ' 자동 적용', 'Language set to ' + langLabel(nl) + ' · ' + currLabel() + ' auto-applied', '言語を' + langLabel(nl) + 'に変更しました · ' + currLabel() + ' を自動適用', '语言已切换为 ' + langLabel(nl) + ' · 已自动应用 ' + currLabel()), 2200);
+      else toast(L('언어를 ' + langLabel(nl) + '로 변경했습니다', 'Language set to ' + langLabel(nl), '言語を' + langLabel(nl) + 'に変更しました', '语言已切换为 ' + langLabel(nl)), 2000);
       render();
       break;
     }
@@ -3739,7 +4182,7 @@ document.addEventListener('click', function(e){
       prefSet(KEY_PREF_CURR_AUTO, S.currAuto ? '1' : '0');
       prefSet(KEY_PREF_CURR_ENABLED, enabledCurrCsv());
       syncRegCurrency(prevCurrAuto);
-      if (S.currAuto) toast(L('언어에 맞는 화폐 자동 적용을 켰습니다 · ' + currLabel(), 'Language-matched currency turned on · ' + currLabel(), '言語に合わせた通貨の自動適用をオンにしました · ' + currLabel()), 2200);
+      if (S.currAuto) toast(L('언어에 맞는 화폐 자동 적용을 켰습니다 · ' + currLabel(), 'Language-matched currency turned on · ' + currLabel(), '言語に合わせた通貨の自動適用をオンにしました · ' + currLabel(), '已开启按语言自动匹配货币 · ' + currLabel()), 2200);
       else toast(L('자동 적용을 껐습니다 · 원화(KRW)로 표시합니다', 'Auto matching turned off · showing KRW', '自動適用をオフにしました · ウォン(KRW)で表示します'), 2200);
       render();
       break;
@@ -3775,7 +4218,7 @@ document.addEventListener('click', function(e){
       prefSet(KEY_PREF_CURR_ENABLED, enabledCurrCsv());
       prefSet(KEY_PREF_CURR, S.curr);
       syncRegCurrency(prevCurrTogg);
-      toast(L('표시 통화를 ' + currLabel() + '로 변경했습니다', 'Display currency set to ' + currLabel(), '表示通貨を ' + currLabel() + ' に変更しました'), 2000);
+      toast(L('표시 통화를 ' + currLabel() + '로 변경했습니다', 'Display currency set to ' + currLabel(), '表示通貨を ' + currLabel() + ' に変更しました', '显示货币已更改为 ' + currLabel()), 2000);
       render();
       break;
     }
@@ -3790,7 +4233,7 @@ document.addEventListener('click', function(e){
       prefSet(KEY_PREF_CURR_ENABLED, enabledCurrCsv());
       prefSet(KEY_PREF_CURR, S.curr);
       syncRegCurrency(prevCurrSet);
-      toast(L('표시 통화를 ' + currLabel() + '로 변경했습니다', 'Display currency set to ' + currLabel(), '表示通貨を ' + currLabel() + ' に変更しました'), 2000);
+      toast(L('표시 통화를 ' + currLabel() + '로 변경했습니다', 'Display currency set to ' + currLabel(), '表示通貨を ' + currLabel() + ' に変更しました', '显示货币已更改为 ' + currLabel()), 2000);
       render();
       break;
     }
@@ -3851,7 +4294,7 @@ document.addEventListener('click', function(e){
       var tot = totalOf(os);
       os.stage = 'paid'; os.paidAt = Date.now();
       saveOrder(os);
-      toast([L('(테스트) 구매자 결제가 완료되었습니다', '(Test) Buyer payment completed'), L('대금 ' + money(tot) + '이 PG 에스크로에 예치되었습니다', 'Funds of ' + money(tot) + ' are held in PG escrow', '代金 ' + money(tot) + ' がPGエスクローに預けられました')], 3200);
+      toast([L('(테스트) 구매자 결제가 완료되었습니다', '(Test) Buyer payment completed'), L('대금 ' + money(tot) + '이 PG 에스크로에 예치되었습니다', 'Funds of ' + money(tot) + ' are held in PG escrow', '代金 ' + money(tot) + ' がPGエスクローに預けられました', '货款 ' + money(tot) + ' 已存入 PG 担保交易账户')], 3200);
       render();
       break;
     }
@@ -3910,6 +4353,12 @@ document.addEventListener('input', function(e){
     S.delivLink = t.value;
   } else if (t.id === 'reg-video'){
     S.reg.videoUrl = t.value;
+  } else if (t.id === 'auth-name'){
+    S.authName = t.value;
+  } else if (t.id === 'auth-ref'){
+    S.authRef = String(t.value || '').toUpperCase();
+    var arm = document.getElementById('auth-ref-msg');
+    if (arm) arm.innerHTML = authRefMsgInnerHTML();
   }
 });
 
@@ -3958,12 +4407,16 @@ var savedCurr = prefGet(KEY_PREF_CURR, 'KRW');
 S.curr = CURR_CODES.indexOf(savedCurr) >= 0 ? savedCurr : 'KRW';
 var savedAuto = prefGet(KEY_PREF_CURR_AUTO, '1');
 S.currAuto = savedAuto !== '0';
-var savedEnabled = String(prefGet(KEY_PREF_CURR_ENABLED, 'KRW,USD,JPY')).split(',');
-S.currEnabled = { KRW: false, USD: false, JPY: false };
+var savedEnabled = String(prefGet(KEY_PREF_CURR_ENABLED, 'KRW,USD,JPY,CNY')).split(',');
+S.currEnabled = { KRW: false, USD: false, JPY: false, CNY: false };
 CURR_CODES.forEach(function(c){ if (savedEnabled.indexOf(c) >= 0) S.currEnabled[c] = true; });
-if (!S.currEnabled.KRW && !S.currEnabled.USD && !S.currEnabled.JPY) S.currEnabled.KRW = true;
-if (!S.currEnabled[S.curr]) S.curr = S.currEnabled.KRW ? 'KRW' : (S.currEnabled.USD ? 'USD' : 'JPY');
+if (!S.currEnabled.KRW && !S.currEnabled.USD && !S.currEnabled.JPY && !S.currEnabled.CNY) S.currEnabled.KRW = true;
+if (!S.currEnabled[S.curr]) S.curr = S.currEnabled.KRW ? 'KRW' : (S.currEnabled.USD ? 'USD' : (S.currEnabled.JPY ? 'JPY' : 'CNY'));
 
+loadUser();
+S.popupNever = prefGet(KEY_POPUP_NEVER, '') === '1';
+S.refFromUrl = parseRefCode();
+if (S.refFromUrl && !S.user.signedUp) S.authRef = S.refFromUrl;
 loadStore(Date.now());
 render();
 setInterval(tick, 500);
@@ -3975,8 +4428,8 @@ setInterval(tick, 500);
   try {
     var brandEl = splash.querySelector('.splash-brand');
     var tagEl = splash.querySelector('.splash-tag');
-    if (brandEl) brandEl.textContent = L('비드업', 'BidUp', 'BidUp');
-    if (tagEl) tagEl.textContent = L('사진 한 장으로 시작하는 중고 경매', 'Second-hand auctions that start with a single photo', '写真1枚で始める中古オークション');
+    if (brandEl) brandEl.textContent = L('비드업', 'BidUp', 'BidUp', 'BidUp');
+    if (tagEl) tagEl.textContent = L('사진 한 장으로 시작하는 중고 경매', 'Second-hand auctions that start with a single photo', '写真1枚で始める中古オークション', '一张照片即可开始的二手拍卖');
   } catch (e) {}
   var dismiss = function(){
     try { splash.classList.add('hide'); } catch (e) {}
@@ -3984,7 +4437,7 @@ setInterval(tick, 500);
       try { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); } catch (e) {}
     }, 480);
   };
-  setTimeout(dismiss, 1000);
+  setTimeout(function(){ dismiss(); setTimeout(maybeShowEntryModals, 80); }, 1000);
 })();
 </script>
 </body>
