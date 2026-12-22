@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="app-version" content="1.0.13">
+<meta name="app-version" content="1.0.14">
 <title>GAVELON</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -865,6 +865,10 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .market-dual{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; width:100%; min-width:0}
 .market-card{position:relative; display:block; width:100%; aspect-ratio:4 / 5; padding:0; border:1px solid var(--gold-line); border-radius:18px; overflow:hidden; background:#07080C; box-shadow:0 14px 34px rgb(0 0 0 / .5); isolation:isolate; text-align:left; color:#F8F3E6; font-family:inherit; cursor:pointer; transition:transform 120ms ease-out}
 .market-card:active{transform:scale(.975)}
+.market-card:focus-visible{outline:2px solid var(--gold-light); outline-offset:2px}
+/* v1.0.14: video autoplay recovery — animated WebP fallback for environments that cannot bundle/play mp4 (Pickle mini-app) */
+.market-anim{position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; display:block; pointer-events:none}
+.market-anim[hidden]{display:none}
 .market-card-fallback{position:absolute; inset:0; z-index:0; background-color:#0B0C10; background-size:cover; background-position:center; background-repeat:no-repeat}
 .market-card-fallback.used{background-image:linear-gradient(180deg, rgb(7 8 12 / .16), rgb(7 8 12 / .44)), url('gavelon-used-poster.jpg')}
 .market-card-fallback.premium{background-image:linear-gradient(180deg, rgb(7 8 12 / .16), rgb(7 8 12 / .44)), url('gavelon-auction-poster.jpg')}
@@ -3946,7 +3950,8 @@ function renderMarket(marketId){
   return topBarHTML()
     + '<section class="market-banner market-banner-' + m + '" aria-label="' + esc(name) + '">'
     + '<span class="market-banner-fallback ' + m + '" aria-hidden="true"></span>'
-    + '<video class="hero-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
+    + '<img class="market-anim market-anim-' + m + '" alt="" aria-hidden="true" hidden data-src="' + ((m === 'premium') ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp') + '" onerror="this.hidden=true">'
+    + '<video class="hero-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'img.market-anim\');if(f&&f.getAttribute(\'data-src\')){f.hidden=false;f.src=f.getAttribute(\'data-src\');}"></video>'
     + '<div class="market-banner-top"><button type="button" class="market-back-btn" data-action="back" aria-label="' + esc(L('뒤로 가기', 'Back', '戻る', '返回')) + '">' + ic('chevron-left', 24) + '</button>'
     + '<span class="market-banner-tag"><i></i>' + esc(m === 'premium' ? 'PREMIUM MARKET · GAVELON' : 'USED MARKET · GAVELON') + '</span></div>'
     + '<div class="market-banner-overlay"><span class="market-banner-kicker">' + esc(kicker) + '</span><h1 class="market-banner-title">' + esc(name) + '</h1><p class="market-banner-sub">' + esc(sub) + '</p></div>'
@@ -3965,9 +3970,12 @@ function marketCardHTML(m){
   var kicker = marketMetaText(m, 'kicker');
   var go = marketMetaText(m, 'go');
   var aria = marketMetaText(m, 'aria');
-  return '<button type="button" class="market-card market-card-' + m + '" data-action="open-market" data-market="' + m + '" aria-label="' + esc(aria) + '">'
+  var anim = (m === 'premium') ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp';
+  var onerr = "this.style.display='none';var f=this.parentNode&&this.parentNode.querySelector('img.market-anim');if(f&&f.getAttribute('data-src')){f.hidden=false;f.src=f.getAttribute('data-src');}";
+  return '<div class="market-card market-card-' + m + '" role="button" tabindex="0" data-action="open-market" data-market="' + m + '" aria-label="' + esc(aria) + '">'
     + '<span class="market-card-fallback ' + m + '" aria-hidden="true"></span>'
-    + '<video class="market-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline preload="metadata" aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
+    + '<img class="market-anim market-anim-' + m + '" alt="" aria-hidden="true" hidden data-src="' + anim + '" onerror="this.hidden=true">'
+    + '<video class="market-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="' + onerr + '"></video>'
     + '<span class="market-card-live"><i></i>' + esc(x.live) + '</span>'
     + '<span class="market-card-overlay">'
     + '<span class="market-card-kicker">' + esc(kicker) + '</span>'
@@ -3975,7 +3983,7 @@ function marketCardHTML(m){
     + '<span class="market-card-sub">' + esc(sub) + '</span>'
     + '<span class="market-card-go">' + esc(go) + ic('chevron-left', 12) + '</span>'
     + '</span>'
-    + '</button>';
+    + '</div>';
 }
 function heroCinemaHTML(){
   return '<section class="market-dual" aria-label="' + esc(L('GAVELON 듀얼 마켓 — 중고 마켓과 프리미엄 마켓', 'GAVELON dual market — Used Market & Premium Market', 'GAVELON デュアルマーケット — 中古マーケットとプレミアムマーケット', 'GAVELON 双市场 — 二手市场与高端市场')) + '">'
@@ -5605,6 +5613,90 @@ function renderSheet(){
   syncHistoryAfterRender();
 }
 
+/* ---------- v1.0.14: video autoplay recovery ---------- */
+/* Why the films appeared as still posters in v1.0.13:
+   - Android WebView can require a user gesture before media starts if the flag is not applied; MainActivity now forces
+     setMediaPlaybackRequiresUserGesture(false) on every resume as well as Capacitor's own Bridge init.
+   - The two market films lived inside <button> elements (v1.0.10+); some WebViews/Chromium builds throttle/skip
+     autoplay for media nested in a form control, so the cards are now <div role="button" tabindex="0">.
+   - preload="metadata" could delay buffering; the films now use preload="auto" + disableRemotePlayback and are
+     re-kicked by ensureVideosPlaying() after every render, canplay/loadeddata, visibilitychange, pageshow,
+     focus and the first pointerdown/touchstart.
+   - The Pickle mini-app cannot bundle .mp4 files, so an animated WebP mirror of each film is shown if the <video> errors. */
+var LAST_RENDER_HTML = '';
+function videoFallbackFor(vd){
+  try {
+    var img = vd && vd.parentNode && vd.parentNode.querySelector ? vd.parentNode.querySelector('img.market-anim') : null;
+    if (img && img.getAttribute && img.getAttribute('data-src')){
+      img.hidden = false;
+      if (!img.getAttribute('src')) img.src = img.getAttribute('data-src');
+    }
+    if (vd && vd.style) vd.style.display = 'none';
+  } catch (e) {}
+}
+function checkVideoFallbacks(){
+  try {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var vids = document.querySelectorAll('video.market-video, video.hero-video');
+    for (var i = 0; i < vids.length; i++){
+      var vd = vids[i];
+      if (!vd) continue;
+      if (vd.error){ videoFallbackFor(vd); continue; }
+      if (vd.networkState === 3 && (vd.readyState || 0) < 2) videoFallbackFor(vd);
+    }
+  } catch (e) {}
+}
+function ensureVideosPlaying(){
+  try {
+    if (typeof document === 'undefined' || !document.querySelectorAll) return;
+    var vids = document.querySelectorAll('video.market-video, video.hero-video');
+    for (var i = 0; i < vids.length; i++){
+      var vd = vids[i];
+      if (!vd) continue;
+      try {
+        if (vd.error){ videoFallbackFor(vd); continue; }
+        if (vd.style && vd.style.display === 'none') continue;
+        vd.muted = true;
+        vd.defaultMuted = true;
+        vd.loop = true;
+        vd.playsInline = true;
+        if (vd.setAttribute){
+          vd.setAttribute('muted', '');
+          vd.setAttribute('playsinline', '');
+          vd.setAttribute('webkit-playsinline', '');
+          vd.setAttribute('loop', '');
+        }
+        if (!vd.__gvPlayBound && vd.addEventListener){
+          vd.__gvPlayBound = true;
+          ['loadeddata', 'canplay', 'canplaythrough'].forEach(function(ev){
+            try { vd.addEventListener(ev, function(){ ensureVideosPlaying(); }, { passive: true }); } catch (e) {}
+          });
+        }
+        if (vd.paused && vd.play){
+          var pr = vd.play();
+          if (pr && pr.catch) pr.catch(function(){});
+        }
+      } catch (e) {}
+    }
+  } catch (e) {}
+}
+function bindVideoPlaybackEvents(){
+  if (bindVideoPlaybackEvents.bound) return;
+  bindVideoPlaybackEvents.bound = true;
+  try {
+    if (typeof document !== 'undefined' && document.addEventListener){
+      document.addEventListener('visibilitychange', function(){ if (!document.hidden) ensureVideosPlaying(); });
+      document.addEventListener('webkitvisibilitychange', function(){ if (!document.webkitHidden) ensureVideosPlaying(); });
+      document.addEventListener('pointerdown', function(){ ensureVideosPlaying(); }, { passive: true });
+      document.addEventListener('touchstart', function(){ ensureVideosPlaying(); }, { passive: true });
+    }
+    if (typeof window !== 'undefined' && window.addEventListener){
+      window.addEventListener('pageshow', function(){ ensureVideosPlaying(); });
+      window.addEventListener('load', function(){ ensureVideosPlaying(); });
+      window.addEventListener('focus', function(){ ensureVideosPlaying(); });
+    }
+  } catch (e) {}
+}
 /* ---------- render root ---------- */
 function render(){
   var v = S.view;
@@ -5624,10 +5716,37 @@ function render(){
   else html = renderHome();
   var pageCls = 'page page-' + S.view.name;
   if (v.name === 'item' && html.indexOf('bidbar-inner has-buy') >= 0) pageCls += ' has-buybar';
-  document.getElementById('view').innerHTML = '<div class="' + pageCls + '">' + html + '</div>';
+  var viewEl = document.getElementById('view');
+  var rootHtml = '<div class="' + pageCls + '">' + html + '</div>';
+  // v1.0.14: keep the looping market films playing without restarting them on re-render.
+  var sameMarkup = !changed && html === LAST_RENDER_HTML && viewEl && (viewEl.firstElementChild || viewEl.innerHTML);
+  if (viewEl && !sameMarkup){
+    var keepVideos = {};
+    try {
+      var oldVids = viewEl.querySelectorAll ? viewEl.querySelectorAll('video.market-video, video.hero-video') : [];
+      for (var vi = 0; vi < oldVids.length; vi++){
+        keepVideos[oldVids[vi].className + '|' + oldVids[vi].getAttribute('src')] = oldVids[vi];
+      }
+    } catch (e) {}
+    viewEl.innerHTML = rootHtml;
+    try {
+      var newVids = viewEl.querySelectorAll ? viewEl.querySelectorAll('video.market-video, video.hero-video') : [];
+      for (var nvi = 0; nvi < newVids.length; nvi++){
+        var vkey = newVids[nvi].className + '|' + newVids[nvi].getAttribute('src');
+        var oldVid = keepVideos[vkey];
+        if (oldVid && oldVid.parentNode && newVids[nvi].parentNode){
+          newVids[nvi].parentNode.replaceChild(oldVid, newVids[nvi]);
+          delete keepVideos[vkey];
+        }
+      }
+    } catch (e) {}
+  }
+  LAST_RENDER_HTML = html;
   renderTabs();
   renderSheet();
   updateClocks(Date.now());
+  ensureVideosPlaying();
+  try { setTimeout(checkVideoFallbacks, 1800); } catch (e) {}
   if (changed) window.scrollTo(0, 0);
 }
 
@@ -5838,6 +5957,15 @@ function bidSuccess(it, res){
   render();
 }
 
+document.addEventListener('keydown', function(e){
+  var k = e && e.key;
+  if (k !== 'Enter' && k !== ' ' && k !== 'Spacebar') return;
+  var t = e.target;
+  var el = t && t.closest ? t.closest('[role="button"][data-action]') : null;
+  if (!el) return;
+  if (e.preventDefault) e.preventDefault();
+  if (el.click) el.click();
+});
 document.addEventListener('click', function(e){
   var t = e.target;
   if (t && t.classList && t.classList.contains('scrim')){
@@ -6576,6 +6704,7 @@ S.refFromUrl = parseRefCode();
 if (S.refFromUrl && !S.user.signedUp) S.authRef = S.refFromUrl;
 loadStore(Date.now());
 initBackNavigation();
+bindVideoPlaybackEvents();
 render();
 setInterval(tick, 500);
 
@@ -6593,6 +6722,7 @@ setInterval(tick, 500);
   } catch (e) {}
   var dismiss = function(){
     try { splash.classList.add('hide'); } catch (e) {}
+    try { ensureVideosPlaying(); } catch (e) {}
     setTimeout(function(){
       try { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); } catch (e) {}
     }, 480);
