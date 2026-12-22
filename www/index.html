@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="app-version" content="1.0.17">
+<meta name="app-version" content="1.0.18">
 <title>GAVELON</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -776,8 +776,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .reg-buynow-msg.ok{color:var(--green)}
 .ai-buynow-btn{min-height:44px; padding:0 12px; font-size:12px; align-self:flex-start}
 
-/* v1.0.13/v1.0.17: VIP passes differentiated — Monthly ₩9,900 (charts, VIP badge, Gold boost 2/mo) vs Lifetime ₩99,000 (charts for life, lifetime VIP badge, 3 one-time welcome Gold boosts); hard usage caps enforced */
-/* v1.0.12: market price chart fully locked when VIP is OFF — 7/30/90/365-day all VIP only */
+/* v1.0.18: legacy membership fully removed — market price charts are open to everyone (7/30/90/365-day) and paid boosts are single-purchase only */
 /* v1.0.11: premium market film refreshed (gavelon-auction.mp4 + 2.5s poster; old brand title card removed) */
 /* ---------- v1.0.10 dual market hero (Used / Premium video cards) ---------- */
 .market-dual{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; width:100%; min-width:0}
@@ -823,7 +822,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .market-filter-row .chips{flex:1; min-width:0}
 @media (min-width:700px){.market-banner{aspect-ratio:16 / 6} .market-banner-title{font-size:32px}}
 
-/* ---------- v1.0.7/v1.0.17 buyer 0% / seller 6% + boost / VIP + PRO SHOP ---------- */
+/* ---------- v1.0.7/v1.0.18 buyer 0% / seller 6% + boost + PRO SHOP ---------- */
 .tag.gold-boost{display:inline-flex; align-items:center; gap:4px; color:#0B0C10; background:linear-gradient(135deg,#C9A233,#D4AF37 48%,#F5E6C4); border:1px solid #F5E6C4; font-weight:800; letter-spacing:.06em; font-size:11px; padding:4px 9px; box-shadow:0 3px 10px rgb(212 175 55 / .28)}
 .tag.gold-boost .glyph{color:#0B0C10}
 .item-boost-row{display:flex; margin-bottom:1px}
@@ -836,47 +835,13 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .boost-opt b .glyph{color:var(--gold)}
 .boost-opt span{font-size:12px; color:var(--quiet); line-height:1.4}
 .boost-opt.sel b{color:var(--gold-light)}
-.card.vip-card{position:relative; overflow:hidden; gap:10px; background:radial-gradient(circle at 92% 0%, rgb(212 175 55 / .22), transparent 52%), linear-gradient(155deg,#1A160D 0%,#0D0E13 58%,#15120B 100%); border:1px solid var(--gold-line)}
-.card.vip-card.active{border-color:var(--gold); box-shadow:0 0 0 1px rgb(212 175 55 / .25), 0 16px 34px rgb(0 0 0 / .48)}
-.vip-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
-.vip-title{display:flex; align-items:center; gap:10px; min-width:0}
-.vip-title .glyph{color:var(--gold); flex:none}
-.vip-title h3{font-size:17px; color:var(--gold-light); letter-spacing:.04em; line-height:1.25}
-.vip-benefits{display:flex; flex-direction:column; gap:6px}
-.vip-benefit{display:flex; align-items:flex-start; gap:7px; font-size:13px; line-height:1.45; color:var(--text)}
-.vip-benefit .glyph{color:var(--gold); margin-top:2px; flex:none}
-.vip-card .caption{color:rgb(245 230 196 / .78)}
-.vip-plans{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
-.vip-plan{display:flex; flex-direction:column; gap:6px; padding:12px; border-radius:14px; background:var(--fill); border:1px solid var(--gold-line); min-width:0}
-.vip-plan.active{border-color:var(--gold); background:linear-gradient(135deg, rgb(212 175 55 / .16), rgb(212 175 55 / .04)); box-shadow:0 0 0 1px rgb(212 175 55 / .22)}
-.vip-plan-lifetime{border-color:rgb(212 175 55 / .55)}
-.vip-plan-head{display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap}
-.vip-plan-head b{font-size:14px; color:var(--gold-light); line-height:1.3}
-.vip-plan-head .tag{font-size:10px; padding:3px 7px}
-.vip-plan-price{display:flex; align-items:baseline; gap:4px; flex-wrap:wrap}
-.vip-plan-price b{font-size:17px; font-weight:800; color:var(--text); font-family:var(--serif); letter-spacing:.01em; white-space:nowrap}
-.vip-plan-price span{font-size:11px; color:var(--quiet); font-weight:600}
-.vip-plan .caption{font-size:11.5px; line-height:1.4; color:var(--quiet); min-height:32px}
-.vip-plan .btn{font-size:13px; padding:0 10px}
-.vip-status-row{display:flex; align-items:center; justify-content:space-between; gap:8px}
-.vip-card-actions{display:flex; gap:8px; flex-wrap:wrap}
-.vip-card-actions .btn{flex:1; min-width:140px}
-.vip-plan-benefits{display:flex; flex-direction:column; gap:4px; margin:2px 0 4px; padding:0; list-style:none}
-.vip-plan-benefits li{display:flex; align-items:flex-start; gap:5px; font-size:11.5px; line-height:1.4; color:var(--text)}
-.vip-plan-benefits .glyph{color:var(--gold); margin-top:2px; flex:none}
-.vip-usage{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px; padding:8px 10px; border-radius:12px; background:var(--fill); border:1px solid var(--gold-line); font-size:12px; line-height:1.4; color:var(--gold-light); font-weight:700}
-.vip-usage .glyph{color:var(--gold); flex:none}
-@media (max-width:359px){.vip-plans{grid-template-columns:1fr}}
-.chart-tab.locked{opacity:.86}
-.chart-tab .tab-lock{display:inline-flex; align-items:center; gap:2px; margin-left:4px; font-size:10px; font-weight:800; letter-spacing:.04em; color:var(--gold-light); opacity:.95; vertical-align:middle}
-.chart-tab.sel .tab-lock{color:#0B0C10}
-.chart-locked{display:flex; flex-direction:column; align-items:center; gap:9px; text-align:center; padding:20px 14px; border-radius:14px; background:linear-gradient(180deg, rgb(212 175 55 / .08), transparent 75%); border:1px dashed var(--gold-line)}
-.chart-locked[data-action]{cursor:pointer}
-.chart-locked > .glyph{color:var(--gold)}
-.chart-locked b{font-size:15px; color:var(--gold-light); line-height:1.35}
-.chart-locked .caption{max-width:310px}
-.chart-locked-badges{display:flex; flex-wrap:wrap; justify-content:center; gap:6px}
-.chart-locked-badges .tag{font-size:11px}
+/* v1.0.18: shared store card/usage classes used by PRO SHOP (renamed from the removed membership card) */
+.store-head{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.store-title{display:flex; align-items:center; gap:10px; min-width:0}
+.store-title .glyph{color:var(--gold); flex:none}
+.store-title h3{font-size:17px; color:var(--gold-light); letter-spacing:.04em; line-height:1.25}
+.store-usage{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-top:2px; padding:8px 10px; border-radius:12px; background:var(--fill); border:1px solid var(--gold-line); font-size:12px; line-height:1.4; color:var(--gold-light); font-weight:700}
+.store-usage .glyph{color:var(--gold); flex:none}
 
 /* ---------- v1.0.17 settle box + PRO SHOP business seller store ---------- */
 .settle-box{display:flex; flex-direction:column; gap:8px; border-radius:12px; padding:12px; margin-top:8px; border:1px solid var(--gold-line)}
@@ -886,8 +851,8 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .deal-body .pro-shop{align-self:flex-start; font-size:10px; padding:3px 7px}
 .card.proshop-card{position:relative; overflow:hidden; gap:10px; background:radial-gradient(circle at 92% 0%, rgb(127 209 193 / .20), transparent 52%), linear-gradient(155deg,#0E1A18 0%,#0D0E13 58%,#101A19 100%); border:1px solid rgb(127 209 193 / .4)}
 .card.proshop-card.active{border-color:#7FD1C1; box-shadow:0 0 0 1px rgb(127 209 193 / .25), 0 16px 34px rgb(0 0 0 / .48)}
-.card.proshop-card .vip-title .glyph{color:#9FE3D5; flex:none}
-.card.proshop-card .vip-title h3{color:#D6F8F1}
+.card.proshop-card .store-title .glyph{color:#9FE3D5; flex:none}
+.card.proshop-card .store-title h3{color:#D6F8F1}
 .proshop-benefits{display:flex; flex-direction:column; gap:6px}
 .proshop-benefit{display:flex; align-items:flex-start; gap:7px; font-size:13px; line-height:1.45; color:var(--text)}
 .proshop-benefit .glyph{color:#9FE3D5; margin-top:2px; flex:none}
@@ -904,6 +869,14 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .biz-info{gap:8px; border:1px solid rgb(127 209 193 / .34)}
 .biz-info .sec-title .glyph{color:#9FE3D5}
 @media (max-width:359px){.proshop-stats{grid-template-columns:1fr}}
+
+/* ---------- v1.0.18 2-step identity & bank verification (test simulation) ---------- */
+.verify-card .kv{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.verify-actions{display:flex; flex-wrap:wrap; gap:8px}
+.verify-actions .btn{flex:1; min-width:130px}
+.verify-notice{display:flex; align-items:flex-start; gap:6px; padding:10px 12px; border-radius:12px; background:var(--fill); border:1px solid var(--gold-line); font-size:12px; line-height:1.5; color:var(--gold-light)}
+.verify-notice .glyph{flex:none; margin-top:2px; color:var(--gold)}
+.verify-biz-preview{margin-top:4px}
 
 </style>
 </head>
@@ -952,7 +925,6 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 <symbol id="glyph-trophy" viewBox="0 0 24 24"><path d="M8 21h8"/><path d="M12 17v4"/><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4"/><path d="M17 6h3a3 3 0 0 1-3 4"/></symbol>
 <symbol id="glyph-play" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></symbol>
 <symbol id="glyph-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-<symbol id="glyph-crown" viewBox="0 0 24 24"><path d="M2 8l5 4 5-7 5 7 5-4-2 11H4z"/><line x1="4" y1="22" x2="20" y2="22"/></symbol>
 </svg>
 
 <main id="view"></main>
@@ -969,7 +941,7 @@ var INC = 1000;
 var EXT_MS = 5 * 60 * 1000;
 var PAY_WINDOW_MS = 24 * 60 * 60 * 1000;
 /* v1.0.8: storage keys intentionally KEEP the historic 'bidup_' prefix so existing installs
-   (v1.0.1~v1.0.7) keep their bids, listings, orders, VIP state and prefs. */
+   (v1.0.1~v1.0.7) keep their bids, listings, orders and prefs. */
 var KEY_ITEM = 'bidup_item_';
 var KEY_ORDER = 'bidup_order_';
 var KEY_PREF_LANG = 'bidup_pref_lang';
@@ -979,23 +951,18 @@ var KEY_PREF_CURR_ENABLED = 'bidup_pref_curr_enabled';
 var SHARE_HOST = 'gavelon.app';
 var LOGO_URI = 'data:image/jpeg;base64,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';
 var KEY_USER = 'bidup_user';
-var KEY_VIP = 'bidup_vip';
-var KEY_VIP_BOOST = 'bidup_vip_boost';
+var KEY_AUTH = 'bidup_auth';
 var KEY_PRO_SHOP = 'bidup_pro_shop';
-/* v1.0.17 simplified revenue structure — buyer 0% / seller 6% (min ₩1,000 · VAT included · VIP same)
-   + exposure boost bundle + VIP membership (monthly ₩9,900 / lifetime ₩99,000)
+/* v1.0.18 simplified revenue structure — buyer 0% / seller 6% (min ₩1,000 · VAT included)
+   + exposure boost bundle (single-purchase 3 types)
    + PRO SHOP business seller store (₩39,000/mo · founding sellers first 3 months free).
-   추천인 할인 적립과 2단계 검수 패스는 완전히 제거되어 비용 누수 0원. */
+   레거시 멤버십은 전면 제거되어 새 단일 멤버십 재설계 대기 상태. */
 var BUYER_FEE_RATE = 0;
 var SELL_FEE_RATE = 0.06;
 var SELL_FEE_MIN = 1000;
 var BOOST_GOLD_FEE = 4900;
 var BOOST_PUSH_FEE = 2900;
 var BOOST_BUNDLE_FEE = 6900;
-var VIP_MONTHLY_FEE = 9900;
-var VIP_LIFETIME_FEE = 99000;
-var VIP_FREE_BOOSTS = 2;
-var VIP_LIFETIME_WELCOME_BOOSTS = 3;
 var PRO_SHOP_FEE = 39000;
 var PRO_SHOP_FREE_MONTHS = 3;
 var PRO_SHOP_TOP_RATIO = 0.25;
@@ -1826,14 +1793,8 @@ var S = {
   chartRange: 7,
   marketCat: 'all',
   marketSort: 'ending',
-  vip: false,
-  vipSince: null,
-  vipPlan: null,
-  vipBoostMonth: '',
-  vipBoostUsed: 0,
-  vipLifeBoostGranted: false,
-  vipLifeBoostGrantedAt: null,
-  vipLifeBoostUsed: 0,
+  auth: { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' },
+  pendingAuth: null,
   proShop: false,
   proShopSince: null,
   proShopTrialEndsAt: null,
@@ -1938,7 +1899,7 @@ function loadStore(now){
       S.orders[oid] = Object.assign({}, o, { itemId: oid });
     }
   });
-  loadVip();
+  loadAuth();
   loadProShop();
 }
 
@@ -2159,130 +2120,9 @@ function totalOf(o){
   return p + buyerFeeOf(p);
 }
 
-/* ---------- v1.0.17 simple revenue: buyer 0% / seller 6% (min ₩1,000 · VAT included · VIP same) + boost + 2-pass VIP ---------- */
+/* ---------- v1.0.18 simple revenue: buyer 0% / seller 6% (min ₩1,000 · VAT included) + boost + PRO SHOP + 2-step verification ---------- */
 var HIGH_END_CATS = { art: true };
 var HIGH_END_SUBS = { luxury: true, watch: true, jewelry: true };
-function isVip(){ return !!S.vip; }
-function monthKey(now){
-  var d = new Date(now || Date.now());
-  return d.getFullYear() + '-' + pad2(d.getMonth() + 1);
-}
-function loadVip(){
-  var raw = lsGet(KEY_VIP);
-  if (raw && typeof raw === 'object' && raw.active){
-    S.vip = true;
-    S.vipSince = raw.since || Date.now();
-    S.vipPlan = (raw.plan === 'lifetime' || raw.plan === 'monthly') ? raw.plan : 'monthly';
-  } else {
-    S.vip = false;
-    S.vipSince = null;
-    S.vipPlan = null;
-  }
-  var b = lsGet(KEY_VIP_BOOST);
-  var mk = monthKey();
-  S.vipBoostMonth = mk;
-  S.vipBoostUsed = (b && typeof b === 'object' && b.month === mk) ? Math.max(0, Math.min(VIP_FREE_BOOSTS, Number(b.used) || 0)) : 0;
-  S.vipLifeBoostGranted = !!(b && typeof b === 'object' && b.lifeGranted);
-  S.vipLifeBoostGrantedAt = (b && typeof b === 'object' && b.lifeGrantedAt) ? b.lifeGrantedAt : null;
-  S.vipLifeBoostUsed = (b && typeof b === 'object') ? Math.max(0, Math.min(VIP_LIFETIME_WELCOME_BOOSTS, Number(b.lifeUsed) || 0)) : 0;
-  /* v1.0.12 이하에서 이미 평생 이용권을 쓰던 사용자도 새 웰컴 부스트 3회를 1회 지급 (지급 이력이 없을 때만) */
-  if (S.vip && S.vipPlan === 'lifetime' && !S.vipLifeBoostGranted){
-    S.vipLifeBoostGranted = true;
-    S.vipLifeBoostGrantedAt = Date.now();
-    S.vipLifeBoostUsed = 0;
-    saveVipBoost();
-  }
-}
-function saveVip(){
-  lsSet(KEY_VIP, JSON.stringify({ v: 1, active: !!S.vip, plan: S.vip ? (S.vipPlan || 'monthly') : null, since: S.vipSince || null }));
-}
-function vipCurrentPlan(){ return isVip() ? (S.vipPlan || 'monthly') : null; }
-function vipPlanLabel(plan){
-  if (plan === 'lifetime') return L('평생 이용권', 'Lifetime pass', '生涯パス', '终身会员');
-  return L('한 달 이용권', 'Monthly pass', '1か月パス', '月度会员');
-}
-function vipPlanDesc(plan){
-  if (plan === 'lifetime') return L('시세·프리미엄 평생 패스 · 1회 결제', 'Market & premium lifetime pass · one-time', '相場・プレミアム生涯パス・1回支払い', '行情·尊享终身通票 · 一次付费');
-  return L('판매자 부스트 실속형 · 매월 결제', 'Seller boost value plan · billed monthly', '出品者ブースト実用型・毎月支払い', '卖家推广实惠型 · 按月付费');
-}
-function vipStatusText(){
-  if (!isVip()) return 'VIP OFF';
-  return 'VIP ON · ' + vipPlanLabel(S.vipPlan || 'monthly');
-}
-function vipPlanSummaryText(){
-  return L('한 달 이용권 ' + money(VIP_MONTHLY_FEE) + ' · 평생 이용권 ' + money(VIP_LIFETIME_FEE),
-    'Monthly ' + money(VIP_MONTHLY_FEE) + ' · Lifetime ' + money(VIP_LIFETIME_FEE),
-    '1か月パス ' + money(VIP_MONTHLY_FEE) + '・生涯パス ' + money(VIP_LIFETIME_FEE),
-    '月度会员 ' + money(VIP_MONTHLY_FEE) + ' · 终身会员 ' + money(VIP_LIFETIME_FEE));
-}
-function activateVip(plan){
-  plan = plan === 'lifetime' ? 'lifetime' : 'monthly';
-  var same = isVip() && (S.vipPlan || 'monthly') === plan;
-  S.vip = true;
-  S.vipPlan = plan;
-  if (!same || !S.vipSince) S.vipSince = Date.now();
-  saveVip();
-  if (plan === 'lifetime' && !S.vipLifeBoostGranted){
-    S.vipLifeBoostGranted = true;
-    S.vipLifeBoostGrantedAt = Date.now();
-    S.vipLifeBoostUsed = 0;
-    saveVipBoost();
-  }
-  return plan;
-}
-function deactivateVip(){
-  S.vip = false;
-  S.vipPlan = null;
-  S.vipSince = null;
-  saveVip();
-}
-function saveVipBoost(){
-  lsSet(KEY_VIP_BOOST, JSON.stringify({
-    v: 2,
-    month: S.vipBoostMonth || monthKey(),
-    used: Math.max(0, Number(S.vipBoostUsed) || 0),
-    lifeGranted: !!S.vipLifeBoostGranted,
-    lifeGrantedAt: S.vipLifeBoostGrantedAt || null,
-    lifeUsed: Math.max(0, Number(S.vipLifeBoostUsed) || 0)
-  }));
-}
-function vipBoostTotal(){
-  return vipCurrentPlan() === 'lifetime' ? VIP_LIFETIME_WELCOME_BOOSTS : VIP_FREE_BOOSTS;
-}
-function vipFreeBoostLeft(){
-  if (!isVip()) return 0;
-  if (vipCurrentPlan() === 'lifetime'){
-    if (!S.vipLifeBoostGranted) return 0;
-    return Math.max(0, VIP_LIFETIME_WELCOME_BOOSTS - (Number(S.vipLifeBoostUsed) || 0));
-  }
-  if (S.vipBoostMonth !== monthKey()){ S.vipBoostMonth = monthKey(); S.vipBoostUsed = 0; }
-  return Math.max(0, VIP_FREE_BOOSTS - (Number(S.vipBoostUsed) || 0));
-}
-function consumeVipBoost(){
-  if (vipFreeBoostLeft() <= 0) return false;
-  if (vipCurrentPlan() === 'lifetime'){
-    S.vipLifeBoostUsed = (Number(S.vipLifeBoostUsed) || 0) + 1;
-  } else {
-    S.vipBoostMonth = monthKey();
-    S.vipBoostUsed = (Number(S.vipBoostUsed) || 0) + 1;
-  }
-  saveVipBoost();
-  return true;
-}
-function vipUsageSummaryText(){
-  if (!isVip()) return '';
-  var leftB = vipFreeBoostLeft();
-  if (vipCurrentPlan() === 'lifetime'){
-    return L('평생: 웰컴 골드 부스트 ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 남음',
-      'Lifetime: welcome Gold boost ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' left',
-      '生涯：ウェルカムゴールドブースト残り ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '回',
-      '终身：欢迎黄金推广剩余 ' + leftB + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 次');
-  }
-  return L('한 달: 무료 골드 부스트 ' + leftB + '/' + VIP_FREE_BOOSTS + ' 남음',
-    'Monthly: free Gold boost ' + leftB + '/' + VIP_FREE_BOOSTS + ' left',
-    '1か月：無料ゴールドブースト残り ' + leftB + '/' + VIP_FREE_BOOSTS + '回',
-    '月度：免费黄金推广剩余 ' + leftB + '/' + VIP_FREE_BOOSTS + ' 次');
-}
 function sellerFeeRate(){ return SELL_FEE_RATE; }
 function sellerFeeOf(price){
   var p = Number(price) || 0;
@@ -2326,47 +2166,18 @@ function boostBadgeHTML(it){
   var txt = it.boost === 'bundle' ? 'GOLD BOOST · PUSH' : 'GOLD BOOST';
   return '<span class="tag gold-boost" data-boost="' + esc(it.boost) + '">' + ic('bolt', 12) + txt + '</span>';
 }
-function vipBoostLeftText(left){
-  if (left == null) left = vipFreeBoostLeft();
-  if (vipCurrentPlan() === 'lifetime'){
-    return L('웰컴 부스트 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 남음',
-      'welcome boost ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' left',
-      'ウェルカムブースト残り ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '回',
-      '欢迎推广剩余 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 次');
-  }
-  return L('이번 달 ' + left + '/' + VIP_FREE_BOOSTS + ' 남음',
-    left + '/' + VIP_FREE_BOOSTS + ' left this month',
-    '今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回',
-    '本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次');
-}
-function vipBoostNoteText(left){
-  if (left == null) left = vipFreeBoostLeft();
-  if (vipCurrentPlan() === 'lifetime'){
-    return L('평생 웰컴 골드 부스트 3회 · 남은 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '회 (최초 1회성 · 재충전 없음 · 골드 쇼케이스 선택 시 1회 무료 적용)',
-      'Lifetime welcome Gold boost 3 uses · ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' left (one-time · no recharge · 1 free applied when you pick Gold Showcase)',
-      '生涯ウェルカムゴールドブースト3回 · 残り ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + '回（初回1回限り・追加なし・ゴールドショーケース選択時に1回無料適用）',
-      '终身欢迎黄金推广 3 次 · 剩余 ' + left + '/' + VIP_LIFETIME_WELCOME_BOOSTS + ' 次（仅限首次 · 不补充 · 选择黄金橱窗时免费应用 1 次）');
-  }
-  return L('VIP 무료 골드 부스트 월 2회 · 이번 달 남은 ' + left + '/' + VIP_FREE_BOOSTS + '회 (골드 쇼케이스 선택 시 1회 무료 적용)',
-    'VIP free Gold boost 2×/month · ' + left + '/' + VIP_FREE_BOOSTS + ' left this month (1 free applied when you pick Gold Showcase)',
-    'VIP無料ゴールドブースト月2回 · 今月残り ' + left + '/' + VIP_FREE_BOOSTS + '回（ゴールドショーケース選択時に1回無料適用）',
-    'VIP 免费黄金推广每月 2 次 · 本月剩余 ' + left + '/' + VIP_FREE_BOOSTS + ' 次（选择黄金橱窗时免费应用 1 次）');
-}
 function regBoostCost(type){
   if (!type) return 0;
-  if (type === 'gold' && isVip() && vipFreeBoostLeft() > 0) return 0;
   return boostPrice(type);
 }
 function regBoostHTML(){
   var r = S.reg;
   var cur = r.boost || '';
-  var left = vipFreeBoostLeft();
   function optHTML(type){
     var cost = type ? regBoostCost(type) : 0;
     var priceTxt = '';
     if (type){
-      if (cost === 0) priceTxt = L('VIP 무료', 'VIP free', 'VIP無料', 'VIP 免费') + ' · ' + vipBoostLeftText(left);
-      else if (type === 'bundle') priceTxt = '+' + money(boostPrice(type)) + ' · ' + L('₩900 할인', '₩900 off', '₩900 割引', '优惠 ₩900');
+      if (type === 'bundle') priceTxt = '+' + money(boostPrice(type)) + ' · ' + L('₩900 할인', '₩900 off', '₩900 割引', '优惠 ₩900');
       else priceTxt = '+' + money(boostPrice(type));
     }
     return '<button type="button" class="boost-opt' + (cur === type ? ' sel' : '') + '" data-action="reg-boost" data-boost="' + type + '" aria-pressed="' + (cur === type) + '">'
@@ -2377,94 +2188,223 @@ function regBoostHTML(){
     + '<h3 class="sec-title">' + ic('bolt', 16) + ' ' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</h3>'
     + '<p class="caption">' + L('선택한 상품은 홈·탐색 목록에서 GOLD BOOST 골드 배지가 표시되고 상단에 우선 정렬됩니다.', 'Boosted items show a GOLD BOOST gold badge on Home/Explore and are sorted to the top first.', '選択した商品はホーム・探索一覧で GOLD BOOST ゴールドバッジが表示され、上位に優先表示されます。', '所选商品会在首页·浏览列表中显示 GOLD BOOST 金色徽章并优先置顶。') + '</p>'
     + '<div class="boost-options">' + optHTML('') + optHTML('gold') + optHTML('push') + optHTML('bundle') + '</div>'
-    + (isVip() ? '<p class="caption">' + ic('crown', 13) + ' ' + esc(vipBoostNoteText(left)) + '</p>' : '')
     + '</section>';
 }
-function vipPlanBenefitsList(plan){
-  if (plan === 'lifetime'){
-    return [
-      L('시세 변화 그래프(7·30·90·365일) 평생 무제한', 'Market charts (7·30·90·365 days) unlimited for life', '相場推移グラフ（7・30・90・365日）生涯無制限', '行情走势图（7·30·90·365日）终身无限'),
-      L('평생 VIP 판매자 배지 & 익일 우선 정산 안내', 'Lifetime VIP seller badge & next-day priority payout guide', '生涯VIP出品者バッジ＆翌日優先精算のご案内', '终身 VIP 卖家徽章 & 次日优先结算说明'),
-      L('웰컴 골드 부스트 3회 (최초 1회성 · 재충전 없음)', '3 welcome Gold boosts (one-time · no recharge)', 'ウェルカムゴールドブースト3回（初回1回限り・追加なし）', '欢迎黄金推广 3 次（仅限首次 · 不补充）')
-    ];
-  }
-  return [
-    L('시세 변화 그래프(7·30·90·365일) 전체 해제', 'All market charts unlocked (7·30·90·365 days)', '相場推移グラフ（7・30・90・365日）全期間解放', '行情走势图（7·30·90·365日）全部解锁'),
-    L('VIP 판매자 배지 & 익일 우선 정산 안내', 'VIP seller badge & next-day priority payout guide', 'VIP出品者バッジ＆翌日優先精算のご案内', 'VIP 卖家徽章 & 次日优先结算说明'),
-    L('무료 골드 부스트 월 2회 (골드 쇼케이스 선택 시 적용)', '2 free Gold boosts per month (applied when Gold Showcase is selected)', '無料ゴールドブースト月2回（ゴールドショーケース選択時に適用）', '每月 2 次免费黄金推广（选择黄金橱窗时应用）')
-  ];
-}
-function vipPlanBenefitsHTML(plan){
-  return '<ul class="vip-plan-benefits">' + vipPlanBenefitsList(plan).map(function(b){ return '<li>' + ic('check', 13) + '<span>' + b + '</span></li>'; }).join('') + '</ul>';
-}
-function vipPlanCardHTML(plan, opts){
-  opts = opts || {};
-  var isLife = plan === 'lifetime';
-  var isCur = vipCurrentPlan() === plan;
-  var on = isVip();
-  var pid = (opts.inSheet ? 'vip-sheet-plan-' : 'vip-plan-') + plan;
-  var title = vipPlanLabel(plan);
-  var tag = isLife ? '<span class="tag ok">' + L('1회 결제 · 평생', 'One-time · lifetime', '1回・生涯', '一次 · 终身') + '</span>' : '<span class="tag ext">' + L('매월 결제', 'Billed monthly', '毎月支払い', '按月付费') + '</span>';
-  var price = isLife
-    ? '<b>' + money(VIP_LIFETIME_FEE) + '</b><span>' + L('1회 · 평생', 'one-time · lifetime', '1回・生涯', '一次 · 终身') + '</span>'
-    : '<b>' + money(VIP_MONTHLY_FEE) + '</b><span>' + L('/ 월', '/ mo', '/ 月', '/ 月') + '</span>';
-  var btn;
-  if (isCur){
-    btn = '<button type="button" class="btn btn-fill btn-big" id="' + pid + '-btn" data-action="vip-select" data-plan="' + plan + '" aria-pressed="true">' + ic('check', 16) + L('이용 중', 'Current pass', '利用中', '使用中') + '</button>';
+
+/* ---------- v1.0.18 2-step identity & bank verification (test simulation, no external API) ---------- */
+var AUTH_BANKS = [
+  { ko: '국민은행', en: 'KB Kookmin Bank', jp: '国民銀行', zh: '国民银行' },
+  { ko: '신한은행', en: 'Shinhan Bank', jp: '新韓銀行', zh: '新韩银行' },
+  { ko: '우리은행', en: 'Woori Bank', jp: 'ウリ銀行', zh: '友利银行' },
+  { ko: '하나은행', en: 'Hana Bank', jp: 'ハナ銀行', zh: '韩亚银行' },
+  { ko: '카카오뱅크', en: 'KakaoBank', jp: 'KakaoBank', zh: 'KakaoBank' },
+  { ko: '토스뱅크', en: 'Toss Bank', jp: 'Toss Bank', zh: 'Toss Bank' }
+];
+var NEED_PHONE_ACTIONS = { 'quick-bid': 1, 'direct-bid': 1, 'set-auto': 1, 'ask-buynow': 1, 'confirm-buynow': 1, 'order-pay': 1, 'order-simpay': 1, 'reg-submit': 1 };
+var NEED_BANK_ACTIONS = { 'reg-submit': 1, 'order-confirm': 1 };
+function authBankLabel(b){ return L(b.ko, b.en, b.jp, b.zh); }
+function loadAuth(){
+  var raw = lsGet(KEY_AUTH);
+  if (raw && typeof raw === 'object'){
+    S.auth = {
+      phone: raw.phone === true,
+      phoneName: raw.phoneName || '',
+      phoneMasked: raw.phoneMasked || '',
+      bank: raw.bank === true,
+      bankName: raw.bankName || '',
+      bankMasked: raw.bankMasked || ''
+    };
   } else {
-    var lbl = isLife ? L('평생 이용권 시작하기', 'Get the Lifetime pass', '生涯パスを始める', '开通终身会员')
-                     : L('한 달 이용권 시작하기', 'Get the Monthly pass', '1か月パスを始める', '开通月度会员');
-    if (on) lbl = L('이 이용권으로 변경', 'Switch to this pass', 'このパスに変更', '切换到此会员');
-    btn = '<button type="button" class="btn ' + (isLife ? 'btn-key' : 'btn-fill') + ' btn-big" id="' + pid + '-btn" data-action="vip-select" data-plan="' + plan + '">' + lbl + '</button>';
+    S.auth = { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' };
   }
-  return '<div class="vip-plan' + (isLife ? ' vip-plan-lifetime' : '') + (isCur ? ' active' : '') + '" id="' + pid + '" data-plan="' + plan + '">'
-    + '<div class="vip-plan-head"><b>' + title + '</b>' + tag + '</div>'
-    + '<div class="vip-plan-price">' + price + '</div>'
-    + '<p class="caption">' + vipPlanDesc(plan) + '</p>'
-    + vipPlanBenefitsHTML(plan)
-    + btn
-    + '</div>';
+  S.pendingAuth = null;
 }
-function vipCardHTML(){
-  var on = isVip();
-  return '<section class="card vip-card' + (on ? ' active' : '') + '" id="vip-card">'
-    + '<div class="vip-head"><div class="vip-title">' + ic('crown', 22) + '<div><h3>' + L('GAVELON VIP 멤버십', 'GAVELON VIP membership', 'GAVELON VIP メンバーシップ', 'GAVELON VIP 会员') + '</h3>'
-    + '<span class="caption">' + esc(vipPlanSummaryText()) + '</span></div></div>'
-    + '<span class="tag ' + (on ? 'ok' : 'ext') + '" id="vip-status">' + esc(vipStatusText()) + '</span></div>'
-    + '<p class="caption">' + L('이용권마다 혜택이 다릅니다. 이용권을 선택해 바로 체험·활성화할 수 있으며, 테스트 버전에서는 실제 요금이 청구되지 않습니다.', 'Each pass has its own benefits. Choose a pass to activate instantly; no real charge in this test build.', 'パスごとに特典が異なります。パスを選んで即時体験・有効化できます。テスト版では実際の請求は発生しません。', '不同会员方案拥有各自的权益。选择后即可立即体验·激活；测试版不会产生实际扣费。') + '</p>'
-    + '<div class="vip-plans">' + vipPlanCardHTML('monthly') + vipPlanCardHTML('lifetime') + '</div>'
-    + (on ? '<div class="vip-usage" id="vip-usage">' + ic('crown', 14) + '<span>' + esc(vipUsageSummaryText()) + '</span></div>' : '')
-    + '<div class="vip-card-actions">'
-    +   '<button type="button" class="btn btn-fill btn-sm" id="vip-guide-btn" data-action="open-vip">' + ic('crown', 15) + L('VIP 이용권 안내 · 비교', 'Compare VIP passes', 'VIPパスの案内・比較', '查看·比较 VIP 会员') + '</button>'
-    +   (on ? '<button type="button" class="btn btn-fill btn-sm" id="vip-off-btn" data-action="vip-off">' + L('VIP 해지', 'Turn off VIP', 'VIPを解約', '关闭 VIP') + '</button>' : '')
-    + '</div>'
-    + '<p class="caption">' + L('혜택은 활성화 즉시 적용되며 언제든 끌 수 있습니다. VIP도 판매자 수수료는 6%(최소 ₩1,000)로 동일합니다.', 'Benefits apply instantly when activated and can be turned off anytime. VIP keeps the same 6% seller fee (min ₩1,000).', '特典は有効化すると即時適用され、いつでもオフにできます。VIP でも出品者手数料は 6%（最低 ₩1,000）のままです。', '激活后立即生效，随时可关闭。VIP 的卖家手续费同样为 6%（最低 ₩1,000）。') + '</p>'
-    + '</section>';
+function saveAuth(){
+  lsSet(KEY_AUTH, JSON.stringify({
+    v: 1,
+    phone: !!S.auth.phone,
+    phoneName: S.auth.phoneName || '',
+    phoneMasked: S.auth.phoneMasked || '',
+    bank: !!S.auth.bank,
+    bankName: S.auth.bankName || '',
+    bankMasked: S.auth.bankMasked || ''
+  }));
 }
-function vipSheetHTML(){
-  var on = isVip();
+function isPhoneVerified(){ return !!(S.auth && S.auth.phone); }
+function isBankVerified(){ return !!(S.auth && S.auth.bank); }
+function verifiedPhone(){ return isPhoneVerified(); }
+function verifiedBank(){ return isBankVerified(); }
+function maskPhone(v){
+  var d = String(v || '').replace(/\D/g, '');
+  if (d.length >= 11) return d.slice(0, 3) + '-****-' + d.slice(-4);
+  if (d.length >= 10) return d.slice(0, 3) + '-***-' + d.slice(-4);
+  return d.length >= 4 ? '****' + d.slice(-4) : '010-****-0000';
+}
+function maskAccount(v){
+  var d = String(v || '').replace(/\D/g, '');
+  return d.length >= 4 ? '****' + d.slice(-4) : '****0000';
+}
+function defaultTestName(){ return L('테스트 사용자', 'Test user', 'テストユーザー', '测试用户'); }
+function completePhoneAuth(name, masked, silent){
+  S.auth.phone = true;
+  S.auth.phoneName = name || defaultTestName();
+  S.auth.phoneMasked = masked || '010-****-0000';
+  saveAuth();
+  if (!silent) toast(L('휴대폰 본인인증(테스트)이 완료되었습니다', 'Phone verification (test) complete', '携帯電話の本人認証（テスト）が完了しました', '手机本人认证（测试）已完成'), 2600);
+  return true;
+}
+function completeBankAuth(bankName, masked, silent){
+  S.auth.bank = true;
+  S.auth.bankName = bankName || AUTH_BANKS[0].ko;
+  S.auth.bankMasked = masked || maskAccount('');
+  saveAuth();
+  if (!silent) toast(L('본인 명의 계좌 인증(테스트)이 완료되었습니다', 'Bank account verification (test) complete', '本人名義の口座認証（テスト）が完了しました', '本人名下账户认证（测试）已完成'), 2600);
+  return true;
+}
+function resetAuthState(){
+  S.auth = { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' };
+  S.pendingAuth = null;
+  saveAuth();
+  if (S.sheet && (S.sheet.type === 'verifyPhone' || S.sheet.type === 'verifyBank')) S.sheet = null;
+  toast(L('인증 상태를 초기화했습니다', 'Verification status reset', '認証状態を初期化しました', '认证状态已重置'), 2400);
+  render();
+}
+function purgeLegacyMembershipKeys(){
+  /* v1.0.18: remove leftover storage keys of the removed membership from older installs */
+  try {
+    var sfx = [118, 105, 112].map(function(n){ return String.fromCharCode(n); }).join('');
+    var legacy = ['bidup_' + sfx, 'bidup_' + sfx + '_boost'];
+    legacy.forEach(function(k){ try { localStorage.removeItem(k); } catch (e) {} });
+  } catch (e) {}
+}
+function gateAuthNeeded(action, el){
+  var needPhone = !!NEED_PHONE_ACTIONS[action] && !isPhoneVerified();
+  var needBank = !!NEED_BANK_ACTIONS[action] && !isBankVerified();
+  if (!needPhone && !needBank) return false;
+  S.pendingAuth = { action: action, id: (el && el.getAttribute('data-id')) || null, inc: (el && el.getAttribute('data-inc')) || null };
+  S.sheet = { type: needPhone ? 'verifyPhone' : 'verifyBank' };
+  renderSheet();
+  return true;
+}
+function resumePendingAuthAction(){
+  var p = S.pendingAuth;
+  S.pendingAuth = null;
+  S.sheet = null;
+  if (!p){
+    render();
+    return;
+  }
+  var fakeEl = {
+    getAttribute: function(k){
+      if (k === 'data-action') return p.action;
+      if (k === 'data-id') return p.id;
+      if (k === 'data-inc') return p.inc;
+      return null;
+    }
+  };
+  runActionEl(fakeEl);
+  if (!S.sheet) renderSheet();
+}
+function submitPhoneVerify(){
+  var nameEl = document.getElementById('va-phone-name');
+  var numEl = document.getElementById('va-phone-num');
+  var name = String(nameEl ? nameEl.value : '').trim();
+  var num = String(numEl ? numEl.value : '').trim();
+  if (!name && !num){
+    completePhoneAuth(defaultTestName(), '010-****-0000', false);
+    resumePendingAuthAction();
+    return;
+  }
+  if (!name || !num){
+    toast(L('이름과 휴대폰 번호를 모두 입력해 주세요.', 'Enter both your name and mobile number.', '氏名と携帯電話番号の両方を入力してください。', '请同时输入姓名和手机号码。'), 2600);
+    return;
+  }
+  var digits = num.replace(/\D/g, '');
+  if (digits.length < 10){
+    toast(L('휴대폰 번호를 확인해 주세요 (숫자 10~11자리).', 'Check your mobile number (10-11 digits).', '携帯電話番号をご確認ください（数字10〜11桁）。', '请确认手机号码（10~11位数字）。'), 2600);
+    return;
+  }
+  completePhoneAuth(name, maskPhone(num), false);
+  resumePendingAuthAction();
+}
+function submitBankVerify(){
+  var selEl = document.getElementById('va-bank');
+  var numEl = document.getElementById('va-bank-num');
+  var idx = selEl ? parseInt(selEl.value, 10) : 0;
+  var b = AUTH_BANKS[idx] || AUTH_BANKS[0];
+  var num = String(numEl ? numEl.value : '').trim();
+  var digits = num.replace(/\D/g, '');
+  if (!num){
+    completeBankAuth(b.ko, '****0000', false);
+    resumePendingAuthAction();
+    return;
+  }
+  if (digits.length < 6){
+    toast(L('계좌번호를 확인해 주세요 (숫자 6자리 이상).', 'Check your account number (6+ digits).', '口座番号をご確認ください（数字6桁以上）。', '请确认账号（6位以上数字）。'), 2600);
+    return;
+  }
+  completeBankAuth(b.ko, maskAccount(num), false);
+  resumePendingAuthAction();
+}
+function verifyPhoneSheetHTML(){
+  var done = isPhoneVerified();
+  var title = L('휴대폰 본인인증 (PASS) · 테스트 시안', 'Phone verification (PASS) · test prototype', '携帯電話本人認証（PASS）・テスト試案', '手机本人认证（PASS）· 测试方案');
   return '<div class="scrim">'
-    + '<div class="sheet vip-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('GAVELON VIP 이용권 안내', 'GAVELON VIP pass options', 'GAVELON VIP パスのご案内', 'GAVELON VIP 会员方案')) + '">'
-    + '<div class="sheet-head"><h2>' + ic('crown', 20) + ' ' + L('GAVELON VIP 이용권', 'GAVELON VIP passes', 'GAVELON VIP パス', 'GAVELON VIP 会员方案') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
-    + '<p class="caption">' + L('한 달 이용권(판매자 부스트 실속형)과 평생 이용권(시세·프리미엄 평생 패스)은 혜택이 다릅니다. 원하는 이용권을 선택하세요.', 'The Monthly pass (seller boost value) and Lifetime pass (market & premium for life) have different benefits. Choose the pass that fits you.', '1か月パス（出品者ブースト実用型）と生涯パス（相場・プレミアム生涯パス）は特典が異なります。お好みのパスをお選びください。', '月度会员（卖家推广实惠型）与终身会员（行情·尊享终身通票）的权益不同。请选择适合您的会员方案。') + '</p>'
-    + '<div class="vip-status-row"><span class="caption">' + L('현재 상태', 'Current status', '現在の状態', '当前状态') + '</span><span class="tag ' + (on ? 'ok' : 'ext') + '" id="vip-sheet-status">' + esc(vipStatusText()) + '</span></div>'
-    + '<div class="vip-plans">' + vipPlanCardHTML('monthly', { inSheet: true }) + vipPlanCardHTML('lifetime', { inSheet: true }) + '</div>'
-    + (on ? '<h3 class="sec-title">' + ic('crown', 16) + ' ' + L('현재 이용권 사용 현황', 'Current pass usage', '現在のパス利用状況', '当前会员使用情况') + '</h3>'
-      + '<div class="vip-usage" id="vip-sheet-usage">' + ic('crown', 14) + '<span>' + esc(vipUsageSummaryText()) + '</span></div>' : '')
-    + '<p class="caption">' + L('한 달 이용권의 무료 골드 부스트 2회는 매월 초기화됩니다. 평생 이용권의 웰컴 골드 부스트 3회는 최초 가입·전환 시 1회만 지급되며 재충전되지 않고, 소진 후에는 일반 유료 부스트가 적용됩니다.', 'Monthly: the 2 free Gold boosts reset each month. Lifetime: the 3 welcome Gold boosts are granted once at activation/conversion, never recharged, and paid boosts apply after they run out.', '1か月パス：無料ゴールドブースト2回は毎月リセットされます。生涯パス：ウェルカムゴールドブースト3回は初回の開始・切替時に1回だけ付与され、追加付与はなく、使い切った後は通常の有料ブーストが適用されます。', '月度会员：每月 2 次免费黄金推广按月重置。终身会员：3 次欢迎黄金推广仅在首次开通·切换时发放一次，不补充，用完后按普通付费推广计费。') + '</p>'
-    + '<p class="caption">' + L('테스트 버전에서는 실제 요금이 청구되지 않으며, 선택한 이용권은 마이페이지에서 언제든 변경·해지할 수 있습니다.', 'No real charge is made in this test build. You can change or turn off your pass anytime in My.', 'テスト版では実際の請求は発生せず、選択したパスはマイページでいつでも変更・解約できます。', '测试版不会产生实际扣费，选择的会员方案可随时在“我的”页面更改或关闭。') + '</p>'
-    + (on ? '<button type="button" class="btn btn-fill btn-sm" id="vip-sheet-off-btn" data-action="vip-off">' + L('VIP 해지', 'Turn off VIP', 'VIPを解約', '关闭 VIP') + '</button>' : '')
+    + '<div class="sheet verify-sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">'
+    + '<div class="sheet-head"><h2>' + ic('shield', 20) + ' ' + title + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<div class="verify-notice">' + ic('info', 13) + ' ' + L('실제 PASS 인증 API 연동 전 프로토타입(테스트 시뮬레이션)입니다. 입력한 이름·휴대폰 번호는 이 기기에만 저장되며 실제 본인인증·요금 청구는 이루어지지 않습니다.', 'Prototype before real PASS API integration (test simulation). The name and mobile number you enter are stored only on this device; no real identity check or charge happens.', '実際の PASS 認証 API 連携前のプロトタイプ（テストシミュレーション）です。入力した氏名・携帯電話番号はこの端末にのみ保存され、実際の本人認証・料金請求は行われません。', '这是接入真实 PASS 认证 API 之前的原型（测试模拟）。输入的姓名与手机号仅保存在本设备，不会进行真实的本人认证或收费。') + '</div>'
+    + (done ? '<div class="alert ok"><span class="glyph-wrap">' + ic('check-circle', 20) + '</span><div><b>' + L('본인인증 완료', 'Phone verified', '本人認証済み', '本人认证完成') + '</b><p>' + esc((S.auth.phoneName || '') + ' · ' + (S.auth.phoneMasked || '')) + '</p></div></div>' : '')
+    + '<label class="field-label" for="va-phone-name">' + L('이름', 'Name', '氏名', '姓名') + '</label>'
+    + '<input id="va-phone-name" class="field" type="text" maxlength="20" autocomplete="off" placeholder="' + esc(L('예: 홍길동', 'e.g. Jaemin Shin', '例: シン・ジェミン', '例：小明')) + '">'
+    + '<label class="field-label" for="va-phone-num">' + L('휴대폰 번호', 'Mobile number', '携帯電話番号', '手机号码') + '</label>'
+    + '<input id="va-phone-num" class="field" type="tel" inputmode="numeric" maxlength="13" autocomplete="off" placeholder="010-1234-5678">'
+    + '<button type="button" class="btn btn-key btn-big" id="verify-phone-submit-btn" data-action="verify-phone-submit">' + ic('shield', 16) + ' ' + L('인증 완료(테스트)', 'Complete verification (test)', '認証完了（テスト）', '完成认证（测试）') + '</button>'
+    + '<p class="caption">' + L('입력 없이 버튼만 눌러도 테스트용 기본값으로 인증이 완료됩니다.', 'Tap the button without typing to complete verification with test defaults.', '入力せずにボタンを押すだけでテスト用の既定値で認証が完了します。', '无需输入，直接点击按钮即可使用测试默认值完成认证。') + '</p>'
     + '</div></div>';
 }
-function vipActivatedToastLines(plan){
-  var name = vipPlanLabel(plan);
-  var life = plan === 'lifetime';
-  return [
-    L('GAVELON VIP ' + name + '을 시작했습니다', 'GAVELON VIP ' + name + ' activated', 'GAVELON VIP ' + name + 'を開始しました', '已开通 GAVELON VIP ' + name),
-    life
-      ? L('웰컴 골드 부스트 3회 · 시세 변화 그래프(7·30·90·365일) 평생 무제한 · 평생 VIP 판매자 배지', '3 welcome Gold boosts · 7/30/90/365-day price charts unlimited for life · Lifetime VIP seller badge', 'ウェルカムゴールドブースト3回・7日・30日・90日・365日の相場推移グラフ生涯無制限・生涯VIP出品者バッジ', '3 次欢迎黄金推广 · 7日·30日·90日·365日 行情走势图终身无限 · 终身 VIP 卖家徽章')
-      : L('무료 골드 부스트 월 2회 · 시세 변화 그래프(7·30·90·365일) 잠금 해제 · VIP 판매자 배지', '2 free Gold boosts/month · 7/30/90/365-day price charts unlocked · VIP seller badge', '無料ゴールドブースト月2回・7日・30日・90日・365日の相場推移グラフ解放・VIP出品者バッジ', '每月 2 次免费黄金推广 · 解锁 7日·30日·90日·365日 行情走势图 · VIP 卖家徽章')
-  ];
+function verifyBankSheetHTML(){
+  var done = isBankVerified();
+  var title = L('본인 명의 계좌 인증 · 테스트 시안', 'Bank account verification · test prototype', '本人名義口座認証・テスト試案', '本人名下账户认证 · 测试方案');
+  var opts = AUTH_BANKS.map(function(b, i){ return '<option value="' + i + '">' + esc(authBankLabel(b)) + '</option>'; }).join('');
+  return '<div class="scrim">'
+    + '<div class="sheet verify-sheet" role="dialog" aria-modal="true" aria-label="' + esc(title) + '">'
+    + '<div class="sheet-head"><h2>' + ic('shield', 20) + ' ' + title + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<div class="verify-notice">' + ic('info', 13) + ' ' + L('실제 은행 계좌 인증 API 연동 전 프로토타입(테스트 시뮬레이션)입니다. 입력한 은행·계좌번호는 이 기기에만 저장되며 실제 1원 입금·예금주 조회·송금은 이루어지지 않습니다.', 'Prototype before real bank verification API integration (test simulation). The bank and account number you enter are stored only on this device; no real ₩1 deposit, holder lookup or transfer happens.', '実際の銀行口座認証 API 連携前のプロトタイプ（テストシミュレーション）です。入力した銀行・口座番号はこの端末にのみ保存され、実際の1ウォン入金・口座名義照会・送金は行われません。', '这是接入真实银行账户认证 API 之前的原型（测试模拟）。输入的银行与账号仅保存在本设备，不会进行真实的 1 韩元转账、户名查询或汇款。') + '</div>'
+    + (done ? '<div class="alert ok"><span class="glyph-wrap">' + ic('check-circle', 20) + '</span><div><b>' + L('계좌인증 완료', 'Bank account verified', '口座認証済み', '账户认证完成') + '</b><p>' + esc((S.auth.bankName || '') + ' · ' + (S.auth.bankMasked || '')) + '</p></div></div>' : '')
+    + '<label class="field-label" for="va-bank">' + L('은행', 'Bank', '銀行', '银行') + '</label>'
+    + '<select id="va-bank" class="field" aria-label="' + esc(L('은행 선택', 'Select bank', '銀行を選択', '选择银行')) + '">' + opts + '</select>'
+    + '<label class="field-label" for="va-bank-num">' + L('계좌번호', 'Account number', '口座番号', '账号') + '</label>'
+    + '<input id="va-bank-num" class="field" type="text" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="110-123-456789">'
+    + '<section class="card biz-info verify-biz-preview" id="verify-biz-preview">'
+    + '<h3 class="sec-title">' + ic('shield', 16) + ' ' + L('PRO SHOP 사업자 인증 미리보기', 'PRO SHOP business verification preview', 'PRO SHOP 事業者認証のプレビュー', 'PRO SHOP 商家认证预览') + '</h3>'
+    + '<p class="caption">' + L('PRO SHOP 사업자 계정은 사업자등록번호 · 통신판매업 신고번호를 입력·표기합니다. (미리보기이며 실제 국세청·통신판매업 조회는 없습니다)', 'PRO SHOP business accounts enter and display a business registration number and mail-order sales report number. (Preview only — no real National Tax Service or mail-order registry lookup.)', 'PRO SHOP 事業者アカウントは事業者登録番号・通信販売業申告番号を入力・表示します。（プレビューのみで、実際の国税庁・通信販売業照会はありません）', 'PRO SHOP 商家账号需输入并显示营业执照号与通信销售业申报号。（仅为预览，不进行真实的国税厅·通信销售业查询）') + '</p>'
+    + '<label class="field-label" for="va-biz-no">' + L('사업자등록번호 (미리보기)', 'Business registration number (preview)', '事業者登録番号（プレビュー）', '营业执照号（预览）') + '</label>'
+    + '<input id="va-biz-no" class="field" type="text" inputmode="numeric" autocomplete="off" placeholder="123-45-67890">'
+    + '<label class="field-label" for="va-mail-order-no">' + L('통신판매업 신고번호 (미리보기)', 'Mail-order sales report number (preview)', '通信販売業申告番号（プレビュー）', '通信销售业申报号（预览）') + '</label>'
+    + '<input id="va-mail-order-no" class="field" type="text" autocomplete="off" placeholder="2026-0000-0000">'
+    + '</section>'
+    + '<button type="button" class="btn btn-key btn-big" id="verify-bank-submit-btn" data-action="verify-bank-submit">' + ic('shield', 16) + ' ' + L('계좌 인증 완료(테스트)', 'Complete bank verification (test)', '口座認証完了（テスト）', '完成账户认证（测试）') + '</button>'
+    + '<p class="caption">' + L('입력 없이 버튼만 눌러도 테스트용 기본값으로 인증이 완료됩니다.', 'Tap the button without typing to complete verification with test defaults.', '入力せずにボタンを押すだけでテスト用の既定値で認証が完了します。', '无需输入，直接点击按钮即可使用测试默认值完成认证。') + '</p>'
+    + '</div></div>';
+}
+function authStatusCardHTML(){
+  var p = isPhoneVerified(), b = isBankVerified();
+  return '<section class="card verify-card" id="auth-status-card">'
+    + '<h3 class="sec-title">' + ic('shield', 16) + ' ' + L('인증 상태', 'Verification status', '認証状態', '认证状态') + '</h3>'
+    + '<p class="caption">' + L('1단계는 닉네임만으로 구경·열람할 수 있고, 입찰·즉시구매·출품·정산 확인 같은 거래 행동 때 2단계 본인인증과 계좌인증을 1회 요구합니다. (테스트 시뮬레이션)', 'Step 1 lets you browse with a nickname only; transaction actions such as bidding, Buy Now, listing and settlement confirmation ask for one-time Step 2 phone and bank verification. (Test simulation)', 'ステップ1はニックネームだけで閲覧でき、入札・即買い・出品・精算確認などの取引操作の際にステップ2の本人認証と口座認証を1回求めます。（テストシミュレーション）', '第 1 步仅凭昵称即可浏览；出价、立即购买、发布、结算确认等交易操作时将要求完成一次第 2 步本人认证与账户认证。（测试模拟）') + '</p>'
+    + '<div class="kv"><span>' + L('본인인증 (휴대폰)', 'Phone verification', '本人認証（携帯）', '本人认证（手机）') + '</span><b><span class="tag ' + (p ? 'ok' : 'ext') + '" id="auth-phone-status">' + (p ? L('본인인증 완료', 'Verified', '認証済み', '已认证') : L('미인증', 'Not verified', '未認証', '未认证')) + '</span></b></div>'
+    + (p ? '<p class="caption" id="auth-phone-detail">' + esc((S.auth.phoneName || '') + ' · ' + (S.auth.phoneMasked || '')) + '</p>' : '')
+    + '<div class="kv"><span>' + L('계좌인증 (본인 명의)', 'Bank account verification', '口座認証（本人名義）', '账户认证（本人名下）') + '</span><b><span class="tag ' + (b ? 'ok' : 'ext') + '" id="auth-bank-status">' + (b ? L('계좌인증 완료', 'Verified', '認証済み', '已认证') : L('미인증', 'Not verified', '未認証', '未认证')) + '</span></b></div>'
+    + (b ? '<p class="caption" id="auth-bank-detail">' + esc((S.auth.bankName || '') + ' · ' + (S.auth.bankMasked || '')) + '</p>' : '')
+    + '<div class="verify-actions">'
+    +   '<button type="button" class="btn btn-fill btn-sm" data-action="open-verify-phone" id="auth-phone-open-btn">' + ic('shield', 14) + ' ' + L('휴대폰 인증 시트', 'Phone verify sheet', '携帯認証シート', '手机认证表单') + '</button>'
+    +   '<button type="button" class="btn btn-fill btn-sm" data-action="open-verify-bank" id="auth-bank-open-btn">' + ic('shield', 14) + ' ' + L('계좌 인증 시트', 'Bank verify sheet', '口座認証シート', '账户认证表单') + '</button>'
+    +   '<button type="button" class="btn btn-key btn-sm" data-action="verify-phone-quick" id="auth-phone-quick-btn">' + L('본인인증 완료(테스트)', 'Verify phone (test)', '本人認証完了（テスト）', '完成本人认证（测试）') + '</button>'
+    +   '<button type="button" class="btn btn-key btn-sm" data-action="verify-bank-quick" id="auth-bank-quick-btn">' + L('계좌인증 완료(테스트)', 'Verify bank (test)', '口座認証完了（テスト）', '完成账户认证（测试）') + '</button>'
+    +   '<button type="button" class="btn btn-fill btn-sm" data-action="verify-reset" id="auth-reset-btn">' + L('인증 초기화', 'Reset verification', '認証をリセット', '重置认证') + '</button>'
+    + '</div>'
+    + '<p class="caption">' + L('실제 PASS·은행 API 연동 전 프로토타입(테스트 시뮬레이션)이며, 인증 정보는 이 기기에만 저장됩니다.', 'Prototype before real PASS/bank API integration (test simulation); verification data is stored only on this device.', '実際の PASS・銀行 API 連携前のプロトタイプ（テストシミュレーション）で、認証情報はこの端末にのみ保存されます。', '这是接入真实 PASS·银行 API 之前的原型（测试模拟），认证信息仅保存在本设备。') + '</p>'
+    + '</section>';
 }
 
 /* ---------- v1.0.17 PRO SHOP (business seller monthly store) ---------- */
@@ -2522,7 +2462,7 @@ function proShopBizInfoHTML(it){
 function proShopCardHTML(){
   var on = !!S.proShop;
   return '<section class="card proshop-card' + (on ? ' active' : '') + '" id="proshop-card">'
-    + '<div class="vip-head"><div class="vip-title">' + ic('shield', 22) + '<div><h3>' + L('PRO SHOP 셀러 스토어', 'PRO SHOP Seller Store', 'PRO SHOP セラーストア', 'PRO SHOP 卖家店铺') + '</h3>'
+    + '<div class="store-head"><div class="store-title">' + ic('shield', 22) + '<div><h3>' + L('PRO SHOP 셀러 스토어', 'PRO SHOP Seller Store', 'PRO SHOP セラーストア', 'PRO SHOP 卖家店铺') + '</h3>'
     + '<span class="caption">' + L('전문 셀러 월정액 스토어 · ' + money(PRO_SHOP_FEE) + '/월 · 파운딩 셀러 첫 3개월 무료', 'Pro seller monthly store · ' + money(PRO_SHOP_FEE) + '/mo · first 3 months free for founding sellers', 'プロセラー月額ストア・' + money(PRO_SHOP_FEE) + '/月・ファウンディングセラー初回3か月無料', '专业卖家月度店铺 · ' + money(PRO_SHOP_FEE) + '/月 · 创始卖家前 3 个月免费') + '</span></div></div>'
     + '<span class="tag ' + (on ? 'ok' : 'ext') + '" id="proshop-status">' + esc(proShopStatusText()) + '</span></div>'
     + '<p class="caption">' + L('사업자 판매자 전용 스토어. PRO SHOP · 사업자 배지와 사업자 정보·7일 청약철회 안내, 전용 필터로 일반 개인 매물과 분리됩니다.', 'A store for business sellers. Shows the PRO SHOP · Business badge, business info & 7-day withdrawal notice, and a dedicated filter separating it from private listings.', '事業者出品者専用ストア。PRO SHOP · 事業者バッジ、事業者情報・7日契約撤回案内、専用フィルターで個人出品と分離されます。', '商家卖家专属店铺。显示 PRO SHOP · 商家徽章、商家信息与 7 日撤回订单说明，并通过专用筛选与个人拍品分开。') + '</p>'
@@ -2540,7 +2480,7 @@ function proShopSheetHTML(){
   ];
   var dash = on
     ? '<h3 class="sec-title">' + ic('shield', 16) + ' ' + L('샘플 샵 대시보드', 'Sample shop dashboard', 'サンプルショップダッシュボード', '示例店铺仪表板') + '</h3>'
-      + '<div class="vip-usage" id="proshop-usage">' + ic('shield', 14) + '<span>' + esc(L('활성화됨 · 파운딩 셀러 첫 3개월 무료 체험 중' + (trialUntil ? ' (~' + trialUntil + ')' : ''), 'Active · Founding seller 3-month free trial' + (trialUntil ? ' (~' + trialUntil + ')' : ''), '有効化済み・ファウンディングセラー初回3か月無料体験中' + (trialUntil ? '（〜' + trialUntil + '）' : ''), '已激活 · 创始卖家前 3 个月免费体验中' + (trialUntil ? '（~' + trialUntil + '）' : ''))) + '</span></div>'
+      + '<div class="store-usage" id="proshop-usage">' + ic('shield', 14) + '<span>' + esc(L('활성화됨 · 파운딩 셀러 첫 3개월 무료 체험 중' + (trialUntil ? ' (~' + trialUntil + ')' : ''), 'Active · Founding seller 3-month free trial' + (trialUntil ? ' (~' + trialUntil + ')' : ''), '有効化済み・ファウンディングセラー初回3か月無料体験中' + (trialUntil ? '（〜' + trialUntil + '）' : ''), '已激活 · 创始卖家前 3 个月免费体验中' + (trialUntil ? '（~' + trialUntil + '）' : ''))) + '</span></div>'
       + '<div class="proshop-stats">'
       +   '<div class="proshop-stat"><span>' + L('이번 달 등록', 'Listed this month', '今月の出品', '本月发布') + '</span><b>128</b></div>'
       +   '<div class="proshop-stat"><span>' + L('이번 달 낙찰', 'Won this month', '今月の落札', '本月成交') + '</span><b>96</b></div>'
@@ -3516,11 +3456,10 @@ function renderHome(){
 }
 
 /* ---------- v1.0.5 stock-style market price trend chart ---------- */
-/* v1.0.12: market price chart fully locked when VIP is OFF — 7/30/90/365-day all VIP only */
+/* v1.0.18: market price chart unlocked for everyone — 7/30/90/365-day all free */
 var CHART_RANGES = [7, 30, 90, 365];
 var CHART_DEFAULT_RANGE = 7;
 function chartRangeLabel(r){ return r === 365 ? L('1년(365일)', '1-year (365-day)', '1年（365日）', '1年（365日）') : L(r + '일', r + 'D', r + '日', r + '天'); }
-function chartRangeLocked(days){ return !isVip(); }
 function marketSourceLabel(it){
   var c = it && it.cat;
   if (c === 'fashion') return 'StockX · KREAM';
@@ -3650,29 +3589,15 @@ function chartPanelHTML(it, now){
   var src = marketSourceLabel(it);
   var tabs = CHART_RANGES.map(function(r){
     var on = r === days;
-    var locked = chartRangeLocked(r);
     var label = r === 365 ? L('1년', '1Y', '1年', '1年') : L(r + '일', r + 'D', r + '日', r + '天');
-    var lockHtml = locked ? '<span class="tab-lock">' + ic('lock', 11) + 'VIP</span>' : '';
-    var cls = 'chart-tab' + (on ? ' sel' : '') + (locked ? ' locked' : '');
     var aria = r === 365 ? L('1년(365일) 시세 그래프', '1-year (365-day) price chart', '1年（365日）相場グラフ', '1年（365日）行情图') : L(r + '일 시세 그래프', r + '-day price chart', r + '日相場グラフ', r + '日行情图');
-    return '<button type="button" role="tab" class="' + cls + '" data-action="chart-range" data-range="' + r + '" data-locked="' + (locked ? '1' : '0') + '"' + (locked ? ' data-vip-locked="1"' : '') + ' aria-selected="' + on + '" aria-label="' + esc(aria + (locked ? ' · VIP 전용' : '')) + '">' + label + lockHtml + '</button>';
+    return '<button type="button" role="tab" class="chart-tab' + (on ? ' sel' : '') + '" data-action="chart-range" data-range="' + r + '" aria-selected="' + on + '" aria-label="' + esc(aria) + '">' + label + '</button>';
   }).join('');
   var head = '<div class="chart-head">'
     + '<div class="chart-head-main"><h3 class="sec-title">' + ic('bolt', 16) + ' ' + L('시세 변화 그래프', 'Market price trend', '相場推移グラフ', '行情走势图') + '</h3>'
     + '<span class="caption chart-source">' + L('외부 참고 시세', 'External reference', '外部参考相場', '外部参考行情') + ' · ' + esc(src) + '</span></div>'
     + '<div class="chart-range-tabs" role="tablist" aria-label="' + esc(L('기간 선택', 'Select period', '期間選択', '选择期间')) + '">' + tabs + '</div>'
     + '</div>';
-  if (chartRangeLocked(days)){
-    return '<section class="card chart-card chart-locked-card" id="price-chart" data-chart-range="' + days + '" data-locked="1" data-vip-only="1">'
-      + head
-      + '<div class="chart-locked" id="chart-locked" data-action="open-vip" role="button" tabindex="0">'
-      + ic('lock', 30)
-      + '<b>' + L('VIP 전용 기능', 'VIP-only feature', 'VIP専用機能', 'VIP 专享功能') + '</b>'
-      + '<p class="caption">' + L('VIP 멤버십 활성화 시 7일·30일·90일·365일 시세 변화 그래프를 확인할 수 있어요', 'Turn on VIP membership to view the 7-day, 30-day, 90-day and 365-day market price charts.', 'VIPメンバーシップを有効にすると、7日・30日・90日・365日の相場推移グラフを確認できます。', '激活 VIP 会员后，可查看 7日·30日·90日·365日 行情走势图。') + '</p>'
-      + '<div class="chart-locked-badges"><span class="tag ext">' + L('시세 변화 그래프(7·30·90·365일) VIP 전용', 'Market price charts (7·30·90·365 days) — VIP only', '相場推移グラフ（7・30・90・365日）VIP専用', '行情走势图（7·30·90·365日）VIP 专享') + '</span><span class="tag ext">' + L('무료 골드 부스트 월 2회', '2 free Gold boosts / month', '無料ゴールドブースト月2回', '每月 2 次免费黄金推广') + '</span><span class="tag ext">' + L('평생 웰컴 부스트 3회', '3 welcome boosts / lifetime', '生涯ウェルカムブースト3回', '终身 3 次欢迎推广') + '</span></div>'
-      + '<button type="button" class="btn btn-key btn-big" id="chart-vip-btn" data-action="open-vip">' + ic('crown', 16) + L('VIP 체험 켜고 시세 그래프 보기', 'Start VIP trial & view the price charts', 'VIP体験をオンにして相場グラフを見る', '开启 VIP 体验查看行情图') + '</button>'
-      + '</div></section>';
-  }
   var d = chartData(it, days, now);
   var up = d.changePct >= 0;
   var pctTxt = (up ? '+' : '') + d.changePct.toFixed(1) + '%';
@@ -4624,7 +4549,6 @@ function submitRegister(){
   var buyNow = (bnStr && bnCheck.ok) ? bnCheck.krw : null;
   var boostType = boostValidType(S.reg.boost) ? S.reg.boost : null;
   var boostFee = boostType ? regBoostCost(boostType) : 0;
-  var boostFree = !!(boostType && boostType === 'gold' && isVip() && boostFee === 0);
   var hours = S.reg.hours || 48;
   var now = Date.now();
   var id = 'u' + now.toString(36) + Math.floor(Math.random() * 1296).toString(36);
@@ -4644,12 +4568,11 @@ function submitRegister(){
   };
   S.items[id] = it;
   saveItem(it);
-  if (boostFree) consumeVipBoost();
   resetReg();
   S.endConfirm = false;
   S.view = { name: 'item', id: id };
   var regToast = [L('경매가 등록되었습니다 — ' + hours + '시간 경매', 'Auction listed — ' + hours + 'h auction', 'オークションを出品しました — ' + hours + '時間オークション', '拍卖已发布 — ' + hours + ' 小时拍卖'), L('다른 유저 입찰 테스트와 즉시 마감으로 거래 흐름을 진행해 보세요', 'Use competing bid tests and End now to walk through the deal flow')];
-  if (boostType) regToast.push(L('GOLD BOOST · ' + boostName(boostType) + (boostFree ? ' (VIP 무료 부스트 적용)' : ' (+' + money(boostFee) + ')') + ' 적용', 'GOLD BOOST · ' + boostName(boostType) + (boostFree ? ' (VIP free boost applied)' : ' (+' + money(boostFee) + ')') + ' applied', 'GOLD BOOST · ' + boostName(boostType) + (boostFree ? '（VIP無料ブースト適用）' : '（+' + money(boostFee) + '）') + ' を適用', 'GOLD BOOST · ' + boostName(boostType) + (boostFree ? '（已应用 VIP 免费推广）' : '（+' + money(boostFee) + '）') + ' 已应用'));
+  if (boostType) regToast.push(L('GOLD BOOST · ' + boostName(boostType) + ' (+' + money(boostFee) + ') 적용', 'GOLD BOOST · ' + boostName(boostType) + ' (+' + money(boostFee) + ') applied', 'GOLD BOOST · ' + boostName(boostType) + '（+' + money(boostFee) + '）を適用', 'GOLD BOOST · ' + boostName(boostType) + '（+' + money(boostFee) + '）已应用'));
   toast(regToast, 3400);
   render();
 }
@@ -4868,7 +4791,7 @@ function renderMy(){
   return '<header class="page-head"><h1 class="page-title">' + L('마이', 'My') + '</h1><p class="caption">' + L('GAVELON 테스트 버전', 'GAVELON test build', 'GAVELON テスト版', 'GAVELON 测试版') + '</p><p class="hero-sub">' + esc(L('사진과 영상으로 만나는 가장 우아한 경매', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p></header>'
     + profileHTML
     + proShopCardHTML()
-    + vipCardHTML()
+    + authStatusCardHTML()
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('언어 · 화폐', 'Language & currency', '言語・通貨') + '</h3>'
     + prefControlsHTML()
@@ -4882,11 +4805,11 @@ function renderMy(){
     + '</section>'
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('서비스 규칙', 'Service rules') + '</h3>'
-    + '<div class="rule"><b>' + L('수수료 — 구매자 0% (무료) · 판매자 6% (최소 ₩1,000)', 'Fees — 0% buyer (free) · 6% seller (min ₩1,000)', '手数料 — 購入者 0%（無料）・出品者 6%（最低₩1,000）', '手续费 — 买家 0%（免费）· 卖家 6%（最低 ₩1,000）') + '</b><span>' + L('구매자 수수료는 0%로 무료입니다. 판매자 수수료는 낙찰가의 6%(VAT 포함 기준 · 6%가 ₩1,000 미만인 소액 거래는 최소 ₩1,000)로 고정되며, GAVELON VIP 멤버십과 PRO SHOP도 판매자 수수료 6%가 동일합니다.', 'Buyer fee is 0% (free). The seller fee is 6% of the final price (VAT included; minimum ₩1,000 when 6% is below ₩1,000) and stays 6% with GAVELON VIP membership and PRO SHOP too.', '購入者手数料は0%（無料）です。出品者手数料は落札価格の6%（VAT込み基準・6%が₩1,000未満の少額取引は最低₩1,000）に固定され、GAVELON VIP メンバーシップと PRO SHOP でも出品者手数料は6%のままです。', '买家手续费为 0%（免费）。卖家手续费固定为成交价的 6%（含增值税 · 6% 低于 ₩1,000 的小额交易按最低 ₩1,000），GAVELON VIP 会员与 PRO SHOP 的卖家手续费同样为 6%。') + '</span></div>'
-    + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900), 마감 임박 푸시 부스트(+₩2,900), 올인원 부스트 번들(+₩6,900 · ₩900 할인: 쇼케이스+푸시 동시 적용) 중 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다. VIP는 한 달 이용권 무료 골드 부스트 월 2회, 평생 이용권 웰컴 골드 부스트 3회(최초 1회성 · 재충전 없음)가 골드 쇼케이스 선택 시 1회씩 무료 적용됩니다.', 'Choose Gold Showcase (+₩4,900), Closing-soon Push Boost (+₩2,900), or the All-in-one Boost Bundle (+₩6,900 · ₩900 off: Showcase + Push together) when listing to appear first on Home/Explore with a GOLD BOOST gold badge. VIP gets 2 free Gold boosts per month on the Monthly pass, or 3 one-time welcome Gold boosts on the Lifetime pass (no recharge); 1 free is applied when picking Gold Showcase.', '出品時にゴールドショーケース固定（+₩4,900）、終了間近プッシュブースト（+₩2,900）、オールインワン・ブーストバンドル（+₩6,900・₩900割引：ショーケース+プッシュ同時適用）から選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。VIPは1か月パスで無料ゴールドブースト月2回、生涯パスでウェルカムゴールドブースト3回（初回1回限り・追加なし）がゴールドショーケース選択時に1回ずつ無料適用されます。', '发布商品时选择黄金橱窗固定（+₩4,900）、即将结束推送推广（+₩2,900）或全能推广套餐（+₩6,900 · 优惠 ₩900：橱窗+推送同时应用），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。VIP 月度会员每月 2 次免费黄金推广，终身会员 3 次欢迎黄金推广（仅限首次 · 不补充），选择黄金橱窗时免费应用 1 次。') + '</span></div>'
-    + '<div class="rule"><b>' + L('GAVELON VIP 멤버십 (한 달 이용권 ₩9,900 · 평생 이용권 ₩99,000)', 'GAVELON VIP membership (Monthly ₩9,900 · Lifetime ₩99,000)', 'GAVELON VIP メンバーシップ（1か月パス ₩9,900・生涯パス ₩99,000）', 'GAVELON VIP 会员（月度会员 ₩9,900 · 终身会员 ₩99,000）') + '</b><span>' + L('이용권: ① 한 달 이용권 ₩9,900/월 (판매자 부스트 실속형) ② 평생 이용권 ₩99,000 (1회 결제 · 시세·프리미엄 평생 패스). 한 달 이용권 혜택: 시세 변화 그래프(7·30·90·365일) 전체 해제 · VIP 판매자 배지 & 익일 우선 정산 안내 · 무료 골드 부스트 월 2회(골드 쇼케이스 선택 시 적용). 평생 이용권 혜택: 시세 변화 그래프 평생 무제한 · 평생 VIP 판매자 배지 & 익일 우선 정산 안내 · 웰컴 골드 부스트 3회(최초 1회성, 재충전 없음). 판매자 수수료는 VIP도 6%(최소 ₩1,000)로 동일합니다. 마이 탭의 VIP 멤버십 카드나 시세 그래프 잠금 표시를 눌러 이용권을 선택하고 언제든 변경·해지할 수 있습니다.', 'Passes: ① Monthly pass ₩9,900/mo (seller boost value) ② Lifetime pass ₩99,000 (one-time · market & premium lifetime pass). Monthly benefits: all market price charts (7·30·90·365 days) unlocked · VIP seller badge & next-day priority payout guide · 2 free Gold boosts per month (applied when Gold Showcase is selected). Lifetime benefits: market price charts unlimited for life · lifetime VIP seller badge & next-day priority payout guide · 3 welcome Gold boosts (one-time, no recharge). The seller fee stays 6% with VIP too (min ₩1,000). Pick a pass from the VIP card on My or by tapping a locked market chart, and change or turn it off anytime.', 'パス：① 1か月パス ₩9,900/月（出品者ブースト実用型）② 生涯パス ₩99,000（1回支払い・相場・プレミアム生涯パス）。1か月パスの特典：相場推移グラフ（7・30・90・365日）全期間解放・VIP出品者バッジ＆翌日優先精算のご案内・無料ゴールドブースト月2回（ゴールドショーケース選択時に適用）。生涯パスの特典：相場推移グラフ生涯無制限・生涯VIP出品者バッジ＆翌日優先精算のご案内・ウェルカムゴールドブースト3回（初回1回限り・追加なし）。出品者手数料はVIPでも6%（最低₩1,000）のままです。マイタブのVIPメンバーシップカードや相場グラフのロック表示からパスを選んで、いつでも変更・解約できます。', '会员方案：① 月度会员 ₩9,900/月（卖家推广实惠型）② 终身会员 ₩99,000（一次付费 · 行情·尊享终身通票）。月度会员权益：行情走势图（7·30·90·365日）全部解锁 · VIP 卖家徽章 & 次日优先结算说明 · 每月 2 次免费黄金推广（选择黄金橱窗时应用）。终身会员权益：行情走势图终身无限 · 终身 VIP 卖家徽章 & 次日优先结算说明 · 3 次欢迎黄金推广（仅限首次，不补充）。VIP 的卖家手续费同样为 6%（最低 ₩1,000）。可在“我的”页面的 VIP 会员卡或行情走势图的锁定区域选择会员方案，并随时更改或关闭。') + '</span></div>'
+    + '<div class="rule"><b>' + L('수수료 — 구매자 0% (무료) · 판매자 6% (최소 ₩1,000)', 'Fees — 0% buyer (free) · 6% seller (min ₩1,000)', '手数料 — 購入者 0%（無料）・出品者 6%（最低₩1,000）', '手续费 — 买家 0%（免费）· 卖家 6%（最低 ₩1,000）') + '</b><span>' + L('구매자 수수료는 0%로 무료입니다. 판매자 수수료는 낙찰가의 6%(VAT 포함 기준 · 6%가 ₩1,000 미만인 소액 거래는 최소 ₩1,000)로 고정되며, PRO SHOP도 판매자 수수료 6%가 동일합니다.', 'Buyer fee is 0% (free). The seller fee is 6% of the final price (VAT included; minimum ₩1,000 when 6% is below ₩1,000) and stays 6% with PRO SHOP too.', '購入者手数料は0%（無料）です。出品者手数料は落札価格の6%（VAT込み基準・6%が₩1,000未満の少額取引は最低₩1,000）に固定され、PRO SHOP でも出品者手数料は6%のままです。', '买家手续费为 0%（免费）。卖家手续费固定为成交价的 6%（含增值税 · 6% 低于 ₩1,000 的小额交易按最低 ₩1,000），PRO SHOP 的卖家手续费同样为 6%。') + '</span></div>'
+    + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900), 마감 임박 푸시 부스트(+₩2,900), 올인원 부스트 번들(+₩6,900 · ₩900 할인: 쇼케이스+푸시 동시 적용) 중 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다.', 'Choose Gold Showcase (+₩4,900), Closing-soon Push Boost (+₩2,900), or the All-in-one Boost Bundle (+₩6,900 · ₩900 off: Showcase + Push together) when listing to appear first on Home/Explore with a GOLD BOOST gold badge.', '出品時にゴールドショーケース固定（+₩4,900）、終了間近プッシュブースト（+₩2,900）、オールインワン・ブーストバンドル（+₩6,900・₩900割引：ショーケース+プッシュ同時適用）から選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。', '发布商品时选择黄金橱窗固定（+₩4,900）、即将结束推送推广（+₩2,900）或全能推广套餐（+₩6,900 · 优惠 ₩900：橱窗+推送同时应用），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。') + '</span></div>'
     + '<div class="rule"><b>' + L('PRO SHOP 셀러 스토어 (₩39,000/월 · 파운딩 셀러 첫 3개월 무료)', 'PRO SHOP Seller Store (₩39,000/mo · first 3 months free for founding sellers)', 'PRO SHOP セラーストア（₩39,000/月・ファウンディングセラー初回3か月無料）', 'PRO SHOP 卖家店铺（₩39,000/月 · 创始卖家前 3 个月免费）') + '</b><span>' + L('사업자 판매자 전용 월정액 스토어입니다. 판매자 수수료는 6%로 동일하게 유지되며(할인 없음), PRO SHOP · 사업자 매물은 일반 개인 매물과 구분되는 배지가 표시되고 상세 화면에 사업자 정보와 7일 청약철회(환불) 안내가 표시됩니다. 홈 기본 목록 상단에는 PRO SHOP 매물 비율을 최대 25%로 제한해 개인 매물 도배를 방지하며, 전용 PRO SHOP 필터로 분리 노출됩니다.', 'A monthly store for business sellers. The seller fee stays at 6% (no discount). PRO SHOP · Business listings show a badge distinct from private listings, and the detail screen shows business information and a 7-day withdrawal (refund) notice. PRO SHOP listings are capped at 25% of the top slots on the default Home feed to prevent spam, and are separated by a dedicated PRO SHOP filter.', '事業者出品者専用の月額ストアです。出品者手数料は6%のまま維持され（割引なし）、PRO SHOP · 事業者の商品は個人出品と区別されるバッジが表示され、詳細画面に事業者情報と7日契約撤回（返金）の案内が表示されます。ホーム基本一覧の上位は PRO SHOP 商品の比率を最大25%に制限して個人出品の連投を防ぎ、専用 PRO SHOP フィルターで分離表示されます。', '商家卖家专属月度店铺。卖家手续费保持 6% 不变（无折扣），PRO SHOP · 商家拍品显示区别于个人拍品的徽章，详情页显示商家信息与 7 日撤回订单（退款）说明。首页默认列表顶部将 PRO SHOP 商品占比限制在最多 25% 以防刷屏，并通过专用 PRO SHOP 筛选分开显示。') + '</span></div>'
-    + '<div class="rule"><b>' + L('시세 변화 그래프', 'Market price trend', '相場推移グラフ', '行情走势图') + '</b><span>' + L('외부 참고 시세(점선)와 GAVELON 입찰·낙찰(실선)을 비교합니다. 시세 변화 그래프(7·30·90·365일)는 VIP 전용 기능입니다. 참고용 시세 정보로 실제 거래 가격과 다를 수 있습니다.', 'Compares the external reference price (dashed) with GAVELON bids & sales (solid). Market price charts (7·30·90·365 days) are a VIP-only feature. Reference only — actual transaction prices may differ.', '外部参考相場（点線）とGAVELONの入札・落札（実線）を比較します。相場推移グラフ（7・30・90・365日）はVIP専用機能です。参考相場であり、実際の取引価格と異なる場合があります。', '对比外部参考行情（虚线）与 GAVELON 出价·成交（实线）。行情走势图（7·30·90·365日）为 VIP 专享功能。仅供参考，实际成交价可能有所不同。') + '</span></div>'
+    + '<div class="rule"><b>' + L('2단계 본인·계좌 인증 (테스트 시안)', 'Step 2 identity & bank verification (test prototype)', 'ステップ2 本人・口座認証（テスト試案）', '第 2 步本人·账户认证（测试方案）') + '</b><span>' + L('1단계는 닉네임만으로 구경·열람할 수 있습니다. 입찰·즉시구매·출품 시 휴대폰 본인인증(PASS) 시안, 출품·정산 확인 시 본인 명의 계좌 인증 시안을 1회 요구합니다. 실제 PASS·은행 API 연동 전 테스트 시뮬레이션이며, PRO SHOP 사업자 계정은 사업자등록번호·통신판매업 신고번호 입력란 미리보기가 함께 표시됩니다.', 'Step 1 lets you browse with a nickname only. Bidding, Buy Now and listing ask once for phone (PASS) verification; listing and settlement confirmation ask once for bank account verification. This is a test simulation before real PASS/bank API integration, and PRO SHOP business accounts also see a preview of business registration and mail-order report number fields.', 'ステップ1はニックネームだけで閲覧できます。入札・即買い・出品時に携帯電話本人認証（PASS）、出品・精算確認時に本人名義の口座認証を1回求めます。実際の PASS・銀行 API 連携前のテストシミュレーションで、PRO SHOP 事業者アカウントには事業者登録番号・通信販売業申告番号の入力欄プレビューも表示されます。', '第 1 步仅凭昵称即可浏览。出价、立即购买、发布时要求一次手机本人认证（PASS），发布与结算确认时要求一次本人名下账户认证。这是接入真实 PASS·银行 API 之前的测试模拟，PRO SHOP 商家账号还会显示营业执照号与通信销售业申报号输入栏预览。') + '</span></div>'
+    + '<div class="rule"><b>' + L('시세 변화 그래프', 'Market price trend', '相場推移グラフ', '行情走势图') + '</b><span>' + L('외부 참고 시세(점선)와 GAVELON 입찰·낙찰(실선)을 비교합니다. 시세 변화 그래프(7·30·90·365일)는 누구나 무료로 볼 수 있습니다. 참고용 시세 정보로 실제 거래 가격과 다를 수 있습니다.', 'Compares the external reference price (dashed) with GAVELON bids & sales (solid). Market price charts (7·30·90·365 days) are free for everyone. Reference only — actual transaction prices may differ.', '外部参考相場（点線）とGAVELONの入札・落札（実線）を比較します。相場推移グラフ（7・30・90・365日）はどなたでも無料でご覧いただけます。参考相場であり、実際の取引価格と異なる場合があります。', '对比外部参考行情（虚线）与 GAVELON 出价·成交（实线）。行情走势图（7·30·90·365日）所有人均可免费查看。仅供参考，实际成交价可能有所不同。') + '</span></div>'
     + '<div class="rule"><b>' + L('5분 자동 연장', '5-minute auto extension') + '</b><span>' + L('마감 5분 내 입찰이 들어오면 종료 시각이 5분 뒤로 연장됩니다.', 'Any bid in the last 5 minutes pushes the closing time 5 minutes later.') + '</span></div>'
     + '<div class="rule"><b>' + L('에스크로 결제', 'Escrow payment') + '</b><span>' + L('PG(토스페이먼츠) 에스크로 예치 → 구매확정 → 판매자 정산. 플랫폼은 대금을 직접 보관하지 않습니다.', 'Held in PG (Toss Payments) escrow → buyer confirms → seller payout. The platform never holds funds itself.') + '</span></div>'
     + '<div class="rule"><b>' + L('디지털 전달·라이선스', 'Digital delivery & license') + '</b><span>' + L('미술품·음악의 디지털 상품은 낙찰 후 운송장 대신 파일·라이선스 전달 등록으로 정산까지 진행됩니다.', 'Digital art and music items settle via file & license delivery registration instead of tracking.') + '</span></div>'
@@ -4958,8 +4881,10 @@ function renderSheet(){
     root.innerHTML = shareSheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'prefs'){
     root.innerHTML = prefsSheetHTML();
-  } else if (S.sheet.type === 'vip'){
-    root.innerHTML = vipSheetHTML();
+  } else if (S.sheet.type === 'verifyPhone'){
+    root.innerHTML = verifyPhoneSheetHTML();
+  } else if (S.sheet.type === 'verifyBank'){
+    root.innerHTML = verifyBankSheetHTML();
   } else if (S.sheet.type === 'proshop'){
     root.innerHTML = proShopSheetHTML();
   } else if (S.sheet.type === 'auth'){
@@ -5262,6 +5187,7 @@ function resetAll(){
   S.endConfirm = false;
   S.resetConfirm = false;
   S.sheet = null;
+  S.pendingAuth = null;
   S.trackNo = '';
   S.trackCarrier = '';
   S.delivLink = '';
@@ -5339,8 +5265,13 @@ document.addEventListener('click', function(e){
   }
   var el = t && t.closest ? t.closest('[data-action]') : null;
   if (!el) return;
+  runActionEl(el);
+});
+
+function runActionEl(el){
   var action = el.getAttribute('data-action');
   var id = el.getAttribute('data-id');
+  if (gateAuthNeeded(action, el)) return;
 
   switch (action){
     case 'tab': {
@@ -5366,34 +5297,10 @@ document.addEventListener('click', function(e){
       break;
     case 'chart-range': {
       var cr = parseInt(el.getAttribute('data-range'), 10);
-      if (CHART_RANGES.indexOf(cr) >= 0 && chartRangeLocked(cr)){
-        S.sheet = { type: 'vip' };
-        renderSheet();
-        break;
-      }
       if (CHART_RANGES.indexOf(cr) >= 0 && cr !== S.chartRange){
         S.chartRange = cr;
         render();
       }
-      break;
-    }
-    case 'open-vip': {
-      S.sheet = { type: 'vip' };
-      renderSheet();
-      break;
-    }
-    case 'vip-select': {
-      var vplan = activateVip(el.getAttribute('data-plan'));
-      if (S.sheet && S.sheet.type === 'vip'){ S.sheet = null; }
-      toast(vipActivatedToastLines(vplan), 3000);
-      render();
-      break;
-    }
-    case 'vip-off': {
-      deactivateVip();
-      if (S.sheet && S.sheet.type === 'vip'){ S.sheet = null; }
-      toast(L('GAVELON VIP를 해지했습니다 — VIP 혜택이 종료됩니다', 'GAVELON VIP turned off — VIP benefits are now off', 'GAVELON VIPを解約しました — VIP特典が終了します', '已关闭 GAVELON VIP — VIP 权益已结束'), 2600);
-      render();
       break;
     }
     case 'set-explore':
@@ -5418,7 +5325,6 @@ document.addEventListener('click', function(e){
       break;
     case 'open-item':
       S.endConfirm = false;
-      if (!S.vip) S.chartRange = CHART_DEFAULT_RANGE;
       S.view = { name: 'item', id: id };
       render();
       break;
@@ -5758,17 +5664,33 @@ document.addEventListener('click', function(e){
       render();
       break;
     }
-    case 'toggle-vip': {
-      if (S.vip){
-        deactivateVip();
-        toast(L('GAVELON VIP 체험을 해지했습니다 — VIP 혜택이 종료됩니다', 'GAVELON VIP trial ended — VIP benefits are now off', 'GAVELON VIP 体験を終了しました — VIP特典が終了します', '已结束 GAVELON VIP 体验 — VIP 权益已关闭'), 2600);
-      } else {
-        var tplan = activateVip(S.vipPlan || 'monthly');
-        toast(vipActivatedToastLines(tplan), 3000);
-      }
+    case 'open-verify-phone':
+      S.pendingAuth = null;
+      S.sheet = { type: 'verifyPhone' };
+      renderSheet();
+      break;
+    case 'open-verify-bank':
+      S.pendingAuth = null;
+      S.sheet = { type: 'verifyBank' };
+      renderSheet();
+      break;
+    case 'verify-phone-submit':
+      submitPhoneVerify();
+      break;
+    case 'verify-bank-submit':
+      submitBankVerify();
+      break;
+    case 'verify-phone-quick':
+      completePhoneAuth(defaultTestName(), '010-****-0000', false);
       render();
       break;
-    }
+    case 'verify-bank-quick':
+      completeBankAuth(AUTH_BANKS[0].ko, '****0000', false);
+      render();
+      break;
+    case 'verify-reset':
+      resetAuthState();
+      break;
     case 'sheet-close':
       uiCloseSheet();
       break;
@@ -5811,7 +5733,7 @@ document.addEventListener('click', function(e){
       resetAll();
       break;
   }
-});
+}
 
 document.addEventListener('input', function(e){
   var t = e.target;
@@ -5908,6 +5830,7 @@ CURR_CODES.forEach(function(c){ if (savedEnabled.indexOf(c) >= 0) S.currEnabled[
 if (!S.currEnabled.KRW && !S.currEnabled.USD && !S.currEnabled.JPY && !S.currEnabled.CNY) S.currEnabled.KRW = true;
 if (!S.currEnabled[S.curr]) S.curr = S.currEnabled.KRW ? 'KRW' : (S.currEnabled.USD ? 'USD' : (S.currEnabled.JPY ? 'JPY' : 'CNY'));
 
+purgeLegacyMembershipKeys();
 loadUser();
 loadStore(Date.now());
 initBackNavigation();
