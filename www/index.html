@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="app-version" content="1.0.14">
+<meta name="app-version" content="1.0.15">
 <title>GAVELON</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3814,18 +3814,19 @@ function homeFeedHTML(){
     + '</section>';
   return html;
 }
-/* ---------- v1.0.10 dual market: Used / Premium hero cards + dedicated market pages ---------- */
+/* ---------- v1.0.10 dual market: Standard / Premium hero cards + dedicated market pages ---------- */
+/* ---------- v1.0.15: used-tier market display name changed to 스탠다드 마켓 / Standard Market / スタンダードマーケット / 标准市场 (internal market key 'used' kept for localStorage compatibility) ---------- */
 var PREMIUM_MARKET_MIN = 200000;
 var MARKET_META = {
   used: {
     video: 'gavelon-used.mp4', poster: 'gavelon-used-poster.jpg',
-    name: ['중고 마켓', 'Used Market', '中古マーケット', '二手市场'],
+    name: ['스탠다드 마켓', 'Standard Market', 'スタンダードマーケット', '标准市场'],
     sub: ['생활·테크·수집품 · 일반 Care ₩19,000', 'Lifestyle · Tech · Collectibles · General Care ₩19,000', '生活・テック・コレクターズ · 一般 Care ₩19,000', '生活·数码·收藏品 · 普通 Care ₩19,000'],
-    kicker: ['GAVELON · 중고 마켓', 'GAVELON · USED MARKET', 'GAVELON · 中古マーケット', 'GAVELON · 二手市场'],
-    live: 'USED MARKET · GAVELON',
-    go: ['중고 마켓 전용관 보기', 'Shop the Used Market', '中古マーケット専用ページへ', '进入二手市场专区'],
-    aria: ['중고 마켓으로 이동 — 생활·테크·수집품 · 일반 Care ₩19,000', 'Open the Used Market — Lifestyle · Tech · Collectibles · General Care ₩19,000', '中古マーケットへ移動 — 生活・テック・コレクターズ · 一般 Care ₩19,000', '进入二手市场 — 生活·数码·收藏品 · 普通 Care ₩19,000'],
-    desc: ['하이엔드 카테고리와 고가 매물을 제외한 생활·테크·수집품 중심의 중고 마켓입니다. 일반 GAVELON Care(₩19,000)가 적용됩니다.', 'A second-hand market focused on lifestyle, tech and collectibles, excluding high-end categories and high-priced items. General GAVELON Care (₩19,000) applies.', 'ハイエンドカテゴリーと高価格商品を除いた、生活・テック・コレクターズ中心の中古マーケットです。一般 GAVELON Care（₩19,000）が適用されます。', '排除高端品类与高价商品，聚焦生活·数码·收藏品的二手市场。适用普通 GAVELON Care（₩19,000）。']
+    kicker: ['GAVELON · 스탠다드 마켓', 'GAVELON · STANDARD MARKET', 'GAVELON · スタンダードマーケット', 'GAVELON · 标准市场'],
+    live: 'STANDARD MARKET · GAVELON',
+    go: ['스탠다드 마켓 전용관 보기', 'Shop the Standard Market', 'スタンダードマーケット専用ページへ', '进入标准市场专区'],
+    aria: ['스탠다드 마켓으로 이동 — 생활·테크·수집품 · 일반 Care ₩19,000', 'Open the Standard Market — Lifestyle · Tech · Collectibles · General Care ₩19,000', 'スタンダードマーケットへ移動 — 生活・テック・コレクターズ · 一般 Care ₩19,000', '进入标准市场 — 生活·数码·收藏品 · 普通 Care ₩19,000'],
+    desc: ['하이엔드 카테고리와 고가 매물을 제외한 생활·테크·수집품 중심의 스탠다드 마켓입니다. 일반 GAVELON Care(₩19,000)가 적용됩니다.', 'A standard market focused on lifestyle, tech and collectibles, excluding high-end categories and high-priced items. General GAVELON Care (₩19,000) applies.', 'ハイエンドカテゴリーと高価格商品を除いた、生活・テック・コレクターズ中心のスタンダードマーケットです。一般 GAVELON Care（₩19,000）が適用されます。', '排除高端品类与高价商品，聚焦生活·数码·收藏品的标准市场。适用普通 GAVELON Care（₩19,000）。']
   },
   premium: {
     video: 'gavelon-auction.mp4', poster: 'gavelon-auction-poster.jpg',
@@ -3953,7 +3954,7 @@ function renderMarket(marketId){
     + '<img class="market-anim market-anim-' + m + '" alt="" aria-hidden="true" hidden data-src="' + ((m === 'premium') ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp') + '" onerror="this.hidden=true">'
     + '<video class="hero-video" src="' + x.video + '" poster="' + x.poster + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="this.style.display=\'none\';var f=this.parentNode&&this.parentNode.querySelector(\'img.market-anim\');if(f&&f.getAttribute(\'data-src\')){f.hidden=false;f.src=f.getAttribute(\'data-src\');}"></video>'
     + '<div class="market-banner-top"><button type="button" class="market-back-btn" data-action="back" aria-label="' + esc(L('뒤로 가기', 'Back', '戻る', '返回')) + '">' + ic('chevron-left', 24) + '</button>'
-    + '<span class="market-banner-tag"><i></i>' + esc(m === 'premium' ? 'PREMIUM MARKET · GAVELON' : 'USED MARKET · GAVELON') + '</span></div>'
+    + '<span class="market-banner-tag"><i></i>' + esc(m === 'premium' ? 'PREMIUM MARKET · GAVELON' : 'STANDARD MARKET · GAVELON') + '</span></div>'
     + '<div class="market-banner-overlay"><span class="market-banner-kicker">' + esc(kicker) + '</span><h1 class="market-banner-title">' + esc(name) + '</h1><p class="market-banner-sub">' + esc(sub) + '</p></div>'
     + '</section>'
     + '<p class="notice">' + esc(desc) + '</p>'
@@ -3986,7 +3987,7 @@ function marketCardHTML(m){
     + '</div>';
 }
 function heroCinemaHTML(){
-  return '<section class="market-dual" aria-label="' + esc(L('GAVELON 듀얼 마켓 — 중고 마켓과 프리미엄 마켓', 'GAVELON dual market — Used Market & Premium Market', 'GAVELON デュアルマーケット — 中古マーケットとプレミアムマーケット', 'GAVELON 双市场 — 二手市场与高端市场')) + '">'
+  return '<section class="market-dual" aria-label="' + esc(L('GAVELON 듀얼 마켓 — 스탠다드 마켓과 프리미엄 마켓', 'GAVELON dual market — Standard Market & Premium Market', 'GAVELON デュアルマーケット — スタンダードマーケットとプレミアムマーケット', 'GAVELON 双市场 — 标准市场与高端市场')) + '">'
     + marketCardHTML('used')
     + marketCardHTML('premium')
     + '</section>';
