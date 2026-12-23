@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="app-version" content="1.0.20">
+<meta name="app-version" content="1.0.21">
 <title>GAVELON</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -899,6 +899,157 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .verify-notice .glyph{flex:none; margin-top:2px; color:var(--gold)}
 .verify-biz-preview{margin-top:4px}
 
+/* ---------- v1.0.21: Premium OKX-style auction terminal detail (premium market only; standard market untouched) ---------- */
+.term-bar .bar-title{letter-spacing:.14em; font-size:14px; text-transform:uppercase}
+.term-ticker{position:relative; overflow:hidden; display:flex; flex-direction:column; gap:5px; padding:13px 14px 11px; border-radius:18px; background:radial-gradient(circle at 100% 0%, rgb(212 175 55 / .22), transparent 56%), linear-gradient(165deg, #17140C 0%, #101217 55%, #0E1015 100%); border:1px solid var(--gold-line); box-shadow:0 16px 36px rgb(0 0 0 / .45); min-width:0}
+.term-tick-top{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
+.term-badge{display:inline-flex; align-items:center; gap:5px; flex:none; font-size:9px; font-weight:800; letter-spacing:.16em; padding:4px 8px; border-radius:999px; color:#0B0C10; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); box-shadow:0 4px 12px rgb(212 175 55 / .25); white-space:nowrap}
+.term-badge i{width:5px; height:5px; border-radius:50%; background:#0B0C10; animation:termPulse 1.6s ease-in-out infinite}
+.term-cat{display:block; min-width:0; flex:1; font-size:11px; line-height:1.6; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left}
+.term-cat .dot{flex:none; margin-right:4px; vertical-align:middle}
+.term-name{font-family:var(--serif); font-size:16px; font-weight:700; letter-spacing:.01em; line-height:1.32; color:var(--gold-light); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; text-wrap:balance}
+.term-quote-row{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; margin-top:2px; min-width:0}
+.term-quote{display:flex; flex-direction:column; gap:1px; min-width:0; flex:1}
+.term-lbl{font-size:10px; font-weight:600; letter-spacing:.06em; color:var(--quiet); white-space:nowrap}
+.term-figure{display:flex; align-items:baseline; gap:1px; font-family:var(--serif); font-size:clamp(22px, 6.9vw, 28px); font-weight:800; line-height:1.08; letter-spacing:-.02em; color:var(--gold-light); white-space:nowrap; text-shadow:0 0 26px rgb(212 175 55 / .28); min-width:0}
+.term-figure.flash{animation:pop 520ms ease-out}
+.term-unit{font-size:.52em; font-weight:700; color:var(--quiet); margin-left:2px}
+.term-unit.pre{margin-left:0; margin-right:1px}
+.term-chg-line{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:1px}
+.term-chg{display:inline-flex; align-items:center; font-size:12px; font-weight:800; letter-spacing:.01em; white-space:nowrap}
+.term-chg.up{color:var(--danger)}
+.term-chg.down{color:var(--green)}
+.term-chg-cap{font-size:9.5px; color:var(--faint); white-space:nowrap}
+.term-cdcol{display:flex; flex-direction:column; align-items:flex-end; gap:1px; flex:none; max-width:46%; text-align:right}
+.term-cd{font-size:14px !important; gap:3px; white-space:nowrap}
+.term-cd .glyph{width:14px; height:14px; color:var(--gold)}
+.term-ended{font-size:12px; font-weight:700; color:var(--quiet); border:1px solid var(--gold-line); border-radius:999px; padding:3px 8px; white-space:nowrap}
+.term-cd-cap{font-size:9px; color:var(--faint); line-height:1.3}
+.term-range{display:flex; flex-direction:column; gap:3px; margin-top:3px; min-width:0}
+.term-range-label{display:flex; justify-content:space-between; gap:8px; font-size:9.5px; color:var(--faint); white-space:nowrap}
+.term-range-track{position:relative; display:block; height:4px; border-radius:999px; background:linear-gradient(90deg, rgb(212 175 55 / .14), rgb(212 175 55 / .34))}
+.term-range-track i{position:absolute; top:50%; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:radial-gradient(circle at 35% 30%, #F5E6C4, #D4AF37 70%); box-shadow:0 0 0 3px rgb(212 175 55 / .2), 0 0 12px rgb(212 175 55 / .55)}
+.term-statline{display:flex; align-items:center; flex-wrap:wrap; gap:3px 10px; margin-top:3px; padding-top:7px; border-top:1px solid rgb(212 175 55 / .16); font-size:10.5px; color:var(--quiet); min-width:0}
+.term-stat{display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+.term-stat b{color:var(--gold-light); font-weight:800; font-size:11.5px}
+.term-watch .live-dot{width:5px; height:5px; background:var(--danger)}
+.term-disc b{color:var(--green)}
+.term-window{display:flex; flex-direction:column; gap:8px; padding:10px; border-radius:18px; background:linear-gradient(180deg, rgb(255 255 255 / .022), rgb(255 255 255 / 0) 42%), var(--card); border:1px solid var(--gold-line); box-shadow:0 12px 30px rgb(0 0 0 / .38); min-width:0}
+.term-tabs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:3px; padding:3px; border-radius:12px; background:#0D0F15; border:1px solid var(--gold-line); min-width:0}
+.term-tab{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; justify-content:center; gap:4px; min-width:0; min-height:44px; padding:0 5px; border-radius:9px; font-size:12px; font-weight:700; letter-spacing:.01em; color:var(--quiet); white-space:nowrap; transition:transform 120ms ease-out}
+.term-tab:active{transform:scale(.97)}
+.term-tab.sel{background:linear-gradient(135deg,#C9A233,#D4AF37 48%,#F5E6C4); color:#0B0C10; box-shadow:0 4px 12px rgb(212 175 55 / .24)}
+.term-tab-live{display:inline-block; width:5px; height:5px; border-radius:50%; background:#E58A7A; flex:none; animation:termPulse 1.6s ease-in-out infinite}
+.term-pane{min-width:0}
+.term-pane[hidden]{display:none !important}
+.term-media{position:relative; width:100%; aspect-ratio:16 / 9; border-radius:14px; overflow:hidden; background:radial-gradient(circle at 50% 40%, #1F222D, #12141A 75%); border:1px solid var(--gold-line)}
+.term-media-img{width:100%; height:100%; object-fit:cover; display:block}
+.term-film,.term-film-anim{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.term-film{opacity:.78}
+.term-media-shade{position:absolute; inset:0; background:radial-gradient(circle at 50% 46%, rgb(11 12 16 / .12) 0%, rgb(11 12 16 / .58) 58%, rgb(11 12 16 / .9) 100%); pointer-events:none}
+.term-media-illo{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:108px; height:108px; border-radius:999px; display:flex; align-items:center; justify-content:center; overflow:hidden; background:radial-gradient(circle at 50% 32%, rgb(212 175 55 / .30), rgb(11 12 16 / .82) 72%); border:1px solid var(--gold-line); box-shadow:0 18px 44px rgb(0 0 0 / .62), inset 0 0 0 6px rgb(212 175 55 / .06)}
+.term-media-illo svg{width:72%; height:72%}
+.term-media-kind{position:absolute; left:8px; bottom:8px; z-index:2; display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; letter-spacing:.03em; color:var(--gold-light); background:rgb(11 12 16 / .7); border:1px solid var(--gold-line); border-radius:999px; padding:4px 8px; backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); white-space:nowrap}
+.term-media-kind .glyph{color:var(--gold)}
+.term-media-short{position:absolute; right:8px; bottom:8px; z-index:2; display:inline-flex; align-items:center; gap:4px; min-height:30px; font-size:10.5px; font-weight:800; color:#0B0C10; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-radius:999px; padding:0 9px; white-space:nowrap; box-shadow:0 4px 12px rgb(0 0 0 / .4)}
+.term-media .deal-badge{top:8px; left:8px}
+.term-pane-shortform{display:flex; flex-direction:column; gap:10px}
+.term-short-stage{display:flex; gap:10px; align-items:stretch; min-width:0}
+.term-short-frame{position:relative; flex:none; width:146px; max-width:44%; border-radius:16px; border:1px solid var(--gold-line); box-shadow:0 14px 30px rgb(0 0 0 / .5); overflow:hidden; background:#000}
+.term-short-frame .shortform-preview{width:100%; max-width:none; margin:0}
+.term-short-frame .share-card.vertical{width:100%; max-width:none; border-radius:0}
+.term-short-grad{position:absolute; inset:auto 0 0 0; height:38%; background:linear-gradient(180deg, transparent, rgb(0 0 0 / .55)); pointer-events:none}
+.term-live-badge{position:absolute; right:6px; top:6px; z-index:3; display:inline-flex; align-items:center; gap:4px; min-height:24px; padding:0 7px; border-radius:999px; font-size:9px; font-weight:800; letter-spacing:.02em; color:#FFE9E4; background:rgb(11 12 16 / .84); border:1px solid rgb(229 138 122 / .6); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); white-space:nowrap}
+.term-live-badge i{width:5px; height:5px; border-radius:50%; background:#E58A7A; box-shadow:0 0 0 3px rgb(229 138 122 / .22); animation:termPulse 1.6s ease-in-out infinite}
+.term-short-side{flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; justify-content:center}
+.term-short-kicker{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:var(--gold-light); white-space:nowrap}
+.term-short-lead{font-size:12px; font-weight:600; line-height:1.45; color:var(--gold-light)}
+.term-short-side .caption{font-size:11px; line-height:1.45}
+.term-live-btn{width:100%; min-height:40px; font-size:12px; padding:0 8px; white-space:nowrap}
+.term-pane-chart .chart-card{padding:12px; border-radius:14px; box-shadow:none; background:linear-gradient(180deg, rgb(212 175 55 / .06), transparent 60%), #101217}
+.term-split{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; align-items:stretch; min-width:0}
+.term-col{position:relative; display:flex; flex-direction:column; gap:6px; min-width:0; padding:10px 9px; border-radius:16px; background:linear-gradient(180deg, rgb(255 255 255 / .022), rgb(255 255 255 / 0) 42%), var(--card); border:1px solid var(--gold-line); box-shadow:0 12px 30px rgb(0 0 0 / .38); overflow:hidden}
+.term-col-head{display:flex; align-items:center; justify-content:space-between; gap:4px; min-width:0}
+.term-col-title{font-family:var(--serif); font-size:12.5px; font-weight:700; letter-spacing:.04em; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.term-col-tag{display:inline-flex; align-items:center; gap:3px; flex:none; font-size:8.5px; font-weight:800; letter-spacing:.08em; color:var(--quiet); border:1px solid var(--gold-line); border-radius:999px; padding:2px 6px; white-space:nowrap}
+.term-col-tag i{width:4px; height:4px; border-radius:50%; background:var(--faint); display:inline-block}
+.term-col-tag.live{color:var(--danger); border-color:rgb(229 138 122 / .4)}
+.term-col-tag.live i{background:var(--danger); animation:termPulse 1.6s ease-in-out infinite}
+.term-book-now{display:flex; flex-direction:column; gap:1px; padding:8px 8px 7px; border-radius:11px; background:linear-gradient(160deg, rgb(212 175 55 / .16), rgb(212 175 55 / .04)); border:1px solid var(--gold-line); min-width:0}
+.term-book-price{font-family:var(--serif); font-size:17px; font-weight:800; letter-spacing:-.01em; line-height:1.15; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.term-book-price.flash{animation:pop 520ms ease-out}
+.term-book-price .term-unit{font-size:.56em}
+.term-book-chgline{display:flex; align-items:center; gap:4px; flex-wrap:wrap}
+.term-book-chgline .term-chg{font-size:11px}
+.term-book-chgline .term-chg-cap{font-size:8.5px}
+.term-book-bn{display:flex; align-items:baseline; justify-content:space-between; gap:4px; padding:5px 8px; border-radius:9px; background:var(--fill); border:1px solid rgb(212 175 55 / .18); min-width:0}
+.term-book-bn span{font-size:9.5px; color:var(--quiet); white-space:nowrap}
+.term-book-bn b{font-size:11px; font-weight:800; color:var(--gold-light); white-space:nowrap}
+.term-book-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; min-width:0}
+.ob-row{position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"who amt" "time amt"; align-items:center; column-gap:4px; min-width:0; min-height:27px; padding:3px 6px; border-radius:6px; overflow:hidden}
+.ob-depth{position:absolute; right:0; top:0; bottom:0; background:linear-gradient(90deg, rgb(212 175 55 / .03), rgb(212 175 55 / .16)); border-radius:6px; pointer-events:none}
+.ob-row.top{box-shadow:inset 0 0 0 1px rgb(212 175 55 / .42)}
+.ob-row.top .ob-depth{background:linear-gradient(90deg, rgb(212 175 55 / .07), rgb(212 175 55 / .30))}
+.ob-who{grid-area:who; display:inline-flex; align-items:center; gap:3px; font-size:10px; color:var(--quiet); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; position:relative; z-index:1; min-width:0}
+.ob-row.top .ob-who{color:var(--gold-light); font-weight:700}
+.ob-auto{font-style:normal; font-size:7.5px; font-weight:800; letter-spacing:.04em; color:var(--gold-light); border:1px solid var(--gold-line); border-radius:4px; padding:0 3px; line-height:1.4; flex:none}
+.ob-time{grid-area:time; font-size:8.5px; color:var(--faint); white-space:nowrap; position:relative; z-index:1}
+.ob-amt{grid-area:amt; font-size:11px; font-weight:800; color:var(--gold-light); white-space:nowrap; text-align:right; position:relative; z-index:1; align-self:center}
+.term-book-empty{font-size:11px; padding:10px 2px}
+.term-book-foot{margin-top:auto; display:flex; flex-direction:column; gap:2px; padding-top:6px; border-top:1px solid rgb(212 175 55 / .16); min-width:0}
+.term-book-foot-row{display:flex; align-items:baseline; justify-content:space-between; gap:4px; font-size:9.5px; color:var(--quiet); white-space:nowrap; min-width:0}
+.term-book-foot-row b{color:var(--gold-light); font-weight:800; font-size:10.5px}
+.term-state{display:inline-flex; align-items:center; justify-content:center; align-self:flex-start; margin-top:3px; font-size:9.5px; font-weight:800; letter-spacing:.04em; padding:3px 7px; border-radius:999px; white-space:nowrap; border:1px solid transparent}
+.term-state.ok{color:var(--gold-light); background:var(--gold-soft); border-color:var(--gold-line)}
+.term-state.top{color:var(--green); background:var(--green-bg); border-color:rgb(147 199 163 / .3)}
+.term-state.mine{color:var(--gold-light); background:var(--fill); border-color:var(--gold-line)}
+.term-state.end{color:var(--quiet); background:var(--fill)}
+.term-expand{appearance:none; -webkit-appearance:none; display:inline-flex; align-items:center; gap:3px; flex:none; min-height:28px; padding:0 7px; border-radius:999px; font-size:9.5px; font-weight:800; letter-spacing:.04em; color:var(--gold-light); background:var(--gold-soft); border:1px solid var(--gold-line); white-space:nowrap}
+.term-expand:active{transform:scale(.96)}
+.term-expand .glyph{color:var(--gold)}
+.term-spark{margin-top:1px; border-radius:10px; overflow:hidden; border:1px solid rgb(212 175 55 / .2); background:linear-gradient(180deg, rgb(212 175 55 / .08), transparent 75%), #0F1117}
+.term-spark-svg{display:block; width:100%; height:auto}
+.term-spark-area{fill:url(#term-spark-fill)}
+.term-spark-line{fill:none; stroke:#D4AF37; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.term-spark-dot{fill:#F5E6C4; stroke:#D4AF37; stroke-width:1.2}
+.term-spark-meta{display:flex; align-items:baseline; justify-content:space-between; gap:4px; font-size:9px; color:var(--faint); white-space:nowrap}
+.term-spark-meta b{font-size:10.5px; font-weight:800}
+.term-spark-meta b.up{color:var(--danger)}
+.term-spark-meta b.down{color:var(--green)}
+.term-spark-stats{display:flex; flex-direction:column; gap:2px; min-width:0}
+.term-spark-stat{display:flex; align-items:baseline; justify-content:space-between; gap:4px; font-size:9.5px; color:var(--quiet); white-space:nowrap; min-width:0}
+.term-spark-stat b{font-size:10.5px; font-weight:800; color:var(--gold-light)}
+.term-actions{margin-top:auto; display:flex; flex-direction:column; gap:6px; padding-top:4px}
+.term-act-btn{width:100%; min-height:44px; padding:0 6px; font-size:13px; gap:4px; border-radius:11px; white-space:nowrap; min-width:0}
+.term-act-bid{letter-spacing:.02em}
+.term-act-buy{font-size:12.5px}
+.term-tags-row{margin-top:0}
+.term-fee{padding:0 2px; line-height:1.5}
+.term-bid-sheet{gap:10px}
+.term-bid-quote{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px}
+.term-bid-quote > div{display:flex; flex-direction:column; gap:1px; padding:9px 11px; border-radius:12px; background:var(--fill); border:1px solid var(--gold-line); min-width:0}
+.term-bid-quote span{font-size:11px; color:var(--quiet); white-space:nowrap}
+.term-bid-quote b{font-size:15px; font-weight:800; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.term-bid-chips{margin:0}
+.term-bid-sheet .kv{font-size:13px}
+.term-bid-sheet .kv b{white-space:nowrap}
+.term-bid-sheet .kv.total{font-size:14px; font-weight:800}
+.term-bid-sheet .kv.total b{color:var(--gold-light); font-weight:800}
+.term-bid-sheet .term-fee-kv b{color:var(--quiet); font-weight:600}
+.term-bid-note{display:flex; align-items:flex-start; gap:5px; line-height:1.45}
+.term-bid-note .glyph{flex:none; margin-top:2px; color:var(--gold)}
+@keyframes termPulse{0%,100%{opacity:1} 50%{opacity:.32}}
+@media (max-width:369px){
+  .term-col{padding:9px 7px}
+  .term-book-price{font-size:15.5px}
+  .term-book-now{padding:7px 7px 6px}
+  .term-act-btn{font-size:12px; padding:0 4px}
+  .term-name{font-size:15px}
+  .term-tab{font-size:11.5px; padding:0 3px}
+  .term-short-frame{width:126px}
+  .term-book-bn b{font-size:10.5px}
+}
+
 </style>
 </head>
 <body>
@@ -937,6 +1088,8 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 <symbol id="glyph-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></symbol>
 <symbol id="glyph-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
 <symbol id="glyph-timer" viewBox="0 0 24 24"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></symbol>
+<symbol id="glyph-chart" viewBox="0 0 24 24"><line x1="6" y1="4" x2="6" y2="20"/><rect x="3.6" y="8" width="4.8" height="7" rx="1"/><line x1="12" y1="2" x2="12" y2="17"/><rect x="9.6" y="5" width="4.8" height="9" rx="1"/><line x1="18" y1="10" x2="18" y2="22"/><rect x="15.6" y="12" width="4.8" height="6" rx="1"/></symbol>
+<symbol id="glyph-expand" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></symbol>
 <symbol id="glyph-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
 <symbol id="glyph-tag" viewBox="0 0 24 24"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></symbol>
 <symbol id="glyph-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
@@ -1824,6 +1977,8 @@ var S = {
   bidFlash: null,
   lastKey: null,
   chartRange: 7,
+  termTab: 'media',
+  termBid: null,
   marketCat: 'all',
   marketSort: 'ending',
   auth: { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' },
@@ -2253,7 +2408,7 @@ var AUTH_BANKS = [
   { ko: '카카오뱅크', en: 'KakaoBank', jp: 'KakaoBank', zh: 'KakaoBank' },
   { ko: '토스뱅크', en: 'Toss Bank', jp: 'Toss Bank', zh: 'Toss Bank' }
 ];
-var NEED_PHONE_ACTIONS = { 'quick-bid': 1, 'direct-bid': 1, 'set-auto': 1, 'ask-buynow': 1, 'confirm-buynow': 1, 'order-pay': 1, 'order-simpay': 1, 'reg-submit': 1 };
+var NEED_PHONE_ACTIONS = { 'quick-bid': 1, 'direct-bid': 1, 'set-auto': 1, 'ask-buynow': 1, 'confirm-buynow': 1, 'term-bid-confirm': 1, 'order-pay': 1, 'order-simpay': 1, 'reg-submit': 1 };
 var NEED_BANK_ACTIONS = { 'reg-submit': 1, 'order-confirm': 1 };
 function authBankLabel(b){ return L(b.ko, b.en, b.jp, b.zh); }
 function loadAuth(){
@@ -4143,9 +4298,374 @@ function detailBidBarHTML(it, top){
     + '<button type="button" class="btn btn-fill bidbar-icon" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成')) + '">' + ic('share', 20) + '</button>'
     + '</div></div>';
 }
+/* ---------- v1.0.21: premium market OKX-style auction terminal detail ---------- */
+/* Only premium market items (marketIdOfItem(it) === 'premium') open this terminal.
+   Standard market items keep the v1.0.20 detail layout unchanged. */
+var TERM_TABS = ['media', 'shortform', 'chart'];
+function termTabNow(){
+  return (S.termTab && TERM_TABS.indexOf(S.termTab) >= 0) ? S.termTab : 'media';
+}
+function termActiveTab(){
+  return termTabNow();
+}
+function termPriceHTML(krw){
+  var c = curr();
+  if (c === 'USD') return '<span class="term-unit pre">$</span>' + numFmt(krw);
+  if (c === 'JPY' || c === 'CNY') return '<span class="term-unit pre">¥</span>' + numFmt(krw);
+  if (S.lang !== 'ko') return '<span class="term-unit pre">₩</span>' + numFmt(krw);
+  return numFmt(krw) + '<span class="term-unit">원</span>';
+}
+function termMaskWho(who){
+  var s = String(who == null ? '' : who);
+  if (s === 'me') return L('나', 'You', '自分', '我');
+  if (!s) return '***';
+  if (s.indexOf('*') >= 0 || s.length <= 2) return s;
+  return s.charAt(0) + '***';
+}
+function termChangePct(shown, start){
+  var s = Number(start) || 0, p = Number(shown) || 0;
+  if (s <= 0) return 0;
+  return (p - s) / s * 100;
+}
+function termChangeHTML(pct){
+  var up = pct >= 0;
+  var txt = (up ? '▲ +' : '▼ −') + Math.abs(pct).toFixed(1) + '%';
+  return '<span class="term-chg ' + (up ? 'up' : 'down') + '" data-term-change="' + pct.toFixed(1) + '">' + txt + '</span>';
+}
+function termRangeLabelShort(days){
+  if (days === 365) return L('최근 1년', 'Last 1Y', '直近1年', '近 1 年');
+  return L('최근 ' + days + '일', 'Last ' + days + 'D', '直近' + days + '日', '近 ' + days + ' 天');
+}
+function termTickerHTML(it, now, top, flashing){
+  var live = it.status === 'live';
+  var bids = it.bids || [];
+  var shown = (!live && it.winnerAmt) ? it.winnerAmt : it.current;
+  var priceLabel = live ? L('현재 최고 입찰가', 'Top bid', '最高入札額', '最高出价') : (it.winner ? L('낙찰가', 'Final price', '落札価格', '成交价') : L('시작가', 'Starting price', '開始価格', '起拍价'));
+  var pct = termChangePct(shown, it.start);
+  var seen = {};
+  bids.forEach(function(b){ seen[b.who] = 1; });
+  var bidders = Object.keys(seen).length;
+  var bn = buyNowOf(it);
+  var pctDiscount = savingsPct(it);
+  var rangeHTML = '';
+  if (bn && bn > it.start && it.start > 0){
+    var pos = Math.max(4, Math.min(96, Math.round((shown - it.start) / (bn - it.start) * 100)));
+    rangeHTML = '<div class="term-range" role="img" aria-label="' + esc(L('시작가부터 즉시구매가까지의 진행 위치', 'Progress from start price to Buy Now', '開始価格から即買い価格までの進捗', '从起拍价到立即购买价的进度')) + '">'
+      + '<span class="term-range-label"><span>' + esc(L('시작가 ', 'Start ', '開始 ', '起拍 ')) + money(it.start) + '</span><span>' + esc(L('즉시구매 ', 'Buy Now ', '即買い ', '立即购买 ')) + money(bn) + '</span></span>'
+      + '<span class="term-range-track"><i style="left:' + pos + '%"></i></span>'
+      + '</div>';
+  }
+  return '<section class="term-ticker premium-terminal" id="term-ticker" data-premium-terminal="' + it.id + '" aria-label="' + esc(L('프리미엄 터미널 시세', 'Premium terminal quote', 'プレミアムターミナル相場', '高端终端行情')) + '">'
+    + '<div class="term-tick-top"><span class="term-badge"><i></i>PREMIUM TERMINAL</span>'
+    +   '<span class="term-cat"><i class="dot" style="background:' + catColor(it.cat) + '"></i>' + esc(catName(it.cat)) + (it.sub ? ' · ' + esc(subLabel(it.cat, it.sub)) : '') + ' · ' + esc(condLabel(it.cond)) + '</span></div>'
+    + '<h1 class="term-name">' + esc(itTitle(it)) + '</h1>'
+    + '<div class="term-quote-row">'
+    +   '<div class="term-quote"><span class="term-lbl">' + esc(priceLabel) + '</span>'
+    +     '<div class="term-figure' + (flashing ? ' flash' : '') + '" data-term-price="' + it.id + '">' + termPriceHTML(shown) + '</div>'
+    +     '<span class="term-chg-line">' + termChangeHTML(pct) + '<span class="term-chg-cap">' + esc(L('시작가 대비', 'vs start', '開始価格比', '较起拍价')) + '</span></span>'
+    +   '</div>'
+    +   '<div class="term-cdcol"><span class="term-lbl">' + esc(L('남은 시간', 'Time left', '残り時間', '剩余时间')) + '</span>'
+    +     (live ? '<span class="cd-box term-cd" data-cdwrap="' + it.id + '">' + ic('timer', 16) + '<span class="cd" data-cd="' + it.id + '">' + fmtDur(it.endsAt - now) + '</span></span>'
+              : '<span class="term-ended">' + esc(it.winner ? L('낙찰 완료', 'Sold', '落札完了', '已成交') : L('종료', 'Ended', '終了', '已结束')) + '</span>')
+    +     '<span class="term-cd-cap">' + esc(L('마감 5분 내 입찰 시 5분 연장', 'Bids in the last 5m extend +5m', '終了5分前の入札で5分延長', '结束前 5 分钟出价延长 5 分钟')) + '</span>'
+    +   '</div>'
+    + '</div>'
+    + rangeHTML
+    + '<div class="term-statline">'
+    +   '<span class="term-stat"><b>' + bidders + '</b> ' + esc(L('입찰자', 'bidders', '入札者', '出价者')) + '</span>'
+    +   '<span class="term-stat"><b>' + bids.length + '</b> ' + esc(L('입찰', 'bids', '入札', '出价')) + '</span>'
+    +   (live ? '<span class="term-stat term-watch"><i class="live-dot"></i><span data-watch="' + it.id + '">' + esc(watchText(it, now)) + '</span></span>' : '')
+    +   (pctDiscount > 0 ? '<span class="term-stat term-disc"><b>-' + pctDiscount + '%</b> ' + esc(L('시세 대비', 'vs market', '相場比', '较市价')) + '</span>' : '')
+    + '</div>'
+    + '</section>';
+}
+function termMediaPaneHTML(it){
+  var pct = savingsPct(it);
+  var sf = parseShortform(it.videoUrl);
+  var onerr = "this.style.display='none';var f=this.parentNode&&this.parentNode.querySelector('img.market-anim');if(f&&f.getAttribute('data-src')){f.hidden=false;f.src=f.getAttribute('data-src');}";
+  var body;
+  if (it.thumb){
+    body = '<img class="term-media-img" src="' + esc(it.thumb) + '" alt="' + esc(itTitle(it)) + '">';
+  } else {
+    body = '<video class="market-video term-film" src="gavelon-auction.mp4" poster="gavelon-auction-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="' + onerr + '"></video>'
+      + '<img class="market-anim term-film-anim" alt="" aria-hidden="true" hidden data-src="gavelon-auction-anim.webp" onerror="this.hidden=true">'
+      + '<span class="term-media-shade" aria-hidden="true"></span>'
+      + '<span class="term-media-illo" aria-hidden="true">' + illoFor(it) + '</span>';
+  }
+  return '<div class="term-pane term-pane-media" id="term-pane-media" data-term-pane="media"' + (termActiveTab() === 'media' ? '' : ' hidden') + '>'
+    + '<div class="term-media">'
+    + body
+    + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '')
+    + '<span class="term-media-kind">' + ic(it.thumb ? 'image' : 'play', 12) + (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片')) + '</span>'
+    + (sf ? '<button type="button" class="term-media-short" data-action="term-tab" data-tab="shortform">' + ic('play', 12) + L('숏폼 보기', 'Watch Shorts', 'ショートを見る', '观看短视频') + '</button>' : '')
+    + '</div>'
+    + '</div>';
+}
+function termShortformPaneHTML(it, now){
+  var liveSoon = L('LIVE 예정', 'LIVE soon', 'LIVE 予定', 'LIVE 预告');
+  return '<div class="term-pane term-pane-shortform" id="term-pane-shortform" data-term-pane="shortform"' + (termActiveTab() === 'shortform' ? '' : ' hidden') + '>'
+    + '<div class="term-short-stage">'
+    +   '<div class="term-short-frame">'
+    +     '<button type="button" class="term-live-badge" data-action="live-soon" aria-label="' + esc(liveSoon + ' — ' + L('라이브 방송 Phase 2 예정 안내', 'Live streaming Phase 2 notice', 'ライブ配信 Phase 2 予定のご案内', '直播 Phase 2 预告说明')) + '"><i></i>' + esc(liveSoon) + '</button>'
+    +     '<div class="shortform-preview">' + verticalCardHTML(it, now) + '</div>'
+    +     '<span class="term-short-grad" aria-hidden="true"></span>'
+    +   '</div>'
+    +   '<div class="term-short-side">'
+    +     '<span class="term-short-kicker"><i class="live-dot"></i>' + esc(L('숏폼 · 라이브', 'Shorts · Live', 'ショート・ライブ', '短视频 · 直播')) + '</span>'
+    +     '<p class="term-short-lead">' + esc(L('9:16 숏폼 프리뷰로 상품을 소개하고, 라이브 경매 방송은 Phase 2에서 이어집니다.', 'Pitch the item with a 9:16 short-form preview — live auction streaming arrives in Phase 2.', '9:16 ショートプレビューで商品を紹介し、ライブオークション配信は Phase 2 で続きます。', '用 9:16 短视频预览介绍商品，直播拍卖将在 Phase 2 推出。')) + '</p>'
+    +     '<p class="caption">' + esc(L('지금은 숏폼 미리보기와 LIVE 예정 배지만 제공되며 실제 방송 서버·스트리밍은 아직 연결되지 않았습니다.', 'This build only shows the short-form preview and the LIVE soon badge — no live server or streaming is connected yet.', '現在はショートプレビューと LIVE 予定バッジのみで、実際の配信サーバー・ストリーミングはまだ接続されていません。', '目前仅提供短视频预览与 LIVE 预告徽标，尚未接入真实直播服务器与推流。')) + '</p>'
+    +     '<button type="button" class="btn btn-fill btn-sm term-live-btn" data-action="live-soon">' + ic('info', 14) + esc(L('LIVE 예정 안내', 'LIVE soon info', 'LIVE 予定のご案内', 'LIVE 预告说明')) + '</button>'
+    +   '</div>'
+    + '</div>'
+    + shortformCardHTML(it, now, true)
+    + '</div>';
+}
+function termChartPaneHTML(it, now){
+  return '<div class="term-pane term-pane-chart" id="term-pane-chart" data-term-pane="chart"' + (termActiveTab() === 'chart' ? '' : ' hidden') + '>'
+    + chartPanelHTML(it, now)
+    + '</div>';
+}
+function termWindowHTML(it, now){
+  var tab = termActiveTab();
+  function tabBtn(id, label, extra){
+    var on = tab === id;
+    return '<button type="button" role="tab" class="term-tab' + (on ? ' sel' : '') + '" data-action="term-tab" data-tab="' + id + '" aria-selected="' + on + '" aria-controls="term-pane-' + id + '">' + label + (extra || '') + '</button>';
+  }
+  var liveSoonDot = '<i class="term-tab-live" aria-hidden="true"></i>';
+  return '<section class="term-window" id="term-window" aria-label="' + esc(L('프리미엄 미디어와 시세', 'Premium media & price', 'プレミアムメディアと相場', '高端媒体与行情')) + '">'
+    + '<div class="term-tabs" role="tablist" aria-label="' + esc(L('상단 미디어 전환', 'Top view switch', '上部メディア切替', '顶部视图切换')) + '">'
+    + tabBtn('media', esc(L('영상/사진', 'Video/Photo', '動画/写真', '视频/照片')))
+    + tabBtn('shortform', esc(L('숏폼', 'Shorts', 'ショート', '短视频')), liveSoonDot)
+    + tabBtn('chart', esc(L('상세 시세 차트', 'Full chart', '詳細チャート', '详细行情图')))
+    + '</div>'
+    + termMediaPaneHTML(it)
+    + termShortformPaneHTML(it, now)
+    + termChartPaneHTML(it, now)
+    + '</section>';
+}
+function termSparkSVG(d){
+  var W = 160, H = 48, PL = 3, PR = 3, PT = 6, PB = 6;
+  var vals = (d.pts || []).map(function(p){ return p.ext; });
+  if (vals.length < 2) vals = [d.lo || 1, d.hi || 1];
+  var max = Math.max.apply(null, vals), min = Math.min.apply(null, vals);
+  if (max === min){ max += 1; min = Math.max(0, min - 1); }
+  var pad = (max - min) * 0.12;
+  var top = max + pad, bot = Math.max(0, min - pad);
+  function X(i){ return PL + (i / (vals.length - 1)) * (W - PL - PR); }
+  function Y(v){ return PT + (1 - (v - bot) / (top - bot)) * (H - PT - PB); }
+  var line = vals.map(function(v, i){ return (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1); }).join(' ');
+  var baseY = (H - PB).toFixed(1);
+  var area = line + ' L' + X(vals.length - 1).toFixed(1) + ' ' + baseY + ' L' + X(0).toFixed(1) + ' ' + baseY + ' Z';
+  var lx = X(vals.length - 1).toFixed(1), ly = Y(vals[vals.length - 1]).toFixed(1);
+  var aria = L('평균 시세 미니 그래프 (' + d.days + '일)', d.days + '-day average price sparkline', '平均相場ミニグラフ（' + d.days + '日）', '平均行情迷你图（' + d.days + ' 天）');
+  return '<svg class="term-spark-svg" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(aria) + '">'
+    + '<defs><linearGradient id="term-spark-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4AF37" stop-opacity=".40"/><stop offset="1" stop-color="#D4AF37" stop-opacity="0"/></linearGradient></defs>'
+    + '<path class="term-spark-area" d="' + area + '"></path>'
+    + '<path class="term-spark-line" d="' + line + '"></path>'
+    + '<circle class="term-spark-dot" cx="' + lx + '" cy="' + ly + '" r="2.4"></circle>'
+    + '</svg>';
+}
+function termOrderBookHTML(it, now, top, flashing){
+  var bids = it.bids || [];
+  var bn = buyNowOf(it);
+  var live = it.status === 'live';
+  var shown = (!live && it.winnerAmt) ? it.winnerAmt : it.current;
+  var pct = termChangePct(shown, it.start);
+  var maxAmt = 0;
+  bids.forEach(function(b){ if (b.amt > maxAmt) maxAmt = b.amt; });
+  var list = bids.slice().reverse().slice(0, 6);
+  var rows = list.length
+    ? '<ol class="term-book-list" aria-label="' + esc(L('최근 입찰 내역', 'Recent bids', '最近の入札履歴', '最近出价记录')) + '">'
+      + list.map(function(b, i){
+          var depth = maxAmt > 0 ? Math.max(12, Math.round(b.amt / maxAmt * 100)) : 12;
+          return '<li class="ob-row' + (i === 0 ? ' top' : '') + '" data-ob-amt="' + b.amt + '">'
+            + '<span class="ob-depth" style="width:' + depth + '%" aria-hidden="true"></span>'
+            + '<span class="ob-who">' + esc(termMaskWho(b.who)) + (b.auto ? '<i class="ob-auto">' + esc(L('자동', 'Auto', '自動', '自动')) + '</i>' : '') + '</span>'
+            + '<span class="ob-amt">' + money(b.amt) + '</span>'
+            + '<span class="ob-time">' + esc(b.who === 'me' ? L('내 입찰', 'My bid', '自分の入札', '我的出价') : timeAgo(b.at)) + '</span>'
+            + '</li>';
+        }).join('') + '</ol>'
+    : '<p class="caption term-book-empty">' + esc(L('아직 입찰이 없습니다. 첫 입찰자가 되어 보세요.', 'No bids yet. Be the first to bid.', 'まだ入札がありません。最初の入札者になりましょう。', '尚无出价。快来成为第一位出价者吧。')) + '</p>';
+  var stateTxt, stateCls;
+  if (!live){ stateTxt = L('경매 종료', 'Auction ended', 'オークション終了', '拍卖结束'); stateCls = 'end'; }
+  else if (it.mine){ stateTxt = L('내 등록', 'My listing', '自分の出品', '我的发布'); stateCls = 'mine'; }
+  else if (top){ stateTxt = L('내가 최고 입찰자', 'You are top bidder', '自分が最高入札者', '我已领先'); stateCls = 'top'; }
+  else { stateTxt = L('입찰 가능', 'Open for bids', '入札可能', '可出价'); stateCls = 'ok'; }
+  return '<section class="term-col term-book" data-term-book="' + it.id + '" aria-label="' + esc(L('입찰 호가', 'Bid book', '入札板', '出价盘口')) + '">'
+    + '<div class="term-col-head"><h3 class="term-col-title">' + esc(L('입찰 호가', 'Bid book', '入札板', '出价盘口')) + '</h3>'
+    + '<span class="term-col-tag' + (live ? ' live' : '') + '"><i></i>' + esc(live ? L('실시간', 'LIVE', 'リアルタイム', '实时') : L('종료', 'Ended', '終了', '结束')) + '</span></div>'
+    + '<div class="term-book-now"><span class="term-lbl">' + esc(L('현재가', 'Current bid', '現在価格', '当前价')) + '</span>'
+    +   '<b class="term-book-price' + (flashing ? ' flash' : '') + '" data-term-book-now="' + it.id + '">' + termPriceHTML(shown) + '</b>'
+    +   '<span class="term-book-chgline">' + termChangeHTML(pct) + '<span class="term-chg-cap">' + esc(L('시작가 대비', 'vs start', '開始価格比', '较起拍价')) + '</span></span></div>'
+    + (bn ? '<div class="term-book-bn"><span>' + esc(L('즉시구매가', 'Buy Now price', '即買い価格', '立即购买价')) + '</span><b>' + money(bn) + '</b></div>' : '')
+    + rows
+    + '<div class="term-book-foot">'
+    +   '<div class="term-book-foot-row"><span>' + esc(L('최소 입찰 단위', 'Min bid unit', '最小入札単位', '最小加价单位')) + '</span><b>+' + money(INC) + '</b></div>'
+    +   (live && !it.mine ? '<div class="term-book-foot-row"><span>' + esc(L('최소 입찰가', 'Minimum bid', '最低入札額', '最低出价')) + '</span><b>' + money(it.current + INC) + '</b></div>' : '')
+    +   '<span class="term-state ' + stateCls + '">' + esc(stateTxt) + '</span>'
+    + '</div>'
+    + '</section>';
+}
+function termOrderTicketHTML(it, now, top){
+  var days = CHART_RANGES.indexOf(S.chartRange) >= 0 ? S.chartRange : CHART_DEFAULT_RANGE;
+  var d = chartData(it, days, now);
+  var live = it.status === 'live';
+  var bn = buyNowOf(it);
+  var pct = d.changePct;
+  var up = pct >= 0;
+  var pctTxt = (up ? '+' : '') + pct.toFixed(1) + '%';
+  var actions = '';
+  if (live && it.mine){
+    actions = '<button type="button" class="btn btn-fill term-act-btn" data-action="open-share" data-id="' + it.id + '">' + ic('share', 16) + L('공유하기', 'Share', '共有する', '分享') + '</button>';
+  } else if (live){
+    actions = '<button type="button" class="btn btn-key term-act-btn term-act-bid" data-action="open-term-bid" data-id="' + it.id + '"' + (top ? ' disabled' : '') + '>' + ic('bolt', 15) + (top ? L('최고 입찰자', 'Top bidder', '最高入札者', '我已领先') : L('입찰하기', 'Place bid', '入札する', '出价')) + '</button>'
+      + (bn ? '<button type="button" class="btn btn-fill term-act-btn term-act-buy" data-action="ask-buynow" data-id="' + it.id + '">' + ic('bolt', 14) + L('즉시구매', 'Buy Now', '即買い', '立即购买') + '</button>' : '');
+  }
+  return '<section class="term-col term-order" data-term-order="' + it.id + '" aria-label="' + esc(L('평균 시세 · 입찰', 'Average price & bid', '平均相場・入札', '平均行情 · 出价')) + '">'
+    + '<div class="term-col-head"><h3 class="term-col-title">' + esc(L('평균 시세', 'Avg price', '平均相場', '平均行情')) + '</h3>'
+    +   '<button type="button" class="term-expand" data-action="term-tab" data-tab="chart" data-scroll="1" aria-label="' + esc(L('상세 시세 차트로 확대', 'Open the full price chart', '詳細相場チャートで拡大', '打开详细行情图')) + '">' + ic('expand', 13) + '<span>' + esc(L('확대', 'Full', '拡大', '放大')) + '</span></button>'
+    + '</div>'
+    + '<div class="term-spark" id="term-spark">' + termSparkSVG(d) + '</div>'
+    + '<div class="term-spark-meta"><span>' + esc(termRangeLabelShort(days)) + '</span><b class="' + (up ? 'up' : 'down') + '">' + pctTxt + '</b></div>'
+    + '<div class="term-spark-stats">'
+    +   '<div class="term-spark-stat" data-term-stat="avg"><span>' + esc(L('평균가', 'Average', '平均', '平均价')) + '</span><b>' + money(d.avg) + '</b></div>'
+    +   '<div class="term-spark-stat" data-term-stat="hi"><span>' + esc(L('최고가', 'High', '最高', '最高价')) + '</span><b>' + money(d.hi) + '</b></div>'
+    +   '<div class="term-spark-stat" data-term-stat="lo"><span>' + esc(L('최저가', 'Low', '最低', '最低价')) + '</span><b>' + money(d.lo) + '</b></div>'
+    + '</div>'
+    + (actions ? '<div class="term-actions">' + actions + '</div>' : '')
+    + '</section>';
+}
+function termSplitHTML(it, now, top, flashing){
+  return '<div class="term-split">'
+    + termOrderBookHTML(it, now, top, flashing)
+    + termOrderTicketHTML(it, now, top)
+    + '</div>';
+}
+function renderPremiumTerminal(it){
+  var now = Date.now();
+  var live = it.status === 'live';
+  var top = isMeTop(it);
+  var min = it.current + INC;
+  var flashing = !!(S.bidFlash && S.bidFlash.id === it.id && now < S.bidFlash.until);
+  var actionHTML = live ? (it.mine ? ownerPanelHTML(it) : bidPanelHTML(it, top, min)) : outcomeHTML(it);
+
+  var tags = [];
+  if (it.proShop) tags.push(proShopBadgeHTML());
+  if (it.boost) tags.push(boostBadgeHTML(it));
+  tags.push(shipTagHTML(it));
+  tags.push(coaTagHTML(it));
+  tags.push(hotTagHTML(it));
+  tags.push('<span class="tag near" data-near="' + it.id + '" hidden>' + L('마감 임박', 'Ending soon') + '</span>');
+  if (it.extended) tags.push('<span class="tag ext">' + L('5분 자동 연장', 'Extended +5m') + (it.extCount > 1 ? ' ×' + it.extCount : '') + '</span>');
+  if (live && top) tags.push('<span class="tag me">' + L('내가 최고 입찰자', 'Top bidder') + '</span>');
+  if (live && it.autoMax) tags.push('<span class="tag ext">' + L('자동입찰 ' + money(it.autoMax), 'Auto-bid ' + money(it.autoMax), '自動入札 ' + money(it.autoMax), '自动出价 ' + money(it.autoMax)) + '</span>');
+  if (flashing) tags.push('<span class="tag ok">' + L('입찰 성공', 'Bid placed') + '</span>');
+  if (it.buyNowWinner) tags.push('<span class="tag ext">' + L('즉시구매 낙찰', 'Buy Now', '即買い落札', '立即购买成交') + '</span>');
+
+  var formatRow = '<div class="kv"><span>' + L('상품 형태', 'Format') + '</span><b>' + (it.form === 'digital' ? L('디지털 전달·라이선스', 'Digital delivery / license') : L('실물 배송', 'Physical delivery')) + '</b></div>';
+  var coaRow = it.coa ? '<div class="kv"><span>' + L('증빙', 'Proof') + '</span><b>' + coaLabel(it.cat) + '</b></div>' : '';
+
+  return '<header class="bar term-bar">'
+    + '<button type="button" class="icon-btn" data-action="back" aria-label="' + L('뒤로 가기', 'Back', '戻る', '返回') + '">' + ic('chevron-left', 24) + '</button>'
+    + '<h1 class="bar-title">' + L('프리미엄 터미널', 'Premium terminal', 'プレミアムターミナル', '高端终端') + '</h1>'
+    + '<button type="button" class="icon-btn" style="margin-left:auto" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成', '生成分享卡片')) + '">' + ic('share', 22) + '</button>'
+    + '</header>'
+    + termTickerHTML(it, now, top, flashing)
+    + termWindowHTML(it, now)
+    + termSplitHTML(it, now, top, flashing)
+    + '<div class="tags-row term-tags-row">' + tags.join('') + '</div>'
+    + '<p class="caption detail-fee term-fee" id="detail-fee-note">' + ic('shield', 13) + ' ' + buyerFeeLabel() + ' · ' + sellerFeeLabel() + ' · ' + firstSaleFeeWaiverText() + '</p>'
+    + '<div class="detail-share-row">'
+    + '<button type="button" class="btn btn-key btn-big btn-share-main" data-action="open-share" data-id="' + it.id + '">' + ic('share', 18) + L('공유 카드로 친구에게 알리기', 'Share this auction', '共有カードで友だちに知らせる') + '</button>'
+    + '<button type="button" class="btn btn-fill btn-big" style="width:auto;padding:0 14px" data-action="copy-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 문구 복사', 'Copy caption', '共有文面をコピー')) + '">' + ic('link', 18) + '</button>'
+    + '</div>'
+    + sellerTrustHTML(it)
+    + (it.proShop ? proShopBizInfoHTML(it) : '')
+    + actionHTML
+    + '<section class="card">'
+    + '<h3 class="sec-title">' + L('상품 정보', 'Item details', '商品情報') + '</h3>'
+    + '<div class="kv"><span>' + L('상태 등급', 'Condition', '状態ランク') + '</span><b>' + esc(condLabel(it.cond)) + '</b></div>'
+    + '<div class="kv"><span>' + L('배송 범위', 'Shipping', '配送範囲') + '</span><b>' + shipDesc(it.ship || (it.form === 'digital' ? 'digital' : 'worldwide')) + '</b></div>'
+    + formatRow
+    + coaRow
+    + '<p class="desc">' + esc(itDesc(it)) + '</p>'
+    + '</section>'
+    + '<p class="notice">' + L('GAVELON은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 GAVELON은 거래내역 등 자료 제공에 협조합니다.', 'GAVELON is a marketplace intermediary and not a party to the transaction. Responsibility for items and deals rests with the seller and buyer; GAVELON cooperates by providing transaction records in case of dispute.') + '</p>'
+    + detailBidBarHTML(it, top);
+}
+function termBidFeeHTML(amt){
+  var bf = buyerFeeOf(amt);
+  var total = amt + bf;
+  var sf = sellerFeeOf(amt);
+  var minApplied = sellerFeeMinApplied(amt);
+  return '<div class="kv"><span>' + L('입찰가', 'Bid amount', '入札額', '出价金额') + '</span><b>' + money(amt) + '</b></div>'
+    + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(bf) + '</b></div>'
+    + '<div class="kv total"><span>' + L('낙찰 시 결제총액', 'Total if you win', '落札時の支払総額', '中标时支付总额') + '</span><b>' + money(total) + '</b></div>'
+    + '<div class="kv term-fee-kv"><span>' + sellerFeeLabel() + '</span><b>−' + money(sf) + '</b></div>'
+    + (minApplied ? '<p class="caption">' + L('소액 거래 최소 판매 수수료 ₩2,000이 적용되었습니다.', 'Minimum seller fee of ₩2,000 applied for this small sale.', '少額取引の最低出品手数料 ₩2,000 が適用されました。', '本笔小额交易适用最低卖家手续费 ₩2,000。') + '</p>' : '')
+    + '<p class="caption" id="term-bid-fee-note">' + L('구매자 수수료 3%는 결제 시 추가되며, 낙찰 시 결제총액은 낙찰가 × 1.03입니다. 판매자 수수료 5%(최소 ₩2,000)는 판매자 정산에서 차감됩니다. PG·에스크로 수수료는 구매자 결제총액 기준입니다. · ' + firstSaleFeeWaiverText(), 'The 3% buyer fee is added at checkout; if you win, the payment total is the winning bid × 1.03. The 5% seller fee (min ₩2,000) is deducted from the seller payout. PG·escrow fees are based on the buyer payment total. · ' + firstSaleFeeWaiverText(), '購入者手数料3%は決済時に加算され、落札時の支払総額は落札価格 × 1.03です。出品者手数料5%（最低₩2,000）は出品者の精算から差し引かれます。PG・エスクロー手数料は購入者の支払総額基準です。 · ' + firstSaleFeeWaiverText(), '买家手续费 3% 在付款时加计，中标时支付总额为成交价 × 1.03。卖家手续费 5%（最低 ₩2,000）从卖家结算中扣除。PG·担保交易手续费按买家支付总额计算。 · ' + firstSaleFeeWaiverText()) + '</p>';
+}
+function termBidSheetHTML(id){
+  var it = S.items[id];
+  if (!it) return '';
+  var min = it.current + INC;
+  var bn = buyNowOf(it);
+  var amt = (S.termBid && S.termBid.id === id && Number.isFinite(Number(S.termBid.amt))) ? Number(S.termBid.amt) : min;
+  if (!(amt > 0)) amt = min;
+  var incOpts = [0, 5000, 10000].filter(function(inc){ return !bn || min + inc < bn; }).map(function(inc){
+    var v = min + inc;
+    var chipLbl = inc === 0 ? L('최소 입찰', 'Min bid', '最低入札', '最低出价') : ('+' + money(inc));
+    return '<button type="button" class="chip' + (v === amt ? ' sel' : '') + '" data-action="term-bid-set" data-amt="' + v + '" aria-pressed="' + (v === amt) + '">' + chipLbl + '</button>';
+  }).join('');
+  var okAmt = amt >= min && amt < 1000000000;
+  return '<div class="scrim">'
+    + '<div class="sheet buynow-sheet term-bid-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('입찰하기', 'Place a bid', '入札する', '出价')) + '">'
+    + '<div class="sheet-head"><h2>' + ic('bolt', 18) + ' ' + L('입찰하기', 'Place a bid', '入札する', '出价') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<div class="buynow-hero"><span class="thumb sm">' + thumbHTML(it) + '</span><b>' + esc(itTitle(it)) + '</b></div>'
+    + '<div class="term-bid-quote">'
+    +   '<div><span>' + esc(L('현재가', 'Current bid', '現在価格', '当前价')) + '</span><b>' + money(it.current) + '</b></div>'
+    +   '<div><span>' + esc(L('최소 입찰가', 'Minimum bid', '最低入札額', '最低出价')) + '</span><b>' + money(min) + '</b></div>'
+    + '</div>'
+    + '<div class="chips wrap term-bid-chips" role="group" aria-label="' + esc(L('빠른 입찰 금액', 'Quick bid amounts', 'クイック入札額', '快捷出价金额')) + '">' + incOpts + '</div>'
+    + '<label class="field-label" for="term-bid-input">' + esc(L('입찰가 (최소 ' + money(min) + ')', 'Bid amount (min ' + money(min) + ')', '入札額（最低 ' + money(min) + '）', '出价金额（最低 ' + money(min) + '）')) + '</label>'
+    + '<input id="term-bid-input" class="field" type="text" inputmode="' + (curr() === 'USD' ? 'decimal' : 'numeric') + '" autocomplete="off" value="' + esc(fmtInput(amt)) + '" aria-label="' + esc(L('입찰가 직접 입력', 'Enter bid amount', '入札額を直接入力', '直接输入出价')) + '">'
+    + '<div class="amount-box" id="term-bid-fee">' + termBidFeeHTML(amt) + '</div>'
+    + '<p class="caption term-bid-note">' + ic('shield', 13) + ' <span>' + esc(L('입찰 후 취소할 수 없습니다. 마감 5분 내 입찰은 5분 자동 연장됩니다.', 'Bids cannot be cancelled. A bid in the last 5 minutes extends the auction by 5 minutes.', '入札後はキャンセルできません。終了5分前の入札は5分自動延長されます。', '出价后不可取消。结束前 5 分钟出价将自动延长 5 分钟。')) + '</span></p>'
+    + (bn ? '<p class="caption">' + ic('bolt', 13) + ' ' + esc(L('즉시구매가(' + money(bn) + ') 이상 입찰하면 즉시구매로 전환됩니다.', 'Bidding at or above the Buy Now price (' + money(bn) + ') converts to a Buy Now purchase.', '即買い価格（' + money(bn) + '）以上の入札は即買いに切り替わります。', '出价达到或超过立即购买价（' + money(bn) + '）时将自动转为立即购买。')) + '</p>' : '')
+    + '<button type="button" class="btn btn-key btn-big" id="term-bid-confirm-btn" data-action="term-bid-confirm" data-id="' + it.id + '"' + (okAmt ? '' : ' disabled') + '>' + ic('bolt', 18) + ' ' + L(money(amt) + ' 입찰하기', 'Bid ' + money(amt), money(amt) + ' で入札', money(amt) + ' 出价') + '</button>'
+    + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + L('취소', 'Cancel', 'キャンセル', '取消') + '</button>'
+    + '</div></div>';
+}
+function refreshTermBid(){
+  if (!S.sheet || S.sheet.type !== 'termBid') return;
+  var it = S.items[S.sheet.id];
+  if (!it) return;
+  var amt = (S.termBid && S.termBid.id === it.id) ? Number(S.termBid.amt) : NaN;
+  var min = it.current + INC;
+  var box = document.getElementById('term-bid-fee');
+  if (box && Number.isFinite(amt) && amt > 0) box.innerHTML = termBidFeeHTML(amt);
+  var btn = document.getElementById('term-bid-confirm-btn');
+  if (btn){
+    var okAmt = Number.isFinite(amt) && amt >= min && amt < 1000000000;
+    btn.disabled = !okAmt;
+    btn.innerHTML = ic('bolt', 18) + ' ' + L(money(amt) + ' 입찰하기', 'Bid ' + money(amt), money(amt) + ' で入札', money(amt) + ' 出价');
+  }
+  try {
+    if (document.querySelectorAll){
+      var chips = document.querySelectorAll('.term-bid-chips .chip');
+      for (var i = 0; i < chips.length; i++){
+        var a = Number(chips[i].getAttribute('data-amt'));
+        if (chips[i].classList && chips[i].classList.toggle) chips[i].classList.toggle('sel', a === amt);
+      }
+    }
+  } catch (e) {}
+}
+
 function renderItemView(id){
   var it = S.items[id];
   if (!it){ S.view = { name: 'home' }; return renderHome(); }
+  /* v1.0.21: premium market items open the OKX-style auction terminal; standard market keeps the v1.0.20 layout */
+  if (marketIdOfItem(it) === 'premium') return renderPremiumTerminal(it);
   var live = it.status === 'live';
   var top = isMeTop(it);
   var min = it.current + INC;
@@ -4586,7 +5106,7 @@ function preparePngLink(svg, w, h){
     img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   } catch (e) {}
 }
-function shortformCardHTML(it, now){
+function shortformCardHTML(it, now, hidePreview){
   now = now || Date.now();
   var sf = parseShortform(it.videoUrl);
   if (sf){
@@ -4594,7 +5114,7 @@ function shortformCardHTML(it, now){
       + '<div class="row-between"><h3 class="sec-title">' + ic('play', 18) + L('숏폼 영상 연동', 'Short-form video linked', 'ショート動画連携') + '</h3>'
       + '<span class="platform-badge ' + (sf.platform === 'shorts' ? 'shorts' : '') + '">' + ic('play', 12) + esc(sf.label) + '</span></div>'
       + '<div class="shortform-row">'
-      + '<div class="shortform-preview">' + verticalCardHTML(it, now) + '</div>'
+      + (hidePreview ? '' : '<div class="shortform-preview">' + verticalCardHTML(it, now) + '</div>')
       + '<div class="shortform-info">'
       + '<p class="caption">' + L('릴스·쇼츠에 올릴 9:16 세로 카드 미리보기입니다.', 'Preview of the 9:16 vertical card for Reels and Shorts.', 'リール・ショーツ用9:16縦型カードのプレビューです。') + '</p>'
       + '<p class="shortform-url">' + esc(sf.url) + '</p>'
@@ -5243,6 +5763,8 @@ function renderSheet(){
     root.innerHTML = paySheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'buynow'){
     root.innerHTML = buyNowSheetHTML(S.sheet.id);
+  } else if (S.sheet.type === 'termBid'){
+    root.innerHTML = termBidSheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'share'){
     root.innerHTML = shareSheetHTML(S.sheet.id);
   } else if (S.sheet.type === 'prefs'){
@@ -5567,6 +6089,8 @@ function resetAll(){
   S.marketCat = 'all';
   S.marketSort = 'ending';
   S.chartRange = CHART_DEFAULT_RANGE;
+  S.termTab = 'media';
+  S.termBid = null;
   S.pgSimAmt = 50000;
   S.bulkCsv = null;
   S.bulkPreview = null;
@@ -5696,9 +6220,56 @@ function runActionEl(el){
       break;
     case 'open-item':
       S.endConfirm = false;
+      S.termTab = 'media';
+      S.termBid = null;
       S.view = { name: 'item', id: id };
       render();
       break;
+    case 'term-tab': {
+      var tt = el.getAttribute('data-tab');
+      S.termTab = TERM_TABS.indexOf(tt) >= 0 ? tt : 'media';
+      S.endConfirm = false;
+      render();
+      if (el.getAttribute('data-scroll') === '1'){
+        try { var tw = document.getElementById('term-window'); if (tw && tw.scrollIntoView) tw.scrollIntoView({ block: 'start' }); } catch (e) {}
+      }
+      break;
+    }
+    case 'live-soon': {
+      toast([L('라이브 방송은 Phase 2 예정입니다', 'Live streaming is planned for Phase 2', 'ライブ配信は Phase 2 で予定しています', '直播功能预计在 Phase 2 推出'), L('지금은 숏폼 미리보기와 LIVE 예정 배지만 제공되며 실제 방송 서버·스트리밍은 아직 연결되지 않았습니다.', 'This build only shows the short-form preview and the LIVE soon badge — no live server or streaming is connected yet.', '現在はショートプレビューと LIVE 予定バッジのみで、実際の配信サーバー・ストリーミングはまだ接続されていません。', '目前仅提供短视频预览与 LIVE 预告徽标，尚未接入真实直播服务器与推流。')], 4200);
+      break;
+    }
+    case 'open-term-bid': {
+      var itob = S.items[id]; if (!itob) break;
+      if (itob.status !== 'live'){ toast(L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。')); break; }
+      if (itob.mine){ toast(L('내가 등록한 경매에는 입찰할 수 없습니다.', 'You cannot bid on your own listing.', '自分の出品には入札できません。', '无法对自己发布的拍卖出价。')); break; }
+      if (isMeTop(itob)){ toast(L('이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.', 'You are already the top bidder. Try raising your auto-bid limit.', 'すでに最高入札者です。自動入札の上限を上げてみてください。', '您已是最高出价者。请尝试提高自动出价上限。')); break; }
+      var startAmt = itob.current + INC;
+      S.termBid = { id: id, amt: startAmt };
+      S.sheet = { type: 'termBid', id: id, amt: startAmt };
+      renderSheet();
+      break;
+    }
+    case 'term-bid-set': {
+      if (!S.sheet || S.sheet.type !== 'termBid') break;
+      var chosen = parseInt(el.getAttribute('data-amt'), 10);
+      if (!isFinite(chosen)) break;
+      if (S.termBid && S.termBid.id === S.sheet.id) S.termBid.amt = chosen;
+      S.sheet.amt = chosen;
+      renderSheet();
+      break;
+    }
+    case 'term-bid-confirm': {
+      var itbc = S.items[id]; if (!itbc) break;
+      var amtbc = (S.termBid && S.termBid.id === id) ? Number(S.termBid.amt) : NaN;
+      if (!Number.isFinite(amtbc) || amtbc <= 0){ toast(L('입찰가를 입력해 주세요.', 'Enter a bid amount.', '入札額を入力してください。', '请输入出价金额。')); break; }
+      var resbc = placeMyBid(itbc, amtbc);
+      S.sheet = null; S.termBid = null;
+      if (!resbc.ok){ toast(resbc.msg); render(); break; }
+      if (resbc.buyNow){ S.endConfirm = false; S.view = { name: 'order', id: id }; toast(resbc.lines, 3800); render(); break; }
+      bidSuccess(itbc, resbc);
+      break;
+    }
     case 'quick-bid': {
       var it = S.items[id]; if (!it) break;
       var inc = parseInt(el.getAttribute('data-inc'), 10) || 1000;
@@ -6194,6 +6765,12 @@ document.addEventListener('input', function(e){
     refreshBuyNow();
   } else if (t.id === 'bid-input'){
     t.value = formatAmountInput(t.value);
+  } else if (t.id === 'term-bid-input'){
+    t.value = formatAmountInput(t.value);
+    var tbAmt = parseInputToKrw(t.value, curr());
+    if (S.termBid) S.termBid.amt = tbAmt;
+    if (S.sheet && S.sheet.type === 'termBid') S.sheet.amt = tbAmt;
+    refreshTermBid();
   } else if (t.id === 'auto-input'){
     t.value = formatAmountInput(t.value);
   } else if (t.id === 'track-no'){
