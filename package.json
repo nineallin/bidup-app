@@ -1,8 +1,8 @@
 {
   "name": "bidup-app",
-  "version": "1.0.23",
+  "version": "1.0.24",
   "private": true,
-  "description": "GAVELON C2C Auction App (Android APK)",
+  "description": "톡땅 C2C Auction App (Android APK)",
   "scripts": {
     "sync": "cap sync android",
     "build:debug": "cd android && ./gradlew assembleDebug"

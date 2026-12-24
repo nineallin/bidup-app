@@ -1,6 +1,6 @@
 {
   "appId": "com.bidup.app",
-  "appName": "GAVELON",
+  "appName": "톡땅",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
@@ -9,7 +9,7 @@
     "SplashScreen": {
       "launchShowDuration": 1500,
       "launchAutoHide": true,
-      "backgroundColor": "#0B0C10",
+      "backgroundColor": "#081122",
       "androidScaleType": "CENTER_CROP",
       "showSpinner": false
     }
