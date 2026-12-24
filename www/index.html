@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.28">
+<meta name="app-version" content="1.0.29">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1206,6 +1206,81 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-plan-compare .caption{font-size:11px; line-height:1.45}
 #pg-sim-sub-on{color:#93C7A3; display:flex; align-items:flex-start; gap:5px; line-height:1.4}
 
+/* ---------- v1.0.29 PRO SHOP 정가(고정가) 상세 · 선택형 드롭 · 장바구니 ---------- */
+.ps-hero-top-right{display:flex; align-items:center; gap:6px; min-width:0}
+.ps-cart-btn{display:inline-flex; align-items:center; gap:5px; min-height:34px; padding:0 11px; border-radius:999px; border:1px solid var(--gold); background:rgb(8 17 34 / .78); color:var(--gold-light); font-family:inherit; font-size:11px; font-weight:700; letter-spacing:.02em; white-space:nowrap; cursor:pointer; flex:none}
+.ps-cart-btn b{font-weight:800; color:#F5E6C4}
+.ps-cart-btn:active{transform:scale(.97)}
+.ps-cart-btn .glyph{color:var(--gold); flex:none}
+.ps-mode-badge{position:absolute; top:6px; right:6px; display:inline-flex; align-items:center; font-size:9.5px; font-weight:800; letter-spacing:.03em; border-radius:999px; padding:3px 7px; white-space:nowrap; z-index:1}
+.ps-mode-badge.ps-mode-fixed{color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4)}
+.ps-mode-badge.ps-mode-drop{color:#D6F8F1; background:rgb(8 17 34 / .82); border:1px solid rgb(127 209 193 / .65)}
+.ps-item-price .ps-item-old{font-size:10.5px; color:var(--quiet); text-decoration:line-through; margin-left:5px; font-weight:500}
+.ps-item-drop-open{margin-top:1px; font-size:10.5px; font-weight:800; color:#D6F8F1; display:inline-flex; align-items:center; gap:3px; white-space:nowrap}
+.ps-item-drop-open .glyph{color:#9FE3D5; flex:none}
+.psf-card{gap:12px; padding:14px 14px 16px; border:1px solid var(--gold-line); min-width:0}
+.psf-bar{gap:8px}
+.psf-bar .ps-cart-btn{margin-left:auto}
+.psf-media{position:relative; width:100%; border-radius:16px; overflow:hidden; border:1px solid var(--gold-line); background:radial-gradient(circle at 50% 38%, #1B3358, #0D1B35 78%); aspect-ratio:4 / 3; display:flex; align-items:center; justify-content:center}
+.psf-media img{width:100%; height:100%; object-fit:cover; display:block}
+.psf-media svg{width:auto; height:82%; max-width:82%}
+.psf-media-tag{position:absolute; left:10px; top:10px; font-size:10px; font-weight:800; letter-spacing:.06em; color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-radius:999px; padding:4px 9px; white-space:nowrap}
+.psf-brandrow{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0}
+.psf-shop{font-size:13px; font-weight:800; color:#F8F3E6}
+.psf-title{font-family:var(--serif); font-size:20px; font-weight:800; line-height:1.28; color:var(--text); letter-spacing:-.01em; overflow-wrap:anywhere}
+.psf-sub{line-height:1.4}
+.psf-price-row{display:flex; align-items:baseline; gap:7px; flex-wrap:wrap; min-width:0}
+.psf-price{font-family:var(--serif); font-size:28px; font-weight:800; color:var(--gold-light); line-height:1.05; white-space:nowrap}
+.psf-old{font-size:13px; color:var(--quiet); text-decoration:line-through; white-space:nowrap}
+.psf-off{font-size:12px; font-weight:800; color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-radius:999px; padding:3px 8px; white-space:nowrap}
+.psf-price-note{line-height:1.45}
+.psf-price-note .glyph{color:#9FE3D5; vertical-align:-1px}
+.psf-sec{display:flex; flex-direction:column; gap:6px; min-width:0}
+.psf-sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0}
+.psf-opt-name{font-size:12px; color:var(--gold-light); font-weight:700; text-align:right}
+.psf-chips .chip{min-height:38px; font-size:13px; padding:0 12px}
+.psf-stock-row{display:flex; align-items:center; justify-content:space-between; gap:10px; min-width:0}
+.psf-stock{font-size:12.5px; font-weight:700; color:#9FE3D5; display:inline-flex; align-items:center; gap:4px; white-space:nowrap}
+.psf-stock.soldout{color:#F0A0A0}
+.psf-stock .glyph{flex:none}
+.psf-qty{display:inline-flex; align-items:center; border:1px solid var(--gold-line); border-radius:12px; overflow:hidden; background:var(--fill); flex:none}
+.psf-qty-btn{width:40px; height:40px; border:0; background:transparent; color:var(--gold-light); font-size:19px; font-weight:700; line-height:1; cursor:pointer; font-family:inherit}
+.psf-qty-btn[disabled]{opacity:.35; cursor:default}
+.psf-qty-btn:active:not([disabled]){background:rgb(212 175 55 / .16)}
+.psf-qty-val{min-width:34px; text-align:center; font-size:15px; font-weight:800; color:var(--text)}
+.psf-fee{gap:6px; min-width:0}
+.psf-fee .caption{line-height:1.45}
+.psf-cta{display:flex; flex-direction:column; gap:8px}
+.psf-soldout{padding:10px 12px; border-radius:12px; border:1px solid rgb(240 160 160 / .45); background:rgb(240 160 160 / .08); color:#F6C4C4; font-size:13px; font-weight:700; text-align:center}
+.psf-legal{gap:7px; border:1px solid rgb(127 209 193 / .34)}
+.psf-legal .sec-title .glyph{color:#9FE3D5}
+.psf-legal-list{display:flex; flex-direction:column; gap:5px; margin:0; padding:0; list-style:none}
+.psf-legal-list li{display:flex; align-items:flex-start; gap:5px; font-size:12px; line-height:1.45; color:var(--quiet)}
+.psf-legal-list .glyph{flex:none; margin-top:1px; color:#9FE3D5}
+.psf-info{gap:8px; border:1px solid var(--gold-line)}
+.psf-info .desc{line-height:1.55; white-space:pre-line; overflow-wrap:anywhere}
+.ps-cart-sheet{gap:10px}
+.pscart-lines{display:flex; flex-direction:column; gap:8px; min-width:0}
+.pscart-line{display:flex; align-items:flex-start; gap:9px; padding:9px; border-radius:14px; background:var(--fill); border:1px solid var(--gold-line); min-width:0}
+.pscart-media{flex:0 0 54px; width:54px; height:54px; border-radius:10px; overflow:hidden; background:radial-gradient(circle at 50% 40%, #1B3358, #0D1B35 78%); display:flex; align-items:center; justify-content:center}
+.pscart-media svg{width:80%; height:80%}
+.pscart-media img{width:100%; height:100%; object-fit:cover; display:block}
+.pscart-body{flex:1; min-width:0; display:flex; flex-direction:column; gap:3px}
+.pscart-shop{font-size:10px; color:#9FE3D5; font-weight:700; line-height:1.3}
+.pscart-title{font-size:12.5px; line-height:1.35; color:var(--text); font-weight:600; overflow-wrap:anywhere}
+.pscart-opt{font-size:11px; color:var(--quiet); line-height:1.35; overflow-wrap:anywhere}
+.pscart-foot{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:2px}
+.pscart-qty{display:inline-flex; align-items:center; border:1px solid var(--gold-line); border-radius:10px; overflow:hidden; background:var(--card); flex:none}
+.pscart-qty button{width:32px; height:32px; border:0; background:transparent; color:var(--gold-light); font-size:16px; font-weight:700; cursor:pointer; font-family:inherit}
+.pscart-qty button[disabled]{opacity:.35}
+.pscart-qty span{min-width:26px; text-align:center; font-size:13px; font-weight:800}
+.pscart-lt{font-size:13px; font-weight:800; color:var(--gold-light); margin-left:auto; white-space:nowrap}
+.pscart-remove{border:0; background:transparent; color:var(--quiet); font-size:11px; font-family:inherit; padding:6px 2px; cursor:pointer; text-decoration:underline; flex:none}
+.pscheckout-lines{display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--quiet); line-height:1.45; overflow-wrap:anywhere}
+.pscheckout-auth{display:flex; align-items:center; gap:5px; font-size:11.5px; color:#BFE5DE; padding:8px 10px; border-radius:12px; background:rgb(127 209 193 / .08); border:1px solid rgb(127 209 193 / .30); line-height:1.4}
+.pscheckout-auth .glyph{flex:none; color:#9FE3D5}
+.ps-drop-tag{color:#D6F8F1; background:rgb(127 209 193 / .14); border:1px solid rgb(127 209 193 / .5)}
+@media (max-width:359px){.psf-price{font-size:25px} .psf-title{font-size:18px} .ps-cart-btn{font-size:10.5px; padding:0 9px}}
 /* ---------- v1.0.28 PRO SHOP 10s 30fps entrance film (v1.0.27 arcade film stays for background loops) ---------- */
 .market-card-fallback.proshop{background-image:linear-gradient(180deg, rgb(8 17 34 / .28), rgb(8 17 34 / .6)), url('tokttang-proshop-arcade-poster.jpg')}
 .market-card-shade.proshop{position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(145deg, rgb(8 17 34 / .6) 0%, rgb(8 17 34 / .24) 46%, rgb(212 175 55 / .16) 100%), linear-gradient(180deg, rgb(8 17 34 / .04) 28%, rgb(8 17 34 / .86) 100%)}
@@ -1537,7 +1612,7 @@ var DEMO = [
     bids: [[120000,'튜브***',186],[122000,'S***',171],[125000,'음악***',150],[128000,'튜브***',122],[133000,'가전***',95],[139000,'S***',64],[145000,'튜브***',38]]
   },
   {
-    id: 'd2', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster',
+    id: 'd2', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'drop',
     title: '포켓몬 리자몽 1st Edition PSA 9 (영문)', title_en: 'Pokémon Charizard 1st Edition PSA 9 (English)', title_jp: 'ポケモン リザードン 1st Edition PSA 9（英語版）', title_zh: '宝可梦 喷火龙 1st Edition PSA 9（英文版）', cond: 'PSA 9',
     seller: '카드마스터', seller_en: 'CardMaster', seller_jp: 'カードマスター', seller_zh: '卡牌大师', trust: 4.7, deals: 214, start: 850000, current: 1120000, minsLeft: 340, market: 1650000, boost: 'gold', buyNowPrice: 1390000,
     desc: '1999년 베이스 세트 1st Edition 리자몽 PSA 9 등급입니다.\n케이스 스크래치 없으며 슬랩번호 검색 가능합니다. 안전결제(에스크로)만 진행합니다.',
@@ -1546,7 +1621,7 @@ var DEMO = [
     bids: [[850000,'TCG***',330],[870000,'포켓***',300],[890000,'카드***',271],[910000,'TCG***',240],[940000,'포켓***',210],[970000,'카드***',179],[1000000,'TCG***',150],[1030000,'포켓***',121],[1060000,'카드***',90],[1080000,'TCG***',61],[1100000,'포켓***',32],[1120000,'카드***',11]]
   },
   {
-    id: 'd6', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono',
+    id: 'd6', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'drop',
     title: '작가 친필 에디션 실크스크린 원화 「Blue Hour」 (에디션 3/30 · COA 포함)',
     title_en: 'Hand-signed Silkscreen Original “Blue Hour” (Edition 3/30 · COA included)', title_jp: '作家直筆サイン入り シルクスクリーン原画「Blue Hour」（エディション 3/30 · COA付き）', title_zh: '艺术家亲笔签名 丝网版原画《Blue Hour》（版数 3/30 · 含 COA）', cond: 'S급',
     seller: '스튜디오 모노', seller_en: 'Studio Mono', seller_jp: 'スタジオ モノ', seller_zh: '莫诺工作室', trust: 4.9, deals: 47, start: 350000, current: 420000, minsLeft: 245, market: 650000, buyNowPrice: 590000,
@@ -1650,42 +1725,42 @@ var DEMO = [
     bids: [[100,'게임***',260],[1100,'박스***',230],[3100,'레트***',190],[5100,'게임***',150],[8100,'박스***',110],[11000,'레트***',70],[14000,'게임***',30]]
   },
   {
-    id: 'd15', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab',
+    id: 'd15', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 349000, originalPrice: 429000, options: ['블랙', '실버'], stock: 12,
     title: '소니 WH-1000XM5 무선 노이즈캔슬링 헤드폰 (정품 리퍼비시)', cond: 'A급',
     seller: '사운드랩', trust: 4.8, deals: 312, start: 250000, current: 289000, minsLeft: 210, market: 429000, buyNowPrice: 349000,
     desc: '사운드랩 정품 리퍼비시 소니 WH-1000XM5입니다. 노이즈캔슬링·배터리·블루투스 정상 작동 검수 완료.\n전용 케이스, 케이블, 설명서 포함. 구매 후 7일 이내 청약철회 가능합니다.',
     bids: [[250000,'사운***',180],[258000,'헤드***',140],[268000,'사운***',100],[278000,'테크***',60],[289000,'리퍼***',18]]
   },
   {
-    id: 'd16', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab',
+    id: 'd16', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 319000, originalPrice: 399000, options: ['블랙'], stock: 8,
     title: '젠하이저 HD 600 오픈형 레퍼런스 헤드폰 (정품)', cond: 'S급',
     seller: '사운드랩', trust: 4.8, deals: 312, start: 210000, current: 245000, minsLeft: 96, market: 399000, buyNowPrice: 319000,
     desc: '젠하이저 HD 600 정품 오픈형 레퍼런스 헤드폰입니다. 이어패드·헤드밴드 상태 양호.\n정품 케이블(6.3mm 변환 어댑터) 포함, 사운드랩 검수 완료. 7일 청약철회·반품 가능합니다.',
     bids: [[210000,'오디***',90],[220000,'헤드***',70],[230000,'사운***',44],[245000,'스튜***',12]]
   },
   {
-    id: 'd17', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster',
+    id: 'd17', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 520000, originalPrice: 600000, options: ['PSA 10 · 영문'], stock: 4,
     title: '포켓몬 뮤츠 1st Edition PSA 10 (영문 · 베이스 세트)', cond: 'PSA 10',
     seller: '카드마스터', trust: 4.7, deals: 214, start: 380000, current: 425000, minsLeft: 150, market: 600000, buyNowPrice: 520000,
     desc: '1999년 베이스 세트 1st Edition 뮤츠 PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.\n카드마스터 검수 및 안전 포장 발송. 수령 후 7일 이내 청약철회 가능(봉인 훼손 제외).',
     bids: [[380000,'카드***',120],[392000,'TCG***',95],[405000,'뮤츠***',70],[415000,'카드***',40],[425000,'수집***',14]]
   },
   {
-    id: 'd18', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono',
+    id: 'd18', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 240000, originalPrice: 280000, options: ['50×70cm'], stock: 6,
     title: '한정판 실크스크린 판화 「Seoul Dawn」 (에디션 12/50 · COA 포함)', cond: 'S급',
     seller: '스튜디오 모노', trust: 4.9, deals: 47, start: 150000, current: 172000, minsLeft: 65, market: 280000, buyNowPrice: 240000,
     desc: '스튜디오 모노가 직접 인쇄한 실크스크린 판화 「Seoul Dawn」 에디션 12/50입니다. 50×70cm.\n작가 서명 및 COA 동봉, 전용 아트 포장 배송. 수령 후 7일 이내 청약철회·반품 가능합니다.',
     bids: [[150000,'아트***',80],[158000,'컬렉***',55],[165000,'갤러***',30],[172000,'모노***',9]]
   },
   {
-    id: 'd19', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab',
+    id: 'd19', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 225000, originalPrice: 329000, options: ['화이트', '블랙'], stock: 10,
     title: '보스 QuietComfort 45 무선 헤드폰 (화이트 · 정품 리퍼)', cond: 'B급',
     seller: '사운드랩', trust: 4.8, deals: 312, start: 140000, current: 158000, minsLeft: 420, market: 329000, buyNowPrice: 225000,
     desc: '보스 QuietComfort 45 화이트 정품 리퍼비시 모델입니다. 노이즈캔슬링·마이크 정상.\n외관 미세 사용감 외 기능 이상 없음, 전용 케이스 포함. 7일 청약철회·반품 가능합니다.',
     bids: [[140000,'보스***',210],[145000,'테크***',160],[150000,'사운***',100],[158000,'리퍼***',35]]
   },
   {
-    id: 'd20', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster',
+    id: 'd20', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 165000, originalPrice: 210000, options: ['일판'], stock: 5,
     title: '원피스 카드게임 루피 리더 패러렐 PSA 10 (일판)', cond: 'PSA 10',
     seller: '카드마스터', trust: 4.7, deals: 214, start: 95000, current: 112000, minsLeft: 55, market: 210000, buyNowPrice: 165000,
     desc: '원피스 카드게임 루피 리더 패러렐(일판) PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.\n카드마스터 검수 후 안전 포장 발송. 수령 후 7일 이내 청약철회 가능(봉인 훼손 제외).',
@@ -1974,6 +2049,10 @@ var S = {
   marketShop: 'all',
   proshopCsv: null,
   proshopCsvPreview: null,
+  proshopCart: [],
+  proshopOpt: {},
+  proshopQty: {},
+  proshopCheckout: null,
   auth: { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' },
   pendingAuth: null,
   proShop: false,
@@ -2009,7 +2088,11 @@ function loadStore(now){
       title_jp: d.title_jp || null, title_zh: d.title_zh || null, desc_en: d.desc_en || null, desc_jp: d.desc_jp || null, desc_zh: d.desc_zh || null,
       seller_en: d.seller_en || null, seller_jp: d.seller_jp || null, seller_zh: d.seller_zh || null, cond: d.cond, desc: d.desc, seller: d.seller,
       trust: d.trust, deals: d.deals || 0, market: d.market || 0, start: d.start, form: d.form || 'physical', ship: d.ship || 'korea', coa: !!d.coa,
-      buyNowPrice: d.buyNowPrice || null, boost: d.boost || null, proShop: !!d.proShop, shopId: d.shopId || null, custom: false
+      buyNowPrice: d.buyNowPrice || null, boost: d.boost || null, proShop: !!d.proShop, shopId: d.shopId || null, custom: false,
+      saleMode: d.saleMode === 'drop' ? 'drop' : (d.proShop ? 'fixed' : null),
+      fixedPrice: d.fixedPrice || null, originalPrice: d.originalPrice || null,
+      options: Array.isArray(d.options) ? d.options.slice() : [],
+      stock: d.stock != null ? Number(d.stock) : (d.proShop ? 1 : null)
     };
     if (raw && typeof raw === 'object'){
       S.items[d.id] = Object.assign({}, base, {
@@ -2099,6 +2182,8 @@ function loadStore(now){
   loadAuth();
   loadProShop();
   loadSellerPro();
+  loadProShopStockOverrides();
+  proShopCartLoad();
 }
 
 function saveItem(it){
@@ -2156,6 +2241,7 @@ function buyNowText(krw){
 function buyNowPurchase(it, opts){
   opts = opts || {};
   if (!it) return { ok: false, msg: L('상품을 찾을 수 없습니다.', 'Item not found.', '商品が見つかりません。', '未找到商品。') };
+  if (proShopIsFixed(it)) return { ok: false, msg: proShopFixedOrderMsg() };
   if (it.status !== 'live') return { ok: false, msg: L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。') };
   if (opts.by !== 'other' && it.mine) return { ok: false, msg: L('내가 등록한 경매는 즉시구매할 수 없습니다.', 'You cannot use Buy Now on your own listing.', '自分の出品は即買いできません。', '无法对自己发布的拍卖使用立即购买。') };
   var bn = buyNowOf(it);
@@ -2188,6 +2274,7 @@ function buyNowPurchase(it, opts){
 }
 function placeMyBid(it, amount){
   var now = Date.now();
+  if (proShopIsFixed(it)) return { ok: false, msg: proShopFixedOrderMsg() };
   if (it.status !== 'live') return { ok: false, msg: L('종료된 경매입니다.', 'This auction has ended.') };
   if (now >= it.endsAt){ endAuction(it, {}); return { ok: false, msg: L('마감된 경매입니다.', 'This auction is closed.') }; }
   if (it.mine) return { ok: false, msg: L('내가 등록한 경매에는 입찰할 수 없습니다.', 'You cannot bid on your own listing.') };
@@ -2216,6 +2303,7 @@ function placeMyBid(it, amount){
 }
 function setAutoBid(it, max){
   var now = Date.now();
+  if (proShopIsFixed(it)) return { ok: false, msg: proShopFixedOrderMsg() };
   if (it.status !== 'live') return { ok: false, msg: L('종료된 경매입니다.', 'This auction has ended.') };
   if (now >= it.endsAt){ endAuction(it, {}); return { ok: false, msg: L('마감된 경매입니다.', 'This auction is closed.') }; }
   if (it.mine) return { ok: false, msg: L('내가 등록한 경매에는 자동입찰을 설정할 수 없습니다.', 'You cannot set auto-bid on your own listing.') };
@@ -2421,7 +2509,7 @@ var AUTH_BANKS = [
   { ko: '카카오뱅크', en: 'KakaoBank', jp: 'KakaoBank', zh: 'KakaoBank' },
   { ko: '토스뱅크', en: 'Toss Bank', jp: 'Toss Bank', zh: 'Toss Bank' }
 ];
-var NEED_PHONE_ACTIONS = { 'quick-bid': 1, 'direct-bid': 1, 'set-auto': 1, 'ask-buynow': 1, 'confirm-buynow': 1, 'term-bid-confirm': 1, 'order-pay': 1, 'order-simpay': 1, 'reg-submit': 1 };
+var NEED_PHONE_ACTIONS = { 'quick-bid': 1, 'direct-bid': 1, 'set-auto': 1, 'ask-buynow': 1, 'confirm-buynow': 1, 'term-bid-confirm': 1, 'order-pay': 1, 'order-simpay': 1, 'reg-submit': 1, 'psf-buy-now': 1, 'proshop-cart-checkout': 1 };
 var NEED_BANK_ACTIONS = { 'reg-submit': 1, 'order-confirm': 1 };
 function authBankLabel(b){ return L(b.ko, b.en, b.jp, b.zh); }
 function loadAuth(){
@@ -3490,8 +3578,9 @@ function marketOf(it){
 }
 function savingsPct(it){
   var mk = marketOf(it);
-  if (!mk || mk <= 0 || !it || !it.current) return 0;
-  var pct = Math.round((1 - it.current / mk) * 100);
+  var cur = (it && it.proShop && proShopSaleModeOf(it) === 'fixed') ? proShopFixedPriceOf(it) : (it && it.current);
+  if (!mk || mk <= 0 || !it || !cur) return 0;
+  var pct = Math.round((1 - cur / mk) * 100);
   return Math.max(0, Math.min(95, pct));
 }
 function itemSearchText(it){
@@ -3595,8 +3684,17 @@ function itemCardHTML(it){
   var live = it.status === 'live';
   var pct = savingsPct(it);
   var mk = marketOf(it);
+  var fixedPro = !!(it && it.proShop) && proShopSaleModeOf(it) === 'fixed';
+  var shownPrice = fixedPro ? proShopFixedPriceOf(it) : it.current;
   var foot = '';
-  if (live){
+  if (fixedPro){
+    var fst = proShopStockOf(it);
+    var fop = proShopOptionsOf(it);
+    foot = '<span class="item-foot">' + shipTagHTML(it) + '<span class="tag ok">' + L('정가', 'Fixed price', '定価', '定价') + '</span>'
+      + (fst > 0 ? '<span class="caption">' + esc(L('재고 ' + fst + '개 · 바로구매', fst + ' in stock · Buy now', '在庫 ' + fst + '点・即買い', '库存 ' + fst + ' 件 · 立即购买')) + '</span>' : '<span class="tag">' + L('품절', 'Sold out', '売り切れ', '售罄') + '</span>')
+      + (fop.length ? '<span class="tag">' + esc(L('옵션 ' + fop.length, fop.length + ' options', 'オプション ' + fop.length, '选项 ' + fop.length)) + '</span>' : '')
+      + '</span>';
+  } else if (live){
     foot = '<span class="item-foot">'
       + shipTagHTML(it)
       + hotTagHTML(it)
@@ -3622,11 +3720,11 @@ function itemCardHTML(it){
     + (it.proShop ? '<span class="item-proshop-row">' + proShopBadgeHTML() + '</span>' : '')
     + '<span class="item-title">' + esc(itTitle(it)) + '</span>'
     + trustLineHTML(it)
-    + '<span class="item-price-row"><span class="price price-now">' + priceBHTML(it.current) + '</span>'
+    + '<span class="item-price-row"><span class="price price-now">' + priceBHTML(shownPrice) + '</span>'
     + (pct > 0 ? '<span class="deal-pct">-' + pct + '%</span>' : '')
     + '</span>'
-    + (mk > it.current && pct > 0 ? '<span class="market-note"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s> · ' + L('시세 대비 절약', 'below market', '相場よりお得') + '</span>' : '')
-    + (live && buyNowOf(it) ? '<span class="item-buynow-row"><span class="buynow-tag">' + ic('bolt', 12) + esc(buyNowText(buyNowOf(it))) + '</span></span>' : '')
+    + (mk > shownPrice && pct > 0 ? '<span class="market-note"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s> · ' + L('시세 대비 절약', 'below market', '相場よりお得') + '</span>' : '')
+    + (live && !fixedPro && buyNowOf(it) ? '<span class="item-buynow-row"><span class="buynow-tag">' + ic('bolt', 12) + esc(buyNowText(buyNowOf(it))) + '</span></span>' : '')
     + foot
     + '</span>'
     + '</button>'
@@ -3693,7 +3791,7 @@ function homeFeedHTML(){
   if (S.explore === 'all' && !S.query && S.cat === 'all' && (!S.sub || S.sub === 'all')){
     filtered = capProShopTop(filtered);
   }
-  var deals = liveList.filter(passes).slice(0, 6);
+  var deals = liveList.filter(passes).filter(function(it){ return !(it.proShop && proShopSaleModeOf(it) === 'fixed'); }).slice(0, 6);
   var html = '';
   if (deals.length){
     html += '<section class="home-section">'
@@ -3835,10 +3933,11 @@ function marketFilteredItems(marketId, now){
   var out = liveList.concat(endedList);
   if (sort === 'hot') out.sort(function(a, b){ return (boostRank(b) - boostRank(a)) || (b.bids.length - a.bids.length) || (watchingNow(b, now) - watchingNow(a, now)); });
   else if (sort === 'deal30') out.sort(function(a, b){ return (boostRank(b) - boostRank(a)) || (savingsPct(b) - savingsPct(a)); });
-  else if (sort === 'price_high') out.sort(function(a, b){ return (Number(b.current) || 0) - (Number(a.current) || 0); });
-  else if (sort === 'price_low') out.sort(function(a, b){ return (Number(a.current) || 0) - (Number(b.current) || 0); });
+  else if (sort === 'price_high') out.sort(function(a, b){ return marketSortPriceOf(b) - marketSortPriceOf(a); });
+  else if (sort === 'price_low') out.sort(function(a, b){ return marketSortPriceOf(a) - marketSortPriceOf(b); });
   return out;
 }
+function marketSortPriceOf(it){ return (it && it.proShop && proShopSaleModeOf(it) === 'fixed') ? proShopFixedPriceOf(it) : (Number(it && it.current) || 0); }
 function marketFeedHTML(marketId){
   var m = marketId === 'premium' ? 'premium' : 'used';
   var now = Date.now();
@@ -3901,6 +4000,152 @@ function proShopFloorLabel(cat){
   var fl = { art: '1층 아트·프린트', tcg: '2층 카드·수집', elec: '3층 테크·오디오', fashion: '4층 패션', music: '5층 음악·음반', living: '6층 리빙·디자인', hobby: '7층 취미·스포츠', bundle: '8층 번들·미스터리' };
   return fl[cat] || (catName(cat) + ' 층');
 }
+/* ---------- v1.0.29 PRO SHOP 정가(고정가) · 선택형 드롭 · 장바구니 ---------- */
+var KEY_PROSHOP_CART = 'bidup_proshop_cart';
+var KEY_PROSHOP_STOCK = 'bidup_proshop_stock';
+var KEY_PROSHOP_ORDERS = 'bidup_proshop_orders';
+function proShopSaleModeOf(it){ return (it && it.saleMode === 'drop') ? 'drop' : 'fixed'; }
+function proShopIsFixed(it){ return !!(it && it.proShop) && proShopSaleModeOf(it) === 'fixed'; }
+function proShopIsDrop(it){ return !!(it && it.proShop) && proShopSaleModeOf(it) === 'drop'; }
+function proShopFixedOrderMsg(){
+  return L('정가 상품은 장바구니·바로 구매로 주문해 주세요.', 'Order fixed-price items through the cart or Buy now.', '定価商品はカートまたは今すぐ購入から注文してください。', '固定价商品请通过购物车或立即购买下单。');
+}
+function proShopFixedPriceOf(it){
+  if (!it) return 0;
+  var p = Number(it.fixedPrice);
+  if (isFinite(p) && p > 0) return Math.round(p);
+  var bn = Number(it.buyNowPrice);
+  if (isFinite(bn) && bn > 0) return Math.round(bn);
+  return Math.round(Number(it.current) || Number(it.start) || 0);
+}
+function proShopOriginalPriceOf(it){
+  var o = Number(it && it.originalPrice);
+  return (isFinite(o) && o > proShopFixedPriceOf(it)) ? Math.round(o) : 0;
+}
+function proShopOptionsOf(it){
+  return (it && Array.isArray(it.options)) ? it.options.filter(function(o){ return String(o).length > 0; }) : [];
+}
+function proShopStockOf(it){
+  var n = Number(it && it.stock);
+  return (isFinite(n) && n >= 0) ? Math.floor(n) : 0;
+}
+function proShopOptIndex(it){
+  var op = proShopOptionsOf(it);
+  if (!op.length) return -1;
+  var i = Number(S.proshopOpt && S.proshopOpt[it.id]);
+  if (!isFinite(i) || i < 0 || i >= op.length) i = 0;
+  return Math.floor(i);
+}
+function proShopOptLabel(it){
+  var i = proShopOptIndex(it);
+  return i >= 0 ? String(proShopOptionsOf(it)[i]) : '기본';
+}
+function proShopQtyFor(it){
+  var st = proShopStockOf(it);
+  var q = Number(S.proshopQty && S.proshopQty[it.id]);
+  if (!isFinite(q) || q < 1) q = 1;
+  q = Math.floor(q);
+  if (st > 0 && q > st) q = st;
+  return q;
+}
+function proShopCartLoad(){
+  var arr = lsGet(KEY_PROSHOP_CART);
+  if (!Array.isArray(arr)) arr = [];
+  S.proshopCart = arr.filter(function(l){ return l && l.id && Number(l.qty) > 0; }).map(function(l){
+    return { id: String(l.id), option: (l.option != null ? String(l.option) : ''), qty: Math.max(1, Math.floor(Number(l.qty) || 1)) };
+  });
+  return S.proshopCart;
+}
+function proShopCartSave(){ lsSet(KEY_PROSHOP_CART, JSON.stringify(S.proshopCart || [])); }
+function proShopCartCount(){ return (S.proshopCart || []).reduce(function(n, l){ return n + (Number(l.qty) || 0); }, 0); }
+function proShopCartAdd(it, option, qty){
+  if (!it || !proShopIsFixed(it)) return { ok: false, msg: proShopFixedOrderMsg() };
+  var st = proShopStockOf(it);
+  if (st <= 0) return { ok: false, msg: L('품절된 상품입니다.', 'This item is sold out.', '売り切れです。', '该商品已售罄。') };
+  var op = (option !== undefined && option !== null) ? String(option) : proShopOptLabel(it);
+  var q = Math.max(1, Math.floor(Number(qty) || 1));
+  if (!Array.isArray(S.proshopCart)) S.proshopCart = [];
+  var line = S.proshopCart.filter(function(l){ return l.id === it.id && l.option === op; })[0];
+  var cur = line ? line.qty : 0;
+  var next = Math.min(st, cur + q);
+  if (next <= cur) return { ok: false, msg: L('재고가 부족합니다 (재고 ' + st + '개).', 'Not enough stock (' + st + ' left).', '在庫が不足しています（在庫 ' + st + '点）。', '库存不足（库存 ' + st + ' 件）。') };
+  if (line) line.qty = next;
+  else S.proshopCart.push({ id: it.id, option: op, qty: next });
+  proShopCartSave();
+  var total = proShopCartCount();
+  return { ok: true, count: total, line: next, msg: L('장바구니에 담았습니다 (장바구니 ' + total + '개)', 'Added to cart (' + total + ' in cart)', 'カートに追加しました（カート ' + total + '点）', '已加入购物车（购物车 ' + total + ' 件）') };
+}
+function proShopCartSetQty(idx, qty){
+  if (!Array.isArray(S.proshopCart)) return;
+  var l = S.proshopCart[idx];
+  if (!l) return;
+  var it = S.items[l.id];
+  var st = it ? proShopStockOf(it) : 0;
+  if (st <= 0){ S.proshopCart.splice(idx, 1); proShopCartSave(); return; }
+  var q = Math.max(1, Math.floor(Number(qty) || 1));
+  if (q > st) q = st;
+  l.qty = q;
+  proShopCartSave();
+}
+function proShopCartRemove(idx){
+  if (!Array.isArray(S.proshopCart)) return;
+  if (!isFinite(idx) || idx < 0 || idx >= S.proshopCart.length) return;
+  S.proshopCart.splice(idx, 1);
+  proShopCartSave();
+}
+function proShopCartLines(){
+  var out = [];
+  (S.proshopCart || []).forEach(function(l, idx){
+    var it = S.items[l.id];
+    if (!it || !proShopIsFixed(it)) return;
+    var stock = proShopStockOf(it);
+    var q = Math.max(1, Math.floor(Number(l.qty) || 1));
+    if (stock > 0 && q > stock) q = stock;
+    out.push({ idx: idx, id: l.id, option: l.option || '기본', qty: q, stock: stock, item: it, price: proShopFixedPriceOf(it), lineTotal: proShopFixedPriceOf(it) * q });
+  });
+  return out;
+}
+function proShopCartTotals(){
+  var lines = proShopCartLines();
+  var subtotal = lines.reduce(function(n, l){ return n + l.price * l.qty; }, 0);
+  var fee = buyerFeeOf(subtotal);
+  return { lines: lines, count: lines.reduce(function(n, l){ return n + l.qty; }, 0), subtotal: subtotal, fee: fee, total: subtotal + fee };
+}
+function loadProShopStockOverrides(){
+  var m = lsGet(KEY_PROSHOP_STOCK);
+  if (!m || typeof m !== 'object' || Array.isArray(m)) return;
+  Object.keys(m).forEach(function(id){
+    var it = S.items[id];
+    var v = Number(m[id]);
+    if (it && isFinite(v) && v >= 0) it.stock = Math.floor(v);
+  });
+}
+function proShopSetStock(it, val){
+  if (!it) return;
+  var v = Math.max(0, Math.floor(Number(val) || 0));
+  it.stock = v;
+  var m = lsGet(KEY_PROSHOP_STOCK);
+  if (!m || typeof m !== 'object' || Array.isArray(m)) m = {};
+  m[it.id] = v;
+  lsSet(KEY_PROSHOP_STOCK, JSON.stringify(m));
+  var arr = lsGet(KEY_PROSHOP_ITEMS);
+  if (Array.isArray(arr)){
+    var changed = false;
+    arr.forEach(function(r){ if (r && r.id === it.id && Number(r.stock) !== v){ r.stock = v; changed = true; } });
+    if (changed) lsSet(KEY_PROSHOP_ITEMS, JSON.stringify(arr));
+  }
+}
+function proShopSaveOrder(order){
+  var arr = lsGet(KEY_PROSHOP_ORDERS);
+  if (!Array.isArray(arr)) arr = [];
+  arr.unshift(order);
+  if (arr.length > 40) arr = arr.slice(0, 40);
+  lsSet(KEY_PROSHOP_ORDERS, JSON.stringify(arr));
+}
+function proShopCartButtonHTML(){
+  var n = proShopCartCount();
+  return '<button type="button" class="ps-cart-btn" id="proshop-cart-btn" data-action="open-proshop-cart" aria-label="' + esc(L('장바구니 열기 (' + n + '개)', 'Open cart (' + n + ' items)', 'カートを開く（' + n + '点）', '打开购物车（' + n + ' 件）')) + '">' + ic('tag', 13) + '<span>' + esc(L('장바구니', 'Cart', 'カート', '购物车')) + ' (<b id="proshop-cart-count">' + n + '</b>)</span></button>';
+}
 function proShopShopById(id){
   for (var i = 0; i < PRO_SHOP_SHOPS.length; i++){ if (PRO_SHOP_SHOPS[i].id === id) return PRO_SHOP_SHOPS[i]; }
   return null;
@@ -3932,7 +4177,7 @@ function proShopBannerHTML(){
   var list = marketBaseItems('proshop');
   return '<section class="ps-hero" id="proshop-hero" aria-label="' + esc(L('톡땅 프로샵 디지털 백화점', '톡땅 PRO SHOP digital department store', '톡땅 プロショップ デジタル百貨店', '톡땅 专业店铺数字百货')) + '">'
     + '<div class="ps-hero-top"><button type="button" class="market-back-btn" data-action="back" aria-label="' + esc(L('뒤로 가기', 'Back', '戻る', '返回')) + '">' + ic('chevron-left', 24) + '</button>'
-    + '<span class="ps-hero-tag"><i></i>PRO SHOP · 톡땅</span></div>'
+    + '<div class="ps-hero-top-right">' + proShopCartButtonHTML() + '<span class="ps-hero-tag"><i></i>PRO SHOP · 톡땅</span></div></div>'
     + '<video class="hero-video ps-hero-video" src="' + PROSHOP_ARCADE_VIDEO + '" poster="' + PROSHOP_ARCADE_POSTER + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="this.style.display=\'none\'"></video>'
     + '<div class="ps-hero-shade" aria-hidden="true"></div>'
     + '<div class="ps-hero-body">'
@@ -3986,19 +4231,205 @@ function proShopFiltersHTML(){
     + '</div>';
 }
 function proShopItemCardHTML(it){
-  var live = it.status === 'live';
   var shop = proShopShopOfItem(it);
-  var bn = buyNowOf(it);
   var now = Date.now();
-  return '<div class="ps-item-card" data-shop-item="' + esc(shop.id) + '">'
+  if (proShopIsFixed(it)){
+    var fp = proShopFixedPriceOf(it);
+    var orig = proShopOriginalPriceOf(it);
+    var op = proShopOptionsOf(it);
+    var stock = proShopStockOf(it);
+    return '<div class="ps-item-card" data-shop-item="' + esc(shop.id) + '" data-sale-mode="fixed">'
+      + '<button type="button" class="ps-item-open" data-action="open-item" data-id="' + it.id + '">'
+      + '<span class="ps-item-media">' + thumbHTML(it) + '<span class="ps-item-floor">' + esc(proShopFloorLabel(it.cat).split(' ')[0]) + '</span><span class="ps-mode-badge ps-mode-fixed">' + esc(L('정가', 'Fixed', '定価', '定价')) + '</span></span>'
+      + '<span class="ps-item-body">'
+      + '<span class="ps-item-shop">' + esc(shop.name) + ' · PRO SHOP</span>'
+      + '<span class="ps-item-title">' + esc(itTitle(it)) + '</span>'
+      + '<span class="ps-item-price">' + priceBHTML(fp) + (orig > fp ? '<s class="ps-item-old">' + money(orig) + '</s>' : '') + '</span>'
+      + '<span class="ps-item-meta">' + ic('tag', 11) + ' ' + esc(L(stock > 0 ? '바로구매 · 재고 ' + stock + '개' : '품절', stock > 0 ? 'Buy now · ' + stock + ' in stock' : 'Sold out', stock > 0 ? '即買い・在庫 ' + stock + '点' : '売り切れ', stock > 0 ? '立即购买 · 库存 ' + stock + ' 件' : '售罄')) + (op.length ? ' · ' + esc(L('옵션 ' + op.length + '종', op.length + ' options', 'オプション ' + op.length + '種', '选项 ' + op.length + ' 种')) : '') + '</span>'
+      + '</span></button></div>';
+  }
+  var live = it.status === 'live';
+  var bn = buyNowOf(it);
+  return '<div class="ps-item-card" data-shop-item="' + esc(shop.id) + '" data-sale-mode="drop">'
     + '<button type="button" class="ps-item-open" data-action="open-item" data-id="' + it.id + '">'
-    + '<span class="ps-item-media">' + thumbHTML(it) + '<span class="ps-item-floor">' + esc(proShopFloorLabel(it.cat).split(' ')[0]) + '</span></span>'
+    + '<span class="ps-item-media">' + thumbHTML(it) + '<span class="ps-item-floor">' + esc(proShopFloorLabel(it.cat).split(' ')[0]) + '</span><span class="ps-mode-badge ps-mode-drop">' + esc(L('한정 드롭', 'Limited drop', '限定ドロップ', '限定掉落')) + '</span></span>'
     + '<span class="ps-item-body">'
     + '<span class="ps-item-shop">' + esc(shop.name) + ' · PRO SHOP</span>'
     + '<span class="ps-item-title">' + esc(itTitle(it)) + '</span>'
     + '<span class="ps-item-price">' + priceBHTML(it.current) + '</span>'
     + '<span class="ps-item-meta">' + (live ? ic('timer', 11) + ' ' + fmtDur(it.endsAt - now) : esc(L('종료', 'Ended', '終了', '已结束'))) + (bn ? ' · ' + esc(L('즉시 ', 'Buy ', '即買い ', '立即 ')) + money(bn) : '') + '</span>'
+    + '<span class="ps-item-drop-open">' + ic('bolt', 11) + ' ' + esc(L('드롭 입찰', 'Drop bidding', 'ドロップ入札', '掉落入场出价')) + '</span>'
     + '</span></button></div>';
+}
+function renderProShopFixedDetail(it){
+  var shop = proShopShopOfItem(it);
+  var fp = proShopFixedPriceOf(it);
+  var orig = proShopOriginalPriceOf(it);
+  var pct = (orig > fp && fp > 0) ? Math.round((1 - fp / orig) * 100) : 0;
+  var opts = proShopOptionsOf(it);
+  var optIdx = proShopOptIndex(it);
+  var optLabel = proShopOptLabel(it);
+  var stock = proShopStockOf(it);
+  var qty = proShopQtyFor(it);
+  var subtotal = fp * qty;
+  var fee = buyerFeeOf(subtotal);
+  var total = subtotal + fee;
+  var soldOut = stock <= 0;
+  var optChips = opts.length
+    ? '<div class="psf-sec" id="psf-option-sec"><div class="psf-sec-head"><span class="field-label" style="margin:0">' + esc(L('옵션', 'Option', 'オプション', '选项')) + '</span><span class="psf-opt-name" id="psf-option-name">' + esc(optLabel) + '</span></div><div class="chips wrap psf-chips" role="group" aria-label="' + esc(L('옵션 선택', 'Choose an option', 'オプションを選択', '选择选项')) + '">'
+      + opts.map(function(o, i){
+          var on = i === optIdx;
+          return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="psf-option" data-id="' + it.id + '" data-opt="' + i + '" aria-pressed="' + on + '">' + esc(o) + '</button>';
+        }).join('')
+      + '</div></div>'
+    : '';
+  var qtyStepper = '<div class="psf-sec"><div class="psf-stock-row"><span class="psf-stock' + (soldOut ? ' soldout' : '') + '" id="psf-stock" data-stock="' + stock + '">' + ic('tag', 12) + ' ' + esc(soldOut ? L('품절', 'Sold out', '売り切れ', '售罄') : L('재고 ' + stock + '개', stock + ' in stock', '在庫 ' + stock + '点', '库存 ' + stock + ' 件')) + '</span>'
+    + '<div class="psf-qty" role="group" aria-label="' + esc(L('수량', 'Quantity', '数量', '数量')) + '">'
+    + '<button type="button" class="psf-qty-btn" id="psf-qty-dec" data-action="psf-qty-dec" data-id="' + it.id + '" aria-label="' + esc(L('수량 줄이기', 'Decrease quantity', '数量を減らす', '减少数量')) + '"' + (soldOut || qty <= 1 ? ' disabled' : '') + '>−</button>'
+    + '<span class="psf-qty-val" id="psf-qty-val">' + qty + '</span>'
+    + '<button type="button" class="psf-qty-btn" id="psf-qty-inc" data-action="psf-qty-inc" data-id="' + it.id + '" aria-label="' + esc(L('수량 늘리기', 'Increase quantity', '数量を増やす', '增加数量')) + '"' + (soldOut || qty >= stock ? ' disabled' : '') + '>+</button>'
+    + '</div></div></div>';
+  var cta = soldOut
+    ? '<div class="psf-soldout" id="psf-soldout">' + esc(L('일시 품절 — 재입고를 기다려 주세요', 'Sold out — check back soon', '売り切れ — 再入荷をお待ちください', '暂时售罄 — 请等待补货')) + '</div>'
+    : '<div class="psf-cta"><button type="button" class="btn btn-fill btn-big psf-add" id="psf-add-cart-btn" data-action="psf-add-cart" data-id="' + it.id + '">' + ic('tag', 16) + ' ' + esc(L('장바구니 담기', 'Add to cart', 'カートに入れる', '加入购物车')) + '</button>'
+      + '<button type="button" class="btn btn-key btn-big psf-buy" id="psf-buy-btn" data-action="psf-buy-now" data-id="' + it.id + '">' + ic('bolt', 16) + ' ' + esc(L('바로 구매 · ' + money(total), 'Buy now · ' + money(total), '今すぐ購入・' + money(total), '立即购买 · ' + money(total))) + '</button></div>';
+  return '<header class="bar psf-bar">'
+    + '<button type="button" class="icon-btn" data-action="back" aria-label="' + esc(L('뒤로 가기', 'Back', '戻る', '返回')) + '">' + ic('chevron-left', 24) + '</button>'
+    + '<h1 class="bar-title">' + esc(L('프로샵 정가 구매', 'PRO SHOP Fixed Price', 'プロショップ定価購入', '专业店铺固定价购买')) + '</h1>'
+    + proShopCartButtonHTML()
+    + '</header>'
+    + '<section class="card psf-card" id="proshop-fixed-detail" data-sale-mode="fixed" data-item-id="' + it.id + '">'
+    + '<div class="psf-media">' + thumbHTML(it) + '<span class="psf-media-tag">PRO SHOP · ' + esc(L('정가', 'FIXED', '定価', '定价')) + '</span></div>'
+    + '<div class="psf-brandrow"><span class="psf-shop">' + esc(shop.name) + '</span>' + proShopBadgeHTML() + '</div>'
+    + '<h1 class="psf-title">' + esc(itTitle(it)) + '</h1>'
+    + '<p class="caption psf-sub">' + esc(catName(it.cat) + (it.sub ? ' · ' + subLabel(it.cat, it.sub) : '') + ' · ' + condLabel(it.cond)) + '</p>'
+    + '<div class="psf-price-row"><b class="psf-price" id="psf-price" data-fixed-price="' + fp + '">' + money(fp) + '</b>' + (orig > fp ? '<s class="psf-old" id="psf-original-price">' + money(orig) + '</s><span class="psf-off">-' + pct + '%</span>' : '') + '</div>'
+    + '<p class="caption psf-price-note">' + ic('shield', 12) + ' ' + esc(L('정가 판매 — 사업자 브랜드가 직접 판매하고 국내 택배로 발송합니다 · 7일 청약철회 가능', 'Fixed-price sale — sold directly by a verified business brand, shipped domestically · 7-day withdrawal', '定価販売 — 事業者ブランドが直接販売し国内配送・7日契約撤回可', '固定价销售 — 认证商家品牌直接销售并韩国国内配送 · 可 7 日撤回订单')) + '</p>'
+    + optChips
+    + qtyStepper
+    + '<div class="amount-box psf-fee" id="psf-fee-box">'
+    +   '<div class="kv"><span>' + esc(L('상품 금액 (' + qty + '개)', 'Item subtotal (' + qty + ')', '商品金額（' + qty + '点）', '商品金额（' + qty + ' 件）')) + '</span><b id="psf-subtotal">' + money(subtotal) + '</b></div>'
+    +   '<div class="kv"><span>' + esc(L('구매자 수수료 (3%)', 'Buyer fee (3%)', '購入者手数料 (3%)', '买家手续费 (3%)')) + '</span><b id="psf-buyer-fee">' + money(fee) + '</b></div>'
+    +   '<div class="kv total"><span>' + esc(L('총 결제 금액', 'Total to pay', 'お支払い総額', '总支付金额')) + '</span><b id="psf-total">' + money(total) + '</b></div>'
+    +   '<p class="caption" id="psf-fee-note">' + esc(L('구매자 수수료 3%가 정가에 더해지며, 결제대금은 구매확정 전까지 PG 에스크로에 예치됩니다. 판매자 수수료 5.5%(구독 시 4% · 최소 ₩2,000)는 판매자 정산에서 차감됩니다.', 'The 3% buyer fee is added to the fixed price; funds are held in PG escrow until confirmation. The 5.5% seller fee (4% when subscribed · min ₩2,000) is deducted from the seller payout.', '購入者手数料3%が定価に加算され、支払代金は購入確定までPGエスクローに預けられます。出品者手数料5.5%（購読時4%・最低₩2,000）は出品者の精算から差し引かれます。', '买家手续费 3% 加在固定价上，货款在确认收货前存入 PG 担保交易。卖家手续费 5.5%（订阅时 4% · 最低 ₩2,000）从卖家结算中扣除。')) + '</p>'
+    + '</div>'
+    + cta
+    + '</section>'
+    + proShopBizInfoHTML(it)
+    + '<section class="card psf-legal" id="psf-legal-card">'
+    +   '<h3 class="sec-title">' + ic('shield', 16) + ' ' + esc(L('7일 청약철회 · 반품·교환 조건', '7-day withdrawal · return & exchange', '7日契約撤回・返品・交換条件', '7 日撤回订单 · 退货·换货条件')) + '</h3>'
+    +   '<ul class="psf-legal-list">'
+    +     '<li>' + ic('check', 13) + '<span>' + esc(L('7일 청약철회 안내 — 상품 수령일로부터 7일 이내 청약철회(반품·환불)를 요청할 수 있습니다. (전자상거래법)', '7-day withdrawal — request withdrawal (return/refund) within 7 days of receipt (E-Commerce Act).', '7日契約撤回 — 商品受領日から7日以内に契約撤回（返品・返金）を請求できます（電子商取引法）。', '7 日撤回订单 — 可在收到商品之日起 7 日内申请撤回（退货·退款）（电子商务法）。')) + '</span></li>'
+    +     '<li>' + ic('check', 13) + '<span>' + esc(L('반품·교환 조건 — ' + shop.policy + ' · 단순 변심 반품 시 왕복 배송비는 구매자 부담이며, 봉인·포장 훼손 시 교환·환불이 제한될 수 있습니다.', 'Return/exchange — ' + shop.policy + ' · for change-of-mind returns the buyer pays round-trip shipping; exchange/refund may be limited if seals or packaging are damaged.', '返品・交換条件 — ' + shop.policy + '・単純な気変わりによる返品の往復送料は購入者負担、封・梱包破損時は交換・返金が制限される場合があります。', '退货·换货条件 — ' + shop.policy + ' · 单纯改变主意退货时往返运费由买家承担，封条·包装破损时换货·退款可能受限。')) + '</span></li>'
+    +     '<li>' + ic('check', 13) + '<span>' + esc(L('교환·환불 절차 — 마이페이지 > 거래 내역에서 반품·교환을 신청하면 판매자 확인 후 3영업일 이내 처리됩니다. (테스트 시뮬레이션)', 'Exchange/refund process — request a return in My Page > Deals and it is handled within 3 business days after the seller confirms. (test simulation)', '交換・返金手続き — マイページ＞取引履歴から返品を申請すると、出品者確認後3営業日以内に処理されます。（テストシミュレーション）', '换货·退款流程 — 在 我的页面 > 交易记录 申请退货后，卖家确认起 3 个工作日内处理。（测试模拟）')) + '</span></li>'
+    +   '</ul>'
+    + '</section>'
+    + '<section class="card psf-info">'
+    +   '<h3 class="sec-title">' + esc(L('상품 정보', 'Item details', '商品情報', '商品信息')) + '</h3>'
+    +   '<div class="kv"><span>' + esc(L('상태 등급', 'Condition', '状態ランク', '状态等级')) + '</span><b>' + esc(condLabel(it.cond)) + '</b></div>'
+    +   '<div class="kv"><span>' + esc(L('배송', 'Shipping', '配送', '配送')) + '</span><b>' + esc(shipDesc(it.ship || (it.form === 'digital' ? 'digital' : 'korea'))) + '</b></div>'
+    +   '<div class="kv"><span>' + esc(L('판매 방식', 'Sale type', '販売方式', '销售方式')) + '</span><b>' + esc(L('정가 구매 (고정가)', 'Fixed-price purchase', '定価購入（固定価格）', '固定价购买')) + '</b></div>'
+    +   (it.coa ? '<div class="kv"><span>' + esc(L('증빙', 'Proof', '証明', '凭证')) + '</span><b>' + esc(coaLabel(it.cat)) + '</b></div>' : '')
+    +   '<p class="desc">' + esc(itDesc(it)) + '</p>'
+    + '</section>'
+    + '<p class="notice">' + esc(L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 톡땅은 거래내역 등 자료 제공에 협조합니다.', '톡땅 is a marketplace intermediary and not a party to the transaction. Responsibility for items and deals rests with the seller and buyer; 톡땅 cooperates by providing transaction records in case of dispute.', '톡땅は通信販売仲介者であり取引当事者ではありません。商品と取引の責任は出品者と購入者にあり、紛争発生時は取引履歴等の資料提供に協力します。', '톡땅 是通信销售中介，不是交易当事方。商品与交易的责任由卖家与买家承担，发生纠纷时 톡땅 协助提供交易记录等资料。')) + '</p>';
+}
+function proShopCartSheetHTML(){
+  var t = proShopCartTotals();
+  var linesHtml = t.lines.map(function(l){
+    var it = l.item;
+    var soldOut = l.stock <= 0;
+    return '<div class="pscart-line" data-cart-line="' + l.idx + '" data-id="' + l.id + '">'
+      + '<span class="pscart-media">' + thumbHTML(it) + '</span>'
+      + '<div class="pscart-body">'
+      + '<span class="pscart-shop">' + esc(proShopShopOfItem(it).name) + ' · PRO SHOP</span>'
+      + '<b class="pscart-title">' + esc(itTitle(it)) + '</b>'
+      + '<span class="pscart-opt">' + esc(L('옵션: ' + l.option + ' · 정가 ' + money(l.price), 'Option: ' + l.option + ' · fixed ' + money(l.price), 'オプション: ' + l.option + '・定価 ' + money(l.price), '选项：' + l.option + ' · 定价 ' + money(l.price))) + '</span>'
+      + '<div class="pscart-foot">'
+      +   '<div class="pscart-qty" role="group" aria-label="' + esc(L('수량', 'Quantity', '数量', '数量')) + '">'
+      +   '<button type="button" data-action="pscart-dec" data-idx="' + l.idx + '" aria-label="' + esc(L('수량 줄이기', 'Decrease', '減らす', '减少')) + '"' + (l.qty <= 1 ? ' disabled' : '') + '>−</button>'
+      +   '<span data-pscart-qty="' + l.idx + '">' + l.qty + '</span>'
+      +   '<button type="button" data-action="pscart-inc" data-idx="' + l.idx + '" aria-label="' + esc(L('수량 늘리기', 'Increase', '増やす', '增加')) + '"' + (l.qty >= l.stock ? ' disabled' : '') + '>+</button>'
+      +   '</div>'
+      +   '<b class="pscart-lt" data-pscart-lt="' + l.idx + '">' + money(l.lineTotal) + '</b>'
+      +   '<button type="button" class="pscart-remove" data-action="pscart-remove" data-idx="' + l.idx + '">' + esc(L('삭제', 'Remove', '削除', '删除')) + '</button>'
+      + '</div>'
+      + (soldOut ? '<span class="caption psf-stock soldout">' + esc(L('품절 — 결제 전 삭제해 주세요', 'Sold out — remove before checkout', '売り切れ — 決済前に削除してください', '已售罄 — 请在结算前删除')) + '</span>' : '')
+      + '</div></div>';
+  }).join('');
+  var countTxt = L('장바구니 (' + t.count + ')', 'Cart (' + t.count + ')', 'カート（' + t.count + '）', '购物车（' + t.count + '）');
+  return '<div class="scrim">'
+    + '<div class="sheet ps-cart-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('장바구니', 'Cart', 'カート', '购物车')) + '">'
+    + '<div class="sheet-head"><h2>' + ic('tag', 18) + ' ' + esc(countTxt) + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + esc(L('닫기', 'Close', '閉じる', '关闭')) + '">' + ic('x', 22) + '</button></div>'
+    + (t.lines.length
+      ? '<div class="pscart-lines" id="pscart-lines">' + linesHtml + '</div>'
+        + '<div class="amount-box" id="pscart-summary">'
+        +   '<div class="kv"><span>' + esc(L('상품 합계', 'Subtotal', '商品合計', '商品合计')) + '</span><b id="pscart-subtotal">' + money(t.subtotal) + '</b></div>'
+        +   '<div class="kv"><span>' + esc(L('구매자 수수료 (3%)', 'Buyer fee (3%)', '購入者手数料 (3%)', '买家手续费 (3%)')) + '</span><b id="pscart-fee">' + money(t.fee) + '</b></div>'
+        +   '<div class="kv total"><span>' + esc(L('총 결제 금액', 'Total to pay', 'お支払い総額', '总支付金额')) + '</span><b id="pscart-total">' + money(t.total) + '</b></div>'
+        + '</div>'
+        + '<button type="button" class="btn btn-key btn-big" id="pscart-checkout-btn" data-action="proshop-cart-checkout">' + ic('bolt', 18) + ' ' + esc(L(money(t.total) + ' 결제하기 · 2단계 본인인증', 'Pay ' + money(t.total) + ' · 2-step verification', money(t.total) + ' を支払う・2段階本人認証', '支付 ' + money(t.total) + ' · 2 步本人认证')) + '</button>'
+      : '<section class="card empty" id="pscart-empty"><h3>' + esc(L('장바구니가 비어 있습니다', 'Your cart is empty', 'カートは空です', '购物车是空的')) + '</h3><p class="caption">' + esc(L('프로샵 정가 상품 상세에서 «장바구니 담기»를 눌러 담아 보세요.', 'Tap "Add to cart" on a PRO SHOP fixed-price item.', 'プロショップの定価商品ページで「カートに入れる」を押してください。', '请在专业店铺固定价商品页面点击“加入购物车”。')) + '</p></section>')
+    + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + esc(t.lines.length ? L('계속 쇼핑하기', 'Continue shopping', '買い物を続ける', '继续购物') : L('닫기', 'Close', '閉じる', '关闭')) + '</button>'
+    + '</div></div>';
+}
+function proShopCheckoutSheetHTML(){
+  var ck = S.proshopCheckout;
+  if (!ck || !Array.isArray(ck.lines) || !ck.lines.length) return '';
+  var lines = ck.lines.map(function(l){
+    var it = S.items[l.id];
+    return it ? { item: it, id: l.id, option: l.option || proShopOptLabel(it), qty: Math.max(1, Math.floor(Number(l.qty) || 1)), price: proShopFixedPriceOf(it) } : null;
+  }).filter(Boolean);
+  var subtotal = lines.reduce(function(n, l){ return n + l.price * l.qty; }, 0);
+  var fee = buyerFeeOf(subtotal);
+  var total = subtotal + fee;
+  var authLine = isPhoneVerified()
+    ? (ic('check-circle', 13) + ' ' + esc(L('2단계 본인인증 완료 — ' + (S.auth.phoneName || '') + ' · ' + (S.auth.phoneMasked || ''), 'Step 2 verification complete — ' + (S.auth.phoneName || '') + ' · ' + (S.auth.phoneMasked || ''), 'ステップ2本人認証済み — ' + (S.auth.phoneName || '') + ' · ' + (S.auth.phoneMasked || ''), '第 2 步本人认证完成 — ' + (S.auth.phoneName || '') + ' · ' + (S.auth.phoneMasked || ''))))
+    : esc(L('2단계 본인인증이 필요합니다', 'Step 2 verification required', 'ステップ2本人認証が必要です', '需要完成第 2 步本人认证'));
+  return '<div class="scrim">'
+    + '<div class="sheet ps-cart-sheet ps-checkout-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('프로샵 정가 주문 결제', 'PRO SHOP fixed-price checkout', 'プロショップ定価注文の決済', '专业店铺固定价订单结算')) + '">'
+    + '<div class="sheet-head"><h2>' + ic('shield', 18) + ' ' + esc(L('프로샵 정가 주문 결제 (테스트)', 'PRO SHOP fixed-price checkout (test)', 'プロショップ定価注文決済（テスト）', '专业店铺固定价订单结算（测试）')) + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + esc(L('닫기', 'Close', '閉じる', '关闭')) + '">' + ic('x', 22) + '</button></div>'
+    + '<div class="pscheckout-lines" id="pscheckout-lines">' + lines.map(function(l){ return '<div data-checkout-line="' + l.id + '">' + esc(itTitle(l.item) + ' · ' + l.option + ' × ' + l.qty + ' — ' + money(l.price * l.qty)) + '</div>'; }).join('') + '</div>'
+    + '<div class="amount-box" id="pscheckout-summary">'
+    +   '<div class="kv"><span>' + esc(L('상품 합계', 'Subtotal', '商品合計', '商品合计')) + '</span><b id="pscheckout-subtotal">' + money(subtotal) + '</b></div>'
+    +   '<div class="kv"><span>' + esc(L('구매자 수수료 (3%)', 'Buyer fee (3%)', '購入者手数料 (3%)', '买家手续费 (3%)')) + '</span><b id="pscheckout-fee">' + money(fee) + '</b></div>'
+    +   '<div class="kv total"><span>' + esc(L('최종 결제 금액', 'Final total', '最終お支払い金額', '最终支付金额')) + '</span><b id="pscheckout-total">' + money(total) + '</b></div>'
+    + '</div>'
+    + '<p class="pscheckout-auth" id="pscheckout-auth">' + authLine + '</p>'
+    + pgMiniGuideHTML(subtotal)
+    + '<p class="caption" id="pscheckout-stock-note">' + esc(L('결제 승인 시 재고가 차감되며, 결제대금은 구매확정 전까지 PG 에스크로에 예치됩니다. (테스트 시뮬레이션 · 실제 청구 없음)', 'Stock is deducted on approval and funds are held in PG escrow until confirmation. (test simulation · no real charge)', '決済承認時に在庫が差し引かれ、支払代金は購入確定までPGエスクローに預けられます。（テストシミュレーション・実際の請求なし）', '结算批准时扣减库存，货款在确认收货前存入 PG 担保交易。（测试模拟 · 不会实际扣款）')) + '</p>'
+    + '<button type="button" class="btn btn-key btn-big" id="pscheckout-confirm-btn" data-action="proshop-checkout-confirm">' + ic('check-circle', 18) + ' ' + esc(L(money(total) + ' 결제 승인 (테스트)', 'Approve payment ' + money(total) + ' (test)', money(total) + ' の支払いを承認（テスト）', '批准支付 ' + money(total) + '（测试）')) + '</button>'
+    + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + esc(L('취소', 'Cancel', 'キャンセル', '取消')) + '</button>'
+    + '</div></div>';
+}
+function proShopCheckoutConfirm(){
+  var ck = S.proshopCheckout;
+  if (!ck || !Array.isArray(ck.lines) || !ck.lines.length){ S.sheet = null; renderSheet(); return { ok: false }; }
+  var lines = ck.lines.map(function(l){ return { id: l.id, option: l.option || '', qty: Math.max(1, Math.floor(Number(l.qty) || 1)) }; });
+  for (var i = 0; i < lines.length; i++){
+    var it = S.items[lines[i].id];
+    if (!it || !proShopIsFixed(it)){
+      toast(L('판매가 종료된 상품이 있습니다. 장바구니를 확인해 주세요.', 'An item is no longer available. Check your cart.', '販売終了の商品があります。カートを確認してください。', '有商品已下架，请检查购物车。'));
+      S.sheet = null; S.proshopCheckout = null; render(); return { ok: false };
+    }
+    var st = proShopStockOf(it);
+    if (st < lines[i].qty){
+      toast(L(itTitle(it) + ' 재고가 부족합니다 (남은 재고 ' + st + '개).', itTitle(it) + ' does not have enough stock (' + st + ' left).', itTitle(it) + ' の在庫が不足しています（残り ' + st + ' 点）。', itTitle(it) + ' 库存不足（剩余 ' + st + ' 件）。'), 3000);
+      S.sheet = { type: 'proshopCart' }; S.proshopCheckout = null; renderSheet(); return { ok: false };
+    }
+  }
+  var subtotal = 0;
+  lines.forEach(function(l){ var it = S.items[l.id]; subtotal += proShopFixedPriceOf(it) * l.qty; });
+  var fee = buyerFeeOf(subtotal);
+  var total = subtotal + fee;
+  lines.forEach(function(l){ var it = S.items[l.id]; proShopSetStock(it, proShopStockOf(it) - l.qty); if (!S.proshopQty) S.proshopQty = {}; S.proshopQty[l.id] = 1; });
+  proShopSaveOrder({ id: 'pso' + Date.now().toString(36), at: Date.now(), lines: lines.map(function(l){ var it = S.items[l.id]; return { id: l.id, title: itTitle(it), option: l.option || proShopOptLabel(it), qty: l.qty, price: proShopFixedPriceOf(it) }; }), subtotal: subtotal, fee: fee, total: total });
+  if (ck.fromCart){ S.proshopCart = []; proShopCartSave(); }
+  S.proshopCheckout = null;
+  S.sheet = null;
+  toast([L('결제가 완료되었습니다 — 프로샵 정가 주문 ' + money(total), 'Payment complete — PRO SHOP fixed-price order ' + money(total), '決済完了 — プロショップ定価注文 ' + money(total), '支付完成 — 专业店铺固定价订单 ' + money(total)), L('결제대금 ' + money(total) + '이 PG 에스크로에 예치되었습니다 · 재고가 차감되었습니다', 'Funds of ' + money(total) + ' are held in PG escrow · stock updated', '支払代金 ' + money(total) + ' がPGエスクローに預けられました・在庫更新済み', '货款 ' + money(total) + ' 已存入 PG 担保交易 · 库存已扣减')], 3800);
+  render();
+  return { ok: true, subtotal: subtotal, fee: fee, total: total };
 }
 function proShopShelfHTML(){
   var list = marketFilteredItems('proshop', Date.now());
@@ -4006,6 +4437,8 @@ function proShopShelfHTML(){
   if (S.marketShop && S.marketShop !== 'all'){ var sh = proShopShopById(S.marketShop); if (sh) bits.push(sh.name); }
   if (S.marketCat && S.marketCat !== 'all') bits.push(proShopFloorLabel(S.marketCat));
   bits.push(marketSortLabel(S.marketSort || 'ending'));
+  var psFixN = list.filter(proShopIsFixed).length, psDropN = list.length - psFixN;
+  bits.push(L('정가 ' + psFixN + ' · 한정 드롭 ' + psDropN, 'Fixed ' + psFixN + ' · Drops ' + psDropN, '定価 ' + psFixN + '・限定ドロップ ' + psDropN, '定价 ' + psFixN + ' · 限定掉落 ' + psDropN));
   bits.push(L('상품 ' + list.length + '개', list.length + ' items', '商品 ' + list.length + '点', '商品 ' + list.length + ' 件'));
   return '<section class="ps-section" id="proshop-shelf">'
     + '<div class="ps-head"><h2>' + ic('grid', 16) + ' ' + esc(L('진열대', 'Showcase', '陳列棚', '陈列架')) + '</h2><span>' + esc(bits.join(' · ')) + '</span></div>'
@@ -4039,7 +4472,7 @@ function renderProShopMarket(){
     + '<div id="proshop-feed" class="ps-feed">' + proShopShelfHTML() + '</div>'
     + proShopLegalHTML();
 }
-/* ---------- v1.0.28 PRO SHOP 10s 30fps entrance film (non-looping runway audio) + v1.0.27 arcade film for background loops ---------- */
+/* ---------- v1.0.29 PRO SHOP 10s entrance film (Track #11 electroclash swagger audio) + v1.0.27 arcade film for background loops ---------- */
 var PROSHOP_ARCADE_VIDEO = 'tokttang-proshop-arcade.mp4';
 var PROSHOP_ARCADE_POSTER = 'tokttang-proshop-arcade-poster.jpg';
 var PROSHOP_ENTRANCE_VIDEO = 'tokttang-proshop-entrance-10s.mp4';
@@ -4299,7 +4732,10 @@ var PROSHOP_CSV_ALIASES = {
   days: ['마감일수', '마감_일수', '마감(일수)', 'days'],
   cond: ['상태', '등급', 'condition', 'cond'],
   shop: ['샵', '브랜드', '입점샵', '입점브랜드', 'shop', 'brand'],
-  desc: ['설명', '상세설명', 'desc', 'description']
+  desc: ['설명', '상세설명', 'desc', 'description'],
+  saleMode: ['판매방식', '판매유형', '판매형태', 'salemode', 'sale_mode', 'sale-mode', 'mode'],
+  options: ['옵션', '선택옵션', 'options', 'option'],
+  stock: ['재고', '재고수량', 'stock', 'stockqty']
 };
 function proShopCsvNorm(v){ return String(v == null ? '' : v).replace(/^\uFEFF/, '').trim().toLowerCase().replace(/\s+/g, ''); }
 function proShopCsvHeaderKey(h){
@@ -4352,11 +4788,11 @@ function proShopShopFromLabel(label){
   return null;
 }
 function proShopCsvSample(){
-  return '상품명,카테고리,시작가,즉시구매가,마감시간,상태,샵,설명\n'
-    + '포켓몬 뮤츠 1st Edition PSA 10,수집·피규어·TCG,450000,650000,72,A급,카드마스터,베이스 세트 영문판\n'
-    + '한정판 실크스크린 「Seoul Dawn」,미술·아트,180000,280000,48,S급,스튜디오 모노,에디션 12/50 COA 동봉\n'
-    + '젠하이저 HD 600 레퍼런스 헤드폰,전자·레트로,210000,290000,24,A급,사운드랩,정품 케이블 포함\n'
-    + '보스 QC45 리퍼비시 (화이트),전자·레트로,150000,230000,48,B급,사운드랩,정품 리퍼비시 검수 완료';
+  return '상품명,카테고리,시작가,즉시구매가,마감시간,상태,샵,설명,판매방식,옵션,재고\n'
+    + '포켓몬 뮤츠 1st Edition PSA 10,수집·피규어·TCG,450000,650000,72,A급,카드마스터,베이스 세트 영문판,fixed,영문 PSA 10,4\n'
+    + '한정판 실크스크린 「Seoul Dawn」,미술·아트,180000,280000,48,S급,스튜디오 모노,에디션 12/50 COA 동봉,drop,,1\n'
+    + '젠하이저 HD 600 레퍼런스 헤드폰,전자·레트로,210000,290000,24,A급,사운드랩,정품 케이블 포함,fixed,블랙/실버,6\n'
+    + '보스 QC45 리퍼비시 (화이트),전자·레트로,150000,230000,48,B급,사운드랩,정품 리퍼비시 검수 완료,drop,,1';
 }
 function proShopCsvTemplateText(){ return '\uFEFF' + proShopCsvSample(); }
 function parseProShopCsv(text){
@@ -4411,8 +4847,32 @@ function parseProShopCsv(text){
     var shopRaw = cell('shop');
     var shop = shopRaw ? proShopShopFromLabel(shopRaw) : proShopDefaultShop();
     if (shopRaw && !shop){ errs.push('알 수 없는 샵: ' + shopRaw + ' (' + proShopAllowedShopsText() + ')'); fields.push('샵'); }
+    /* v1.0.29: optional saleMode (fixed default | drop), options (블랙/실버), stock (drop default 1 · fixed default 10) */
+    var smRaw = cell('saleMode');
+    var saleMode = 'fixed';
+    if (smRaw){
+      var smN = proShopCsvNorm(smRaw);
+      if (smN === 'fixed' || smN === '정가' || smN === '정가구매' || smN === '고정가') saleMode = 'fixed';
+      else if (smN === 'drop' || smN === '드롭' || smN === '한정드롭' || smN === '드롭입찰' || smN === 'bid') saleMode = 'drop';
+      else { errs.push('판매 방식은 fixed 또는 drop 중 하나여야 합니다: ' + smRaw); fields.push('판매방식'); }
+    }
+    var stockRaw = cell('stock');
+    var stock = (saleMode === 'drop') ? 1 : 10;
+    if (stockRaw){
+      var stv = Number(String(stockRaw).replace(/,/g, ''));
+      if (String(stockRaw).replace(/[^\d]/g, '') === '' || !isFinite(stv) || stv < 1 || stv > 9999 || Math.floor(stv) !== stv){
+        errs.push('재고는 1~9,999 사이의 정수여야 합니다'); fields.push('재고');
+      } else stock = Math.floor(stv);
+    }
+    var optsRaw = cell('options');
+    var opts = [];
+    if (optsRaw){
+      var pieces = optsRaw.split(/[\/|]/).map(function(o){ return String(o).trim(); }).filter(function(o){ return o.length > 0; });
+      if (pieces.length > 12){ errs.push('옵션은 최대 12개까지 입력할 수 있습니다'); fields.push('옵션'); }
+      pieces.forEach(function(p){ if (opts.length < 12 && opts.indexOf(p) < 0) opts.push(p.slice(0, 24)); });
+    }
     if (errs.length){ errors.push({ line: ln, field: fields.join(', '), reason: errs.join(' / ') }); continue; }
-    rows.push({ title: title, cat: cat, catLabel: catName(cat), start: start, buyNow: (isFinite(buy) && buy > 0) ? buy : null, hours: hours, cond: cond, shopId: shop.id, shopName: shop.name, desc: cell('desc') });
+    rows.push({ title: title, cat: cat, catLabel: catName(cat), start: start, buyNow: (isFinite(buy) && buy > 0) ? buy : null, hours: hours, cond: cond, shopId: shop.id, shopName: shop.name, desc: cell('desc'), saleMode: saleMode, options: opts, stock: stock, fixedPrice: saleMode === 'fixed' ? ((isFinite(buy) && buy > 0) ? buy : start) : null });
   }
   return { ok: rows.length > 0, clean: rows.length > 0 && errors.length === 0, rows: rows, errors: errors, header: idx, total: total };
 }
@@ -4427,8 +4887,8 @@ function proShopCsvResultHTML(){
       + '</tbody></table></div>';
   }
   if (pv.rows.length){
-    html += '<div class="ps-csv-table-wrap"><table class="csv-preview" id="proshop-csv-table"><thead><tr><th>' + L('상품명', 'Title', '商品名', '商品名') + '</th><th>' + L('카테고리', 'Category', 'カテゴリー', '分类') + '</th><th>' + L('샵', 'Shop', 'ショップ', '店铺') + '</th><th class="num">' + L('시작가', 'Start', '開始価格', '起拍价') + '</th><th class="num">' + L('즉시구매가', 'Buy Now', '即買い価格', '立即购买价') + '</th><th class="num">' + L('마감', 'Hours', '締切', '时限') + '</th><th>' + L('상태', 'Cond', '状態', '状态') + '</th></tr></thead><tbody>'
-      + pv.rows.map(function(r){ return '<tr data-valid-row="1"><td>' + esc(r.title) + '</td><td>' + esc(r.catLabel) + '</td><td>' + esc(r.shopName) + '</td><td class="num">' + money(r.start) + '</td><td class="num">' + (r.buyNow ? money(r.buyNow) : '—') + '</td><td class="num">' + r.hours + 'h</td><td>' + esc(r.cond) + '</td></tr>'; }).join('')
+    html += '<div class="ps-csv-table-wrap"><table class="csv-preview" id="proshop-csv-table"><thead><tr><th>' + L('상품명', 'Title', '商品名', '商品名') + '</th><th>' + L('카테고리', 'Category', 'カテゴリー', '分类') + '</th><th>' + L('샵', 'Shop', 'ショップ', '店铺') + '</th><th class="num">' + L('시작가', 'Start', '開始価格', '起拍价') + '</th><th class="num">' + L('즉시구매가', 'Buy Now', '即買い価格', '立即购买价') + '</th><th class="num">' + L('마감', 'Hours', '締切', '时限') + '</th><th>' + L('상태', 'Cond', '状態', '状态') + '</th><th>' + L('판매방식', 'Sale mode', '販売方式', '销售方式') + '</th><th>' + L('옵션', 'Options', 'オプション', '选项') + '</th><th class="num">' + L('재고', 'Stock', '在庫', '库存') + '</th></tr></thead><tbody>'
+      + pv.rows.map(function(r){ return '<tr data-valid-row="1" data-sale-mode="' + (r.saleMode || 'fixed') + '"><td>' + esc(r.title) + '</td><td>' + esc(r.catLabel) + '</td><td>' + esc(r.shopName) + '</td><td class="num">' + money(r.start) + '</td><td class="num">' + (r.buyNow ? money(r.buyNow) : '—') + '</td><td class="num">' + r.hours + 'h</td><td>' + esc(r.cond) + '</td><td>' + esc(r.saleMode === 'drop' ? L('한정 드롭', 'Drop', 'ドロップ', '掉落') : L('정가', 'Fixed', '定価', '定价')) + '</td><td>' + esc((r.options && r.options.length) ? r.options.join(' / ') : '—') + '</td><td class="num">' + r.stock + '</td></tr>'; }).join('')
       + '</tbody></table></div>';
   }
   return html;
@@ -4441,7 +4901,7 @@ function proShopCsvSheetHTML(){
     + '<div class="sheet proshop-csv-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('프로샵 CSV 대량 등록', 'PRO SHOP CSV bulk registration', 'プロショップ CSV一括登録', '专业店铺 CSV 批量登记')) + '">'
     + '<div class="sheet-head"><h2>' + ic('grid', 18) + ' ' + L('프로샵 CSV 대량 등록', 'PRO SHOP CSV bulk registration', 'プロショップ CSV一括登録', '专业店铺 CSV 批量登记') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
     + '<p class="caption">' + L('엑셀에서 만든 CSV 파일이나 붙여넣은 텍스트로 프로샵 상품을 한 번에 등록합니다. 정상 행은 즉시 진열대에 노출되고 이 기기에 저장됩니다.', 'Register multiple PRO SHOP items at once from an Excel CSV file or pasted text. Valid rows appear on the showcase immediately and are saved on this device.', 'エクセルで作ったCSVファイルや貼り付けたテキストでプロショップ商品をまとめて登録します。正常な行は即座に陳列棚へ表示され、この端末に保存されます。', '用 Excel 制作的 CSV 文件或粘贴文本一次登记多件专业店铺商品。正常行会立即展示在陈列架上并保存在本设备。') + '</p>'
-    + '<div class="ps-csv-guide"><b>' + L('컬럼 안내', 'Columns', '列の案内', '列说明') + '</b><span>상품명(필수) · 카테고리(필수: ' + esc(CAT_LIST.map(function(x){ return catName(x[0]); }).join(' / ')) + ') · 시작가(필수, 1,000원 이상) · 즉시구매가(선택, 시작가 초과) · 마감시간(1~720h, 기본 48h) · 상태(' + esc(COND_LIST.join('·')) + ') · 샵(' + esc(proShopAllowedShopsText()) + ') · 설명(선택)</span></div>'
+    + '<div class="ps-csv-guide"><b>' + L('컬럼 안내', 'Columns', '列の案内', '列说明') + '</b><span>상품명(필수) · 카테고리(필수: ' + esc(CAT_LIST.map(function(x){ return catName(x[0]); }).join(' / ')) + ') · 시작가(필수, 1,000원 이상) · 즉시구매가(선택, 시작가 초과) · 마감시간(1~720h, 기본 48h) · 상태(' + esc(COND_LIST.join('·')) + ') · 샵(' + esc(proShopAllowedShopsText()) + ') · 설명(선택) · 판매방식(선택: fixed 정가 기본 / drop 한정 드롭) · 옵션(선택, 슬래시 구분 예: 블랙/실버) · 재고(선택, 드롭 기본 1 · 정가 기본 10)</span></div>'
     + '<div class="row-2 ps-csv-tools">'
     +   '<button type="button" class="btn btn-fill btn-sm" id="proshop-csv-template-btn" data-action="proshop-csv-template">' + ic('download', 14) + L('샘플 양식 다운로드', 'Download sample', 'サンプル様式をダウンロード', '下载示例模板') + '</button>'
     +   '<button type="button" class="btn btn-fill btn-sm" id="proshop-csv-fill-btn" data-action="proshop-csv-fill-sample">' + ic('receipt', 14) + L('샘플 CSV 채우기', 'Fill sample CSV', 'サンプルCSVを入力', '填入示例 CSV') + '</button>'
@@ -4480,6 +4940,10 @@ function loadProShopCustomItems(now){
     var hours = Number(r.hours) || 48;
     var endsAt = Number(r.endsAt) || (now + hours * 3600000);
     if (endsAt <= now) endsAt = now + hours * 3600000;
+    var cSm = r.saleMode === 'drop' ? 'drop' : 'fixed';
+    var cStock = Number(r.stock);
+    if (!isFinite(cStock) || cStock < 0) cStock = cSm === 'drop' ? 1 : 10;
+    var cFixed = Number(r.fixedPrice) || ((r.buyNowPrice && r.buyNowPrice > 0) ? Number(r.buyNowPrice) : (Number(r.start) || 0));
     S.items[r.id] = {
       id: r.id, mine: false, cat: (CATS[r.cat] ? r.cat : 'elec'), sub: null, illo: proShopIlloForCat(r.cat), thumb: null, videoUrl: null,
       title: r.title, title_en: null, title_jp: null, title_zh: null, desc_en: null, desc_jp: null, desc_zh: null,
@@ -4490,7 +4954,9 @@ function loadProShopCustomItems(now){
       winner: null, winnerName: null, winnerAmt: null, endedAt: r.endedAt || null,
       buyNowPrice: (r.buyNowPrice && r.buyNowPrice > 0) ? Number(r.buyNowPrice) : null, buyNowWinner: false,
       boost: null, boostFee: 0, form: 'physical', ship: 'korea', coa: false,
-      proShop: true, shopId: shop.id, custom: true, persisted: true, createdAt: r.createdAt || now, hours: hours
+      proShop: true, shopId: shop.id, custom: true, persisted: true, createdAt: r.createdAt || now, hours: hours,
+      saleMode: cSm, fixedPrice: cSm === 'fixed' ? Math.round(cFixed) : null, originalPrice: null,
+      options: Array.isArray(r.options) ? r.options.slice() : [], stock: Math.floor(cStock)
     };
   });
 }
@@ -4504,7 +4970,7 @@ function importProShopCsvRows(){
   pv.rows.forEach(function(r, i){
     var id = 'ps' + now.toString(36) + '_' + i;
     var shop = proShopShopById(r.shopId) || proShopDefaultShop();
-    arr.push({ id: id, title: r.title, cat: r.cat, start: r.start, current: r.start, buyNowPrice: r.buyNow || null, hours: r.hours, cond: r.cond, shopId: shop.id, desc: r.desc || '', endsAt: now + r.hours * 3600000, status: 'live', bids: [], createdAt: now, market: Math.round(r.start * 1.4) });
+    arr.push({ id: id, title: r.title, cat: r.cat, start: r.start, current: r.start, buyNowPrice: r.buyNow || null, hours: r.hours, cond: r.cond, shopId: shop.id, desc: r.desc || '', endsAt: now + r.hours * 3600000, status: 'live', bids: [], createdAt: now, market: Math.round(r.start * 1.4), saleMode: r.saleMode || 'fixed', options: Array.isArray(r.options) ? r.options : [], stock: (r.stock != null ? r.stock : 1), fixedPrice: r.fixedPrice || r.buyNow || r.start });
     added.push(id);
   });
   lsSet(KEY_PROSHOP_ITEMS, JSON.stringify(arr));
@@ -5236,6 +5702,7 @@ function renderPremiumTerminal(it){
 
   var tags = [];
   if (it.proShop) tags.push(proShopBadgeHTML());
+  if (proShopIsDrop(it)) tags.push('<span class="tag ps-drop-tag" data-proshop-drop="' + it.id + '">' + esc(L('한정 드롭', 'Limited drop', '限定ドロップ', '限定掉落')) + '</span>');
   if (it.boost) tags.push(boostBadgeHTML(it));
   tags.push(shipTagHTML(it));
   tags.push(coaTagHTML(it));
@@ -5361,8 +5828,9 @@ function refreshTermBid(){
 function renderItemView(id){
   var it = S.items[id];
   if (!it){ S.view = { name: 'home' }; return renderHome(); }
-  /* v1.0.25: all market items (standard + premium) open the same OKX-style auction terminal.
-     Market membership stays visible via the header market pill (.term-market-pill) and ticker badge. */
+  /* v1.0.29: PRO SHOP fixed-price (정가) items open the dedicated department-store detail page (no bid book).
+     PRO SHOP 'drop' items + all standard/premium market items keep the OKX-style auction terminal. */
+  if (proShopIsFixed(it)) return renderProShopFixedDetail(it);
   return renderPremiumTerminal(it);
 }
 
@@ -6353,6 +6821,10 @@ function renderSheet(){
     root.innerHTML = proShopSheetHTML();
   } else if (S.sheet.type === 'proshopCsv'){
     root.innerHTML = proShopCsvSheetHTML();
+  } else if (S.sheet.type === 'proshopCart'){
+    root.innerHTML = proShopCartSheetHTML();
+  } else if (S.sheet.type === 'proshopCheckout'){
+    root.innerHTML = proShopCheckoutSheetHTML();
   } else if (S.sheet.type === 'sellerpro'){
     root.innerHTML = sellerProSheetHTML();
   } else if (S.sheet.type === 'auth'){
@@ -6559,6 +7031,7 @@ function tick(){
   var ended = [];
   Object.keys(S.items).forEach(function(id){
     var it = S.items[id];
+    if (proShopIsFixed(it)) return;
     if (it.status === 'live' && now >= it.endsAt){
       endAuction(it, {});
       ended.push(id);
@@ -6823,6 +7296,88 @@ function runActionEl(el){
       render();
       break;
     }
+    case 'open-proshop-cart': {
+      S.sheet = { type: 'proshopCart' };
+      renderSheet();
+      break;
+    }
+    case 'psf-option': {
+      var itfo = S.items[id]; if (!itfo || !proShopIsFixed(itfo)) break;
+      var opi = parseInt(el.getAttribute('data-opt'), 10);
+      var ops = proShopOptionsOf(itfo);
+      if (!ops.length || !isFinite(opi) || opi < 0 || opi >= ops.length) break;
+      if (!S.proshopOpt) S.proshopOpt = {};
+      S.proshopOpt[id] = opi;
+      render();
+      break;
+    }
+    case 'psf-qty-dec': {
+      var itfd = S.items[id]; if (!itfd || !proShopIsFixed(itfd)) break;
+      var qd = proShopQtyFor(itfd) - 1;
+      if (qd < 1) qd = 1;
+      if (!S.proshopQty) S.proshopQty = {};
+      S.proshopQty[id] = qd;
+      render();
+      break;
+    }
+    case 'psf-qty-inc': {
+      var itfi = S.items[id]; if (!itfi || !proShopIsFixed(itfi)) break;
+      var stkI = proShopStockOf(itfi);
+      var qi = Math.min(stkI, proShopQtyFor(itfi) + 1);
+      if (qi < 1) qi = 1;
+      if (!S.proshopQty) S.proshopQty = {};
+      S.proshopQty[id] = qi;
+      render();
+      break;
+    }
+    case 'psf-add-cart': {
+      var itfa = S.items[id]; if (!itfa || !proShopIsFixed(itfa)) break;
+      var addRes = proShopCartAdd(itfa, proShopOptLabel(itfa), proShopQtyFor(itfa));
+      toast(addRes.msg, 2400);
+      render();
+      break;
+    }
+    case 'psf-buy-now': {
+      var itfb = S.items[id]; if (!itfb || !proShopIsFixed(itfb)) break;
+      if (proShopStockOf(itfb) <= 0){ toast(L('품절된 상품입니다.', 'This item is sold out.', '売り切れです。', '该商品已售罄。')); break; }
+      S.proshopCheckout = { lines: [{ id: id, option: proShopOptLabel(itfb), qty: proShopQtyFor(itfb) }], fromCart: false };
+      S.sheet = { type: 'proshopCheckout' };
+      renderSheet();
+      break;
+    }
+    case 'pscart-dec': {
+      var idxD = parseInt(el.getAttribute('data-idx'), 10);
+      if (!isFinite(idxD) || !S.proshopCart || !S.proshopCart[idxD]) break;
+      proShopCartSetQty(idxD, Math.max(1, S.proshopCart[idxD].qty - 1));
+      if (S.sheet && S.sheet.type === 'proshopCart') renderSheet();
+      break;
+    }
+    case 'pscart-inc': {
+      var idxI = parseInt(el.getAttribute('data-idx'), 10);
+      if (!isFinite(idxI) || !S.proshopCart || !S.proshopCart[idxI]) break;
+      proShopCartSetQty(idxI, S.proshopCart[idxI].qty + 1);
+      if (S.sheet && S.sheet.type === 'proshopCart') renderSheet();
+      break;
+    }
+    case 'pscart-remove': {
+      var idxR = parseInt(el.getAttribute('data-idx'), 10);
+      if (!isFinite(idxR)) break;
+      proShopCartRemove(idxR);
+      if (S.sheet && S.sheet.type === 'proshopCart') renderSheet();
+      break;
+    }
+    case 'proshop-cart-checkout': {
+      var ct = proShopCartTotals();
+      if (!ct.lines.length){ toast(L('장바구니가 비어 있습니다.', 'Your cart is empty.', 'カートは空です。', '购物车是空的。')); break; }
+      S.proshopCheckout = { lines: ct.lines.map(function(l){ return { id: l.id, option: l.option, qty: l.qty }; }), fromCart: true };
+      S.sheet = { type: 'proshopCheckout' };
+      renderSheet();
+      break;
+    }
+    case 'proshop-checkout-confirm': {
+      proShopCheckoutConfirm();
+      break;
+    }
     case 'open-proshop-csv':
       S.proshopCsvPreview = null;
       S.sheet = { type: 'proshopCsv' };
@@ -6863,6 +7418,15 @@ function runActionEl(el){
       S.endConfirm = false;
       S.termTab = 'media';
       S.termBid = null;
+      if (S.items[id] && proShopIsFixed(S.items[id])){
+        if (!S.proshopOpt) S.proshopOpt = {};
+        if (!S.proshopQty) S.proshopQty = {};
+        if (S.proshopOpt[id] == null) S.proshopOpt[id] = 0;
+        if (S.proshopQty[id] == null) S.proshopQty[id] = 1;
+        var stkOp = proShopStockOf(S.items[id]);
+        if (stkOp > 0 && S.proshopQty[id] > stkOp) S.proshopQty[id] = stkOp;
+        if (S.proshopQty[id] < 1) S.proshopQty[id] = 1;
+      }
       S.view = { name: 'item', id: id };
       render();
       break;
@@ -6882,6 +7446,7 @@ function runActionEl(el){
     }
     case 'open-term-bid': {
       var itob = S.items[id]; if (!itob) break;
+      if (proShopIsFixed(itob)){ toast(proShopFixedOrderMsg()); break; }
       if (itob.status !== 'live'){ toast(L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。')); break; }
       if (itob.mine){ toast(L('내가 등록한 경매에는 입찰할 수 없습니다.', 'You cannot bid on your own listing.', '自分の出品には入札できません。', '无法对自己发布的拍卖出价。')); break; }
       if (isMeTop(itob)){ toast(L('이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.', 'You are already the top bidder. Try raising your auto-bid limit.', 'すでに最高入札者です。自動入札の上限を上げてみてください。', '您已是最高出价者。请尝试提高自动出价上限。')); break; }
@@ -7063,6 +7628,7 @@ function runActionEl(el){
     }
     case 'ask-buynow': {
       var itbn = S.items[id]; if (!itbn) break;
+      if (proShopIsFixed(itbn)){ toast(proShopFixedOrderMsg()); break; }
       if (itbn.status !== 'live'){ toast(L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。')); break; }
       if (itbn.mine){ toast(L('내가 등록한 경매는 즉시구매할 수 없습니다.', 'You cannot use Buy Now on your own listing.', '自分の出品は即買いできません。', '无法对自己发布的拍卖使用立即购买。')); break; }
       if (!buyNowOf(itbn)){ toast(L('즉시구매가 설정되지 않은 상품입니다.', 'Buy Now is not available for this item.', 'この商品には即買い価格が設定されていません。', '该商品未设置立即购买价。')); break; }
