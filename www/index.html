@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0B0C10">
-<meta name="app-version" content="1.0.22">
+<meta name="app-version" content="1.0.23">
 <title>GAVELON</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -184,6 +184,31 @@ a.btn{text-decoration:none}
 .quick-btn[disabled]{opacity:.45; pointer-events:none}
 .q-inc{font-size:15px; font-weight:700}
 .q-amt{font-size:12px; color:var(--quiet)}
+/* v1.0.23: buyer bid step picker (내 호가 단위) */
+.step-picker{display:flex; flex-direction:column; gap:8px; margin:10px 0 12px; padding:10px 10px 11px; border-radius:14px; background:var(--fill); border:1px solid var(--gold-line)}
+.step-picker-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0}
+.step-picker-title{font-size:13px; font-weight:700; color:var(--gold-light); letter-spacing:.02em; white-space:nowrap}
+.step-picker-now{font-size:12px; color:var(--quiet); white-space:nowrap}
+.step-picker-now b{color:var(--gold-light); font-weight:800}
+.step-chips{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:6px}
+.step-chip{appearance:none; -webkit-appearance:none; border:1px solid var(--gold-line); display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:1px; min-width:0; min-height:48px; padding:6px 10px; border-radius:12px; background:var(--fill); color:var(--text); font-size:13px; line-height:1.15; text-align:left; transition:transform 120ms ease-out}
+.step-chip:active{transform:scale(.97)}
+.step-chip-tag{font-size:10.5px; font-weight:600; opacity:.78; letter-spacing:.02em; white-space:nowrap}
+.step-chip b{font-size:13px; font-weight:800; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis}
+.step-chip.sel{background:linear-gradient(135deg,#C9A233,#D4AF37 48%,#F5E6C4); color:#0B0C10; border-color:transparent; font-weight:700}
+.step-chip.sel .step-chip-tag{opacity:.92}
+.step-chip-custom{grid-column:span 2; flex-direction:row; align-items:center; justify-content:center; text-align:center; gap:7px}
+.step-adj,.step-err{display:flex; align-items:flex-start; gap:6px; margin:0; font-size:12px; line-height:1.45; border-radius:10px; padding:8px 10px}
+.step-adj{background:rgb(212 175 55 / .10); color:var(--gold-light); border:1px solid var(--gold-line)}
+.step-err{background:rgb(255 90 90 / .12); color:#ff9b9b; border:1px solid rgb(255 90 90 / .35); font-weight:600}
+.step-adj .glyph,.step-err .glyph{flex:none; margin-top:2px}
+.step-custom{display:flex; flex-direction:column; gap:6px; min-width:0}
+.step-custom .field{min-width:0}
+.bid-align-row{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:2px; min-width:0}
+.bid-align-row .caption{margin:0; min-width:0}
+.bid-align-row .caption b{color:var(--gold-light); font-weight:800; white-space:nowrap}
+.bid-align-btn{flex:none; min-height:38px; padding:0 12px; font-size:12.5px; border-radius:10px; white-space:nowrap}
+.term-book-mystep b{color:var(--gold-light)}
 .direct-row{display:flex; gap:8px; align-items:stretch}
 .direct-row .field{flex:1; min-width:0}
 .direct-btn{flex:none; min-width:76px}
@@ -1135,6 +1160,65 @@ function bidStepOf(price){
   return 100000;
 }
 function bidMinOf(it){ return (Number(it && it.current) || 0) + bidStepOf(it && it.current); }
+/* v1.0.23: buyer-set bid step (내 호가 단위)
+   - minStepOf(price) (= bidStepOf tier) stays the immutable floor so 1원/100원 spam bids stay blocked.
+   - effectiveStepOf(it) returns the buyer's per-item unit only when it is a whole multiple of the floor (>= floor),
+     otherwise it auto-adjusts upward to the floor. */
+var KEY_BUYER_STEP = 'bidup_buyer_step';
+var BUYER_STEP_MAX = 999999999;
+function minStepOf(price){ return bidStepOf(price); }
+function buyerStepPresets(price){
+  var base = minStepOf(price);
+  return [base, base * 2, base * 5, base * 10];
+}
+function buyerStepStored(it){
+  if (!it || !it.id || !S.buyerBidStep) return 0;
+  var v = Number(S.buyerBidStep[it.id]);
+  return (isFinite(v) && v > 0 && Math.floor(v) === v) ? v : 0;
+}
+function effectiveStepOf(it){
+  var cur = Number(it && it.current) || 0;
+  var base = minStepOf(cur);
+  var v = buyerStepStored(it);
+  if (!v || v < base || v > BUYER_STEP_MAX || (v % base) !== 0) return base;
+  return v;
+}
+function buyerStepAdjusted(it){
+  var v = buyerStepStored(it);
+  return v > 0 && v !== effectiveStepOf(it);
+}
+function loadBuyerBidSteps(){
+  S.buyerBidStep = {};
+  var raw = null;
+  try { raw = lsGet(KEY_BUYER_STEP); } catch (e) {}
+  if (raw && typeof raw === 'object'){
+    Object.keys(raw).forEach(function(k){
+      var v = Number(raw[k]);
+      if (isFinite(v) && v > 0 && Math.floor(v) === v && v <= BUYER_STEP_MAX) S.buyerBidStep[k] = v;
+    });
+  }
+}
+function saveBuyerBidSteps(){
+  try { lsSet(KEY_BUYER_STEP, JSON.stringify(S.buyerBidStep || {})); } catch (e) {}
+}
+function setBuyerBidStep(it, step){
+  if (!it || !it.id) return { ok: false, msg: '상품 정보를 찾을 수 없습니다.' };
+  var base = minStepOf(it.current);
+  var v = Number(step);
+  if (!isFinite(v) || v <= 0) return { ok: false, msg: '호가 단위를 입력해 주세요.' };
+  if (Math.floor(v) !== v) return { ok: false, msg: '호가 단위는 원 단위 숫자로 입력해 주세요.' };
+  if (v < base) return { ok: false, msg: '최소 호가 단위는 ' + money(base) + '입니다.' };
+  if (v > BUYER_STEP_MAX) return { ok: false, msg: '호가 단위는 10억 원 미만으로 입력해 주세요.' };
+  if ((v % base) !== 0) return { ok: false, msg: '호가 단위는 최소 호가 단위(' + money(base) + ')의 배수로 입력해 주세요.' };
+  if (v === base){
+    delete S.buyerBidStep[it.id];
+    saveBuyerBidSteps();
+    return { ok: true, step: base, reset: true, msg: '내 호가 단위를 기본 ' + money(base) + '으로 되돌렸습니다.' };
+  }
+  S.buyerBidStep[it.id] = v;
+  saveBuyerBidSteps();
+  return { ok: true, step: v, msg: '내 호가 단위를 +' + money(v) + '로 설정했습니다.' };
+}
 var EXT_MS = 5 * 60 * 1000;
 var PAY_WINDOW_MS = 24 * 60 * 60 * 1000;
 /* v1.0.8: storage keys intentionally KEEP the historic 'bidup_' prefix so existing installs
@@ -1610,6 +1694,8 @@ var S = {
   chartRange: 7,
   termTab: 'media',
   termBid: null,
+  buyerBidStep: {},
+  stepEditor: null,
   marketCat: 'all',
   marketSort: 'ending',
   auth: { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' },
@@ -1855,7 +1941,8 @@ function setAutoBid(it, max){
   if (it.status !== 'live') return { ok: false, msg: L('종료된 경매입니다.', 'This auction has ended.') };
   if (now >= it.endsAt){ endAuction(it, {}); return { ok: false, msg: L('마감된 경매입니다.', 'This auction is closed.') }; }
   if (it.mine) return { ok: false, msg: L('내가 등록한 경매에는 자동입찰을 설정할 수 없습니다.', 'You cannot set auto-bid on your own listing.') };
-  var need = it.current + bidStepOf(it.current);
+  /* v1.0.23: auto-bid re-bids in the buyer's effective step (never below the tier floor bidStepOf) */
+  var need = it.current + effectiveStepOf(it);
   if (!Number.isFinite(max) || max < need) return { ok: false, msg: L('자동입찰 한도는 최소 ' + money(need) + ' 이상이어야 합니다.', 'Auto-bid limit must be at least ' + money(need) + '.', '自動入札の上限は最低 ' + money(need) + ' 以上にしてください。', '自动出价上限至少需为 ' + money(need) + '。') };
   if (max >= 1000000000) return { ok: false, msg: L('한도는 10억 원 미만으로 입력해 주세요.', 'Enter a limit under 1,000,000,000 KRW.') };
   it.autoMax = max;
@@ -1897,7 +1984,8 @@ function competitorBid(it){
   var ext = maybeExtend(it, now);
   var lines = [L("'" + name + "'님이 " + money(amt) + '으로 입찰했습니다', "'" + name + "' bid " + money(amt), "'" + name + "'さんが " + money(amt) + ' で入札しました', '"' + name + "' 以 " + money(amt) + ' 出价')];
   if (it.autoMax){
-    var stepC = bidStepOf(amt);
+    var stepC = effectiveStepOf(it);
+    if (stepC < bidStepOf(amt)) stepC = bidStepOf(amt);
     if (it.autoMax >= amt + stepC){
       var counter = amt + stepC;
       if (bnC && counter >= bnC){
@@ -3697,14 +3785,64 @@ function endConfirmHTML(it){
     + '<button type="button" class="btn btn-key" data-action="confirm-end" data-id="' + it.id + '">' + L('마감 처리', 'End auction') + '</button>'
     + '</div></div>';
 }
+/* v1.0.23: buyer bid-step picker — presets (기본 / 2× / 5× / 10× of the tier floor) + 직접 입력.
+   ctx is 'view' (standard/premium detail card) or 'sheet' (premium termBid sheet) so the custom input id never collides. */
+function buyerStepPickerHTML(it, ctx){
+  ctx = ctx === 'sheet' ? 'sheet' : 'view';
+  var base = minStepOf(it.current);
+  var eff = effectiveStepOf(it);
+  var presets = buyerStepPresets(it.current);
+  var stored = buyerStepStored(it);
+  var isCustom = stored > 0 && presets.indexOf(stored) < 0 && stored === eff;
+  var tags = ['기본', '×2', '×5', '×10'];
+  var chips = presets.map(function(v, i){
+    var on = eff === v;
+    return '<button type="button" class="step-chip' + (on ? ' sel' : '') + '" data-action="set-buyer-step" data-id="' + esc(it.id) + '" data-step="' + v + '" aria-pressed="' + on + '" aria-label="' + esc('내 호가 단위 ' + tags[i] + ' ' + money(v)) + '">'
+      + '<span class="step-chip-tag">' + tags[i] + '</span>'
+      + '<b>' + money(v) + '</b>'
+      + '</button>';
+  }).join('');
+  var customOn = !!(S.stepEditor && S.stepEditor.id === it.id && S.stepEditor.ctx === ctx);
+  var customChip = '<button type="button" class="step-chip step-chip-custom' + (isCustom || customOn ? ' sel' : '') + '" data-action="open-step-custom" data-id="' + esc(it.id) + '" data-ctx="' + ctx + '" aria-expanded="' + customOn + '">'
+    + '<span class="step-chip-tag">직접 입력</span>'
+    + '<b>' + (isCustom ? money(stored) : '내 단위') + '</b>'
+    + '</button>';
+  var adj = '';
+  if (buyerStepAdjusted(it)){
+    adj = '<p class="step-adj" role="status">' + ic('info', 13) + ' <span>설정한 ' + money(stored) + ' 단위는 현재 최소 호가 단위(' + money(base) + ')보다 작거나 나누어떨어지지 않아 기본 단위 ' + money(base) + '(으)로 자동 조정했습니다.</span></p>';
+  }
+  var editor = '';
+  if (customOn){
+    var err = S.stepEditor.err || '';
+    var inputId = ctx === 'sheet' ? 'step-custom-input-sheet' : 'step-custom-input';
+    var val = S.stepEditor.val != null ? S.stepEditor.val : (isCustom ? fmtInput(stored) : '');
+    editor = '<div class="step-custom">'
+      + '<div class="direct-row">'
+      + '<input id="' + inputId + '" class="field" type="text" inputmode="numeric" autocomplete="off" value="' + esc(val) + '" placeholder="' + esc('최소 ' + money(base)) + '" aria-label="내 호가 단위 직접 입력">'
+      + '<button type="button" class="btn btn-key direct-btn" data-action="apply-step-custom" data-id="' + esc(it.id) + '" data-ctx="' + ctx + '">적용</button>'
+      + '</div>'
+      + (err ? '<p class="step-err" role="alert">' + ic('info', 13) + ' <span>' + esc(err) + '</span></p>' : '')
+      + '<p class="caption">숫자만 입력하세요. 최소 호가 단위 ' + money(base) + ' 이상, ' + money(base) + '의 배수로 설정할 수 있습니다.</p>'
+      + '<button type="button" class="btn btn-fill btn-sm" data-action="close-step-custom" data-id="' + esc(it.id) + '" data-ctx="' + ctx + '">닫기</button>'
+      + '</div>';
+  }
+  return '<div class="step-picker" data-step-picker="' + esc(it.id) + '" data-step-ctx="' + ctx + '">'
+    + '<div class="step-picker-head"><span class="step-picker-title">내 호가 단위</span><span class="step-picker-now">현재 <b>+' + money(eff) + '</b></span></div>'
+    + '<div class="step-chips" role="group" aria-label="내 호가 단위 선택">' + chips + customChip + '</div>'
+    + adj + editor
+    + '</div>';
+}
 function bidPanelHTML(it, top, min){
   var bnPanel = buyNowOf(it);
-  /* v1.0.22: quick bid buttons follow the price-tier tick — 최소 입찰(+1단계) / +2단계 / +5단계 */
-  var stepQ = bidStepOf(it.current);
-  var qs = [1, 2, 5].map(function(k){ return { k: k, inc: k * stepQ }; }).filter(function(o){ return !bnPanel || it.current + o.inc < bnPanel; });
+  /* v1.0.23: buyer-set bid step — quick bid buttons follow effectiveStepOf(it) (tier step is the floor) */
+  var stepQ = effectiveStepOf(it);
+  var baseQ = minStepOf(it.current);
+  var stepIsBase = stepQ === baseQ;
+  var autoMin = it.current + stepQ;
+  var qs = [1, 2, 5].map(function(k){ return { k: k, inc: k * stepQ }; }).filter(function(o){ return (!bnPanel || it.current + o.inc < bnPanel) && it.current + o.inc < 1000000000; });
   var quick = qs.map(function(o){
     var inc = o.inc;
-    var lbl = o.k === 1 ? '최소 입찰' : ('+' + o.k + '단계');
+    var lbl = o.k === 1 ? (stepIsBase ? '최소 입찰' : '+1단위') : ('+' + o.k + (stepIsBase ? '단계' : '단위'));
     return '<button type="button" class="quick-btn" data-action="quick-bid" data-id="' + it.id + '" data-inc="' + inc + '" data-lv="' + o.k + '" aria-label="' + esc(lbl + ' +' + money(inc) + ' → ' + money(it.current + inc)) + '"' + (top ? ' disabled' : '') + '>'
       + '<span class="q-inc">' + lbl + '</span>'
       + '<span class="q-amt">' + money(it.current + inc) + '</span>'
@@ -3713,21 +3851,26 @@ function bidPanelHTML(it, top, min){
   return '<section class="card bid-card">'
     + '<h3 class="sec-title">' + L('입찰하기', 'Place a bid') + '</h3>'
     + '<p class="caption">' + L('GAVELON은 통신판매중개자이며 거래 당사자가 아닙니다.', 'GAVELON is a marketplace intermediary, not a party to the transaction.') + '</p>'
+    + buyerStepPickerHTML(it, 'view')
     + (quick ? '<div class="quick-bids">' + quick + '</div>' : '')
     + (bnPanel ? '<p class="caption">' + ic('bolt', 13) + ' ' + L('즉시구매가(' + money(bnPanel) + ') 이상의 입찰은 즉시구매로 전환됩니다.', 'Any bid at or above the Buy Now price (' + money(bnPanel) + ') is converted to a Buy Now purchase.', '即買い価格（' + money(bnPanel) + '）以上の入札は即買いに切り替わります。', '出价达到或超过立即购买价（' + money(bnPanel) + '）时将自动转为立即购买。') + '</p>' : '')
     + '<div class="direct-row">'
     + '<input id="bid-input" class="field" type="' + 'text' + '" inputmode="' + 'numeric' + '" autocomplete="off" placeholder="' + esc(L('최소 ' + money(min), 'Min ' + money(min), '最低 ' + money(min), '最低 ' + money(min))) + '" aria-label="' + L('입찰가 직접 입력', 'Enter bid amount') + '"' + (top ? ' disabled' : '') + '>'
     + '<button type="button" class="btn btn-key direct-btn" data-action="direct-bid" data-id="' + it.id + '"' + (top ? ' disabled' : '') + '>' + L('입찰', 'Bid') + '</button>'
     + '</div>'
+    + '<div class="bid-align-row">'
+    + '<span class="caption">내 호가 단위 <b>+' + money(stepQ) + '</b> · 직접 입력은 최소 ' + money(min) + ' 이상</span>'
+    + '<button type="button" class="btn btn-fill bid-align-btn" data-action="align-bid-input" data-id="' + it.id + '"' + (top ? ' disabled' : '') + '>' + L('내 단위로 맞추기') + '</button>'
+    + '</div>'
     + '<p class="caption">' + (top
         ? L('현재 최고 입찰자입니다. 경쟁 입찰은 아래 테스트 도구로 확인해 보세요.', 'You are the top bidder. Use the test tools below to simulate competing bids.')
-        : L('최소 입찰가 ' + money(min) + ' (현재가 + ' + money(bidStepOf(it.current)) + ' 호가 단위) · 입찰 후 취소할 수 없습니다.', 'Minimum bid ' + money(min) + ' (current + ' + money(bidStepOf(it.current)) + ') · Bids cannot be cancelled.', '最低入札額 ' + money(min) + '（現在価格 + ' + money(bidStepOf(it.current)) + '）· 入札後はキャンセルできません。', '最低出价 ' + money(min) + '（当前价 + ' + money(bidStepOf(it.current)) + '）· 出价后不可取消。')) + '</p>'
+        : L('최소 입찰가 ' + money(min) + ' (현재가 + ' + money(baseQ) + ' 호가 단위) · 내 호가 단위 +' + money(stepQ) + ' · 입찰 후 취소할 수 없습니다.', 'Minimum bid ' + money(min) + ' (current + ' + money(bidStepOf(it.current)) + ') · Bids cannot be cancelled.', '最低入札額 ' + money(min) + '（現在価格 + ' + money(bidStepOf(it.current)) + '）· 入札後はキャンセルできません。', '最低出价 ' + money(min) + '（当前价 + ' + money(bidStepOf(it.current)) + '）· 出价后不可取消。')) + '</p>'
     + '<div class="sub-section">'
     + '<div class="row-between"><h4>' + L('자동입찰', 'Auto-bid') + '</h4><span class="caption">' + L('최대 한도 비공개', 'Max limit stays private') + '</span></div>'
-    + '<p class="caption">' + L('한도를 정하면 다른 사람이 입찰할 때 한도 안에서 자동으로 +' + money(bidStepOf(it.current)) + '씩 다시 입찰합니다.', 'Set a limit and GAVELON re-bids +' + money(bidStepOf(it.current)) + ' at a time (within your limit) whenever someone outbids you.', '上限を設定すると、他の人が入札したときに上限まで自動で +' + money(bidStepOf(it.current)) + ' ずつ再入札します。', '设置上限后，当他人出价时会在上限内自动以 +' + money(bidStepOf(it.current)) + ' 再次出价。') + '</p>'
+    + '<p class="caption">' + L('한도를 정하면 다른 사람이 입찰할 때 한도 안에서 자동으로 +' + money(stepQ) + '씩 다시 입찰합니다.', 'Set a limit and GAVELON re-bids +' + money(bidStepOf(it.current)) + ' at a time (within your limit) whenever someone outbids you.', '上限を設定すると、他の人が入札したときに上限まで自動で +' + money(bidStepOf(it.current)) + ' ずつ再入札します。', '设置上限后，当他人出价时会在上限内自动以 +' + money(bidStepOf(it.current)) + ' 再次出价。') + '</p>'
     + (it.autoMax ? '<div class="auto-status"><span>' + L('설정된 한도', 'Your limit') + '</span><b>' + money(it.autoMax) + '</b></div>' : '')
     + '<div class="direct-row">'
-    + '<input id="auto-input" class="field" type="text" inputmode="' + 'numeric' + '" autocomplete="off" placeholder="' + esc(L('최대 한도 (최소 ' + money(min) + ')', 'Max limit (min ' + money(min) + ')', '上限（最低 ' + money(min) + '）', '最高上限（最低 ' + money(min) + '）')) + '" aria-label="' + L('자동입찰 최대 한도', 'Auto-bid max limit') + '">'
+    + '<input id="auto-input" class="field" type="text" inputmode="' + 'numeric' + '" autocomplete="off" placeholder="' + esc(L('최대 한도 (최소 ' + money(autoMin) + ')', 'Max limit (min ' + money(autoMin) + ')', '上限（最低 ' + money(autoMin) + '）', '最高上限（最低 ' + money(autoMin) + '）')) + '" aria-label="' + L('자동입찰 최대 한도', 'Auto-bid max limit') + '">'
     + '<button type="button" class="btn btn-fill direct-btn" data-action="set-auto" data-id="' + it.id + '">' + (it.autoMax ? L('변경', 'Update') : L('설정', 'Set')) + '</button>'
     + '</div>'
     + (it.autoMax ? '<button type="button" class="btn btn-fill btn-sm" data-action="clear-auto" data-id="' + it.id + '">' + L('자동입찰 해제', 'Turn off auto-bid') + '</button>' : '')
@@ -3840,7 +3983,7 @@ function detailBidBarHTML(it, top){
   var priceBlock = '<div class="bidbar-price"><span class="caption">' + (top ? L('내가 최고 입찰자', 'You are top bidder', '自分が最高入札者') : L('현재가', 'Current bid', '現在価格')) + '</span><b>' + money(it.current) + '</b>'
     + (bn ? '<button type="button" class="bidbar-buynow-mini" data-action="ask-buynow" data-id="' + it.id + '" aria-label="' + esc(L('즉시구매 ' + money(bn) + ' 결제창 열기', 'Open Buy Now checkout for ' + money(bn), money(bn) + ' の即買い決済を開く', '打开 ' + money(bn) + ' 立即购买结算')) + '">' + esc(buyNowText(bn)) + '<span aria-hidden="true">→</span></button>' : '')
     + '</div>';
-  var stepBar = bidStepOf(it.current);
+  var stepBar = effectiveStepOf(it);
   var bidBtn = '<button type="button" class="btn btn-key bidbar-main" data-action="quick-bid" data-id="' + it.id + '" data-inc="' + stepBar + '"' + (top ? ' disabled' : '') + '>'
     + ic('bolt', 18) + (top ? L('최고 입찰자', 'Top bidder', '最高入札者') : ('+' + money(stepBar) + ' 입찰')) + '</button>';
   var buyBtn = bn ? '<button type="button" class="btn btn-fill bidbar-buy" data-action="ask-buynow" data-id="' + it.id + '">' + ic('bolt', 16) + L('즉시구매', 'Buy Now', '即買い', '立即购买') + '</button>' : '';
@@ -4051,6 +4194,7 @@ function termOrderBookHTML(it, now, top, flashing){
     + '<div class="term-book-foot">'
     +   '<div class="term-book-foot-row"><span>' + esc(L('최소 입찰 단위', 'Min bid unit', '最小入札単位', '最小加价单位')) + '</span><b>+' + money(bidStepOf(it.current)) + '</b></div>'
     +   (live && !it.mine ? '<div class="term-book-foot-row"><span>' + esc(L('최소 입찰가', 'Minimum bid', '最低入札額', '最低出价')) + '</span><b>' + money(it.current + bidStepOf(it.current)) + '</b></div>' : '')
+    +   (live && !it.mine ? '<div class="term-book-foot-row term-book-mystep"><span>' + esc(L('내 단위', 'My unit', '自分の単位', '我的单位')) + '</span><b>+' + money(effectiveStepOf(it)) + '</b></div>' : '')
     +   '<span class="term-state ' + stateCls + '">' + esc(stateTxt) + '</span>'
     + '</div>'
     + '</section>';
@@ -4157,18 +4301,22 @@ function termBidFeeHTML(amt){
 function termBidSheetHTML(id){
   var it = S.items[id];
   if (!it) return '';
-  var stepB = bidStepOf(it.current);
-  var min = it.current + stepB;
+  /* v1.0.23: tier step stays the floor (validation); buyer step drives the quick amount chips */
+  var baseB = minStepOf(it.current);
+  var stepB = effectiveStepOf(it);
+  var stepIsBase = stepB === baseB;
+  var min = it.current + baseB;
   var bn = buyNowOf(it);
-  var amt = (S.termBid && S.termBid.id === id && Number.isFinite(Number(S.termBid.amt))) ? Number(S.termBid.amt) : min;
-  if (!(amt > 0)) amt = min;
-  /* v1.0.22: quick amount chips follow the price-tier tick — 최소 입찰(1단계) / +2단계 / +5단계 */
-  var incOpts = [0, 1, 4].map(function(k){ return { k: k, v: min + k * stepB }; }).filter(function(o){ return !bn || o.v < bn; }).map(function(o){
+  var defaultAmt = it.current + stepB;
+  var amt = (S.termBid && S.termBid.id === id && Number.isFinite(Number(S.termBid.amt))) ? Number(S.termBid.amt) : defaultAmt;
+  if (!(amt > 0)) amt = defaultAmt;
+  /* v1.0.23: quick amount chips follow the buyer's effective step — 1단위 / 2단위 / 5단위 from current */
+  var incOpts = [1, 2, 5].map(function(k){ return { k: k, v: it.current + k * stepB }; }).filter(function(o){ return o.v < 1000000000 && (!bn || o.v < bn); }).map(function(o){
     var v = o.v;
-    var chipLbl = (o.k === 0 ? '최소 입찰' : ('+' + (o.k + 1) + '단계')) + ' ' + money(v);
-    return '<button type="button" class="chip' + (v === amt ? ' sel' : '') + '" data-action="term-bid-set" data-amt="' + v + '" data-lv="' + (o.k + 1) + '" aria-pressed="' + (v === amt) + '">' + chipLbl + '</button>';
+    var chipLbl = (o.k === 1 ? (stepIsBase ? '최소 입찰' : '+1단위') : ('+' + o.k + (stepIsBase ? '단계' : '단위'))) + ' ' + money(v);
+    return '<button type="button" class="chip' + (v === amt ? ' sel' : '') + '" data-action="term-bid-set" data-amt="' + v + '" data-lv="' + o.k + '" aria-pressed="' + (v === amt) + '">' + chipLbl + '</button>';
   }).join('');
-  var okAmt = amt >= min && amt < 1000000000 && ((amt - it.current) % stepB === 0);
+  var okAmt = amt >= min && amt < 1000000000 && ((amt - it.current) % baseB === 0);
   return '<div class="scrim">'
     + '<div class="sheet buynow-sheet term-bid-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('입찰하기', 'Place a bid', '入札する', '出价')) + '">'
     + '<div class="sheet-head"><h2>' + ic('bolt', 18) + ' ' + L('입찰하기', 'Place a bid', '入札する', '出价') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
@@ -4177,6 +4325,7 @@ function termBidSheetHTML(id){
     +   '<div><span>' + esc(L('현재가', 'Current bid', '現在価格', '当前价')) + '</span><b>' + money(it.current) + '</b></div>'
     +   '<div><span>' + esc(L('최소 입찰가', 'Minimum bid', '最低入札額', '最低出价')) + '</span><b>' + money(min) + '</b></div>'
     + '</div>'
+    + buyerStepPickerHTML(it, 'sheet')
     + '<div class="chips wrap term-bid-chips" role="group" aria-label="' + esc(L('빠른 입찰 금액', 'Quick bid amounts', 'クイック入札額', '快捷出价金额')) + '">' + incOpts + '</div>'
     + '<label class="field-label" for="term-bid-input">' + esc(L('입찰가 (최소 ' + money(min) + ')', 'Bid amount (min ' + money(min) + ')', '入札額（最低 ' + money(min) + '）', '出价金额（最低 ' + money(min) + '）')) + '</label>'
     + '<input id="term-bid-input" class="field" type="text" inputmode="' + 'numeric' + '" autocomplete="off" value="' + esc(fmtInput(amt)) + '" aria-label="' + esc(L('입찰가 직접 입력', 'Enter bid amount', '入札額を直接入力', '直接输入出价')) + '">'
@@ -5614,6 +5763,8 @@ function resetAll(){
   S.chartRange = CHART_DEFAULT_RANGE;
   S.termTab = 'media';
   S.termBid = null;
+  S.buyerBidStep = {};
+  S.stepEditor = null;
   S.pgSimAmt = 50000;
   S.bulkCsv = null;
   S.bulkPreview = null;
@@ -5767,7 +5918,7 @@ function runActionEl(el){
       if (itob.status !== 'live'){ toast(L('종료된 경매입니다.', 'This auction has ended.', '終了したオークションです。', '该拍卖已结束。')); break; }
       if (itob.mine){ toast(L('내가 등록한 경매에는 입찰할 수 없습니다.', 'You cannot bid on your own listing.', '自分の出品には入札できません。', '无法对自己发布的拍卖出价。')); break; }
       if (isMeTop(itob)){ toast(L('이미 최고 입찰자입니다. 자동입찰 한도를 올려 보세요.', 'You are already the top bidder. Try raising your auto-bid limit.', 'すでに最高入札者です。自動入札の上限を上げてみてください。', '您已是最高出价者。请尝试提高自动出价上限。')); break; }
-      var startAmt = itob.current + bidStepOf(itob.current);
+      var startAmt = itob.current + effectiveStepOf(itob);
       S.termBid = { id: id, amt: startAmt };
       S.sheet = { type: 'termBid', id: id, amt: startAmt };
       renderSheet();
@@ -5793,9 +5944,90 @@ function runActionEl(el){
       bidSuccess(itbc, resbc);
       break;
     }
+    case 'set-buyer-step': {
+      var itst = S.items[id]; if (!itst) break;
+      var stepVal = parseInt(el.getAttribute('data-step'), 10);
+      var rsst = setBuyerBidStep(itst, stepVal);
+      if (!rsst.ok){ toast(rsst.msg, 2400); break; }
+      S.stepEditor = null;
+      toast(rsst.msg, 2200);
+      render();
+      break;
+    }
+    case 'open-step-custom': {
+      var itso = S.items[id]; if (!itso) break;
+      var ctxo = el.getAttribute('data-ctx') === 'sheet' ? 'sheet' : 'view';
+      if (S.stepEditor && S.stepEditor.id === id && S.stepEditor.ctx === ctxo){
+        S.stepEditor = null;
+      } else {
+        var storedO = buyerStepStored(itso);
+        var presetsO = buyerStepPresets(itso.current);
+        S.stepEditor = { id: id, ctx: ctxo, val: (storedO > 0 && presetsO.indexOf(storedO) < 0) ? fmtInput(storedO) : '', err: '' };
+      }
+      render();
+      break;
+    }
+    case 'close-step-custom':
+      S.stepEditor = null;
+      render();
+      break;
+    case 'apply-step-custom': {
+      var itsc = S.items[id]; if (!itsc) break;
+      var ctxc = el.getAttribute('data-ctx') === 'sheet' ? 'sheet' : 'view';
+      var inpC = document.getElementById(ctxc === 'sheet' ? 'step-custom-input-sheet' : 'step-custom-input');
+      var rawC = inpC ? String(inpC.value || '') : '';
+      var digitsC = rawC.replace(/[^\d]/g, '');
+      var valC = digitsC ? parseInt(digitsC, 10) : NaN;
+      var baseC = minStepOf(itsc.current);
+      var errC = '';
+      if (!digitsC) errC = '호가 단위를 입력해 주세요.';
+      else if (!isFinite(valC) || valC < baseC) errC = '최소 호가 단위는 ' + money(baseC) + '입니다.';
+      else if (valC > BUYER_STEP_MAX) errC = '호가 단위는 10억 원 미만으로 입력해 주세요.';
+      else if ((valC % baseC) !== 0) errC = '호가 단위는 최소 호가 단위(' + money(baseC) + ')의 배수로 입력해 주세요.';
+      if (errC){
+        S.stepEditor = { id: id, ctx: ctxc, val: digitsC ? fmtInput(valC) : '', err: errC };
+        toast(errC, 2400);
+        render();
+        break;
+      }
+      var rsc = setBuyerBidStep(itsc, valC);
+      if (!rsc.ok){
+        S.stepEditor = { id: id, ctx: ctxc, val: fmtInput(valC), err: rsc.msg };
+        toast(rsc.msg, 2400);
+        render();
+        break;
+      }
+      S.stepEditor = null;
+      toast(rsc.msg, 2400);
+      render();
+      break;
+    }
+    case 'align-bid-input': {
+      var ital = S.items[id]; if (!ital) break;
+      var inpAl = document.getElementById('bid-input');
+      var effAl = effectiveStepOf(ital);
+      var curAl = Number(ital.current) || 0;
+      var typedAl = parseInputToKrw(inpAl ? inpAl.value : '');
+      var kAl = 1;
+      if (typedAl && typedAl > curAl) kAl = Math.max(1, Math.ceil((typedAl - curAl) / effAl));
+      var aligned = curAl + kAl * effAl;
+      var bnAl = buyNowOf(ital);
+      if (aligned >= 1000000000){ toast(L('입찰가는 10억 원 미만으로 입력해 주세요.')); break; }
+      if (bnAl && aligned >= bnAl){
+        var maxK = Math.floor((bnAl - 1 - curAl) / effAl);
+        if (maxK < 1){ toast(L('즉시구매가 이하로 맞출 수 있는 단위가 없습니다. 즉시구매를 이용해 주세요.')); break; }
+        aligned = curAl + maxK * effAl;
+      }
+      if (inpAl){
+        inpAl.value = fmtInput(aligned);
+        if (inpAl.focus) inpAl.focus();
+      }
+      toast(L('내 호가 단위(+' + money(effAl) + ')에 맞춰 ' + money(aligned) + '으로 보정했습니다.'), 2200);
+      break;
+    }
     case 'quick-bid': {
       var it = S.items[id]; if (!it) break;
-      var inc = parseInt(el.getAttribute('data-inc'), 10) || bidStepOf(it.current);
+      var inc = parseInt(el.getAttribute('data-inc'), 10) || effectiveStepOf(it);
       var res = placeMyBid(it, it.current + inc);
       if (!res.ok){ toast(res.msg); render(); break; }
       if (res.buyNow){ S.sheet = null; S.endConfirm = false; S.view = { name: 'order', id: id }; toast(res.lines, 3800); render(); break; }
@@ -6207,6 +6439,8 @@ document.addEventListener('input', function(e){
     refreshBuyNow();
   } else if (t.id === 'bid-input'){
     t.value = formatAmountInput(t.value);
+  } else if (t.id === 'step-custom-input' || t.id === 'step-custom-input-sheet'){
+    t.value = formatAmountInput(t.value);
   } else if (t.id === 'term-bid-input'){
     t.value = formatAmountInput(t.value);
     var tbAmt = parseInputToKrw(t.value, curr());
@@ -6299,6 +6533,7 @@ S.currEnabled = { KRW: true };
 purgeLegacyMembershipKeys();
 loadUser();
 loadStore(Date.now());
+loadBuyerBidSteps();
 initBackNavigation();
 bindVideoPlaybackEvents();
 render();
