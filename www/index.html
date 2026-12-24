@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.24">
+<meta name="app-version" content="1.0.25">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -926,7 +926,12 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .verify-biz-preview{margin-top:4px}
 
 /* ---------- v1.0.21: Premium OKX-style auction terminal detail (premium market only; standard market untouched) ---------- */
-.term-bar .bar-title{letter-spacing:.14em; font-size:14px; text-transform:uppercase}
+.term-bar .bar-title{letter-spacing:.14em; font-size:14px; text-transform:uppercase; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.term-market-pill{display:inline-flex; align-items:center; flex:none; margin-left:6px; padding:3px 8px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.04em; white-space:nowrap; border:1px solid var(--gold-line); color:var(--gold-light); background:rgb(212 175 55 / .12)}
+.term-market-pill.market-premium{color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-color:#F5E6C4}
+.term-market-pill.market-used{color:var(--gold-light); background:rgb(212 175 55 / .10)}
+.term-badge.term-badge-used{background:linear-gradient(135deg,#1D3157,#2B4A7A 55%,#3D5F93); color:var(--gold-light); border:1px solid var(--gold-line)}
+.term-badge.term-badge-used i{background:var(--gold)}
 .term-ticker{position:relative; overflow:hidden; display:flex; flex-direction:column; gap:5px; padding:13px 14px 11px; border-radius:18px; background:radial-gradient(circle at 100% 0%, rgb(212 175 55 / .22), transparent 56%), linear-gradient(165deg, #16305C 0%, #0F2245 55%, #0B1A35 100%); border:1px solid var(--gold-line); box-shadow:0 16px 36px rgb(0 0 0 / .45); min-width:0}
 .term-tick-top{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
 .term-badge{display:inline-flex; align-items:center; gap:5px; flex:none; font-size:9px; font-weight:800; letter-spacing:.16em; padding:4px 8px; border-radius:999px; color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); box-shadow:0 4px 12px rgb(212 175 55 / .25); white-space:nowrap}
@@ -4070,9 +4075,21 @@ function detailBidBarHTML(it, top){
     + '<button type="button" class="btn btn-fill bidbar-icon" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成')) + '">' + ic('share', 20) + '</button>'
     + '</div></div>';
 }
-/* ---------- v1.0.21: premium market OKX-style auction terminal detail ---------- */
-/* Only premium market items (marketIdOfItem(it) === 'premium') open this terminal.
-   Standard market items keep the v1.0.20 detail layout unchanged. */
+/* ---------- v1.0.21: OKX-style auction terminal detail — v1.0.25 unified for standard + premium markets ---------- */
+/* v1.0.25: every market item (marketIdOfItem(it) === 'premium' or 'used') opens the same terminal UI/features.
+   Market membership stays visible through the terminal header market badge (.term-market-pill) and ticker badge. */
+function termMarketId(it){ return marketIdOfItem(it) === 'premium' ? 'premium' : 'used'; }
+function termMarketShort(it){
+  return termMarketId(it) === 'premium'
+    ? L('프리미엄', 'Premium', 'プレミアム', '高端')
+    : L('스탠다드', 'Standard', 'スタンダード', '标准');
+}
+function termMarketFull(it){
+  return termMarketId(it) === 'premium'
+    ? L('프리미엄 마켓', 'Premium Market', 'プレミアムマーケット', '高端市场')
+    : L('스탠다드 마켓', 'Standard Market', 'スタンダードマーケット', '标准市场');
+}
+function termMarketBadgeText(it){ return termMarketId(it) === 'premium' ? 'PREMIUM TERMINAL' : 'STANDARD TERMINAL'; }
 var TERM_TABS = ['media', 'shortform', 'chart'];
 function termTabNow(){
   return (S.termTab && TERM_TABS.indexOf(S.termTab) >= 0) ? S.termTab : 'media';
@@ -4124,8 +4141,10 @@ function termTickerHTML(it, now, top, flashing){
       + '<span class="term-range-track"><i style="left:' + pos + '%"></i></span>'
       + '</div>';
   }
-  return '<section class="term-ticker premium-terminal" id="term-ticker" data-premium-terminal="' + it.id + '" aria-label="' + esc(L('프리미엄 터미널 시세', 'Premium terminal quote', 'プレミアムターミナル相場', '高端终端行情')) + '">'
-    + '<div class="term-tick-top"><span class="term-badge"><i></i>PREMIUM TERMINAL</span>'
+  var tmId = termMarketId(it);
+  var tmIsPrem = tmId === 'premium';
+  return '<section class="term-ticker auction-terminal ' + (tmIsPrem ? 'premium-terminal' : 'standard-terminal') + ' market-' + tmId + '" id="term-ticker" data-auction-terminal="' + it.id + '" data-market="' + tmId + '"' + (tmIsPrem ? ' data-premium-terminal="' + it.id + '"' : ' data-standard-terminal="' + it.id + '"') + ' aria-label="' + esc(L('실시간 거래 터미널 시세', 'Live trading terminal quote', 'リアルタイム取引ターミナル相場', '实时交易终端行情')) + '">'
+    + '<div class="term-tick-top"><span class="term-badge term-badge-' + tmId + '"><i></i>' + termMarketBadgeText(it) + '</span>'
     +   '<span class="term-cat"><i class="dot" style="background:' + catColor(it.cat) + '"></i>' + esc(catName(it.cat)) + (it.sub ? ' · ' + esc(subLabel(it.cat, it.sub)) : '') + ' · ' + esc(condLabel(it.cond)) + '</span></div>'
     + '<h1 class="term-name">' + esc(itTitle(it)) + '</h1>'
     + '<div class="term-quote-row">'
@@ -4153,11 +4172,13 @@ function termMediaPaneHTML(it){
   var sf = parseShortform(it.videoUrl);
   var onerr = "this.style.display='none';var f=this.parentNode&&this.parentNode.querySelector('img.market-anim');if(f&&f.getAttribute('data-src')){f.hidden=false;f.src=f.getAttribute('data-src');}";
   var body;
+  var tmId = termMarketId(it);
+  var meta = marketMeta(tmId);
   if (it.thumb){
     body = '<img class="term-media-img" src="' + esc(it.thumb) + '" alt="' + esc(itTitle(it)) + '">';
   } else {
-    body = '<video class="market-video term-film" src="gavelon-auction.mp4" poster="gavelon-auction-poster.jpg" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="' + onerr + '"></video>'
-      + '<img class="market-anim term-film-anim" alt="" aria-hidden="true" hidden data-src="gavelon-auction-anim.webp" onerror="this.hidden=true">'
+    body = '<video class="market-video term-film" src="' + meta.video + '" poster="' + meta.poster + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="' + onerr + '"></video>'
+      + '<img class="market-anim term-film-anim" alt="" aria-hidden="true" hidden data-src="' + (tmId === 'premium' ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp') + '" onerror="this.hidden=true">'
       + '<span class="term-media-shade" aria-hidden="true"></span>'
       + '<span class="term-media-illo" aria-hidden="true">' + illoFor(it) + '</span>';
   }
@@ -4165,7 +4186,7 @@ function termMediaPaneHTML(it){
     + '<div class="term-media">'
     + body
     + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '')
-    + '<span class="term-media-kind">' + ic(it.thumb ? 'image' : 'play', 12) + (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片')) + '</span>'
+    + '<span class="term-media-kind">' + ic(it.thumb ? 'image' : 'play', 12) + (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : (tmId === 'premium' ? L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片') : L('스탠다드 필름', 'Standard film', 'スタンダードフィルム', '标准影片'))) + '</span>'
     + (sf ? '<button type="button" class="term-media-short" data-action="term-tab" data-tab="shortform">' + ic('play', 12) + L('숏폼 보기', 'Watch Shorts', 'ショートを見る', '观看短视频') + '</button>' : '')
     + '</div>'
     + '</div>';
@@ -4201,7 +4222,7 @@ function termWindowHTML(it, now){
     return '<button type="button" role="tab" class="term-tab' + (on ? ' sel' : '') + '" data-action="term-tab" data-tab="' + id + '" aria-selected="' + on + '" aria-controls="term-pane-' + id + '">' + label + (extra || '') + '</button>';
   }
   var liveSoonDot = '<i class="term-tab-live" aria-hidden="true"></i>';
-  return '<section class="term-window" id="term-window" aria-label="' + esc(L('프리미엄 미디어와 시세', 'Premium media & price', 'プレミアムメディアと相場', '高端媒体与行情')) + '">'
+  return '<section class="term-window" id="term-window" aria-label="' + esc(L('경매 미디어와 시세', 'Auction media & price', 'オークションメディアと相場', '拍卖媒体与行情')) + '">'
     + '<div class="term-tabs" role="tablist" aria-label="' + esc(L('상단 미디어 전환', 'Top view switch', '上部メディア切替', '顶部视图切换')) + '">'
     + tabBtn('media', esc(L('영상/사진', 'Video/Photo', '動画/写真', '视频/照片')))
     + tabBtn('shortform', esc(L('숏폼', 'Shorts', 'ショート', '短视频')), liveSoonDot)
@@ -4335,9 +4356,13 @@ function renderPremiumTerminal(it){
   var formatRow = '<div class="kv"><span>' + L('상품 형태', 'Format') + '</span><b>' + (it.form === 'digital' ? L('디지털 전달·라이선스', 'Digital delivery / license') : L('실물 배송', 'Physical delivery')) + '</b></div>';
   var coaRow = it.coa ? '<div class="kv"><span>' + L('증빙', 'Proof') + '</span><b>' + coaLabel(it.cat) + '</b></div>' : '';
 
+  var tmId = termMarketId(it);
+  var tmShort = termMarketShort(it);
+  var tmFull = termMarketFull(it);
   return '<header class="bar term-bar">'
     + '<button type="button" class="icon-btn" data-action="back" aria-label="' + L('뒤로 가기', 'Back', '戻る', '返回') + '">' + ic('chevron-left', 24) + '</button>'
-    + '<h1 class="bar-title">' + L('프리미엄 터미널', 'Premium terminal', 'プレミアムターミナル', '高端终端') + '</h1>'
+    + '<h1 class="bar-title">' + L('실시간 거래 터미널', 'Live trading terminal', 'リアルタイム取引ターミナル', '实时交易终端') + '</h1>'
+    + '<span class="term-market-pill market-' + tmId + '" data-term-market="' + tmId + '" data-market-name="' + esc(tmFull) + '" aria-label="' + esc(tmFull + ' 상품') + '">' + esc(tmShort) + '</span>'
     + '<button type="button" class="icon-btn" style="margin-left:auto" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成', '生成分享卡片')) + '">' + ic('share', 22) + '</button>'
     + '</header>'
     + termTickerHTML(it, now, top, flashing)
@@ -4442,101 +4467,9 @@ function refreshTermBid(){
 function renderItemView(id){
   var it = S.items[id];
   if (!it){ S.view = { name: 'home' }; return renderHome(); }
-  /* v1.0.21: premium market items open the OKX-style auction terminal; standard market keeps the v1.0.20 layout */
-  if (marketIdOfItem(it) === 'premium') return renderPremiumTerminal(it);
-  var live = it.status === 'live';
-  var top = isMeTop(it);
-  var min = it.current + bidStepOf(it.current);
-  var shownPrice = (it.status !== 'live' && it.winnerAmt) ? it.winnerAmt : it.current;
-  var priceLabel = live ? L('현재가', 'Current bid', '現在価格') : (it.winner ? L('낙찰가', 'Final price', '落札価格') : L('시작가', 'Starting price', '開始価格'));
-  var pct = savingsPct(it);
-  var mk = marketOf(it);
-  var bnP = buyNowOf(it);
-  var bnSub = it.mine ? L('내 등록 상품에는 즉시구매를 사용할 수 없습니다.', 'Buy Now is not available on your own listing.', '自分の出品には即買いを利用できません。', '自己发布的商品无法使用立即购买。')
-    : (live ? L('즉시구매 시 경매가 바로 종료되고 에스크로 결제로 이어집니다.', 'Buy Now ends the auction immediately and continues to escrow payment.', '即買いするとオークションがすぐに終了し、エスクロー決済へ進みます。', '立即购买会马上结束拍卖，并进入担保交易付款。')
-      : L('즉시구매가 설정된 경매입니다.', 'This auction had a Buy Now price.', '即買い価格が設定されたオークションです。', '这是设置了立即购买价的拍卖。'));
-  var now = Date.now();
-  var flashing = !!(S.bidFlash && S.bidFlash.id === it.id && now < S.bidFlash.until);
-
-  var actionHTML = live ? (it.mine ? ownerPanelHTML(it) : bidPanelHTML(it, top, min)) : outcomeHTML(it);
-
-  var tags = [];
-  if (it.proShop) tags.push(proShopBadgeHTML());
-  if (it.boost) tags.push(boostBadgeHTML(it));
-  tags.push(shipTagHTML(it));
-  tags.push(coaTagHTML(it));
-  tags.push(hotTagHTML(it));
-  tags.push('<span class="tag near" data-near="' + it.id + '" hidden>' + L('곧 땅!', 'Dang soon!', 'まもなく', '即将成交') + '</span>');
-  if (it.extended) tags.push('<span class="tag ext">' + L('5분 자동 연장', 'Extended +5m') + (it.extCount > 1 ? ' ×' + it.extCount : '') + '</span>');
-  if (live && top) tags.push('<span class="tag me">' + L('내가 최고 입찰자', 'Top bidder') + '</span>');
-  if (live && it.autoMax) tags.push('<span class="tag ext">' + L('자동입찰 ' + money(it.autoMax), 'Auto-bid ' + money(it.autoMax), '自動入札 ' + money(it.autoMax), '自动出价 ' + money(it.autoMax)) + '</span>');
-  if (flashing) tags.push('<span class="tag ok">' + L('입찰 성공', 'Bid placed') + '</span>');
-  if (it.buyNowWinner) tags.push('<span class="tag ext">' + L('땅! 낙찰 · 즉시구매', 'Buy Now', '即買い落札', '立即购买成交') + '</span>');
-
-  var bids = it.bids;
-  var historyHTML = bids.length
-    ? '<ol class="bid-list">' + bids.slice().reverse().map(function(b, i){
-        return '<li class="bid-row ' + (i === 0 ? 'top' : '') + '">'
-          + '<span class="bid-who">' + (b.who === 'me' ? '<b>' + L('나', 'You') + '</b>' : esc(b.who)) + (b.auto ? '<span class="tag ext">' + L('자동', 'Auto') + '</span>' : '') + '</span>'
-          + '<span class="bid-amt">' + money(b.amt) + '</span>'
-          + '<span class="bid-time">' + timeAgo(b.at) + '</span>'
-          + '</li>';
-      }).join('') + '</ol>'
-    : '<p class="caption">' + L('아직 입찰이 없습니다. 첫 입찰자가 되어 보세요.', 'No bids yet. Be the first to bid.') + '</p>';
-
-  var formatRow = '<div class="kv"><span>' + L('상품 형태', 'Format') + '</span><b>' + (it.form === 'digital' ? L('디지털 전달·라이선스', 'Digital delivery / license') : L('실물 배송', 'Physical delivery')) + '</b></div>';
-  var coaRow = it.coa ? '<div class="kv"><span>' + L('증빙', 'Proof') + '</span><b>' + coaLabel(it.cat) + '</b></div>' : '';
-
-  return '<header class="bar">'
-    + '<button type="button" class="icon-btn" data-action="back" aria-label="' + L('뒤로 가기', 'Back', '戻る') + '">' + ic('chevron-left', 24) + '</button>'
-    + '<h1 class="bar-title">' + L('경매 상세', 'Auction details', 'オークション詳細') + '</h1>'
-    + '<button type="button" class="icon-btn" style="margin-left:auto" data-action="open-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 카드 만들기', 'Share', '共有カードを作成')) + '">' + ic('share', 22) + '</button>'
-    + '</header>'
-    + '<div class="media" style="position:relative">' + (it.thumb ? '<img src="' + esc(it.thumb) + '" alt="">' : illoFor(it)) + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '') + '</div>'
-    + '<div class="detail-head">'
-    + '<div class="meta"><i class="dot" style="background:' + catColor(it.cat) + '"></i>' + catName(it.cat) + (it.sub ? ' · ' + esc(subLabel(it.cat, it.sub)) : '') + '<span class="dotsep">·</span>' + esc(condLabel(it.cond)) + (it.mine ? '<span class="dotsep">·</span>' + L('내 등록', 'My listing', '自分の出品') : '') + '</div>'
-    + '<h2 class="detail-title">' + esc(itTitle(it)) + '</h2>'
-    + '</div>'
-    + '<section class="card price-card">'
-    + '<div class="row-between"><span class="caption">' + priceLabel + '</span>' + (pct > 0 ? '<span class="deal-chip">' + ic('bolt', 12) + '-' + pct + '%</span>' : '') + '</div>'
-    + '<div class="figure' + (flashing ? ' flash' : '') + '">' + figureHTML(shownPrice) + '</div>'
-    + (mk > shownPrice && pct > 0 ? '<div class="market-line"><s>' + esc(L('예상 시세 ', 'Est. market ', '予想相場 ')) + money(mk) + '</s><span class="save-pill">' + L('시세 대비 ' + money(mk - shownPrice) + ' 절약', 'Save ' + money(mk - shownPrice) + ' vs market', money(mk - shownPrice) + ' 相場よりお得', '比市价省 ' + money(mk - shownPrice)) + '</span></div>' : '')
-    + (bnP ? (live && !it.mine
-        ? '<button type="button" class="buynow-line buynow-line-btn" id="detail-buynow-box" data-action="ask-buynow" data-id="' + it.id + '" role="button" aria-label="' + esc(L('즉시구매 ' + money(bnP) + ' 결제창 열기', 'Open Buy Now checkout for ' + money(bnP), money(bnP) + ' の即買い決済を開く', '打开 ' + money(bnP) + ' 立即购买结算')) + '"><span class="bn-lbl">' + ic('bolt', 13) + esc(buyNowLabel()) + '</span><b>' + money(bnP) + '</b><span class="bn-arrow" aria-hidden="true">→</span><span class="bn-sub">' + esc(bnSub) + ' <span class="bn-tap">' + L('탭하여 즉시구매 결제', 'Tap to buy now', 'タップして即買い決済', '点击立即购买结算') + '</span></span></button>'
-        : '<div class="buynow-line buynow-line-off" id="detail-buynow-box" aria-disabled="true"><span class="bn-lbl">' + ic('bolt', 13) + esc(buyNowLabel()) + '</span><b>' + money(bnP) + '</b><span class="bn-sub">' + esc(bnSub) + '</span></div>') : '')
-    + '<div class="sub-row">'
-    + '<span class="caption">' + L('시작가 ' + money(it.start) + ' · 입찰 ' + bids.length + '회', 'Start ' + money(it.start) + ' · ' + bids.length + ' bids', '開始価格 ' + money(it.start) + ' · 入札 ' + bids.length + '回', '起拍价 ' + money(it.start) + ' · 出价 ' + bids.length + ' 次') + '</span>'
-    + (live
-      ? '<span class="cd-box" data-cdwrap="' + it.id + '">' + ic('timer', 18) + '<span class="cd" data-cd="' + it.id + '">' + fmtDur(it.endsAt - now) + '</span></span>'
-      : '<span class="caption">' + (it.winner ? L('낙찰자 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), 'Winner ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '落札者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName), '中标者 ' + esc(it.winnerName === '나' ? L('나', 'You', '自分', '我') : it.winnerName)) : L('유찰', 'No bids')) + '</span>')
-    + '</div>'
-    + '<p class="caption detail-fee" id="detail-fee-note">' + ic('shield', 13) + ' ' + buyerFeeLabel() + ' · ' + sellerFeeLabel() + ' · ' + firstSaleFeeWaiverText() + '</p>'
-    + (live ? '<div class="watch-row">' + watchHTML(it) + '</div>' : '')
-    + '<div class="tags-row">' + tags.join('') + '</div>'
-    + '</section>'
-    + chartPanelHTML(it, now)
-    + '<div class="detail-share-row">'
-    + '<button type="button" class="btn btn-key btn-big btn-share-main" data-action="open-share" data-id="' + it.id + '">' + ic('share', 18) + L('공유 카드로 친구에게 알리기', 'Share this auction', '共有カードで友だちに知らせる') + '</button>'
-    + '<button type="button" class="btn btn-fill btn-big" style="width:auto;padding:0 14px" data-action="copy-share" data-id="' + it.id + '" aria-label="' + esc(L('공유 문구 복사', 'Copy caption', '共有文面をコピー')) + '">' + ic('link', 18) + '</button>'
-    + '</div>'
-    + sellerTrustHTML(it)
-    + (it.proShop ? proShopBizInfoHTML(it) : '')
-    + shortformCardHTML(it, now)
-    + actionHTML
-    + '<section class="card">'
-    + '<h3 class="sec-title">' + L('입찰 내역', 'Bid history', '入札履歴') + ' <span class="sec-sub">' + L(bids.length + '건', String(bids.length), bids.length + '件', bids.length + ' 件') + '</span></h3>'
-    + historyHTML
-    + '</section>'
-    + '<section class="card">'
-    + '<h3 class="sec-title">' + L('상품 정보', 'Item details', '商品情報') + '</h3>'
-    + '<div class="kv"><span>' + L('상태 등급', 'Condition', '状態ランク') + '</span><b>' + esc(condLabel(it.cond)) + '</b></div>'
-    + '<div class="kv"><span>' + L('배송 범위', 'Shipping', '配送範囲') + '</span><b>' + shipDesc(it.ship || (it.form === 'digital' ? 'digital' : 'korea')) + '</b></div>'
-    + formatRow
-    + coaRow
-    + '<p class="desc">' + esc(itDesc(it)) + '</p>'
-    + '</section>'
-    + '<p class="notice">' + L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 톡땅은 거래내역 등 자료 제공에 협조합니다.', '톡땅 is a marketplace intermediary and not a party to the transaction. Responsibility for items and deals rests with the seller and buyer; 톡땅 cooperates by providing transaction records in case of dispute.') + '</p>'
-    + detailBidBarHTML(it, top);
+  /* v1.0.25: all market items (standard + premium) open the same OKX-style auction terminal.
+     Market membership stays visible via the header market pill (.term-market-pill) and ticker badge. */
+  return renderPremiumTerminal(it);
 }
 
 /* ---------- viral: share card ---------- */
