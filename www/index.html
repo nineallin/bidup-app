@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.25">
+<meta name="app-version" content="1.0.26">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -805,8 +805,8 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 /* v1.0.18: legacy membership fully removed — market price charts are open to everyone (7/30/90/365-day) and paid boosts are single-purchase only */
 /* v1.0.11: premium market film refreshed (gavelon-auction.mp4 + 2.5s poster; old brand title card removed) */
 /* ---------- v1.0.10 dual market hero (Used / Premium video cards) ---------- */
-.market-dual{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; width:100%; min-width:0}
-.market-card{position:relative; display:block; width:100%; aspect-ratio:4 / 5; padding:0; border:1px solid var(--gold-line); border-radius:18px; overflow:hidden; background:#07080C; box-shadow:0 14px 34px rgb(0 0 0 / .5); isolation:isolate; text-align:left; color:#F8F3E6; font-family:inherit; cursor:pointer; transition:transform 120ms ease-out}
+.market-dual{display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; width:100%; min-width:0}
+.market-card{position:relative; display:block; width:100%; aspect-ratio:3 / 4; padding:0; border:1px solid var(--gold-line); border-radius:18px; overflow:hidden; background:#07080C; box-shadow:0 14px 34px rgb(0 0 0 / .5); isolation:isolate; text-align:left; color:#F8F3E6; font-family:inherit; cursor:pointer; transition:transform 120ms ease-out}
 .market-card:active{transform:scale(.975)}
 .market-card:focus-visible{outline:2px solid var(--gold-light); outline-offset:2px}
 /* v1.0.14: video autoplay recovery — animated WebP fallback for environments that cannot bundle/play mp4 (Pickle mini-app) */
@@ -816,16 +816,16 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .market-card-fallback.used{background-image:linear-gradient(180deg, rgb(7 8 12 / .16), rgb(7 8 12 / .44)), url('gavelon-used-poster.jpg')}
 .market-card-fallback.premium{background-image:linear-gradient(180deg, rgb(7 8 12 / .16), rgb(7 8 12 / .44)), url('gavelon-auction-poster.jpg')}
 .market-video{position:absolute; inset:0; z-index:1; width:100%; height:100%; object-fit:cover; display:block; background:transparent}
-.market-card-overlay{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; gap:3px; padding:12px 12px 13px; pointer-events:none; background:linear-gradient(180deg, rgb(5 6 8 / 0) 32%, rgb(5 6 8 / .9) 100%)}
-.market-card-live{position:absolute; top:10px; left:10px; z-index:2; display:inline-flex; align-items:center; gap:5px; max-width:calc(100% - 20px); font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-light); background:rgb(8 17 34 / .74); border:1px solid var(--gold-line); border-radius:999px; padding:4px 8px; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.market-card-overlay{position:absolute; inset:0; z-index:2; display:flex; flex-direction:column; justify-content:flex-end; gap:2px; padding:9px 9px 10px; pointer-events:none; background:linear-gradient(180deg, rgb(5 6 8 / 0) 32%, rgb(5 6 8 / .9) 100%)}
+.market-card-live{position:absolute; top:8px; left:8px; z-index:2; display:inline-flex; align-items:center; gap:4px; max-width:calc(100% - 16px); font-size:8px; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-light); background:rgb(8 17 34 / .74); border:1px solid var(--gold-line); border-radius:999px; padding:3px 6px; pointer-events:none; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .market-card-live i{width:6px; height:6px; border-radius:999px; background:var(--gold); box-shadow:0 0 8px var(--gold); flex:none}
-.market-card-kicker{font-size:9px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-light); opacity:.92}
-.market-card-name{font-family:var(--serif); font-weight:700; font-size:18px; line-height:1.2; color:#F8F3E6; text-shadow:0 2px 10px rgb(0 0 0 / .7); letter-spacing:-.01em}
-.market-card-sub{font-size:11px; line-height:1.35; color:rgb(248 243 230 / .9); text-shadow:0 1px 6px rgb(0 0 0 / .7)}
-.market-card-go{display:inline-flex; align-items:center; gap:2px; margin-top:2px; font-size:11px; font-weight:700; color:var(--gold-light)}
+.market-card-kicker{font-size:8px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold-light); opacity:.92}
+.market-card-name{font-family:var(--serif); font-weight:700; font-size:15px; line-height:1.2; color:#F8F3E6; text-shadow:0 2px 10px rgb(0 0 0 / .7); letter-spacing:-.01em}
+.market-card-sub{font-size:10px; line-height:1.3; color:rgb(248 243 230 / .9); text-shadow:0 1px 6px rgb(0 0 0 / .7)}
+.market-card-go{display:inline-flex; align-items:center; gap:2px; margin-top:1px; font-size:10px; font-weight:700; color:var(--gold-light)}
 .market-card-go .glyph{width:12px; height:12px; transform:rotate(180deg)}
-@media (min-width:700px){.market-dual{gap:14px} .market-card{aspect-ratio:16 / 10} .market-card-name{font-size:24px} .market-card-sub{font-size:13px} .market-card-go{font-size:13px} .market-card-kicker{font-size:11px}}
-@media (max-width:359px){.market-dual{gap:8px} .market-card{border-radius:14px} .market-card-overlay{padding:9px 9px 10px} .market-card-name{font-size:15px} .market-card-sub{font-size:10px} .market-card-go{font-size:10px} .market-card-live{font-size:8px; padding:3px 6px}}
+@media (min-width:700px){.market-dual{gap:14px} .market-card{aspect-ratio:4 / 3} .market-card-name{font-size:20px} .market-card-sub{font-size:12px} .market-card-go{font-size:12px} .market-card-kicker{font-size:10px}}
+@media (max-width:359px){.market-dual{gap:6px} .market-card{border-radius:12px} .market-card-overlay{padding:7px 7px 8px} .market-card-name{font-size:12.5px} .market-card-sub{font-size:9px} .market-card-go{font-size:9px} .market-card-kicker{font-size:7px} .market-card-live{font-size:7px; padding:2px 5px} .market-card-deco{font-size:24px}}
 
 /* ---------- v1.0.10 dedicated market page (market=used | premium) ---------- */
 .market-banner{position:relative; width:100%; aspect-ratio:16 / 7; min-height:172px; border-radius:20px; overflow:hidden; background:#07080C; border:1px solid var(--gold-line); box-shadow:0 14px 34px rgb(0 0 0 / .5); isolation:isolate}
@@ -930,8 +930,11 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .term-market-pill{display:inline-flex; align-items:center; flex:none; margin-left:6px; padding:3px 8px; border-radius:999px; font-size:10px; font-weight:800; letter-spacing:.04em; white-space:nowrap; border:1px solid var(--gold-line); color:var(--gold-light); background:rgb(212 175 55 / .12)}
 .term-market-pill.market-premium{color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-color:#F5E6C4}
 .term-market-pill.market-used{color:var(--gold-light); background:rgb(212 175 55 / .10)}
+.term-market-pill.market-proshop{color:#081122; background:linear-gradient(135deg,#7FD1C1,#D8F5EE 55%,#F0CC5C); border-color:#E5FFF9}
 .term-badge.term-badge-used{background:linear-gradient(135deg,#1D3157,#2B4A7A 55%,#3D5F93); color:var(--gold-light); border:1px solid var(--gold-line)}
 .term-badge.term-badge-used i{background:var(--gold)}
+.term-badge.term-badge-proshop{background:linear-gradient(135deg,#0E4A4A,#7FD1C1 58%,#F0CC5C); color:#081122; border:1px solid #E5FFF9}
+.term-badge.term-badge-proshop i{background:#081122}
 .term-ticker{position:relative; overflow:hidden; display:flex; flex-direction:column; gap:5px; padding:13px 14px 11px; border-radius:18px; background:radial-gradient(circle at 100% 0%, rgb(212 175 55 / .22), transparent 56%), linear-gradient(165deg, #16305C 0%, #0F2245 55%, #0B1A35 100%); border:1px solid var(--gold-line); box-shadow:0 16px 36px rgb(0 0 0 / .45); min-width:0}
 .term-tick-top{display:flex; align-items:center; justify-content:space-between; gap:8px; min-width:0}
 .term-badge{display:inline-flex; align-items:center; gap:5px; flex:none; font-size:9px; font-weight:800; letter-spacing:.16em; padding:4px 8px; border-radius:999px; color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); box-shadow:0 4px 12px rgb(212 175 55 / .25); white-space:nowrap}
@@ -1120,6 +1123,88 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .popup-brand-mark{width:40px; height:40px; border-radius:11px; object-fit:cover; border:1px solid var(--gold-line); box-shadow:0 4px 14px rgb(0 0 0 / .45); flex:none}
 .popup-brand-name{display:block; font-family:var(--serif); font-size:18px; font-weight:700; letter-spacing:.14em; color:var(--gold-light); line-height:1.15}
 .popup-brand-slogan{display:block; font-family:var(--serif); font-style:italic; font-size:12px; color:var(--quiet); letter-spacing:.02em}
+
+/* ---------- v1.0.26: 3 market cards + PRO SHOP digital department store + CSV bulk modal ---------- */
+.market-card-fallback.proshop{background-image:radial-gradient(circle at 82% 10%, rgb(212 175 55 / .30), transparent 46%), linear-gradient(160deg, #0B1830 0%, #081122 58%, #1A2E4E 100%)}
+.market-card-deco{position:absolute; top:11%; right:8px; z-index:1; font-family:var(--serif); font-weight:800; font-size:32px; line-height:1; letter-spacing:-.03em; color:rgb(212 175 55 / .22); pointer-events:none}
+.market-card-proshop .market-card-name{color:#F5E6C4}
+.ps-feed{display:flex; flex-direction:column; gap:14px; min-width:0}
+.ps-hero{position:relative; overflow:hidden; border-radius:22px; padding:16px 18px 16px; border:1px solid var(--gold-line); background:radial-gradient(circle at 88% 0%, rgb(212 175 55 / .22), transparent 48%), linear-gradient(155deg, #0B1A33 0%, #081122 55%, #152A4C 100%); box-shadow:0 14px 34px rgb(0 0 0 / .5); display:flex; flex-direction:column; gap:10px; min-width:0}
+.ps-hero-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.ps-hero-tag{display:inline-flex; align-items:center; gap:5px; font-size:10px; letter-spacing:.14em; color:var(--gold-light); background:rgb(8 17 34 / .74); border:1px solid var(--gold-line); border-radius:999px; padding:6px 10px; white-space:nowrap}
+.ps-hero-tag i{width:6px; height:6px; border-radius:999px; background:var(--gold); box-shadow:0 0 8px var(--gold)}
+.ps-hero-body{display:flex; flex-direction:column; gap:6px; min-width:0}
+.ps-hero-kicker{font-size:9px; letter-spacing:.18em; color:var(--gold-light); opacity:.9}
+.ps-hero-title{font-family:var(--serif); font-size:30px; font-weight:800; line-height:1.1; color:#F8F3E6; letter-spacing:-.01em}
+.ps-hero-sub{font-size:12.5px; line-height:1.45; color:rgb(248 243 230 / .88)}
+.ps-hero-stats{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+.ps-hero-stat{display:inline-flex; align-items:baseline; gap:4px; font-size:11px; color:var(--quiet); background:rgb(8 17 34 / .55); border:1px solid var(--gold-line); border-radius:999px; padding:5px 9px; white-space:nowrap}
+.ps-hero-stat b{font-size:13px; color:var(--gold-light); font-weight:800}
+.ps-section{display:flex; flex-direction:column; gap:8px; min-width:0}
+.ps-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0}
+.ps-head h2{font-family:var(--serif); font-size:17px; color:var(--gold-light); letter-spacing:.03em; line-height:1.25; display:flex; align-items:center; gap:5px; min-width:0}
+.ps-head .glyph{color:var(--gold); flex:none}
+.ps-head > span{font-size:11px; color:var(--quiet); text-align:right; line-height:1.35; min-width:0}
+.ps-shop-chips{padding-top:0}
+.ps-shops{display:flex; gap:10px; overflow-x:auto; padding:2px 0 4px; scrollbar-width:none; min-width:0}
+.ps-shops::-webkit-scrollbar{display:none}
+.ps-shop-card{flex:0 0 210px; display:flex; flex-direction:column; align-items:flex-start; gap:6px; text-align:left; padding:13px 13px 12px; border-radius:16px; border:1px solid rgb(127 209 193 / .32); background:radial-gradient(circle at 94% 0%, rgb(212 175 55 / .16), transparent 52%), linear-gradient(155deg, #122542 0%, #0D1B35 64%, #10233D 100%); color:var(--text); min-height:146px; font-family:inherit; transition:transform 120ms ease-out}
+.ps-shop-card:active{transform:scale(.98)}
+.ps-shop-card.active{border-color:var(--gold); box-shadow:0 0 0 1px rgb(212 175 55 / .28)}
+.ps-shop-name{font-size:15px; font-weight:800; color:#F8F3E6; line-height:1.25}
+.ps-shop-badge-row{display:flex; min-width:0}
+.ps-shop-biz{font-size:11px; color:var(--quiet); line-height:1.35}
+.ps-shop-policy{display:flex; align-items:flex-start; gap:4px; font-size:10.5px; color:#BFE5DE; line-height:1.4}
+.ps-shop-policy .glyph{flex:none; margin-top:1px; color:#9FE3D5}
+.ps-shop-foot{display:flex; align-items:center; justify-content:space-between; gap:6px; width:100%; margin-top:auto; font-size:11px; color:var(--gold-light); font-weight:700}
+.ps-filters{margin-top:0}
+.ps-csv-cta{display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:13px 14px; border-radius:16px; border:1px solid var(--gold); background:linear-gradient(135deg, rgb(212 175 55 / .20), rgb(212 175 55 / .05)); color:var(--gold-light); min-height:60px; font-family:inherit; transition:transform 120ms ease-out}
+.ps-csv-cta:active{transform:scale(.985)}
+.ps-csv-cta > .glyph{color:var(--gold); flex:none}
+.ps-csv-cta-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.ps-csv-cta-text b{display:block; font-size:14px; font-weight:800; color:var(--gold-light)}
+.ps-csv-cta-text span{display:block; font-size:11px; color:var(--quiet); line-height:1.4}
+.ps-csv-arrow{margin-left:auto; font-size:20px; color:var(--gold-light); flex:none; line-height:1}
+.ps-grid{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; min-width:0}
+.ps-item-card{display:flex; flex-direction:column; min-width:0; border-radius:16px; overflow:hidden; border:1px solid var(--gold-line); background:linear-gradient(170deg, #12233F 0%, #0D1B35 100%)}
+.ps-item-open{display:flex; flex-direction:column; text-align:left; width:100%; height:100%; color:var(--text); font-family:inherit; min-width:0}
+.ps-item-open:active{transform:scale(.985)}
+.ps-item-media{position:relative; display:flex; align-items:center; justify-content:center; width:100%; aspect-ratio:4 / 3; overflow:hidden; background:radial-gradient(circle at 50% 40%, #1B3358, #0D1B35 75%)}
+.ps-item-media .glyph{width:100%; height:100%; max-width:100%; max-height:100%; padding:10px}
+.ps-item-media img{width:100%; height:100%; object-fit:cover; display:block}
+.ps-item-floor{position:absolute; top:6px; left:6px; font-size:9px; font-weight:800; letter-spacing:.04em; color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-radius:999px; padding:3px 7px; white-space:nowrap}
+.ps-item-body{display:flex; flex-direction:column; gap:3px; padding:9px 10px 10px; min-width:0}
+.ps-item-shop{font-size:10px; color:#9FE3D5; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ps-item-title{font-size:12.5px; line-height:1.35; color:var(--text); font-weight:600; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; min-height:2.7em}
+.ps-item-price{font-size:15px; font-weight:800; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.ps-item-price .price{font-size:15px}
+.ps-item-meta{font-size:10.5px; color:var(--quiet); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:inline-flex; align-items:center; gap:3px}
+.ps-item-meta .glyph{flex:none}
+.ps-legal{gap:8px; border:1px solid var(--gold-line)}
+.ps-legal .sec-title .glyph{color:var(--gold)}
+.ps-legal-badge-row{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.ps-legal-policy{display:flex; align-items:flex-start; gap:5px; line-height:1.45; color:#BFE5DE}
+.ps-legal-policy .glyph{flex:none; margin-top:2px; color:#9FE3D5}
+.ps-terminal-policy{display:flex; align-items:flex-start; gap:5px; font-size:12px; color:#BFE5DE; line-height:1.45; padding:9px 10px; border-radius:12px; background:rgb(127 209 193 / .08); border:1px solid rgb(127 209 193 / .30)}
+.ps-terminal-policy .glyph{flex:none; margin-top:2px; color:#9FE3D5}
+.proshop-csv-sheet{gap:10px}
+.ps-csv-guide{display:flex; flex-direction:column; gap:3px; padding:10px 12px; border-radius:12px; background:var(--fill); border:1px solid var(--gold-line); font-size:11.5px; color:var(--quiet); line-height:1.45}
+.ps-csv-guide b{font-size:12px; color:var(--gold-light)}
+.ps-csv-tools{margin-top:-2px}
+.ps-csv-file{min-height:44px; padding:8px 10px; font-size:12px; color:var(--text)}
+.ps-csv-input{min-height:110px}
+.ps-csv-result{display:flex; flex-direction:column; gap:8px; min-width:0}
+.ps-csv-table-wrap{width:100%; overflow-x:auto; min-width:0; border-radius:10px; border:1px solid var(--line)}
+.ps-csv-table-wrap .csv-preview{min-width:max-content; margin:0}
+.ps-csv-table-wrap .csv-preview th,.ps-csv-table-wrap .csv-preview td{padding:6px 8px; white-space:nowrap}
+.ps-csv-errors-table td:nth-child(3){white-space:normal; min-width:140px}
+@media (max-width:359px){.ps-hero{padding:14px 14px 13px} .ps-hero-title{font-size:26px} .ps-grid{gap:8px} .ps-item-title{font-size:12px} .ps-item-price{font-size:14px} .ps-shop-card{flex-basis:196px}}
+
+.ps-plan-compare{display:flex; flex-direction:column; gap:6px; padding:11px 12px; border-radius:12px; border:1px solid var(--gold-line); background:var(--fill)}
+.ps-plan-compare > b{font-size:12px; color:var(--gold-light); letter-spacing:.02em}
+.ps-plan-compare .kv{font-size:12px}
+.ps-plan-compare .caption{font-size:11px; line-height:1.45}
+#pg-sim-sub-on{color:#93C7A3; display:flex; align-items:flex-start; gap:5px; line-height:1.4}
 </style>
 </head>
 <body>
@@ -1324,7 +1409,8 @@ var KEY_SELLER_PRO = 'bidup_seller_pro';
    + Seller Pro single monthly membership ₩9,900/mo (no lifetime / annual pass · gold boost 1/mo free · push boost 1/mo free · report/price alert/priority payout notice)
    + PRO SHOP business seller store (₩39,000/mo · founding sellers first 3 months free) advanced: bulk CSV preview · sales stats summary · Platinum ₩99,000/mo Phase 2 notice. */
 var BUYER_FEE_RATE = 0.03; /* v1.0.20: buyer fee 3% (round(winning bid × 3%)) */
-var SELL_FEE_RATE = 0.05; /* v1.0.20: seller fee 5% (min ₩2,000) — total fees 8% */
+var SELL_FEE_RATE = 0.055; /* v1.0.26: non-subscriber seller fee 5.5% (buyer 3% → total 8.5%, min ₩2,000) */
+var SELL_FEE_SUB_RATE = 0.04; /* v1.0.26: Seller Pro or PRO SHOP active → seller fee 4% (buyer 3% → total 7%) */
 var SELL_FEE_MIN = 2000;
 var PG_FEE_BASE_RATE = 1.03; /* v1.0.20: PG·escrow fee base = buyer payment total = winning bid × 1.03 */
 var BOOST_GOLD_FEE = 4900;
@@ -1333,6 +1419,7 @@ var BOOST_BUNDLE_FEE = 6900;
 var SELLER_PRO_FEE = 9900;
 var SELLER_PRO_GOLD_MONTHLY = 1;
 var SELLER_PRO_PUSH_MONTHLY = 1;
+var SELLER_PRO_BUNDLE_MONTHLY = 2; /* v1.0.26: all-in-one boost bundle ₩6,900 × 2/mo free (₩13,800 value) */
 var PG_RATE_GENERAL = 0.0396;
 var PG_RATE_PREF = 0.022;
 var PG_RATE_TRANSFER = 0.022;
@@ -1341,6 +1428,13 @@ var PRO_SHOP_FEE = 39000;
 var PRO_SHOP_FREE_MONTHS = 3;
 var PRO_SHOP_TOP_RATIO = 0.25;
 var PRO_SHOP_TOP_SLOTS = 8;
+/* v1.0.26: PRO SHOP digital department store — 3 demo business brands + CSV bulk items key */
+var KEY_PROSHOP_ITEMS = 'bidup_proshop_items';
+var PRO_SHOP_SHOPS = [
+  { id: 'studio-mono', name: '스튜디오 모노', en: 'Studio Mono', bizName: '스튜디오 모노', bizNo: '234-56-78901', mailOrderNo: '2026-서울마포-05678', rep: '박서연', floor: '1층 아트·프린트', desc: '한정판 판화·원화·리소그래프 전문 사업자', policy: '7일 청약철회 · 반품 가능 (수령 후 7일 이내 · 맞춤 제작 제외)' },
+  { id: 'cardmaster', name: '카드마스터', en: 'CardMaster', bizName: '카드마스터 주식회사', bizNo: '123-45-67890', mailOrderNo: '2026-서울강남-01234', rep: '김도현', floor: '2층 카드·수집', desc: 'PSA·BGS 인증 카드 전문 사업자', policy: '7일 청약철회 · 반품 가능 (수령 후 7일 이내 · 봉인 훼손 제외)' },
+  { id: 'soundlab', name: '사운드랩', en: 'Sound Lab', bizName: '사운드랩 주식회사', bizNo: '345-67-89012', mailOrderNo: '2026-서울용산-09012', rep: '이준호', floor: '3층 테크·오디오', desc: '정품·리퍼브 오디오·테크 전문 사업자', policy: '7일 청약철회 · 반품 가능 (수령 후 7일 이내 · 개봉 제품 제외)' }
+];
 /* v1.0.22: domestic-only — single currency (KRW) and single language (ko).
    FX rates (RATES) and the ko/en/jp/zh language map were removed. */
 var CURR_CODES = ['KRW'];
@@ -1387,7 +1481,7 @@ var DEMO = [
     bids: [[120000,'튜브***',186],[122000,'S***',171],[125000,'음악***',150],[128000,'튜브***',122],[133000,'가전***',95],[139000,'S***',64],[145000,'튜브***',38]]
   },
   {
-    id: 'd2', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true,
+    id: 'd2', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster',
     title: '포켓몬 리자몽 1st Edition PSA 9 (영문)', title_en: 'Pokémon Charizard 1st Edition PSA 9 (English)', title_jp: 'ポケモン リザードン 1st Edition PSA 9（英語版）', title_zh: '宝可梦 喷火龙 1st Edition PSA 9（英文版）', cond: 'PSA 9',
     seller: '카드마스터', seller_en: 'CardMaster', seller_jp: 'カードマスター', seller_zh: '卡牌大师', trust: 4.7, deals: 214, start: 850000, current: 1120000, minsLeft: 340, market: 1650000, boost: 'gold', buyNowPrice: 1390000,
     desc: '1999년 베이스 세트 1st Edition 리자몽 PSA 9 등급입니다.\n케이스 스크래치 없으며 슬랩번호 검색 가능합니다. 안전결제(에스크로)만 진행합니다.',
@@ -1396,7 +1490,7 @@ var DEMO = [
     bids: [[850000,'TCG***',330],[870000,'포켓***',300],[890000,'카드***',271],[910000,'TCG***',240],[940000,'포켓***',210],[970000,'카드***',179],[1000000,'TCG***',150],[1030000,'포켓***',121],[1060000,'카드***',90],[1080000,'TCG***',61],[1100000,'포켓***',32],[1120000,'카드***',11]]
   },
   {
-    id: 'd6', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true,
+    id: 'd6', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono',
     title: '작가 친필 에디션 실크스크린 원화 「Blue Hour」 (에디션 3/30 · COA 포함)',
     title_en: 'Hand-signed Silkscreen Original “Blue Hour” (Edition 3/30 · COA included)', title_jp: '作家直筆サイン入り シルクスクリーン原画「Blue Hour」（エディション 3/30 · COA付き）', title_zh: '艺术家亲笔签名 丝网版原画《Blue Hour》（版数 3/30 · 含 COA）', cond: 'S급',
     seller: '스튜디오 모노', seller_en: 'Studio Mono', seller_jp: 'スタジオ モノ', seller_zh: '莫诺工作室', trust: 4.9, deals: 47, start: 350000, current: 420000, minsLeft: 245, market: 650000, buyNowPrice: 590000,
@@ -1498,6 +1592,48 @@ var DEMO = [
     desc_en: 'A mystery box with five randomly picked retro games from Game Boy, Famicom, Super Famicom, Mega Drive and more.\nEvery cartridge is tested and sent without duplicates. (No multicarts or bootlegs.)',
     desc_jp: 'レトロゲーム5本をランダムに入れてお届けするミステリーボックスです。ゲームボーイ・ファミコン・スーパーファミコン・メガドライブなどから5本を無作為に厳選します。\n全カートリッジは動作確認済みで、重複なしで発送します。（マルチカート・非正規品は除く）', desc_zh: '随机装入 5 款复古游戏的盲盒，从 Game Boy·红白机·超级任天堂·Mega Drive 等中随机挑选 5 款。\\n所有卡带均经过运行测试，不重复发货。（不含烧录卡·非授权卡带）',
     bids: [[100,'게임***',260],[1100,'박스***',230],[3100,'레트***',190],[5100,'게임***',150],[8100,'박스***',110],[11000,'레트***',70],[14000,'게임***',30]]
+  },
+  {
+    id: 'd15', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab',
+    title: '소니 WH-1000XM5 무선 노이즈캔슬링 헤드폰 (정품 리퍼비시)', cond: 'A급',
+    seller: '사운드랩', trust: 4.8, deals: 312, start: 250000, current: 289000, minsLeft: 210, market: 429000, buyNowPrice: 349000,
+    desc: '사운드랩 정품 리퍼비시 소니 WH-1000XM5입니다. 노이즈캔슬링·배터리·블루투스 정상 작동 검수 완료.\n전용 케이스, 케이블, 설명서 포함. 구매 후 7일 이내 청약철회 가능합니다.',
+    bids: [[250000,'사운***',180],[258000,'헤드***',140],[268000,'사운***',100],[278000,'테크***',60],[289000,'리퍼***',18]]
+  },
+  {
+    id: 'd16', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab',
+    title: '젠하이저 HD 600 오픈형 레퍼런스 헤드폰 (정품)', cond: 'S급',
+    seller: '사운드랩', trust: 4.8, deals: 312, start: 210000, current: 245000, minsLeft: 96, market: 399000, buyNowPrice: 319000,
+    desc: '젠하이저 HD 600 정품 오픈형 레퍼런스 헤드폰입니다. 이어패드·헤드밴드 상태 양호.\n정품 케이블(6.3mm 변환 어댑터) 포함, 사운드랩 검수 완료. 7일 청약철회·반품 가능합니다.',
+    bids: [[210000,'오디***',90],[220000,'헤드***',70],[230000,'사운***',44],[245000,'스튜***',12]]
+  },
+  {
+    id: 'd17', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster',
+    title: '포켓몬 뮤츠 1st Edition PSA 10 (영문 · 베이스 세트)', cond: 'PSA 10',
+    seller: '카드마스터', trust: 4.7, deals: 214, start: 380000, current: 425000, minsLeft: 150, market: 600000, buyNowPrice: 520000,
+    desc: '1999년 베이스 세트 1st Edition 뮤츠 PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.\n카드마스터 검수 및 안전 포장 발송. 수령 후 7일 이내 청약철회 가능(봉인 훼손 제외).',
+    bids: [[380000,'카드***',120],[392000,'TCG***',95],[405000,'뮤츠***',70],[415000,'카드***',40],[425000,'수집***',14]]
+  },
+  {
+    id: 'd18', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono',
+    title: '한정판 실크스크린 판화 「Seoul Dawn」 (에디션 12/50 · COA 포함)', cond: 'S급',
+    seller: '스튜디오 모노', trust: 4.9, deals: 47, start: 150000, current: 172000, minsLeft: 65, market: 280000, buyNowPrice: 240000,
+    desc: '스튜디오 모노가 직접 인쇄한 실크스크린 판화 「Seoul Dawn」 에디션 12/50입니다. 50×70cm.\n작가 서명 및 COA 동봉, 전용 아트 포장 배송. 수령 후 7일 이내 청약철회·반품 가능합니다.',
+    bids: [[150000,'아트***',80],[158000,'컬렉***',55],[165000,'갤러***',30],[172000,'모노***',9]]
+  },
+  {
+    id: 'd19', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab',
+    title: '보스 QuietComfort 45 무선 헤드폰 (화이트 · 정품 리퍼)', cond: 'B급',
+    seller: '사운드랩', trust: 4.8, deals: 312, start: 140000, current: 158000, minsLeft: 420, market: 329000, buyNowPrice: 225000,
+    desc: '보스 QuietComfort 45 화이트 정품 리퍼비시 모델입니다. 노이즈캔슬링·마이크 정상.\n외관 미세 사용감 외 기능 이상 없음, 전용 케이스 포함. 7일 청약철회·반품 가능합니다.',
+    bids: [[140000,'보스***',210],[145000,'테크***',160],[150000,'사운***',100],[158000,'리퍼***',35]]
+  },
+  {
+    id: 'd20', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster',
+    title: '원피스 카드게임 루피 리더 패러렐 PSA 10 (일판)', cond: 'PSA 10',
+    seller: '카드마스터', trust: 4.7, deals: 214, start: 95000, current: 112000, minsLeft: 55, market: 210000, buyNowPrice: 165000,
+    desc: '원피스 카드게임 루피 리더 패러렐(일판) PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.\n카드마스터 검수 후 안전 포장 발송. 수령 후 7일 이내 청약철회 가능(봉인 훼손 제외).',
+    bids: [[95000,'루피***',70],[100000,'TCG***',48],[106000,'카드***',26],[112000,'수집***',7]]
   }
 ];
 
@@ -1779,6 +1915,9 @@ var S = {
   stepEditor: null,
   marketCat: 'all',
   marketSort: 'ending',
+  marketShop: 'all',
+  proshopCsv: null,
+  proshopCsvPreview: null,
   auth: { phone: false, phoneName: '', phoneMasked: '', bank: false, bankName: '', bankMasked: '' },
   pendingAuth: null,
   proShop: false,
@@ -1789,6 +1928,7 @@ var S = {
   sellerProMonth: null,
   sellerProGoldLeft: 1,
   sellerProPushLeft: 1,
+  sellerProBundleLeft: 2,
   pgSimAmt: 50000,
   bulkCsv: null,
   bulkPreview: null,
@@ -1813,7 +1953,7 @@ function loadStore(now){
       title_jp: d.title_jp || null, title_zh: d.title_zh || null, desc_en: d.desc_en || null, desc_jp: d.desc_jp || null, desc_zh: d.desc_zh || null,
       seller_en: d.seller_en || null, seller_jp: d.seller_jp || null, seller_zh: d.seller_zh || null, cond: d.cond, desc: d.desc, seller: d.seller,
       trust: d.trust, deals: d.deals || 0, market: d.market || 0, start: d.start, form: d.form || 'physical', ship: d.ship || 'korea', coa: !!d.coa,
-      buyNowPrice: d.buyNowPrice || null, boost: d.boost || null, proShop: !!d.proShop
+      buyNowPrice: d.buyNowPrice || null, boost: d.boost || null, proShop: !!d.proShop, shopId: d.shopId || null, custom: false
     };
     if (raw && typeof raw === 'object'){
       S.items[d.id] = Object.assign({}, base, {
@@ -1865,6 +2005,7 @@ function loadStore(now){
       });
     }
   });
+  loadProShopCustomItems(now);
   var keys = [];
   try { for (var i = 0; i < localStorage.length; i++){ var k = localStorage.key(i); if (k) keys.push(k); } } catch (e) {}
   keys.forEach(function(k){
@@ -2131,30 +2272,35 @@ function totalOf(o){
 /* ---------- v1.0.20 simple revenue: buyer 3% + seller 5% = total 8% (seller min ₩2,000 · VAT included · first-sale waiver notice) — PG·escrow fee base = buyer payment total (winning bid × 1.03) + boost + PRO SHOP + 2-step verification + Seller Pro + PG guide ---------- */
 var HIGH_END_CATS = { art: true };
 var HIGH_END_SUBS = { luxury: true, watch: true, jewelry: true };
-function sellerFeeRate(){ return SELL_FEE_RATE; }
-function sellerFeeOf(price){
+function sellerSubActive(){ return !!(S.sellerPro || S.proShop); }
+function sellerFeeRate(){ return sellerSubActive() ? SELL_FEE_SUB_RATE : SELL_FEE_RATE; }
+function sellerFeeOfAt(price, sub){
   var p = Number(price) || 0;
   if (p <= 0) return 0;
-  return Math.max(SELL_FEE_MIN, Math.round(p * SELL_FEE_RATE));
+  return Math.max(SELL_FEE_MIN, Math.round(p * (sub ? SELL_FEE_SUB_RATE : SELL_FEE_RATE)));
 }
-function sellerFeeMinApplied(price){
+function sellerFeeOf(price){ return sellerFeeOfAt(price, sellerSubActive()); }
+function sellerFeeMinAppliedAt(price, sub){
   var p = Number(price) || 0;
-  return p > 0 && Math.round(p * SELL_FEE_RATE) < SELL_FEE_MIN;
+  return p > 0 && Math.round(p * (sub ? SELL_FEE_SUB_RATE : SELL_FEE_RATE)) < SELL_FEE_MIN;
 }
+function sellerFeeMinApplied(price){ return sellerFeeMinAppliedAt(price, sellerSubActive()); }
 function buyerFeeOf(price){ return Math.round((Number(price) || 0) * BUYER_FEE_RATE); }
 function isHighEndCategory(cat, sub){
   if (HIGH_END_CATS[cat]) return true;
   if (cat === 'fashion' && sub && HIGH_END_SUBS[sub]) return true;
   return false;
 }
-function sellerFeePct(){ return Math.round(SELL_FEE_RATE * 100); }
+function sellerFeePct(){ return Math.round(sellerFeeRate() * 1000) / 10; }
 function buyerFeePct(){ return Math.round(BUYER_FEE_RATE * 100); }
-function totalFeePct(){ return sellerFeePct() + buyerFeePct(); }
+function totalFeePct(){ return Math.round((sellerFeePct() + buyerFeePct()) * 10) / 10; }
 /* v1.0.20: buyer payment total = winning bid × 1.03 (= bid + 3% buyer fee). PG·escrow fees are charged on this amount. */
 function buyerTotalOf(price){ var p = Number(price) || 0; return p + buyerFeeOf(p); }
 function pgFeeBaseOf(price){ return buyerTotalOf(price); }
 function sellerFeeLabel(){
-  return L('판매자 수수료 (5% · 최소 ₩2,000)', 'Seller fee (5% · min ₩2,000)', '出品者手数料（5%・最低₩2,000）', '卖家手续费 (5% · 最低 ₩2,000)');
+  return sellerSubActive()
+    ? L('판매자 수수료 (4% · 구독 할인 · 최소 ₩2,000)', 'Seller fee (4% · subscriber discount · min ₩2,000)', '出品者手数料（4%・購読割引・最低₩2,000）', '卖家手续费 (4% · 订阅优惠 · 最低 ₩2,000)')
+    : L('판매자 수수료 (5.5% · 최소 ₩2,000)', 'Seller fee (5.5% · min ₩2,000)', '出品者手数料（5.5%・最低₩2,000）', '卖家手续费 (5.5% · 最低 ₩2,000)');
 }
 function firstSaleFeeWaiverText(){
   return L('첫 낙찰 1회 수수료 면제(테스트 시안 안내)', 'First-sale fee waiver — 1st win free (test prototype notice)', '初回落札1回手数料免除（テスト試案のご案内）', '首次成交 1 次手续费免除（测试方案说明）');
@@ -2475,7 +2621,13 @@ function proShopBizInfoHTML(it){
     + '<p class="caption">' + L('이 매물은 PRO SHOP 사업자 판매자가 등록했습니다. 전자상거래법에 따라 사업자 정보가 표시되며, 구매자는 상품 수령일로부터 7일 이내 청약철회(환불)를 요청할 수 있습니다. (단순 변심 포함 · 디지털 콘텐츠 등 법정 예외 제외)', 'This listing is from a PRO SHOP business seller. Business information is shown under the E-Commerce Act, and buyers may request withdrawal (refund) within 7 days of receipt (including change of mind · statutory exclusions such as digital content excluded).', 'この出品は PRO SHOP 事業者出品者によるものです。電子商取引法に基づき事業者情報が表示され、購入者は商品受領日から7日以内に契約撤回（返金）を請求できます（単純な気変わりを含む・デジタルコンテンツ等の法定例外を除く）。', '该拍品由 PRO SHOP 商家卖家发布。依据电子商务法显示商家信息，买家可在收到商品之日起 7 日内申请撤回订单（退款）（含单纯改变主意 · 数字内容等法定除外情形除外）。') + '</p>'
     + '<div class="kv"><span>' + L('판매자 구분', 'Seller type', '出品者区分', '卖家类型') + '</span><b>' + esc(L('PRO SHOP · 사업자 판매자', 'PRO SHOP · Business seller', 'PRO SHOP · 事業者出品者', 'PRO SHOP · 商家卖家')) + '</b></div>'
     + '<div class="kv"><span>' + L('청약철회', 'Withdrawal', '契約撤回', '撤回订单') + '</span><b>' + L('수령 후 7일 이내 가능', 'Within 7 days of receipt', '受領後7日以内', '收货后 7 日内') + '</b></div>'
-    + '<p class="caption">' + L('PRO SHOP 매물은 일반 개인 매물과 구분되는 배지로 표시되며, 판매자 수수료는 5%로 동일합니다.', 'PRO SHOP listings carry a badge distinct from private listings, and the seller fee stays the same at 5%.', 'PRO SHOP 商品は個人出品と区別されるバッジで表示され、出品者手数料は5%のままです。', 'PRO SHOP 拍品带有区别于个人拍品的徽章，卖家手续费同样为 5%。') + '</p>'
+    + '<div class="kv"><span>' + L('입점 브랜드', 'Brand', '入店ブランド', '入驻品牌') + '</span><b>' + esc(proShopShopOfItem(it).bizName) + '</b></div>'
+    + '<div class="kv"><span>' + L('사업자등록번호', 'Business registration no.', '事業者登録番号', '营业执照号') + '</span><b>' + esc(proShopShopOfItem(it).bizNo) + '</b></div>'
+    + '<div class="kv"><span>' + L('통신판매업 신고번호', 'Mail-order report no.', '通信販売業届出番号', '通信销售业申报号') + '</span><b>' + esc(proShopShopOfItem(it).mailOrderNo) + '</b></div>'
+    + '<div class="kv"><span>' + L('대표자', 'Representative', '代表者', '代表人') + '</span><b>' + esc(proShopShopOfItem(it).rep) + '</b></div>'
+    + '<p class="caption">' + L('사업자등록 확인 안내: 위 사업자 정보는 테스트 시연용 샘플이며 실제 국세청·통신판매업 조회는 연결되지 않았습니다.', 'Business registration check notice: the above business details are sample data for this test build; no real registry lookup is connected.', '事業者登録確認のご案内：上記の事業者情報はテスト用のサンプルで、実際の照会には接続されていません。', '营业执照核验说明：以上商家信息为测试演示示例，未连接实际查询。') + '</p>'
+    + '<div class="ps-terminal-policy" id="proshop-terminal-return-policy">' + ic('shield', 13) + ' <span>' + L('7일 청약철회/반품 고지 — ' + proShopShopOfItem(it).policy + ' · 전자상거래법에 따라 상품 수령일로부터 7일 이내 청약철회(반품·환불)를 요청할 수 있습니다.', '7-day withdrawal/return notice — ' + proShopShopOfItem(it).policy + ' · Under the E-Commerce Act you may request withdrawal (return/refund) within 7 days of receipt.', '7日契約撤回・返品告知 — 電子商取引法に基づき受領日から7日以内に契約撤回（返品・返金）を請求できます。', '7 日撤回/退货告知 — 依据电子商务法，可在收货之日起 7 日内申请撤回（退货·退款）。') + '</span></div>'
+    + '<p class="caption">' + L('PRO SHOP 매물은 일반 개인 매물과 구분되는 배지로 표시되며, 프로샵 구독 중에는 판매자 수수료가 5.5% → 4%로 할인됩니다 (최소 ₩2,000 유지).', 'PRO SHOP listings carry a badge distinct from private listings, and while PRO SHOP is active the seller fee drops from 5.5% to 4% (min ₩2,000).', 'PRO SHOP 商品は個人出品と区別されるバッジで表示され、プロショップ購読中は出品者手数料が5.5% → 4%に割引されます（最低₩2,000維持）。', 'PRO SHOP 拍品带有区别于个人拍品的徽章，专业店铺订阅期间卖家手续费由 5.5% 降至 4%（最低 ₩2,000 维持）。') + '</p>'
     + '</section>';
 }
 function proShopCardHTML(){
@@ -2484,7 +2636,7 @@ function proShopCardHTML(){
     + '<div class="store-head"><div class="store-title">' + ic('shield', 22) + '<div><h3>' + L('PRO SHOP 셀러 스토어', 'PRO SHOP Seller Store', 'PRO SHOP セラーストア', 'PRO SHOP 卖家店铺') + '</h3>'
     + '<span class="caption">' + L('전문 셀러 월정액 스토어 · ' + money(PRO_SHOP_FEE) + '/월 · 파운딩 셀러 첫 3개월 무료', 'Pro seller monthly store · ' + money(PRO_SHOP_FEE) + '/mo · first 3 months free for founding sellers', 'プロセラー月額ストア・' + money(PRO_SHOP_FEE) + '/月・ファウンディングセラー初回3か月無料', '专业卖家月度店铺 · ' + money(PRO_SHOP_FEE) + '/月 · 创始卖家前 3 个月免费') + '</span></div></div>'
     + '<span class="tag ' + (on ? 'ok' : 'ext') + '" id="proshop-status">' + esc(proShopStatusText()) + '</span></div>'
-    + '<p class="caption">' + L('사업자 판매자 전용 스토어. PRO SHOP · 사업자 배지와 사업자 정보·7일 청약철회 안내, 전용 필터로 일반 개인 매물과 분리됩니다.', 'A store for business sellers. Shows the PRO SHOP · Business badge, business info & 7-day withdrawal notice, and a dedicated filter separating it from private listings.', '事業者出品者専用ストア。PRO SHOP · 事業者バッジ、事業者情報・7日契約撤回案内、専用フィルターで個人出品と分離されます。', '商家卖家专属店铺。显示 PRO SHOP · 商家徽章、商家信息与 7 日撤回订单说明，并通过专用筛选与个人拍品分开。') + '</p>'
+    + '<p class="caption">' + L('사업자 판매자 전용 스토어. PRO SHOP · 사업자 배지와 사업자 정보·7일 청약철회 안내, 전용 필터로 일반 개인 매물과 분리됩니다. 프로샵 구독 중에는 판매자 수수료가 5.5% → 4%로 할인됩니다.', 'A store for business sellers. Shows the PRO SHOP · Business badge, business info & 7-day withdrawal notice, and a dedicated filter separating it from private listings. While PRO SHOP is active the seller fee drops from 5.5% to 4%.', '事業者出品者専用ストア。PRO SHOP · 事業者バッジ、事業者情報・7日契約撤回案内、専用フィルターで個人出品と分離されます。プロショップ購読中は出品者手数料が5.5% → 4%に割引されます。', '商家卖家专属店铺。显示 PRO SHOP · 商家徽章、商家信息与 7 日撤回订单说明，并通过专用筛选与个人拍品分开。专业店铺订阅期间卖家手续费由 5.5% 降至 4%。') + '</p>'
     + '<button type="button" class="btn btn-key btn-sm" id="proshop-open-btn" data-action="open-proshop">' + ic('shield', 15) + L('PRO SHOP 자세히 보기 · 체험', 'Open PRO SHOP · Try it', 'PRO SHOPの詳細・体験', '查看 PRO SHOP · 体验') + '</button>'
     + '</section>';
 }
@@ -2492,10 +2644,10 @@ function proShopSheetHTML(){
   var on = !!S.proShop;
   var trialUntil = S.proShopTrialEndsAt ? fmtDateTime(S.proShopTrialEndsAt) : '';
   var benefits = [
-    L('대량 등록 — 여러 상품을 한 번에 올리는 사업자용 등록 도구 (예정)', 'Bulk listing — post many items at once (coming soon)', '一括出品 — 複数商品をまとめて出品（予定）', '批量发布 — 一次发布多件商品（即将推出）'),
-    L('자동 정산 · 판매 통계 대시보드 — 이번 달 등록·낙찰·매출·전환율', 'Auto settlement & sales dashboard — monthly listings, wins, revenue, conversion', '自動精算・販売統計ダッシュボード — 今月の出品・落札・売上・転換率', '自动结算·销售统计仪表板 — 本月发布·成交·营收·转化率'),
-    L('전용 샵 배너 — 내 스토어 이름과 대표 배너로 신뢰 노출', 'Dedicated shop banner — your store name and hero banner', '専用ショップバナー — ストア名とバナーで信頼を表示', '专属店铺横幅 — 以店铺名称与主横幅展示信任'),
-    L('단골 고객 알림 — 재입고·신상품을 단골에게 알림 (예정)', 'Regular customer alerts — notify regulars of restocks & new items (coming soon)', '常連客通知 — 入荷・新商品を常連に通知（予定）', '老客提醒 — 向常客通知补货·新品（即将推出）')
+    L('판매 수수료 5.5% → 4% 할인 (최소 ₩2,000 유지 · 월 ₩2,600,000 판매 시 수수료 할인만으로 본전)', 'Seller fee 5.5% → 4% (min ₩2,000 · break-even from fee savings alone at ₩2,600,000 monthly sales)', '出品者手数料 5.5% → 4%割引（最低₩2,000維持・月₩2,600,000販売で手数料割引だけでもとが取れます）', '卖家手续费 5.5% → 4%（最低 ₩2,000 维持 · 月销售 ₩2,600,000 时仅手续费优惠即可回本）'),
+    L('디지털 백화점 전용 입점관 + CSV 일괄 등록 (엑셀·CSV 대량 업로드)', 'Dedicated digital department store + CSV bulk registration (Excel/CSV upload)', 'デジタル百貨店専用入店ページ＋CSV一括登録（エクセル・CSV大量アップロード）', '数字百货专属入驻页面 + CSV 批量登记（Excel/CSV 大量上传）'),
+    L('기획전 · 골드 쇼케이스 슬롯 월 2~4회 안내', 'Featured exhibition · Gold showcase slots 2–4× per month', '企画展・ゴールドショーケース枠 月2〜4回案内', '企划展 · 黄金橱窗位每月 2~4 次安排'),
+    L('PRO SHOP · 사업자 배지 · 7일 청약철회/반품 고지 · 판매 통계 요약', 'PRO SHOP · Business badge · 7-day withdrawal/return notice · sales stats summary', 'PRO SHOP・事業者バッジ・7日契約撤回/返品告知・販売統計サマリー', 'PRO SHOP · 商家徽章 · 7 日撤回/退货告知 · 销售统计摘要')
   ];
   var dash = on
     ? '<h3 class="sec-title">' + ic('shield', 16) + ' ' + L('샘플 샵 대시보드', 'Sample shop dashboard', 'サンプルショップダッシュボード', '示例店铺仪表板') + '</h3>'
@@ -2513,7 +2665,7 @@ function proShopSheetHTML(){
     + '<div class="sheet proshop-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('PRO SHOP 셀러 스토어', 'PRO SHOP Seller Store', 'PRO SHOP セラーストア', 'PRO SHOP 卖家店铺')) + '">'
     + '<div class="sheet-head"><h2>' + ic('shield', 20) + ' ' + L('PRO SHOP 셀러 스토어', 'PRO SHOP Seller Store', 'PRO SHOP セラーストア', 'PRO SHOP 卖家店铺') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
     + '<div class="proshop-price"><b>' + money(PRO_SHOP_FEE) + '</b><span>' + L('/ 월 · 파운딩 셀러 첫 3개월 무료', '/ mo · first 3 months free for founding sellers', '/ 月・ファウンディングセラー初回3か月無料', '/ 月 · 创始卖家前 3 个月免费') + '</span></div>'
-    + '<p class="caption">' + L('사업자 판매자를 위한 전문 셀러 월정액 스토어입니다. 판매자 수수료는 5%로 동일하게 유지됩니다 (할인 없음 — 탈플랫폼 방지 및 마진 방어).', 'A monthly pro-seller store for business sellers. The seller fee stays at 5% (no discount — prevents off-platform leakage and protects margin).', '事業者出品者向けのプロセラー月額ストアです。出品者手数料は5%のまま維持されます（割引なし — プラットフォーム離脱防止とマージン防衛）。', '面向商家卖家的专业卖家月度店铺。卖家手续费保持 5% 不变（无折扣 — 防止脱离平台与保护利润）。') + '</p>'
+    + '<p class="caption">' + L('사업자 판매자를 위한 디지털 백화점 전용 월정액 스토어입니다. 프로샵 구독 중에는 판매자 수수료가 5.5% → 4%로 할인됩니다 (최소 ₩2,000 유지 · 월 ₩2,600,000 판매 시 수수료 할인만으로 본전).', 'A monthly digital department store for business sellers. While PRO SHOP is active, the seller fee drops from 5.5% to 4% (min ₩2,000 · break-even from fee savings alone at ₩2,600,000 monthly sales).', '事業者出品者向けのデジタル百貨店専用月額ストアです。プロショップ購読中は出品者手数料が5.5% → 4%に割引されます（最低₩2,000維持・月₩2,600,000販売で手数料割引だけでもとが取れます）。', '面向商家卖家的数字百货专属月度店铺。专业店铺订阅期间卖家手续费由 5.5% 降至 4%（最低 ₩2,000 · 月销售 ₩2,600,000 时仅手续费优惠即可回本）。') + '</p>'
     + '<h3 class="sec-title">' + ic('shield', 16) + ' ' + L('PRO SHOP 혜택', 'PRO SHOP benefits', 'PRO SHOP 特典', 'PRO SHOP 权益') + '</h3>'
     + '<div class="proshop-benefits">' + benefits.map(function(b){ return '<div class="proshop-benefit">' + ic('check', 14) + '<span>' + b + '</span></div>'; }).join('') + '</div>'
     + '<div class="pref-toggle-row"><div class="pref-toggle-text"><b>' + L('PRO SHOP 활성화 (테스트 체험)', 'Activate PRO SHOP (test trial)', 'PRO SHOP 有効化（テスト体験）', '激活 PRO SHOP（测试体验）') + '</b><span class="caption">' + L('켜면 이 기기에 저장되며 샘플 샵 대시보드와 배지 미리보기가 표시됩니다. 테스트 버전에서는 실제 요금이 청구되지 않습니다.', 'Turning it on is saved on this device and shows the sample shop dashboard and badge preview. No real charge in this test build.', 'オンにするとこの端末に保存され、サンプルショップダッシュボードとバッジのプレビューが表示されます。テスト版では実際の請求は発生しません。', '开启后保存在本设备，并显示示例店铺仪表板与徽章预览。测试版不会产生实际扣费。') + '</span></div>'
@@ -2541,10 +2693,12 @@ function loadSellerPro(){
     var sameMonth = S.sellerProMonth === curMonth;
     S.sellerProGoldLeft = (sameMonth && typeof raw.goldLeft === 'number') ? raw.goldLeft : SELLER_PRO_GOLD_MONTHLY;
     S.sellerProPushLeft = (sameMonth && typeof raw.pushLeft === 'number') ? raw.pushLeft : SELLER_PRO_PUSH_MONTHLY;
+    S.sellerProBundleLeft = (sameMonth && typeof raw.bundleLeft === 'number') ? raw.bundleLeft : SELLER_PRO_BUNDLE_MONTHLY;
     if (!sameMonth){
       S.sellerProMonth = curMonth;
       S.sellerProGoldLeft = SELLER_PRO_GOLD_MONTHLY;
       S.sellerProPushLeft = SELLER_PRO_PUSH_MONTHLY;
+      S.sellerProBundleLeft = SELLER_PRO_BUNDLE_MONTHLY;
       saveSellerPro();
     }
   } else {
@@ -2553,13 +2707,14 @@ function loadSellerPro(){
     S.sellerProMonth = curMonth;
     S.sellerProGoldLeft = SELLER_PRO_GOLD_MONTHLY;
     S.sellerProPushLeft = SELLER_PRO_PUSH_MONTHLY;
+    S.sellerProBundleLeft = SELLER_PRO_BUNDLE_MONTHLY;
   }
 }
 function saveSellerPro(){
   lsSet(KEY_SELLER_PRO, JSON.stringify({
-    v: 1, active: !!S.sellerPro, since: S.sellerProSince || null,
+    v: 2, active: !!S.sellerPro, since: S.sellerProSince || null,
     month: S.sellerProMonth || spMonthKey(),
-    goldLeft: S.sellerProGoldLeft, pushLeft: S.sellerProPushLeft
+    goldLeft: S.sellerProGoldLeft, pushLeft: S.sellerProPushLeft, bundleLeft: S.sellerProBundleLeft
   }));
 }
 function sellerProActivate(){
@@ -2568,6 +2723,7 @@ function sellerProActivate(){
   S.sellerProMonth = spMonthKey();
   S.sellerProGoldLeft = SELLER_PRO_GOLD_MONTHLY;
   S.sellerProPushLeft = SELLER_PRO_PUSH_MONTHLY;
+  S.sellerProBundleLeft = SELLER_PRO_BUNDLE_MONTHLY;
   saveSellerPro();
   return true;
 }
@@ -2577,6 +2733,7 @@ function sellerProDeactivate(){
   S.sellerProMonth = spMonthKey();
   S.sellerProGoldLeft = SELLER_PRO_GOLD_MONTHLY;
   S.sellerProPushLeft = SELLER_PRO_PUSH_MONTHLY;
+  S.sellerProBundleLeft = SELLER_PRO_BUNDLE_MONTHLY;
   saveSellerPro();
   return false;
 }
@@ -2588,11 +2745,14 @@ function sellerProBadgeHTML(){
 }
 function sellerProStatusText(){
   if (!S.sellerPro) return sellerProName() + ' OFF';
-  return L('셀러 프로 ON · ₩9,900/월 (평생권·연간권 없음)', 'Seller Pro ON · ₩9,900/mo (no lifetime or annual pass)', 'セラープロ ON・₩9,900/月（永久・年額パスなし）', '卖家专业版 ON · ₩9,900/月（无终身·年费套餐）');
+  return L('셀러 프로 ON · ₩9,900/월 · 판매 수수료 4%', 'Seller Pro ON · ₩9,900/mo · 4% seller fee', 'セラープロ ON・₩9,900/月・出品者手数料4%', '卖家专业版 ON · ₩9,900/月 · 卖家手续费 4%');
 }
 function sellerProUseBoost(type){
   if (!S.sellerPro) return false;
-  if (type === 'gold'){
+  if (type === 'bundle'){
+    if (S.sellerProBundleLeft <= 0) return false;
+    S.sellerProBundleLeft -= 1;
+  } else if (type === 'gold'){
     if (S.sellerProGoldLeft <= 0) return false;
     S.sellerProGoldLeft -= 1;
   } else if (type === 'push'){
@@ -2610,7 +2770,7 @@ function sellerProCardHTML(){
     + '<div class="store-head"><div class="store-title">' + ic('star', 22) + '<div><h3>' + esc(sellerProName()) + '</h3>'
     + '<span class="caption">' + L('단일 월 멤버십 · ' + money(SELLER_PRO_FEE) + '/월 · 평생권·연간권 없음', 'Single monthly membership · ' + money(SELLER_PRO_FEE) + '/mo · no lifetime or annual pass', '単一の月額メンバーシップ・' + money(SELLER_PRO_FEE) + '/月・永久・年額パスなし', '单一月度会员 · ' + money(SELLER_PRO_FEE) + '/月 · 无终身·年费套餐') + '</span></div></div>'
     + '<span class="tag ' + (on ? 'ok' : 'ext') + '" id="sellerpro-status">' + esc(sellerProStatusText()) + '</span></div>'
-    + '<p class="caption">' + L('원가 0원 혜택만 담은 판매자 월 구독 시안. 골드 부스트 1회·푸시 부스트 1회 무료(각 월 한도 1회)와 판매 리포트·시세 알림·우선 정산 안내를 제공합니다.', 'A monthly seller subscription prototype with zero-cost benefits only: 1 free Gold boost and 1 free Push boost per month (monthly cap 1 each), plus sales reports, price alerts and priority payout notice.', '原価0円の特典だけを集めた出品者向け月額サブスク試案。ゴールドブースト1回・プッシュブースト1回無料（各月上限1回）と販売レポート・相場通知・優先精算案内を提供します。', '仅含零成本权益的卖家月度订阅方案：每月各 1 次黄金推广与推送推广免费（各限每月 1 次），并提供销售报告、行情提醒与优先结算通知。') + '</p>'
+    + '<p class="caption">' + L('판매 수수료 5.5% → 4% 할인(월 ₩660,000 판매 시 수수료 할인만으로 본전)과 올인원 부스트(₩6,900) 월 2회 무료(₩13,800 상당), 판매 리포트·시세 알림·구매확정 후 우선 정산 안내를 제공합니다.', 'Seller fee 5.5% → 4% (break-even from fee savings alone at ₩660,000 monthly sales), All-in-one Boost Bundle (₩6,900) free twice a month (₩13,800 value), sales report, price alerts and priority payout after confirmation.', '出品者手数料 5.5% → 4%割引（月₩660,000販売で手数料割引だけでもとが取れます）とオールインブースト（₩6,900）月2回無料（₩13,800相当）、販売レポート・相場通知・購入確定後の優先精算案内を提供します。', '卖家手续费 5.5% → 4% 优惠（月销售 ₩660,000 时仅手续费优惠即可回本）、全能推广套餐（₩6,900）每月免费 2 次（价值 ₩13,800），以及销售报告·行情提醒·确认收货后优先结算通知。') + '</p>'
     + '<button type="button" class="btn btn-key btn-sm" id="sellerpro-open-btn" data-action="open-sellerpro">' + ic('star', 15) + L('셀러 프로 자세히 보기 · 체험', 'Open Seller Pro · Try it', 'セラープロの詳細・体験', '查看卖家专业版 · 体验') + '</button>'
     + '</section>';
 }
@@ -2618,32 +2778,29 @@ function sellerProSheetHTML(){
   var on = !!S.sellerPro;
   var since = S.sellerProSince ? fmtDateTime(S.sellerProSince) : '';
   var benefits = [
-    L('골드 쇼케이스 부스트 1회 무료 (월 한도 1회)', 'Gold Showcase boost 1 free (monthly limit 1)', 'ゴールドショーケースブースト1回無料（月上限1回）', '黄金橱窗推广每月免费 1 次（每月限 1 次）'),
-    L('마감 임박 푸시 부스트 1회 무료 (월 한도 1회)', 'Closing-soon Push boost 1 free (monthly limit 1)', '終了間近プッシュブースト1回無料（月上限1回）', '即将结束推送推广每月免费 1 次（每月限 1 次）'),
-    L('판매 리포트 · 시세 알림 · 우선 정산 안내', 'Sales report · price alerts · priority payout notice', '販売レポート・相場通知・優先精算案内', '销售报告 · 行情提醒 · 优先结算通知')
+    L('판매 수수료 5.5% → 4% 할인 (구매자 3% 별도 · 최소 ₩2,000 유지 · 월 ₩660,000 판매 시 수수료 할인만으로 본전)', 'Seller fee 5.5% → 4% (buyer 3% separate · min ₩2,000 · break-even from fee savings alone at ₩660,000 monthly sales)', '出品者手数料 5.5% → 4%割引（購入者3%別・最低₩2,000維持・月₩660,000販売で手数料割引だけでもとが取れます）', '卖家手续费 5.5% → 4%（买家 3% 另计 · 最低 ₩2,000 维持 · 月销售 ₩660,000 时仅手续费优惠即可回本）'),
+    L('올인원 부스트(₩6,900) 월 2회 무료 — ₩13,800 상당 (골드 쇼케이스+마감 임박 푸시 번들)', 'All-in-one Boost Bundle (₩6,900) free twice a month — ₩13,800 value (Gold Showcase + Closing-soon Push bundle)', 'オールインブースト（₩6,900）月2回無料 — ₩13,800相当（ゴールドショーケース＋終了間近プッシュのバンドル）', '全能推广套餐（₩6,900）每月免费 2 次 — 价值 ₩13,800（黄金橱窗+即将结束推送套餐）'),
+    L('판매 리포트 · 시세 알림 · 구매확정 후 우선 정산 안내', 'Sales report · price alerts · priority payout after confirmation', '販売レポート・相場通知・購入確定後の優先精算案内', '销售报告 · 行情提醒 · 确认收货后优先结算通知')
   ];
   var usage = on
-    ? '<div class="store-usage" id="sellerpro-usage">' + ic('star', 14) + '<span>' + esc(L('구독 중 · ' + spMonthKey() + ' 잔여 — 골드 ' + S.sellerProGoldLeft + '/' + SELLER_PRO_GOLD_MONTHLY + ' · 푸시 ' + S.sellerProPushLeft + '/' + SELLER_PRO_PUSH_MONTHLY + (since ? ' · 시작 ' + since : ''), 'Active · ' + spMonthKey() + ' left — Gold ' + S.sellerProGoldLeft + '/' + SELLER_PRO_GOLD_MONTHLY + ' · Push ' + S.sellerProPushLeft + '/' + SELLER_PRO_PUSH_MONTHLY + (since ? ' · since ' + since : ''), '加入中・' + spMonthKey() + ' 残り — ゴールド ' + S.sellerProGoldLeft + '/' + SELLER_PRO_GOLD_MONTHLY + '・プッシュ ' + S.sellerProPushLeft + '/' + SELLER_PRO_PUSH_MONTHLY + (since ? '・開始 ' + since : ''), '订阅中 · ' + spMonthKey() + ' 剩余 — 黄金 ' + S.sellerProGoldLeft + '/' + SELLER_PRO_GOLD_MONTHLY + ' · 推送 ' + S.sellerProPushLeft + '/' + SELLER_PRO_PUSH_MONTHLY + (since ? ' · 开始 ' + since : ''))) + '</span></div>'
+    ? '<div class="store-usage" id="sellerpro-usage">' + ic('star', 14) + '<span>' + esc(L('구독 중 · ' + spMonthKey() + ' 잔여 — 올인원 부스트 ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + ' · 판매 수수료 4% 적용 중' + (since ? ' · 시작 ' + since : ''), 'Active · ' + spMonthKey() + ' left — All-in-one boost ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + ' · 4% seller fee active' + (since ? ' · since ' + since : ''), '加入中・' + spMonthKey() + ' 残り — オールインブースト ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + '・出品者手数料4%適用中' + (since ? '・開始 ' + since : ''), '订阅中 · ' + spMonthKey() + ' 剩余 — 全能推广 ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + ' · 卖家手续费 4% 生效中' + (since ? ' · 开始 ' + since : ''))) + '</span></div>'
       + '<div class="proshop-stats">'
-      +   '<div class="proshop-stat"><span>' + L('골드 부스트 무료', 'Gold boost free', 'ゴールドブースト無料', '黄金推广免费') + '</span><b id="sellerpro-gold-left">' + S.sellerProGoldLeft + '/' + SELLER_PRO_GOLD_MONTHLY + '</b></div>'
-      +   '<div class="proshop-stat"><span>' + L('푸시 부스트 무료', 'Push boost free', 'プッシュブースト無料', '推送推广免费') + '</span><b id="sellerpro-push-left">' + S.sellerProPushLeft + '/' + SELLER_PRO_PUSH_MONTHLY + '</b></div>'
+      +   '<div class="proshop-stat"><span>' + L('올인원 부스트 무료', 'All-in-one boost free', 'オールインブースト無料', '全能推广免费') + '</span><b id="sellerpro-bundle-left">' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + '</b></div>'
+      +   '<div class="proshop-stat"><span>' + L('판매 수수료', 'Seller fee', '出品者手数料', '卖家手续费') + '</span><b id="sellerpro-fee-rate">4%</b></div>'
       + '</div>'
-      + '<div class="row-2">'
-      +   '<button type="button" class="btn btn-key btn-sm" id="sellerpro-use-gold-btn" data-action="use-sellerpro-gold"' + (S.sellerProGoldLeft > 0 ? '' : ' disabled') + '>' + ic('bolt', 14) + L('골드 무료 사용 시뮬레이션', 'Simulate free Gold use', 'ゴールド無料利用シミュレーション', '模拟使用免费黄金推广') + '</button>'
-      +   '<button type="button" class="btn btn-fill btn-sm" id="sellerpro-use-push-btn" data-action="use-sellerpro-push"' + (S.sellerProPushLeft > 0 ? '' : ' disabled') + '>' + ic('bolt', 14) + L('푸시 무료 사용 시뮬레이션', 'Simulate free Push use', 'プッシュ無料利用シミュレーション', '模拟使用免费推送推广') + '</button>'
-      + '</div>'
+      + '<button type="button" class="btn btn-key btn-sm" id="sellerpro-use-bundle-btn" data-action="use-sellerpro-bundle"' + (S.sellerProBundleLeft > 0 ? '' : ' disabled') + '>' + ic('bolt', 14) + L('올인원 부스트 무료 사용 시뮬레이션', 'Simulate free All-in-one boost use', 'オールインブースト無料利用シミュレーション', '模拟使用免费全能推广') + '</button>'
     : '';
   return '<div class="scrim">'
     + '<div class="sheet sellerpro-sheet" role="dialog" aria-modal="true" aria-label="' + esc(sellerProName()) + '">'
     + '<div class="sheet-head"><h2>' + ic('star', 20) + ' ' + esc(sellerProName()) + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
     + '<div class="proshop-price"><b>' + money(SELLER_PRO_FEE) + '</b><span>' + L('/ 월 · 단일 월 멤버십 (평생권·연간권 없음)', '/ mo · single monthly membership (no lifetime or annual pass)', '/ 月・単一の月額メンバーシップ（永久・年額パスなし）', '/ 月 · 单一月度会员（无终身·年费套餐）') + '</span></div>'
-    + '<p class="caption">' + L('테스트 시안입니다. 원가가 0원인 혜택만 담았으며, 월 한도는 서버에서 강제하는 구조를 전제로 합니다. 테스트 버전에서는 실제 요금이 청구되지 않습니다.', 'Test prototype. Only zero-cost benefits are included, with monthly caps enforced server-side in production. No real charge in this test build.', 'テスト試案です。原価0円の特典のみで、月上限は本番ではサーバー側で強制する前提です。テスト版では実際の請求は発生しません。', '测试方案。仅包含零成本权益，正式版每月上限由服务器强制执行。测试版不会产生实际扣费。') + '</p>'
+    + '<p class="caption">' + L('테스트 시안입니다. 판매 수수료 할인(5.5% → 4%)과 올인원 부스트 월 2회 무료 혜택을 포함하며, 월 한도는 서버에서 강제하는 구조를 전제로 합니다. 테스트 버전에서는 실제 요금이 청구되지 않습니다.', 'Test prototype. Includes the seller fee discount (5.5% → 4%) and 2 free All-in-one boosts per month, with monthly caps enforced server-side in production. No real charge in this test build.', 'テスト試案です。出品者手数料割引（5.5% → 4%）とオールインブースト月2回無料特典を含み、月上限は本番ではサーバー側で強制する前提です。テスト版では実際の請求は発生しません。', '测试方案。包含卖家手续费优惠（5.5% → 4%）与每月 2 次全能推广免费权益，正式版每月上限由服务器强制执行。测试版不会产生实际扣费。') + '</p>'
     + '<h3 class="sec-title">' + ic('star', 16) + ' ' + L('셀러 프로 혜택 (월 한도 명확)', 'Seller Pro benefits (clear monthly limits)', 'セラープロ特典（月上限明示）', '卖家专业版权益（明确每月上限）') + '</h3>'
     + '<div class="proshop-benefits">' + benefits.map(function(b){ return '<div class="proshop-benefit">' + ic('check', 14) + '<span>' + esc(b) + '</span></div>'; }).join('') + '</div>'
-    + '<div class="pref-toggle-row"><div class="pref-toggle-text"><b>' + L('셀러 프로 구독 (테스트 토글)', 'Seller Pro subscription (test toggle)', 'セラープロ購読（テストトグル）', '卖家专业版订阅（测试开关）') + '</b><span class="caption">' + L('켜면 이 기기에 bidup_seller_pro로 저장되고 무료 부스트 잔여 1/1이 표시됩니다. 끄면 잔여 횟수도 초기화됩니다.', 'Turning it on saves to this device as bidup_seller_pro and shows 1/1 free boosts left. Turning it off resets the remaining counts.', 'オンにするとこの端末に bidup_seller_pro として保存され、無料ブースト残り1/1が表示されます。オフにすると残数もリセットされます。', '开启后以 bidup_seller_pro 保存到本设备并显示免费推广剩余 1/1。关闭后剩余次数也会重置。') + '</span></div>'
+    + '<div class="pref-toggle-row"><div class="pref-toggle-text"><b>' + L('셀러 프로 구독 (테스트 토글)', 'Seller Pro subscription (test toggle)', 'セラープロ購読（テストトグル）', '卖家专业版订阅（测试开关）') + '</b><span class="caption">' + L('켜면 이 기기에 bidup_seller_pro로 저장되고 올인원 부스트 잔여 2/2와 판매 수수료 4%가 적용됩니다. 끄면 잔여 횟수도 초기화됩니다.', 'Turning it on saves to this device as bidup_seller_pro and applies 2/2 free All-in-one boosts and a 4% seller fee. Turning it off resets the remaining counts.', 'オンにするとこの端末に bidup_seller_pro として保存され、オールインブースト残り2/2と出品者手数料4%が適用されます。オフにすると残数もリセットされます。', '开启后以 bidup_seller_pro 保存在本设备，并应用全能推广剩余 2/2 与卖家手续费 4%。关闭后剩余次数也会重置。') + '</span></div>'
     + '<button type="button" class="switch-btn" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(L('셀러 프로 구독', 'Seller Pro subscription', 'セラープロ購読', '卖家专业版订阅')) + '" id="sellerpro-toggle" data-action="toggle-sellerpro"><span class="switch ' + (on ? 'on' : '') + '"><span class="switch-knob"></span></span></button></div>'
     + usage
-    + '<p class="caption">' + L('시세 변화 그래프는 기존대로 누구나 무료로 볼 수 있으며, 셀러 프로 구독으로 잠그지 않습니다. 판매자 수수료(5% · 최소 ₩2,000)는 구독 여부와 관계없이 동일합니다.', 'Market price charts stay free for everyone as before and are not locked behind Seller Pro. The seller fee (5% · min ₩2,000) is the same with or without the subscription.', '相場推移グラフは従来どおり誰でも無料で閲覧でき、セラープロ購読でロックしません。出品者手数料（5%・最低₩2,000）は購読の有無にかかわらず同じです。', '行情走势图与原来一样对所有人免费开放，不会因卖家专业版订阅而锁定。卖家手续费（5% · 最低 ₩2,000）不因订阅与否而变化。') + '</p>'
+    + '<p class="caption">' + L('시세 변화 그래프는 기존대로 누구나 무료로 볼 수 있으며, 셀러 프로 구독으로 잠그지 않습니다. 셀러 프로 구독 중에는 판매자 수수료가 5.5% → 4%로 할인됩니다 (최소 ₩2,000 유지).', 'Market price charts stay free for everyone as before and are not locked behind Seller Pro. While Seller Pro is active the seller fee drops from 5.5% to 4% (min ₩2,000).', '相場推移グラフは従来どおり誰でも無料で閲覧でき、セラープロ購読でロックしません。セラープロ購読中は出品者手数料が5.5% → 4%に割引されます（最低₩2,000維持）。', '行情走势图与原来一样对所有人免费开放，不会因卖家专业版订阅而锁定。卖家专业版订阅期间卖家手续费由 5.5% 降至 4%（最低 ₩2,000 维持）。') + '</p>'
     + (on ? '<button type="button" class="btn btn-fill btn-sm" id="sellerpro-sheet-off-btn" data-action="toggle-sellerpro">' + L('셀러 프로 해지', 'Turn off Seller Pro', 'セラープロを解約', '关闭卖家专业版') + '</button>' : '')
     + '</div></div>';
 }
@@ -2652,15 +2809,16 @@ function sellerProSheetHTML(){
 function wonSigned(n){
   return (n < 0 ? '−' : '+') + money(Math.abs(n));
 }
-function contribOf(price, pgRate){
-  /* v1.0.20: total fee revenue = buyer 3% + seller 5% · PG·escrow charged on buyer payment total (winning bid × 1.03) */
+function contribOfAt(price, pgRate, sub){
+  /* v1.0.26: total fee revenue = buyer 3% + seller 5.5% (non-sub) / 4% (sub) · PG·escrow charged on buyer payment total (winning bid × 1.03) */
   var p = Number(price) || 0;
   if (p <= 0) return 0;
-  var fee = sellerFeeOf(p) + buyerFeeOf(p);
+  var fee = sellerFeeOfAt(p, sub) + buyerFeeOf(p);
   var vat = Math.round(fee / 11);
   var pg = Math.round(pgFeeBaseOf(p) * pgRate);
   return fee - vat - pg - 500;
 }
+function contribOf(price, pgRate){ return contribOfAt(price, pgRate, sellerSubActive()); }
 function pgCareNoteText(){
   return L('일반 3.96% = 카드 3.4% + 에스크로 0.2%(VAT 포함) / 영세 우대 예시 2.20% = 카드 1.8% + 에스크로 0.2%(VAT 포함). PG·에스크로 수수료는 구매자 결제총액(낙찰가 × 1.03, 구매자 수수료 3% 포함) 기준으로 계산합니다. 영세·중소 우대등급과 PG 몫은 PG 계약서로 서면 확인하기 전까지 예시입니다.', 'General 3.96% = card 3.4% + escrow 0.2% (VAT incl.) / small-merchant example 2.20% = card 1.8% + escrow 0.2% (VAT incl.). PG·escrow fees are computed on the buyer payment total (winning bid × 1.03, including the 3% buyer fee). Preferential grade and PG share are examples until confirmed in writing in the PG contract.', '一般3.96%＝カード3.4%＋エスクロー0.2%（VAT込み）／零細優遇例2.20%＝カード1.8%＋エスクロー0.2%（VAT込み）。PG・エスクロー手数料は購入者の支払総額（落札価格 × 1.03、購入者手数料3%込み）基準で計算します。零細・中小優遇等級とPG分はPG契約書で書面確認するまで例示です。', '一般 3.96% = 刷卡 3.4% + 担保交易 0.2%（含增值税）/ 小微优惠示例 2.20% = 刷卡 1.8% + 担保交易 0.2%（含增值税）。PG·担保交易手续费按买家支付总额（成交价 × 1.03，含买家手续费 3%）计算。小微·中小企业优惠等级与 PG 份额在 PG 合同书面确认前仅为示例。');
 }
@@ -2682,9 +2840,12 @@ function pgTableHTML(){
 }
 function pgSimPresets(){ return [10000, 30000, 50000, 100000, 300000, 1000000]; }
 function pgSimResultHTML(){
-  /* v1.0.20: buyer 3% + seller 5% = 8% · PG·escrow fee base = buyer payment total (winning bid × 1.03) */
+  /* v1.0.26: buyer 3% + seller 5.5% (non-sub) / 4% (subscribed) · PG·escrow fee base = buyer payment total (winning bid × 1.03) */
   var p = Number(S.pgSimAmt) || 50000;
+  var subOn = sellerSubActive();
   var fee = sellerFeeOf(p);
+  var feeBase = sellerFeeOfAt(p, false);
+  var feeSub = sellerFeeOfAt(p, true);
   var buyFee = buyerFeeOf(p);
   var feeTotal = fee + buyFee;
   var base = buyerTotalOf(p);
@@ -2693,9 +2854,11 @@ function pgSimResultHTML(){
   var pgP = Math.round(base * PG_RATE_PREF);
   var cG = contribOf(p, PG_RATE_GENERAL);
   var cP = contribOf(p, PG_RATE_PREF);
+  var spct = sellerFeePct();
+  var tpct = totalFeePct();
   var minRow = sellerFeeMinApplied(p)
-    ? L('최소 수수료 ₩2,000 적용 (5%가 ₩2,000 미만)', 'Minimum fee ₩2,000 applied (5% is below ₩2,000)', '最低手数料₩2,000適用（5%が₩2,000未満）', '适用最低手续费 ₩2,000（5% 低于 ₩2,000）')
-    : L('5% 수수료 적용 (최소 ₩2,000 이상)', '5% fee applied (above the ₩2,000 minimum)', '5%手数料適用（最低₩2,000以上）', '适用 5% 手续费（高于 ₩2,000 最低额）');
+    ? L('최소 수수료 ₩2,000 적용 (' + spct + '%가 ₩2,000 미만)', 'Minimum fee ₩2,000 applied (' + spct + '% is below ₩2,000)', '最低手数料₩2,000適用（' + spct + '%が₩2,000未満）', '适用最低手续费 ₩2,000（' + spct + '% 低于 ₩2,000）')
+    : L(spct + '% 수수료 적용 (최소 ₩2,000 이상)', spct + '% fee applied (above the ₩2,000 minimum)', spct + '%手数料適用（最低₩2,000以上）', '适用 ' + spct + '% 手续费（高于 ₩2,000 最低额）');
   var extra = '';
   if (p >= 300000){
     var pgT = Math.round(base * PG_RATE_TRANSFER);
@@ -2704,19 +2867,29 @@ function pgSimResultHTML(){
     extra = '<tr><td>' + L('계좌이체 (2.0%+VAT)', 'Bank transfer (2.0%+VAT)', '口座振替（2.0%＋VAT）', '银行转账（2.0%+VAT）') + '</td><td class="num">' + money(pgT) + '</td><td class="num"><b>' + wonSigned(cT) + '</b></td></tr>'
       + '<tr><td>' + L('가상계좌 (건당 ₩400+에스크로 ₩200)', 'Virtual account (₩400 + escrow ₩200)', '仮想口座（1件₩400＋エスクロー₩200）', '虚拟账户（每笔 ₩400+担保交易 ₩200）') + '</td><td class="num">' + money(PG_VACCOUNT_FEE) + '</td><td class="num"><b>' + wonSigned(cV) + '</b></td></tr>';
   }
+  var planCmp = '<div class="fill ps-plan-compare" id="pg-sim-plan-compare">'
+    + '<b>' + L('비구독(5.5%) vs 구독(4%) — 일반 PG 3.96% 기준', 'Non-subscriber (5.5%) vs subscribed (4%) — general PG 3.96%', '非購読（5.5%）vs 購読（4%）— 一般PG 3.96%基準', '非订阅（5.5%）vs 订阅（4%）— 一般 PG 3.96% 标准') + '</b>'
+    + '<div class="kv" data-plan-row="base"><span>' + L('비구독 판매자 수수료 (5.5%)', 'Non-subscriber seller fee (5.5%)', '非購読 出品者手数料（5.5%）', '非订阅卖家手续费 (5.5%)') + '</span><b>' + money(feeBase) + '</b></div>'
+    + '<div class="kv" data-plan-row="sub"><span>' + L('구독 판매자 수수료 (4% · 셀러 프로/PRO SHOP)', 'Subscriber seller fee (4% · Seller Pro/PRO SHOP)', '購読 出品者手数料（4%・セラープロ/PRO SHOP）', '订阅卖家手续费 (4% · 卖家专业版/PRO SHOP)') + '</span><b>' + money(feeSub) + '</b></div>'
+    + '<div class="kv"><span>' + L('구독 시 수수료 합계 (총 8.5% → 7% · VAT 포함)', 'Total fees when subscribed (8.5% → 7% · VAT incl.)', '購読時の手数料合計（合計8.5% → 7%・VAT込み）', '订阅时手续费合计（合计 8.5% → 7% · 含增值税）') + '</span><b>' + money(feeSub + buyFee) + L(' (절감 ', ' (save ', '（節約 ', '（节省 ') + money(feeBase - feeSub) + ')</b></div>'
+    + '<div class="kv"><span>' + L('최소 수수료 ₩2,000', 'Minimum fee ₩2,000', '最低手数料 ₩2,000', '最低手续费 ₩2,000') + '</span><b>' + L('비구독·구독 모두 동일 적용', 'Applied to both plans', '両プラン共通適用', '两种方案同样适用') + '</b></div>'
+    + '<p class="caption" id="pg-sim-ref-note">' + L('5만 원 거래 참고(일반 PG 3.96% 2,039원 + 부대 변동비 864원 차감): 비구독 총 수수료 4,250원 → 순이익 +1,347원 · 구독 총 수수료 3,500원 → 순이익 +597원 (흑자 유지)', '₩50,000 reference (general PG 3.96% ₩2,039 + other variable cost ₩864 deducted): non-subscriber total fees ₩4,250 → profit +₩1,347 · subscriber total fees ₩3,500 → profit +₩597 (stays profitable)', '5万ウォン取引の参考（一般PG 3.96% 2,039ウォン＋付帯変動費864ウォン差引）：非購読 手数料合計4,250ウォン → 利益 +1,347ウォン・購読 手数料合計3,500ウォン → 利益 +597ウォン（黒字維持）', '5 万韩元交易参考（一般 PG 3.96% 2,039 韩元 + 附带变动费 864 韩元扣除）：非订阅手续费合计 4,250 韩元 → 利润 +1,347 韩元 · 订阅手续费合计 3,500 韩元 → 利润 +597 韩元（保持盈利）') + '</p>'
+    + '</div>';
   return '<div class="kv"><span>' + L('낙찰가', 'Winning bid', '落札価格', '成交价') + '</span><b>' + money(p) + '</b></div>'
     + '<div class="kv"><span>' + L('구매자 수수료 (3%)', 'Buyer fee (3%)', '購入者手数料（3%）', '买家手续费 (3%)') + '</span><b>+' + money(buyFee) + '</b></div>'
     + '<div class="kv" id="pg-sim-buyer-total"><span>' + L('구매자 결제총액 (낙찰가 × 1.03)', 'Buyer payment total (winning bid × 1.03)', '購入者の支払総額（落札価格 × 1.03）', '买家支付总额（成交价 × 1.03）') + '</span><b>' + money(base) + '</b></div>'
-    + '<div class="kv"><span>' + L('판매자 수수료 (5% · 최소 ₩2,000)', 'Seller fee (5% · min ₩2,000)', '出品者手数料（5%・最低₩2,000）', '卖家手续费 (5% · 最低 ₩2,000)') + '</span><b>' + money(fee) + '</b></div>'
-    + '<div class="kv"><span>' + L('수수료 합계 (총 8% · VAT 포함)', 'Total fees (8% · VAT incl.)', '手数料合計（合計8%・VAT込み）', '手续费合计（合计 8% · 含增值税）') + '</span><b>' + money(feeTotal) + '</b></div>'
+    + '<div class="kv"><span>' + sellerFeeLabel() + '</span><b>' + money(fee) + '</b></div>'
+    + '<div class="kv"><span>' + L('수수료 합계 (총 ' + tpct + '% · VAT 포함)', 'Total fees (' + tpct + '% · VAT incl.)', '手数料合計（合計' + tpct + '%・VAT込み）', '手续费合计（合计 ' + tpct + '% · 含增值税）') + '</span><b>' + money(feeTotal) + '</b></div>'
     + '<div class="kv"><span>' + L('부가세 (10/110)', 'VAT (10/110)', '付加価値税（10/110）', '增值税 (10/110)') + '</span><b>' + money(vat) + '</b></div>'
+    + (subOn ? '<p class="caption" id="pg-sim-sub-on">' + ic('check-circle', 13) + ' ' + L('구독 할인 적용 중 — 셀러 프로/PRO SHOP 활성 → 판매자 수수료 4%', 'Subscriber discount active — Seller Pro/PRO SHOP on → 4% seller fee', '購読割引適用中 — セラープロ/PRO SHOP 有効 → 出品者手数料 4%', '订阅优惠生效中 — 卖家专业版/PRO SHOP 已开启 → 卖家手续费 4%') + '</p>' : '')
     + '<p class="caption" id="pg-sim-base-note">' + L('PG·에스크로 수수료 기준액 = 구매자 결제총액 ' + money(base) + ' (낙찰가 × 1.03)', 'PG·escrow fee base = buyer payment total ' + money(base) + ' (winning bid × 1.03)', 'PG・エスクロー手数料の基準額 ＝ 購入者の支払総額 ' + money(base) + '（落札価格 × 1.03）', 'PG·担保交易手续费基准额 = 买家支付总额 ' + money(base) + '（成交价 × 1.03）') + '</p>'
     + '<table class="pg-table" id="pg-sim-table"><thead><tr><th>' + L('시나리오', 'Scenario', 'シナリオ', '情景') + '</th><th class="num">' + L('PG·에스크로 (결제총액 기준)', 'PG · escrow (on payment total)', 'PG・エスクロー', 'PG·担保交易（按支付总额）') + '</th><th class="num">' + L('건당 순공헌이익', 'Net contribution / sale', '1件あたり純貢献利益', '每笔净贡献利润') + '</th></tr></thead><tbody>'
     + '<tr><td>' + L('일반 3.96%', 'General 3.96%', '一般3.96%', '一般 3.96%') + '</td><td class="num">' + money(pgG) + '</td><td class="num"><b>' + wonSigned(cG) + '</b></td></tr>'
     + '<tr><td>' + L('영세 우대 예시 2.20%', 'Small-biz example 2.20%', '零細優遇例2.20%', '小微优惠示例 2.20%') + '</td><td class="num">' + money(pgP) + '</td><td class="num"><b>' + wonSigned(cP) + '</b></td></tr>'
     + extra
     + '</tbody></table>'
-    + '<p class="caption" id="pg-sim-formula">' + L('순공헌이익 = 수수료 합계(구매자 3% + 판매자 5%) − 부가세(10/110) − PG·에스크로(구매자 결제총액 기준) − 변동비 ₩500/건', 'Net contribution = total fees (buyer 3% + seller 5%) − VAT (10/110) − PG·escrow (on buyer payment total) − ₩500 variable cost / sale', '純貢献利益 ＝ 手数料合計（購入者3% ＋ 出品者5%）− 付加価値税（10/110）− PG・エスクロー（購入者の支払総額基準）− 変動費₩500/件', '净贡献利润 = 手续费合计（买家 3% + 卖家 5%）− 增值税（10/110）− PG·担保交易（按买家支付总额）− 每笔 ₩500 变动成本') + '</p>'
+    + planCmp
+    + '<p class="caption" id="pg-sim-formula">' + L('순공헌이익 = 수수료 합계(구매자 3% + 판매자 ' + spct + '%) − 부가세(10/110) − PG·에스크로(구매자 결제총액 기준) − 변동비 ₩500/건', 'Net contribution = total fees (buyer 3% + seller ' + spct + '%) − VAT (10/110) − PG·escrow (on buyer payment total) − ₩500 variable cost / sale', '純貢献利益 ＝ 手数料合計（購入者3% ＋ 出品者' + spct + '%）− 付加価値税（10/110）− PG・エスクロー（購入者の支払総額基準）− 変動費₩500/件', '净贡献利润 = 手续费合计（买家 3% + 卖家 ' + spct + '%）− 增值税（10/110）− PG·担保交易（按买家支付总额）− 每笔 ₩500 变动成本') + '</p>'
     + '<p class="caption">' + esc(minRow) + ' · ' + L('변동비 ₩500/건 포함 · 영세 우대 예시는 계약서 서면 확인 전 시뮬레이션 값입니다.', 'Includes ₩500 variable cost per sale · the small-merchant example is a simulation until the PG contract is confirmed in writing.', '変動費₩500/件を含む・零細優遇例は契約書で書面確認前のシミュレーション値です。', '含每笔 ₩500 变动成本 · 小微优惠示例在合同书面确认前为模拟值。') + '</p>';
 }
 function refreshPgSim(){
@@ -2738,12 +2911,12 @@ function pgGuideCardHTML(){
   }).join('');
   return '<section class="card" id="pg-guide-card">'
     + '<h3 class="sec-title">' + ic('card', 16) + ' ' + L('PG 등급 · 결제수단 최적화 안내', 'PG grade & payment methods', 'PG等級・支払い方法の最適化案内', 'PG 等级 · 支付方式优化说明') + '</h3>'
-    + '<p class="caption">' + L('수수료 단독 공헌이익(구매자 3% + 판매자 5% = 총 8% − VAT − PG·에스크로 − 변동비)을 결정하는 가장 큰 원가입니다. PG·에스크로 수수료는 구매자 결제총액(낙찰가 × 1.03) 기준이며, PG 등급과 결제수단에 따른 차이를 비교합니다.', 'This is the biggest cost behind fee-only contribution margin (buyer 3% + seller 5% = 8% total − VAT − PG·escrow − variable cost). PG·escrow fees are based on the buyer payment total (winning bid × 1.03); compare how PG grade and payment method change it.', '手数料単独の貢献利益（購入者3% ＋ 出品者5% ＝ 合計8% − VAT − PG・エスクロー − 変動費）を左右する最大の原価です。PG・エスクロー手数料は購入者の支払総額（落札価格 × 1.03）基準で、PG等級と支払い方法による違いを比較します。', '这是决定手续费单独贡献利润（买家 3% + 卖家 5% = 合计 8% − 增值税 − PG·担保交易 − 变动成本）的最大成本。PG·担保交易手续费按买家支付总额（成交价 × 1.03）计算，对比 PG 等级与支付方式带来的差异。') + '</p>'
+    + '<p class="caption">' + L('수수료 단독 공헌이익(구매자 3% + 판매자 5.5% = 총 8.5% − VAT − PG·에스크로 − 변동비, 구독 시 판매자 4% = 총 7%)을 결정하는 가장 큰 원가입니다. PG·에스크로 수수료는 구매자 결제총액(낙찰가 × 1.03) 기준이며, PG 등급과 결제수단에 따른 차이를 비교합니다.', 'This is the biggest cost behind fee-only contribution margin (buyer 3% + seller 5.5% = 8.5% total − VAT − PG·escrow − variable cost; with a subscription the seller fee is 4% = 7% total). PG·escrow fees are based on the buyer payment total (winning bid × 1.03); compare how PG grade and payment method change it.', '手数料単独の貢献利益（購入者3% ＋ 出品者5.5% ＝ 合計8.5% − VAT − PG・エスクロー − 変動費、購読時は出品者4% ＝ 合計7%）を左右する最大の原価です。PG・エスクロー手数料は購入者の支払総額（落札価格 × 1.03）基準で、PG等級と支払い方法による違いを比較します。', '这是决定手续费单独贡献利润（买家 3% + 卖家 5.5% = 合计 8.5% − 增值税 − PG·担保交易 − 变动成本；订阅时卖家 4% = 合计 7%）的最大成本。PG·担保交易手续费按买家支付总额（成交价 × 1.03）计算，对比 PG 等级与支付方式带来的差异。') + '</p>'
     + pgTableHTML()
     + '<div class="fill" id="pg-method-box"><b>' + L('결제수단별 (30만 원 이상 매물 · PRO SHOP 거래)', 'By payment method (₩300,000+ items · PRO SHOP deals)', '支払い方法別（30万ウォン以上・PRO SHOP取引）', '按支付方式（30 万韩元以上商品 · PRO SHOP 交易）') + '</b>'
     + '<p class="caption">' + esc(pgMethodNoteText()) + '</p>'
     + '<p class="caption pg-warn" id="pg-transfer-warning">' + ic('shield', 13) + ' <span>' + esc(pgTransferWarningText()) + '</span></p></div>'
-    + '<h4 class="sub-title">' + L('정산 시뮬레이터 (낙찰가 직접 입력 · 구매자 3% + 판매자 5%)', 'Payout simulator (enter a price · buyer 3% + seller 5%)', '精算シミュレーター（落札価格を直接入力・購入者3% ＋ 出品者5%）', '结算模拟器（直接输入成交价 · 买家 3% + 卖家 5%）') + '</h4>'
+    + '<h4 class="sub-title">' + L('정산 시뮬레이터 (낙찰가 직접 입력 · 구매자 3% + 판매자 5.5% / 구독 시 4%)', 'Payout simulator (enter a price · buyer 3% + seller 5.5% / 4% when subscribed)', '精算シミュレーター（落札価格を直接入力・購入者3% ＋ 出品者5.5%／購読時4%）', '结算模拟器（直接输入成交价 · 买家 3% + 卖家 5.5%／订阅时 4%）') + '</h4>'
     + '<label class="field-label" for="pg-sim-input">' + L('낙찰가 (원)', 'Final price (KRW)', '落札価格（ウォン）', '成交价（韩元）') + '</label>'
     + '<input id="pg-sim-input" class="field" type="text" inputmode="numeric" autocomplete="off" value="' + esc(withCommas(String(amt))) + '">'
     + '<div class="chips wrap pg-sim-chips">' + chips + '</div>'
@@ -3095,7 +3268,7 @@ function aiSuggest(title, cat, cond){
   if (hi <= lo) hi = lo + 10000;
   var mid = round1k((lo + hi) / 2);
   var start = round1k(mid * 0.6);
-  var fee = Math.round(mid * 0.05);
+  var fee = Math.round(mid * SELL_FEE_RATE);
   var bnFactor = 1.4 + (((h >>> 3) % 21) / 100);
   var buyNow = round1k(start * bnFactor);
   if (buyNow <= start) buyNow = round1k(start * 1.5);
@@ -3520,6 +3693,16 @@ var MARKET_META = {
     go: ['프리미엄 마켓 전용관 보기', 'Shop the Premium Market', 'プレミアムマーケット専用ページへ', '进入高端市场专区'],
     aria: ['프리미엄 마켓으로 이동 — 명품·시계·미술품 · 하이엔드 컬렉션', 'Open the Premium Market — Luxury · Watches · Art · High-end collection', 'プレミアムマーケットへ移動 — ラグジュアリー・時計・アート · ハイエンドコレクション', '进入高端市场 — 奢侈品·手表·艺术品 · 高端收藏'],
     desc: ['미술·명품·시계·주얼리 등 하이엔드 카테고리와 예상 시세 ₩200,000 이상 고가 매물을 모은 프리미엄 마켓입니다.', 'A curated premium market for high-end categories (art, luxury, watches, jewelry) and high-value items with an estimated market value of ₩200,000 or more.', 'アート・ラグジュアリー・時計・ジュエリーなどのハイエンドカテゴリーと、予想相場 ₩200,000 以上の高価格商品を集めたプレミアムマーケットです。', '汇集艺术·奢侈品·手表·珠宝等高端品类，以及预计市价 ₩200,000 以上高价商品的精选高端市场。']
+  },
+  proshop: {
+    video: 'gavelon-auction.mp4', poster: 'gavelon-auction-poster.jpg',
+    name: ['프로샵 마켓', 'PRO SHOP Market', 'プロショップマーケット', '专业店铺市场'],
+    sub: ['사업자 브랜드 · 디지털 백화점', 'Verified brands · Digital department store', '事業者ブランド・デジタル百貨店', '商家品牌 · 数字百货'],
+    kicker: ['톡땅 · 프로샵 마켓', '톡땅 · PRO SHOP MARKET', '톡땅 · プロショップマーケット', '톡땅 · 专业店铺市场'],
+    live: 'PRO SHOP · 톡땅',
+    go: ['프로샵 마켓 입장', 'Enter the PRO SHOP Market', 'プロショップマーケットへ', '进入专业店铺市场'],
+    aria: ['프로샵 마켓으로 이동 — 사업자 브랜드 디지털 백화점', 'Open the PRO SHOP Market — verified brands digital department store', 'プロショップマーケットへ移動 — 事業者ブランドのデジタル百貨店', '进入专业店铺市场 — 商家品牌数字百货'],
+    desc: ['프로샵은 사업자 배지·사업자 정보·7일 청약철회 고지가 표시되는 사업자 브랜드 전용 디지털 백화점 마켓입니다.', 'PRO SHOP is a dedicated digital department store for business brands with business badges, business information and a 7-day withdrawal notice.', 'プロショップは事業者バッジ・事業者情報・7日契約撤回告知が表示される事業者ブランド専用のデジタル百貨店マーケットです。', '专业店铺是显示商家徽章、商家信息与 7 日撤回告知的商家品牌专属数字百货市场。']
   }
 };
 var MARKET_SORTS = [
@@ -3529,7 +3712,7 @@ var MARKET_SORTS = [
   { id: 'price_high', ko: '높은 가격순', en: 'Price: high → low', jp: '価格の高い順', zh: '价格从高到低' },
   { id: 'price_low',  ko: '낮은 가격순', en: 'Price: low → high', jp: '価格の安い順', zh: '价格从低到高' }
 ];
-function marketMeta(m){ return (m === 'premium') ? MARKET_META.premium : MARKET_META.used; }
+function marketMeta(m){ return MARKET_META[m] || MARKET_META.used; }
 function marketMetaText(m, key){
   var a = marketMeta(m)[key];
   return L(a[0], a[1], a[2], a[3]);
@@ -3537,6 +3720,8 @@ function marketMetaText(m, key){
 function marketIdOf(it){ return (it && it.marketId === 'premium') ? 'premium' : 'used'; }
 function marketIdOfItem(it){
   if (!it) return 'used';
+  /* v1.0.26: PRO SHOP items are isolated in their own dedicated department-store market */
+  if (it.proShop) return 'proshop';
   if (isHighEndCategory(it.cat, it.sub)) return 'premium';
   var v = Math.max(Number(it.market) || 0, Number(it.current) || 0, Number(it.buyNowPrice) || 0);
   return v >= PREMIUM_MARKET_MIN ? 'premium' : 'used';
@@ -3562,7 +3747,7 @@ function marketSortLabel(id){
   return L(MARKET_SORTS[0].ko, MARKET_SORTS[0].en, MARKET_SORTS[0].jp, MARKET_SORTS[0].zh);
 }
 function marketBaseItems(marketId){
-  var m = marketId === 'premium' ? 'premium' : 'used';
+  var m = (marketId === 'premium' || marketId === 'proshop') ? marketId : 'used';
   return Object.values(S.items).filter(function(it){ return marketIdOfItem(it) === m; });
 }
 function marketGroupsOf(marketId){
@@ -3576,11 +3761,12 @@ function marketGroupsOf(marketId){
 }
 function marketFilteredItems(marketId, now){
   now = now || Date.now();
-  var m = marketId === 'premium' ? 'premium' : 'used';
+  var m = (marketId === 'premium' || marketId === 'proshop') ? marketId : 'used';
   var group = S.marketCat || 'all';
   var sort = S.marketSort || 'ending';
+  var shop = (m === 'proshop') ? (S.marketShop || 'all') : 'all';
   var list = marketBaseItems(m).filter(function(it){
-    return (group === 'all' || marketGroupOf(it) === group) && matchesQuery(it, S.query);
+    return (group === 'all' || marketGroupOf(it) === group) && (shop === 'all' || it.shopId === shop) && matchesQuery(it, S.query);
   });
   var liveList = list.filter(function(it){ return it.status === 'live'; });
   var endedList = list.filter(function(it){ return it.status !== 'live'; });
@@ -3613,7 +3799,8 @@ function marketFeedHTML(marketId){
     + '</section>';
 }
 function renderMarket(marketId){
-  var m = marketId === 'premium' ? 'premium' : 'used';
+  var m = (marketId === 'premium' || marketId === 'proshop') ? marketId : 'used';
+  if (m === 'proshop') return renderProShopMarket();
   var x = marketMeta(m);
   var name = marketMetaText(m, 'name');
   var sub = marketMetaText(m, 'sub');
@@ -3647,6 +3834,375 @@ function renderMarket(marketId){
     + '</div>'
     + '<div id="market-feed" class="home-feed">' + marketFeedHTML(m) + '</div>';
 }
+/* ---------- v1.0.26 PRO SHOP digital department store (department store showcase) ---------- */
+function proShopFloorOrder(cat){
+  var order = { art: 1, tcg: 2, elec: 3, fashion: 4, music: 5, living: 6, hobby: 7, bundle: 8 };
+  return order[cat] || 90;
+}
+function proShopFloorLabel(cat){
+  var fl = { art: '1층 아트·프린트', tcg: '2층 카드·수집', elec: '3층 테크·오디오', fashion: '4층 패션', music: '5층 음악·음반', living: '6층 리빙·디자인', hobby: '7층 취미·스포츠', bundle: '8층 번들·미스터리' };
+  return fl[cat] || (catName(cat) + ' 층');
+}
+function proShopShopById(id){
+  for (var i = 0; i < PRO_SHOP_SHOPS.length; i++){ if (PRO_SHOP_SHOPS[i].id === id) return PRO_SHOP_SHOPS[i]; }
+  return null;
+}
+function proShopShopOfItem(it){
+  var sh = it ? proShopShopById(it.shopId) : null;
+  return sh || PRO_SHOP_SHOPS[0];
+}
+function proShopDefaultShop(){
+  return proShopShopById('soundlab') || PRO_SHOP_SHOPS[0];
+}
+function proShopShopCount(id){
+  return marketBaseItems('proshop').filter(function(it){ return (it.shopId || PRO_SHOP_SHOPS[0].id) === id; }).length;
+}
+function proShopGroups(){
+  var seen = {}, out = [];
+  marketBaseItems('proshop').forEach(function(it){ if (it.cat && !seen[it.cat]){ seen[it.cat] = 1; out.push(it.cat); } });
+  out.sort(function(a, b){ return proShopFloorOrder(a) - proShopFloorOrder(b); });
+  return out;
+}
+function proShopIlloForCat(cat){
+  var m = { art: 'print', tcg: 'card', elec: 'headphones', fashion: 'sneaker', music: 'vinyl', living: 'lamp', hobby: 'camp', bundle: 'mystery' };
+  return m[cat] || 'console';
+}
+function proShopAllowedShopsText(){
+  return PRO_SHOP_SHOPS.map(function(sh){ return sh.name; }).join(' · ');
+}
+function proShopBannerHTML(){
+  var list = marketBaseItems('proshop');
+  return '<section class="ps-hero" id="proshop-hero" aria-label="' + esc(L('톡땅 프로샵 디지털 백화점', '톡땅 PRO SHOP digital department store', '톡땅 プロショップ デジタル百貨店', '톡땅 专业店铺数字百货')) + '">'
+    + '<div class="ps-hero-top"><button type="button" class="market-back-btn" data-action="back" aria-label="' + esc(L('뒤로 가기', 'Back', '戻る', '返回')) + '">' + ic('chevron-left', 24) + '</button>'
+    + '<span class="ps-hero-tag"><i></i>PRO SHOP · 톡땅</span></div>'
+    + '<div class="ps-hero-body">'
+    + '<span class="ps-hero-kicker">PRO SHOP DEPARTMENT STORE · 기획전</span>'
+    + '<h1 class="ps-hero-title">톡땅 프로샵</h1>'
+    + '<p class="ps-hero-sub">' + esc(L('사업자 인증 브랜드가 직접 등록한 디지털 백화점 · 기획전 「신뢰의 진열대」 — 7일 청약철회·반품 보장', 'A digital department store run by verified business brands · 7-day withdrawal & return guarantee', '事業者認証ブランドが直接出品するデジタル百貨店・7日契約撤回・返品保証', '由认证商家品牌直接发布的数字百货 · 7 日撤回·退货保障')) + '</p>'
+    + '<div class="ps-hero-stats">'
+    +   '<span class="ps-hero-stat"><b>' + PRO_SHOP_SHOPS.length + '</b> ' + esc(L('입점 브랜드', 'brands', '入店ブランド', '入驻品牌')) + '</span>'
+    +   '<span class="ps-hero-stat"><b>' + list.length + '</b> ' + esc(L('진열 상품', 'items', '陳列商品', '在售商品')) + '</span>'
+    +   '<span class="ps-hero-stat"><b>7' + esc(L('일', 'd', '日', '天')) + '</b> ' + esc(L('청약철회', 'withdrawal', '契約撤回', '撤回订单')) + '</span>'
+    + '</div></div>'
+    + '</section>';
+}
+function proShopShopCardsHTML(){
+  var cur = S.marketShop || 'all';
+  var cards = PRO_SHOP_SHOPS.map(function(sh){
+    var on = cur === sh.id;
+    var n = proShopShopCount(sh.id);
+    return '<button type="button" class="ps-shop-card' + (on ? ' active' : '') + '" data-action="shop-filter" data-shop="' + esc(sh.id) + '" aria-pressed="' + on + '">'
+      + '<span class="ps-shop-name">' + esc(sh.name) + '</span>'
+      + '<span class="ps-shop-badge-row">' + proShopBadgeHTML() + '</span>'
+      + '<span class="ps-shop-biz">' + esc(sh.bizName + ' · ' + sh.floor) + '</span>'
+      + '<span class="ps-shop-policy">' + ic('shield', 11) + '<span>' + esc(sh.policy) + '</span></span>'
+      + '<span class="ps-shop-foot"><span>' + esc(L('상품 ' + n + '개', n + ' items', '商品 ' + n + '点', '商品 ' + n + ' 件')) + '</span><span>' + esc(on ? L('선택됨', 'Selected', '選択中', '已选择') : L('샵 상품 보기', 'View shop', 'ショップを見る', '查看店铺')) + '</span></span>'
+      + '</button>';
+  }).join('');
+  return '<section class="ps-section" id="proshop-shops" aria-label="' + esc(L('입점 브랜드', 'Partner brands', '入店ブランド', '入驻品牌')) + '">'
+    + '<div class="ps-head"><h2>' + ic('shield', 16) + ' ' + esc(L('입점 브랜드 · 샵', 'Partner brands · Shops', '入店ブランド・ショップ', '入驻品牌 · 店铺')) + '</h2><span>' + esc(L(PRO_SHOP_SHOPS.length + '곳 · 탭해서 해당 샵 상품만 보기', PRO_SHOP_SHOPS.length + ' shops · tap to filter', PRO_SHOP_SHOPS.length + '店・タップで絞り込み', PRO_SHOP_SHOPS.length + ' 家 · 点按筛选')) + '</span></div>'
+    + '<div class="chips ps-shop-chips" role="group" aria-label="' + esc(L('전체 브랜드 보기', 'All brands', '全ブランド', '全部品牌')) + '">'
+    +   '<button type="button" class="chip' + (cur === 'all' ? ' sel' : '') + '" data-action="shop-filter" data-shop="all" aria-pressed="' + (cur === 'all') + '">' + esc(L('전체 브랜드', 'All brands', '全ブランド', '全部品牌')) + '</button>'
+    + '</div>'
+    + '<div class="ps-shops">' + cards + '</div>'
+    + '</section>';
+}
+function proShopFiltersHTML(){
+  var curCat = S.marketCat || 'all';
+  var curSort = S.marketSort || 'ending';
+  var groups = proShopGroups();
+  var catChips = '<button type="button" class="chip' + (curCat === 'all' ? ' sel' : '') + '" data-action="market-cat" data-cat="all" aria-pressed="' + (curCat === 'all') + '">' + L('전체', 'All', 'すべて', '全部') + '</button>'
+    + groups.map(function(g){
+        var on = curCat === g;
+        return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="market-cat" data-cat="' + esc(g) + '" aria-pressed="' + on + '">' + esc(proShopFloorLabel(g)) + '</button>';
+      }).join('');
+  var sortChips = MARKET_SORTS.map(function(sr){
+    var on = curSort === sr.id;
+    return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="market-sort" data-sort="' + sr.id + '" aria-pressed="' + on + '">' + esc(L(sr.ko, sr.en, sr.jp, sr.zh)) + '</button>';
+  }).join('');
+  return '<div class="market-filters ps-filters" id="proshop-filters">'
+    + '<div class="market-filter-row"><span class="market-filter-label">' + esc(L('층별', 'Floor', 'フロア', '楼层')) + '</span><div class="chips" role="group" aria-label="' + esc(L('프로샵 층별 분류', 'PRO SHOP floors', 'プロショップ フロア', '专业店铺楼层')) + '">' + catChips + '</div></div>'
+    + '<div class="market-filter-row"><span class="market-filter-label">' + esc(L('정렬', 'Sort', '並び順', '排序')) + '</span><div class="chips" role="group" aria-label="' + esc(L('프로샵 정렬', 'PRO SHOP sort', 'プロショップ並び順', '专业店铺排序')) + '">' + sortChips + '</div></div>'
+    + '</div>';
+}
+function proShopItemCardHTML(it){
+  var live = it.status === 'live';
+  var shop = proShopShopOfItem(it);
+  var bn = buyNowOf(it);
+  var now = Date.now();
+  return '<div class="ps-item-card" data-shop-item="' + esc(shop.id) + '">'
+    + '<button type="button" class="ps-item-open" data-action="open-item" data-id="' + it.id + '">'
+    + '<span class="ps-item-media">' + thumbHTML(it) + '<span class="ps-item-floor">' + esc(proShopFloorLabel(it.cat).split(' ')[0]) + '</span></span>'
+    + '<span class="ps-item-body">'
+    + '<span class="ps-item-shop">' + esc(shop.name) + ' · PRO SHOP</span>'
+    + '<span class="ps-item-title">' + esc(itTitle(it)) + '</span>'
+    + '<span class="ps-item-price">' + priceBHTML(it.current) + '</span>'
+    + '<span class="ps-item-meta">' + (live ? ic('timer', 11) + ' ' + fmtDur(it.endsAt - now) : esc(L('종료', 'Ended', '終了', '已结束'))) + (bn ? ' · ' + esc(L('즉시 ', 'Buy ', '即買い ', '立即 ')) + money(bn) : '') + '</span>'
+    + '</span></button></div>';
+}
+function proShopShelfHTML(){
+  var list = marketFilteredItems('proshop', Date.now());
+  var bits = [];
+  if (S.marketShop && S.marketShop !== 'all'){ var sh = proShopShopById(S.marketShop); if (sh) bits.push(sh.name); }
+  if (S.marketCat && S.marketCat !== 'all') bits.push(proShopFloorLabel(S.marketCat));
+  bits.push(marketSortLabel(S.marketSort || 'ending'));
+  bits.push(L('상품 ' + list.length + '개', list.length + ' items', '商品 ' + list.length + '点', '商品 ' + list.length + ' 件'));
+  return '<section class="ps-section" id="proshop-shelf">'
+    + '<div class="ps-head"><h2>' + ic('grid', 16) + ' ' + esc(L('진열대', 'Showcase', '陳列棚', '陈列架')) + '</h2><span>' + esc(bits.join(' · ')) + '</span></div>'
+    + (list.length
+      ? '<div class="ps-grid" id="proshop-grid">' + list.map(proShopItemCardHTML).join('') + '</div>'
+      : '<section class="card empty" id="proshop-empty"><h3>' + esc(L('조건에 맞는 프로샵 상품이 없습니다', 'No PRO SHOP items match these filters', '条件に合うプロショップ商品がありません', '没有符合条件的专业店铺商品')) + '</h3><p class="caption">' + esc(L('다른 층별 분류·브랜드·정렬을 선택하거나 CSV로 상품을 등록해 보세요.', 'Try another floor, brand or sort — or register items via CSV.', '別のフロア・ブランド・並び順を選ぶか、CSVで商品を登録してください。', '请尝试其他楼层、品牌或排序，或用 CSV 登记商品。')) + '</p></section>')
+    + '</section>';
+}
+function proShopCsvCTAHTML(){
+  return '<button type="button" class="ps-csv-cta" id="proshop-csv-open-btn" data-action="open-proshop-csv">'
+    + ic('grid', 22)
+    + '<span class="ps-csv-cta-text"><b>' + L('CSV 대량 등록', 'CSV bulk registration', 'CSV一括登録', 'CSV 批量登记') + '</b><span>' + L('엑셀·CSV로 소매·도매 상품 여러 개를 한 번에 진열대에 등록', 'List many retail/wholesale items at once from Excel or CSV', 'エクセル・CSVで複数商品をまとめて陳列棚へ登録', '用 Excel/CSV 一次上架多件零售·批发商品') + '</span></span>'
+    + '<span class="ps-csv-arrow" aria-hidden="true">›</span>'
+    + '</button>';
+}
+function proShopLegalHTML(){
+  return '<section class="card ps-legal" id="proshop-legal-card">'
+    + '<h3 class="sec-title">' + ic('shield', 16) + ' ' + esc(L('신뢰 · 법적 고지', 'Trust & legal notice', '信頼・法的表示', '信任 · 法律告知')) + '</h3>'
+    + '<div class="ps-legal-badge-row">' + proShopBadgeHTML() + '<span class="caption">' + esc(L('사업자등록 확인 안내', 'Business registration check notice', '事業者登録確認のご案内', '营业执照核验说明')) + '</span></div>'
+    + '<p class="caption">' + esc(L('프로샵 입점 브랜드는 사업자등록번호와 통신판매업 신고번호를 표기합니다. 테스트 버전에서는 미리보기용 샘플 정보이며 실제 국세청·통신판매업 조회는 연결되지 않았습니다.', 'PRO SHOP brands display a business registration number and mail-order report number. This test build shows sample preview data with no real registry lookup.', 'プロショップ入店ブランドは事業者登録番号・通信販売業届出番号を表示します。テスト版はサンプル情報で、実際の照会は接続されていません。', '专业店铺入驻品牌显示营业执照号与通信销售业申报号。测试版为示例信息，未连接实际查询。')) + '</p>'
+    + '<p class="caption ps-legal-policy">' + ic('shield', 13) + ' <span>' + esc(L('7일 청약철회/반품 고지 — 전자상거래법에 따라 구매자는 상품 수령일로부터 7일 이내 청약철회(반품·환불)를 요청할 수 있습니다. (단순 변심 포함 · 맞춤 제작·개봉 디지털 콘텐츠 등 법정 예외 제외)', '7-day withdrawal/return notice — under the E-Commerce Act buyers may request withdrawal (return/refund) within 7 days of receipt (including change of mind; statutory exclusions apply).', '7日契約撤回・返品告知 — 電子商取引法に基づき、購入者は商品受領日から7日以内に契約撤回（返品・返金）を請求できます（単純な気変わりを含む・法定例外を除く）。', '7 日撤回/退货告知 — 依据电子商务法，买家可在收货之日起 7 日内申请撤回（退货·退款）（含单纯改变主意 · 法定除外情形除外）。')) + '</span></p>'
+    + '<p class="caption">' + esc(L('프로샵 상품도 일반 개인 매물과 구분되는 PRO SHOP · 사업자 배지만 표시되며, 프로샵 구독 중 판매자 수수료가 5.5% → 4%로 할인됩니다. 홈 기본 목록 상단 노출은 최대 25%로 제한됩니다.', 'PRO SHOP items carry only the PRO SHOP · Business badge; while PRO SHOP is active the seller fee drops from 5.5% to 4%. Home top slots are capped at 25% for PRO SHOP listings.', 'プロショップ商品も PRO SHOP・事業者バッジのみ表示され、プロショップ購読中は出品者手数料が5.5% → 4%に割引されます。ホーム上部の露出は最大25%に制限されます。', '专业店铺商品仅显示 PRO SHOP · 商家徽章，专业店铺订阅期间卖家手续费由 5.5% 降至 4%。首页顶部曝光上限为 25%。')) + '</p>'
+    + '</section>';
+}
+function renderProShopMarket(){
+  return topBarHTML()
+    + proShopBannerHTML()
+    + proShopShopCardsHTML()
+    + proShopFiltersHTML()
+    + proShopCsvCTAHTML()
+    + '<div id="proshop-feed" class="ps-feed">' + proShopShelfHTML() + '</div>'
+    + proShopLegalHTML();
+}
+/* ---------- v1.0.26 PRO SHOP CSV bulk registration (client-side parse + localStorage) ---------- */
+var PROSHOP_CSV_ALIASES = {
+  title: ['상품명', '제목', 'title', 'name', '상품'],
+  cat: ['카테고리', '분류', 'category', 'cat'],
+  start: ['시작가', '시작가격', 'start'],
+  buyNow: ['즉시구매가', '즉시구매', 'buynow', 'buy_now', 'buy-now'],
+  hours: ['마감시간', '마감_시간', '마감(시간)', 'hours', '마감'],
+  days: ['마감일수', '마감_일수', '마감(일수)', 'days'],
+  cond: ['상태', '등급', 'condition', 'cond'],
+  shop: ['샵', '브랜드', '입점샵', '입점브랜드', 'shop', 'brand'],
+  desc: ['설명', '상세설명', 'desc', 'description']
+};
+function proShopCsvNorm(v){ return String(v == null ? '' : v).replace(/^\uFEFF/, '').trim().toLowerCase().replace(/\s+/g, ''); }
+function proShopCsvHeaderKey(h){
+  var n = proShopCsvNorm(h);
+  for (var k in PROSHOP_CSV_ALIASES){
+    var arr = PROSHOP_CSV_ALIASES[k];
+    for (var i = 0; i < arr.length; i++){ if (proShopCsvNorm(arr[i]) === n) return k; }
+  }
+  return null;
+}
+function parseCsvLine(line){
+  var out = [], cur = '', inQ = false;
+  for (var i = 0; i < line.length; i++){
+    var ch = line.charAt(i);
+    if (inQ){
+      if (ch === '"'){ if (line.charAt(i + 1) === '"'){ cur += '"'; i++; } else { inQ = false; } }
+      else { cur += ch; }
+    } else if (ch === '"'){ inQ = true; }
+    else if (ch === ','){ out.push(cur); cur = ''; }
+    else { cur += ch; }
+  }
+  out.push(cur);
+  return out;
+}
+function proShopCsvNum(v){
+  var d = String(v == null ? '' : v).replace(/[^\d]/g, '');
+  return d ? parseInt(d, 10) : NaN;
+}
+function proShopCatKeyFrom(label){
+  var t = String(label == null ? '' : label).trim();
+  if (!t) return null;
+  if (CATS[t]) return t;
+  var n = proShopCsvNorm(t);
+  for (var k in CATS){
+    var c = CATS[k];
+    if (proShopCsvNorm(c.name) === n || proShopCsvNorm(c.name_en) === n || proShopCsvNorm(c.name_jp) === n || proShopCsvNorm(c.name_zh) === n) return k;
+  }
+  var fl = ['art','tcg','elec','fashion','music','living','hobby','bundle'];
+  for (var j = 0; j < fl.length; j++){ if (proShopCsvNorm(proShopFloorLabel(fl[j])) === n) return fl[j]; }
+  return null;
+}
+function proShopShopFromLabel(label){
+  var t = String(label == null ? '' : label).trim();
+  if (!t) return null;
+  var n = proShopCsvNorm(t);
+  for (var i = 0; i < PRO_SHOP_SHOPS.length; i++){
+    var sh = PRO_SHOP_SHOPS[i];
+    if (proShopCsvNorm(sh.id) === n || proShopCsvNorm(sh.name) === n || proShopCsvNorm(sh.bizName) === n || proShopCsvNorm(sh.en) === n) return sh;
+  }
+  return null;
+}
+function proShopCsvSample(){
+  return '상품명,카테고리,시작가,즉시구매가,마감시간,상태,샵,설명\n'
+    + '포켓몬 뮤츠 1st Edition PSA 10,수집·피규어·TCG,450000,650000,72,A급,카드마스터,베이스 세트 영문판\n'
+    + '한정판 실크스크린 「Seoul Dawn」,미술·아트,180000,280000,48,S급,스튜디오 모노,에디션 12/50 COA 동봉\n'
+    + '젠하이저 HD 600 레퍼런스 헤드폰,전자·레트로,210000,290000,24,A급,사운드랩,정품 케이블 포함\n'
+    + '보스 QC45 리퍼비시 (화이트),전자·레트로,150000,230000,48,B급,사운드랩,정품 리퍼비시 검수 완료';
+}
+function proShopCsvTemplateText(){ return '\uFEFF' + proShopCsvSample(); }
+function parseProShopCsv(text){
+  var src = String(text == null ? '' : text).replace(/^\uFEFF/, '').replace(/\r/g, '').trim();
+  if (!src) return { ok: false, clean: false, rows: [], errors: [{ line: 1, field: 'CSV', reason: 'CSV 내용이 비어 있습니다' }], header: null, total: 0 };
+  var rawLines = src.split('\n');
+  var lines = [];
+  for (var li = 0; li < rawLines.length; li++){ if (String(rawLines[li]).trim().length) lines.push({ line: li + 1, text: rawLines[li] }); }
+  if (lines.length < 2) return { ok: false, clean: false, rows: [], errors: [{ line: 1, field: 'CSV', reason: '헤더와 상품 행이 필요합니다' }], header: null, total: 0 };
+  var headerCells = parseCsvLine(lines[0].text);
+  var idx = {};
+  headerCells.forEach(function(h, i){ var k = proShopCsvHeaderKey(h); if (k && idx[k] == null) idx[k] = i; });
+  var missing = [];
+  if (idx.title == null) missing.push('상품명');
+  if (idx.cat == null) missing.push('카테고리');
+  if (idx.start == null) missing.push('시작가');
+  if (missing.length) return { ok: false, clean: false, rows: [], errors: [{ line: 1, field: '헤더', reason: '필수 컬럼 누락: ' + missing.join(', ') }], header: idx, total: lines.length - 1 };
+  var rows = [], errors = [], total = 0;
+  for (var i = 1; i < lines.length; i++){
+    total++;
+    var ln = lines[i].line;
+    var c = parseCsvLine(lines[i].text);
+    var cell = function(k){ return idx[k] != null ? String(c[idx[k]] == null ? '' : c[idx[k]]).trim() : ''; };
+    var errs = [], fields = [];
+    var title = cell('title');
+    if (!title){ errs.push('상품명이 비어 있습니다'); fields.push('상품명'); }
+    else if (title.length > 80){ errs.push('상품명은 80자 이하여야 합니다'); fields.push('상품명'); }
+    var catRaw = cell('cat');
+    var cat = proShopCatKeyFrom(catRaw);
+    if (!catRaw){ errs.push('카테고리가 비어 있습니다'); fields.push('카테고리'); }
+    else if (!cat){ errs.push('알 수 없는 카테고리: ' + catRaw); fields.push('카테고리'); }
+    var start = proShopCsvNum(cell('start'));
+    if (!cell('start')){ errs.push('시작가가 비어 있습니다'); fields.push('시작가'); }
+    else if (!isFinite(start) || start < 1000 || start >= 1000000000){ errs.push('시작가는 1,000원 이상의 숫자여야 합니다'); fields.push('시작가'); }
+    var buyRaw = cell('buyNow');
+    var buy = buyRaw ? proShopCsvNum(buyRaw) : NaN;
+    if (buyRaw && (!isFinite(buy) || buy <= 0 || (isFinite(start) && buy <= start) || buy >= 1000000000)){ errs.push('즉시구매가는 시작가보다 큰 숫자여야 합니다'); fields.push('즉시구매가'); }
+    var hoursRaw = cell('hours'), daysRaw = cell('days');
+    var hours = 48;
+    if (hoursRaw){
+      var hv = Number(String(hoursRaw).replace(/[^\d.]/g, ''));
+      if (!isFinite(hv) || hv < 1 || hv > 720){ errs.push('마감시간은 1~720시간 사이여야 합니다'); fields.push('마감시간'); }
+      else hours = Math.round(hv);
+    } else if (daysRaw){
+      var dv = Number(String(daysRaw).replace(/[^\d.]/g, ''));
+      if (!isFinite(dv) || dv < 1 || dv > 30){ errs.push('마감일수는 1~30일 사이여야 합니다'); fields.push('마감일수'); }
+      else hours = Math.round(dv * 24);
+    }
+    var condRaw = cell('cond');
+    var cond = condRaw || 'A급';
+    if (condRaw && COND_LIST.indexOf(condRaw) < 0){ errs.push('상태는 ' + COND_LIST.join('·') + ' 중 하나여야 합니다'); fields.push('상태'); }
+    var shopRaw = cell('shop');
+    var shop = shopRaw ? proShopShopFromLabel(shopRaw) : proShopDefaultShop();
+    if (shopRaw && !shop){ errs.push('알 수 없는 샵: ' + shopRaw + ' (' + proShopAllowedShopsText() + ')'); fields.push('샵'); }
+    if (errs.length){ errors.push({ line: ln, field: fields.join(', '), reason: errs.join(' / ') }); continue; }
+    rows.push({ title: title, cat: cat, catLabel: catName(cat), start: start, buyNow: (isFinite(buy) && buy > 0) ? buy : null, hours: hours, cond: cond, shopId: shop.id, shopName: shop.name, desc: cell('desc') });
+  }
+  return { ok: rows.length > 0, clean: rows.length > 0 && errors.length === 0, rows: rows, errors: errors, header: idx, total: total };
+}
+function proShopCsvResultHTML(){
+  var pv = S.proshopCsvPreview;
+  if (!pv) return '<p class="caption" id="proshop-csv-hint">' + esc(L('CSV 파일을 선택하거나 아래에 붙여넣은 뒤 「CSV 검증 · 미리보기」를 눌러 주세요. 정상 행만 프로샵 진열대에 등록됩니다.', 'Choose a CSV file or paste text below, then tap Validate & preview. Valid rows are added to the PRO SHOP showcase.', 'CSVファイルを選択するかテキストを貼り付けて「CSV検証・プレビュー」を押してください。正常な行のみプロショップに登録されます。', '请选择 CSV 文件或粘贴文本后点击「校验并预览」。仅正常行会登记到专业店铺。')) + '</p>';
+  var html = '';
+  html += '<p class="caption' + (pv.errors.length ? ' pg-warn' : '') + '" id="proshop-csv-summary">' + esc(L('정상 ' + pv.rows.length + '건 · 오류 ' + pv.errors.length + '건', 'Valid ' + pv.rows.length + ' · Errors ' + pv.errors.length, '正常 ' + pv.rows.length + '件・エラー ' + pv.errors.length + '件', '正常 ' + pv.rows.length + ' 行 · 错误 ' + pv.errors.length + ' 行')) + '</p>';
+  if (pv.errors.length){
+    html += '<div class="ps-csv-table-wrap" id="proshop-csv-errors"><table class="csv-preview ps-csv-errors-table"><thead><tr><th>' + L('행', 'Line', '行', '行') + '</th><th>' + L('컬럼', 'Field', '列', '列') + '</th><th>' + L('사유', 'Reason', '理由', '原因') + '</th></tr></thead><tbody>'
+      + pv.errors.map(function(e){ return '<tr data-error-line="' + e.line + '"><td>' + e.line + '</td><td>' + esc(e.field) + '</td><td>' + esc(e.reason) + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+  }
+  if (pv.rows.length){
+    html += '<div class="ps-csv-table-wrap"><table class="csv-preview" id="proshop-csv-table"><thead><tr><th>' + L('상품명', 'Title', '商品名', '商品名') + '</th><th>' + L('카테고리', 'Category', 'カテゴリー', '分类') + '</th><th>' + L('샵', 'Shop', 'ショップ', '店铺') + '</th><th class="num">' + L('시작가', 'Start', '開始価格', '起拍价') + '</th><th class="num">' + L('즉시구매가', 'Buy Now', '即買い価格', '立即购买价') + '</th><th class="num">' + L('마감', 'Hours', '締切', '时限') + '</th><th>' + L('상태', 'Cond', '状態', '状态') + '</th></tr></thead><tbody>'
+      + pv.rows.map(function(r){ return '<tr data-valid-row="1"><td>' + esc(r.title) + '</td><td>' + esc(r.catLabel) + '</td><td>' + esc(r.shopName) + '</td><td class="num">' + money(r.start) + '</td><td class="num">' + (r.buyNow ? money(r.buyNow) : '—') + '</td><td class="num">' + r.hours + 'h</td><td>' + esc(r.cond) + '</td></tr>'; }).join('')
+      + '</tbody></table></div>';
+  }
+  return html;
+}
+function proShopCsvSheetHTML(){
+  var txt = S.proshopCsv != null ? S.proshopCsv : proShopCsvSample();
+  var pv = S.proshopCsvPreview;
+  var canImport = !!(pv && pv.rows && pv.rows.length);
+  return '<div class="scrim">'
+    + '<div class="sheet proshop-csv-sheet" role="dialog" aria-modal="true" aria-label="' + esc(L('프로샵 CSV 대량 등록', 'PRO SHOP CSV bulk registration', 'プロショップ CSV一括登録', '专业店铺 CSV 批量登记')) + '">'
+    + '<div class="sheet-head"><h2>' + ic('grid', 18) + ' ' + L('프로샵 CSV 대량 등록', 'PRO SHOP CSV bulk registration', 'プロショップ CSV一括登録', '专业店铺 CSV 批量登记') + '</h2><button type="button" class="icon-btn" data-action="sheet-close" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
+    + '<p class="caption">' + L('엑셀에서 만든 CSV 파일이나 붙여넣은 텍스트로 프로샵 상품을 한 번에 등록합니다. 정상 행은 즉시 진열대에 노출되고 이 기기에 저장됩니다.', 'Register multiple PRO SHOP items at once from an Excel CSV file or pasted text. Valid rows appear on the showcase immediately and are saved on this device.', 'エクセルで作ったCSVファイルや貼り付けたテキストでプロショップ商品をまとめて登録します。正常な行は即座に陳列棚へ表示され、この端末に保存されます。', '用 Excel 制作的 CSV 文件或粘贴文本一次登记多件专业店铺商品。正常行会立即展示在陈列架上并保存在本设备。') + '</p>'
+    + '<div class="ps-csv-guide"><b>' + L('컬럼 안내', 'Columns', '列の案内', '列说明') + '</b><span>상품명(필수) · 카테고리(필수: ' + esc(CAT_LIST.map(function(x){ return catName(x[0]); }).join(' / ')) + ') · 시작가(필수, 1,000원 이상) · 즉시구매가(선택, 시작가 초과) · 마감시간(1~720h, 기본 48h) · 상태(' + esc(COND_LIST.join('·')) + ') · 샵(' + esc(proShopAllowedShopsText()) + ') · 설명(선택)</span></div>'
+    + '<div class="row-2 ps-csv-tools">'
+    +   '<button type="button" class="btn btn-fill btn-sm" id="proshop-csv-template-btn" data-action="proshop-csv-template">' + ic('download', 14) + L('샘플 양식 다운로드', 'Download sample', 'サンプル様式をダウンロード', '下载示例模板') + '</button>'
+    +   '<button type="button" class="btn btn-fill btn-sm" id="proshop-csv-fill-btn" data-action="proshop-csv-fill-sample">' + ic('receipt', 14) + L('샘플 CSV 채우기', 'Fill sample CSV', 'サンプルCSVを入力', '填入示例 CSV') + '</button>'
+    + '</div>'
+    + '<label class="field-label" for="proshop-csv-file">' + L('CSV 파일 선택 (.csv)', 'Choose CSV file (.csv)', 'CSVファイルを選択（.csv）', '选择 CSV 文件（.csv）') + '</label>'
+    + '<input id="proshop-csv-file" class="field ps-csv-file" type="file" accept=".csv,text/csv" aria-label="' + esc(L('CSV 파일 선택', 'Choose CSV file', 'CSVファイルを選択', '选择 CSV 文件')) + '">'
+    + '<label class="field-label" for="proshop-csv-input">' + L('또는 CSV 텍스트 붙여넣기', 'Or paste CSV text', 'またはCSVテキストを貼り付け', '或粘贴 CSV 文本') + '</label>'
+    + '<textarea id="proshop-csv-input" class="field csv-box ps-csv-input" rows="5" spellcheck="false" aria-label="' + esc(L('CSV 텍스트', 'CSV text', 'CSVテキスト', 'CSV 文本')) + '">' + esc(txt) + '</textarea>'
+    + '<button type="button" class="btn btn-key btn-sm" id="proshop-csv-parse-btn" data-action="proshop-csv-parse">' + ic('check', 14) + L('CSV 검증 · 미리보기', 'Validate & preview', 'CSV検証・プレビュー', '校验并预览 CSV') + '</button>'
+    + '<div id="proshop-csv-result" class="ps-csv-result">' + proShopCsvResultHTML() + '</div>'
+    + '<button type="button" class="btn btn-key btn-big" id="proshop-csv-import-btn" data-action="proshop-csv-import"' + (canImport ? '' : ' disabled') + '>' + ic('check-circle', 18) + ' ' + L('일괄 등록 확인' + (canImport ? ' (' + pv.rows.length + '건)' : ''), 'Confirm bulk registration' + (canImport ? ' (' + pv.rows.length + ')' : ''), '一括登録を確定' + (canImport ? '（' + pv.rows.length + '件）' : ''), '确认批量登记' + (canImport ? '（' + pv.rows.length + ' 件）' : '')) + '</button>'
+    + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + L('취소', 'Cancel', 'キャンセル', '取消') + '</button>'
+    + '</div></div>';
+}
+function downloadProShopCsvSample(){
+  try {
+    if (typeof Blob === 'undefined' || typeof URL === 'undefined' || !URL.createObjectURL){ return false; }
+    var blob = new Blob([proShopCsvTemplateText()], { type: 'text/csv;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = '톡땅-프로샵-일괄등록-양식.csv';
+    if (document.body && document.body.appendChild) document.body.appendChild(a);
+    a.click();
+    if (document.body && document.body.removeChild) document.body.removeChild(a);
+    setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+    return true;
+  } catch (e) { return false; }
+}
+function loadProShopCustomItems(now){
+  var arr = lsGet(KEY_PROSHOP_ITEMS);
+  if (!Array.isArray(arr)) return;
+  arr.forEach(function(r){
+    if (!r || !r.id || !r.title) return;
+    var shop = proShopShopById(r.shopId) || proShopDefaultShop();
+    var hours = Number(r.hours) || 48;
+    var endsAt = Number(r.endsAt) || (now + hours * 3600000);
+    if (endsAt <= now) endsAt = now + hours * 3600000;
+    S.items[r.id] = {
+      id: r.id, mine: false, cat: (CATS[r.cat] ? r.cat : 'elec'), sub: null, illo: proShopIlloForCat(r.cat), thumb: null, videoUrl: null,
+      title: r.title, title_en: null, title_jp: null, title_zh: null, desc_en: null, desc_jp: null, desc_zh: null,
+      seller_en: null, seller_jp: null, seller_zh: null, cond: r.cond || 'A급', desc: r.desc || '', seller: shop.name,
+      trust: 4.8, deals: 0, market: r.market || Math.round((Number(r.start) || 0) * 1.4), start: Number(r.start) || 0,
+      current: Number(r.current) || (Number(r.start) || 0), bids: Array.isArray(r.bids) ? r.bids : [],
+      endsAt: endsAt, status: r.status === 'ended' ? 'ended' : 'live', extended: false, extCount: 0, autoMax: null,
+      winner: null, winnerName: null, winnerAmt: null, endedAt: r.endedAt || null,
+      buyNowPrice: (r.buyNowPrice && r.buyNowPrice > 0) ? Number(r.buyNowPrice) : null, buyNowWinner: false,
+      boost: null, boostFee: 0, form: 'physical', ship: 'korea', coa: false,
+      proShop: true, shopId: shop.id, custom: true, persisted: true, createdAt: r.createdAt || now, hours: hours
+    };
+  });
+}
+function importProShopCsvRows(){
+  var pv = S.proshopCsvPreview;
+  if (!pv || !pv.rows || !pv.rows.length) return 0;
+  var now = Date.now();
+  var arr = lsGet(KEY_PROSHOP_ITEMS);
+  if (!Array.isArray(arr)) arr = [];
+  var added = [];
+  pv.rows.forEach(function(r, i){
+    var id = 'ps' + now.toString(36) + '_' + i;
+    var shop = proShopShopById(r.shopId) || proShopDefaultShop();
+    arr.push({ id: id, title: r.title, cat: r.cat, start: r.start, current: r.start, buyNowPrice: r.buyNow || null, hours: r.hours, cond: r.cond, shopId: shop.id, desc: r.desc || '', endsAt: now + r.hours * 3600000, status: 'live', bids: [], createdAt: now, market: Math.round(r.start * 1.4) });
+    added.push(id);
+  });
+  lsSet(KEY_PROSHOP_ITEMS, JSON.stringify(arr));
+  loadProShopCustomItems(now);
+  S.proshopCsvPreview = null;
+  S.proshopCsv = null;
+  return added.length;
+}
 function marketCardHTML(m){
   var x = marketMeta(m);
   var title = marketMetaText(m, 'name');
@@ -3656,6 +4212,19 @@ function marketCardHTML(m){
   var aria = marketMetaText(m, 'aria');
   var anim = (m === 'premium') ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp';
   var onerr = "this.style.display='none';var f=this.parentNode&&this.parentNode.querySelector('img.market-anim');if(f&&f.getAttribute('data-src')){f.hidden=false;f.src=f.getAttribute('data-src');}";
+  if (m === 'proshop'){
+    return '<div class="market-card market-card-proshop" role="button" tabindex="0" data-action="open-market" data-market="proshop" aria-label="' + esc(aria) + '">'
+      + '<span class="market-card-fallback proshop" aria-hidden="true"></span>'
+      + '<span class="market-card-deco" aria-hidden="true">PRO</span>'
+      + '<span class="market-card-live"><i></i>' + esc(x.live) + '</span>'
+      + '<span class="market-card-overlay">'
+      + '<span class="market-card-kicker">' + esc(kicker) + '</span>'
+      + '<span class="market-card-name">' + esc(title) + '</span>'
+      + '<span class="market-card-sub">' + esc(sub) + '</span>'
+      + '<span class="market-card-go">' + esc(go) + ic('chevron-left', 12) + '</span>'
+      + '</span>'
+      + '</div>';
+  }
   return '<div class="market-card market-card-' + m + '" role="button" tabindex="0" data-action="open-market" data-market="' + m + '" aria-label="' + esc(aria) + '">'
     + '<span class="market-card-fallback ' + m + '" aria-hidden="true"></span>'
     + '<img class="market-anim market-anim-' + m + '" alt="" aria-hidden="true" hidden data-src="' + anim + '" onerror="this.hidden=true">'
@@ -3670,9 +4239,10 @@ function marketCardHTML(m){
     + '</div>';
 }
 function heroCinemaHTML(){
-  return '<section class="market-dual" aria-label="' + esc(L('톡땅 듀얼 마켓 — 스탠다드 마켓과 프리미엄 마켓', '톡땅 dual market — Standard Market & Premium Market', '톡땅 デュアルマーケット — スタンダードマーケットとプレミアムマーケット', '톡땅 双市场 — 标准市场与高端市场')) + '">'
+  return '<section class="market-dual" aria-label="' + esc(L('톡땅 3 마켓 — 스탠다드 · 프리미엄 · 프로샵', '톡땅 3 markets — Standard · Premium · PRO SHOP', '톡땅 3マーケット — スタンダード・プレミアム・プロショップ', '톡땅 3 市场 — 标准 · 高端 · 专业店铺')) + '">'
     + marketCardHTML('used')
     + marketCardHTML('premium')
+    + marketCardHTML('proshop')
     + '</section>';
 }
 function renderHome(){
@@ -4078,18 +4648,29 @@ function detailBidBarHTML(it, top){
 /* ---------- v1.0.21: OKX-style auction terminal detail — v1.0.25 unified for standard + premium markets ---------- */
 /* v1.0.25: every market item (marketIdOfItem(it) === 'premium' or 'used') opens the same terminal UI/features.
    Market membership stays visible through the terminal header market badge (.term-market-pill) and ticker badge. */
-function termMarketId(it){ return marketIdOfItem(it) === 'premium' ? 'premium' : 'used'; }
+function termMarketId(it){
+  /* v1.0.26: PRO SHOP items reuse the unified terminal with a 프로샵 market pill + PRO SHOP TERMINAL badge */
+  if (it && it.proShop) return 'proshop';
+  return marketIdOfItem(it) === 'premium' ? 'premium' : 'used';
+}
 function termMarketShort(it){
-  return termMarketId(it) === 'premium'
+  var id = termMarketId(it);
+  if (id === 'proshop') return L('프로샵', 'PRO SHOP', 'プロショップ', '专业店铺');
+  return id === 'premium'
     ? L('프리미엄', 'Premium', 'プレミアム', '高端')
     : L('스탠다드', 'Standard', 'スタンダード', '标准');
 }
 function termMarketFull(it){
-  return termMarketId(it) === 'premium'
+  var id = termMarketId(it);
+  if (id === 'proshop') return L('프로샵 마켓', 'PRO SHOP Market', 'プロショップマーケット', '专业店铺市场');
+  return id === 'premium'
     ? L('프리미엄 마켓', 'Premium Market', 'プレミアムマーケット', '高端市场')
     : L('스탠다드 마켓', 'Standard Market', 'スタンダードマーケット', '标准市场');
 }
-function termMarketBadgeText(it){ return termMarketId(it) === 'premium' ? 'PREMIUM TERMINAL' : 'STANDARD TERMINAL'; }
+function termMarketBadgeText(it){
+  var id = termMarketId(it);
+  return id === 'proshop' ? 'PRO SHOP TERMINAL' : (id === 'premium' ? 'PREMIUM TERMINAL' : 'STANDARD TERMINAL');
+}
 var TERM_TABS = ['media', 'shortform', 'chart'];
 function termTabNow(){
   return (S.termTab && TERM_TABS.indexOf(S.termTab) >= 0) ? S.termTab : 'media';
@@ -4142,8 +4723,9 @@ function termTickerHTML(it, now, top, flashing){
       + '</div>';
   }
   var tmId = termMarketId(it);
-  var tmIsPrem = tmId === 'premium';
-  return '<section class="term-ticker auction-terminal ' + (tmIsPrem ? 'premium-terminal' : 'standard-terminal') + ' market-' + tmId + '" id="term-ticker" data-auction-terminal="' + it.id + '" data-market="' + tmId + '"' + (tmIsPrem ? ' data-premium-terminal="' + it.id + '"' : ' data-standard-terminal="' + it.id + '"') + ' aria-label="' + esc(L('실시간 거래 터미널 시세', 'Live trading terminal quote', 'リアルタイム取引ターミナル相場', '实时交易终端行情')) + '">'
+  var tmCls = tmId === 'premium' ? 'premium-terminal' : (tmId === 'proshop' ? 'proshop-terminal' : 'standard-terminal');
+  var tmData = tmId === 'premium' ? ' data-premium-terminal="' + it.id + '"' : (tmId === 'proshop' ? ' data-proshop-terminal="' + it.id + '"' : ' data-standard-terminal="' + it.id + '"');
+  return '<section class="term-ticker auction-terminal ' + tmCls + ' market-' + tmId + '" id="term-ticker" data-auction-terminal="' + it.id + '" data-market="' + tmId + '"' + tmData + ' aria-label="' + esc(L('실시간 거래 터미널 시세', 'Live trading terminal quote', 'リアルタイム取引ターミナル相場', '实时交易终端行情')) + '">'
     + '<div class="term-tick-top"><span class="term-badge term-badge-' + tmId + '"><i></i>' + termMarketBadgeText(it) + '</span>'
     +   '<span class="term-cat"><i class="dot" style="background:' + catColor(it.cat) + '"></i>' + esc(catName(it.cat)) + (it.sub ? ' · ' + esc(subLabel(it.cat, it.sub)) : '') + ' · ' + esc(condLabel(it.cond)) + '</span></div>'
     + '<h1 class="term-name">' + esc(itTitle(it)) + '</h1>'
@@ -4178,7 +4760,7 @@ function termMediaPaneHTML(it){
     body = '<img class="term-media-img" src="' + esc(it.thumb) + '" alt="' + esc(itTitle(it)) + '">';
   } else {
     body = '<video class="market-video term-film" src="' + meta.video + '" poster="' + meta.poster + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="' + onerr + '"></video>'
-      + '<img class="market-anim term-film-anim" alt="" aria-hidden="true" hidden data-src="' + (tmId === 'premium' ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp') + '" onerror="this.hidden=true">'
+      + '<img class="market-anim term-film-anim" alt="" aria-hidden="true" hidden data-src="' + ((tmId === 'premium' || tmId === 'proshop') ? 'gavelon-auction-anim.webp' : 'gavelon-used-anim.webp') + '" onerror="this.hidden=true">'
       + '<span class="term-media-shade" aria-hidden="true"></span>'
       + '<span class="term-media-illo" aria-hidden="true">' + illoFor(it) + '</span>';
   }
@@ -4186,7 +4768,7 @@ function termMediaPaneHTML(it){
     + '<div class="term-media">'
     + body
     + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '')
-    + '<span class="term-media-kind">' + ic(it.thumb ? 'image' : 'play', 12) + (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : (tmId === 'premium' ? L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片') : L('스탠다드 필름', 'Standard film', 'スタンダードフィルム', '标准影片'))) + '</span>'
+    + '<span class="term-media-kind">' + ic(it.thumb ? 'image' : 'play', 12) + (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : (tmId === 'proshop' ? L('프로샵 필름', 'PRO SHOP film', 'プロショップフィルム', '专业店铺影片') : (tmId === 'premium' ? L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片') : L('스탠다드 필름', 'Standard film', 'スタンダードフィルム', '标准影片')))) + '</span>'
     + (sf ? '<button type="button" class="term-media-short" data-action="term-tab" data-tab="shortform">' + ic('play', 12) + L('숏폼 보기', 'Watch Shorts', 'ショートを見る', '观看短视频') + '</button>' : '')
     + '</div>'
     + '</div>';
@@ -4398,7 +4980,7 @@ function termBidFeeHTML(amt){
     + '<div class="kv total"><span>' + L('낙찰 시 결제총액', 'Total if you win', '落札時の支払総額', '中标时支付总额') + '</span><b>' + money(total) + '</b></div>'
     + '<div class="kv term-fee-kv"><span>' + sellerFeeLabel() + '</span><b>−' + money(sf) + '</b></div>'
     + (minApplied ? '<p class="caption">' + L('소액 거래 최소 판매 수수료 ₩2,000이 적용되었습니다.', 'Minimum seller fee of ₩2,000 applied for this small sale.', '少額取引の最低出品手数料 ₩2,000 が適用されました。', '本笔小额交易适用最低卖家手续费 ₩2,000。') + '</p>' : '')
-    + '<p class="caption" id="term-bid-fee-note">' + L('구매자 수수료 3%는 결제 시 추가되며, 낙찰 시 결제총액은 낙찰가 × 1.03입니다. 판매자 수수료 5%(최소 ₩2,000)는 판매자 정산에서 차감됩니다. PG·에스크로 수수료는 구매자 결제총액 기준입니다. · ' + firstSaleFeeWaiverText(), 'The 3% buyer fee is added at checkout; if you win, the payment total is the winning bid × 1.03. The 5% seller fee (min ₩2,000) is deducted from the seller payout. PG·escrow fees are based on the buyer payment total. · ' + firstSaleFeeWaiverText(), '購入者手数料3%は決済時に加算され、落札時の支払総額は落札価格 × 1.03です。出品者手数料5%（最低₩2,000）は出品者の精算から差し引かれます。PG・エスクロー手数料は購入者の支払総額基準です。 · ' + firstSaleFeeWaiverText(), '买家手续费 3% 在付款时加计，中标时支付总额为成交价 × 1.03。卖家手续费 5%（最低 ₩2,000）从卖家结算中扣除。PG·担保交易手续费按买家支付总额计算。 · ' + firstSaleFeeWaiverText()) + '</p>';
+    + '<p class="caption" id="term-bid-fee-note">' + L('구매자 수수료 3%는 결제 시 추가되며, 낙찰 시 결제총액은 낙찰가 × 1.03입니다. 판매자 수수료 5.5%(구독 시 4% · 최소 ₩2,000)는 판매자 정산에서 차감됩니다. PG·에스크로 수수료는 구매자 결제총액 기준입니다. · ' + firstSaleFeeWaiverText(), 'The 3% buyer fee is added at checkout; if you win, the payment total is the winning bid × 1.03. The 5.5% seller fee (4% when subscribed · min ₩2,000) is deducted from the seller payout. PG·escrow fees are based on the buyer payment total. · ' + firstSaleFeeWaiverText(), '購入者手数料3%は決済時に加算され、落札時の支払総額は落札価格 × 1.03です。出品者手数料5.5%（購読時4%・最低₩2,000）は出品者の精算から差し引かれます。PG・エスクロー手数料は購入者の支払総額基準です。 · ' + firstSaleFeeWaiverText(), '买家手续费 3% 在付款时加计，中标时支付总额为成交价 × 1.03。卖家手续费 5.5%（订阅时 4% · 最低 ₩2,000）从卖家结算中扣除。PG·担保交易手续费按买家支付总额计算。 · ' + firstSaleFeeWaiverText()) + '</p>';
 }
 function termBidSheetHTML(id){
   var it = S.items[id];
@@ -5038,7 +5620,7 @@ function renderRegister(){
     + '</section>'
     + regBoostHTML()
     + '<button type="button" id="reg-submit-btn" class="btn btn-key btn-big ' + (b ? 'is-blocked' : '') + '" data-action="reg-submit">' + (b ? L('금지품목 — 등록할 수 없음', 'Banned item — cannot list') : L('경매 등록하기', 'List this auction')) + '</button>'
-    + '<p class="notice">' + L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다. 구매자 수수료는 낙찰가의 3%(결제 시 추가), 판매자 부담 수수료는 낙찰가의 5%(VAT 포함 기준 · 최소 ₩2,000)입니다.', '톡땅 is a marketplace intermediary and not a party to the transaction. Buyer fee is 3% of the final price (added at checkout); the seller fee is 5% of the final price (VAT included · min ₩2,000).', '톡땅は通信販売仲介者であり取引の当事者ではありません。購入者手数料は落札価格の3%（決済時に加算）、出品者の負担手数料は落札価格の5%（VAT込み基準・最低₩2,000）です。', '톡땅 是通信销售中介，并非交易当事方。买家手续费为成交价的 3%（付款时加计），卖家承担的手续费为成交价的 5%（含增值税 · 最低 ₩2,000）。') + ' ' + firstSaleFeeWaiverText() + '</p>';
+    + '<p class="notice">' + L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다. 구매자 수수료는 낙찰가의 3%(결제 시 추가), 판매자 부담 수수료는 낙찰가의 5.5%(셀러 프로·프로샵 구독 시 4% · VAT 포함 기준 · 최소 ₩2,000)입니다.', '톡땅 is a marketplace intermediary and not a party to the transaction. Buyer fee is 3% of the final price (added at checkout); the seller fee is 5.5% of the final price (4% while Seller Pro/PRO SHOP is active; VAT included · min ₩2,000).', '톡땅は通信販売仲介者であり取引の当事者ではありません。購入者手数料は落札価格の3%（決済時に加算）、出品者の負担手数料は落札価格の5.5%（セラープロ・プロショップ購読中は4%・VAT込み基準・最低₩2,000）です。', '톡땅 是通信销售中介，并非交易当事方。买家手续费为成交价的 3%（付款时加计），卖家承担的手续费为成交价的 5.5%（卖家专业版·专业店铺订阅期间为 4% · 含增值税 · 最低 ₩2,000）。') + ' ' + firstSaleFeeWaiverText() + '</p>';
 }
 function refreshBan(){
   var slot = document.getElementById('ban-slot');
@@ -5220,7 +5802,7 @@ function orderViewBody(o){
         + '<div class="kv"><span>' + L('낙찰가', 'Winning bid') + '</span><b>' + money(price) + '</b></div>'
         + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(buyFee) + '</b></div>'
         + '<div class="kv total"><span>' + L('총 결제금액', 'Total to pay') + '</span><b>' + money(payable) + '</b></div>'
-        + '<p class="caption">' + L('구매자 수수료 3%는 낙찰가와 별도로 더해지며, 판매자 수수료 5%(최소 ₩2,000)는 판매자 정산에서 차감됩니다. PG·에스크로 수수료는 구매자 결제총액(' + money(payable) + ' = 낙찰가 × 1.03) 기준입니다.', 'The 3% buyer fee is added on top of the winning bid, and the 5% seller fee (min ₩2,000) is deducted from the seller payout. PG·escrow fees are based on the buyer payment total (' + money(payable) + ' = winning bid × 1.03).', '購入者手数料3%は落札価格に別途加算され、出品者手数料5%（最低₩2,000）は出品者の精算から差し引かれます。PG・エスクロー手数料は購入者の支払総額（' + money(payable) + ' ＝ 落札価格 × 1.03）基準です。', '买家手续费 3% 在成交价之外另行加计，卖家手续费 5%（最低 ₩2,000）从卖家结算中扣除。PG·担保交易手续费按买家支付总额（' + money(payable) + ' = 成交价 × 1.03）计算。') + '</p>'
+        + '<p class="caption">' + L('구매자 수수료 3%는 낙찰가와 별도로 더해지며, 판매자 수수료 5.5%(구독 시 4% · 최소 ₩2,000)는 판매자 정산에서 차감됩니다. PG·에스크로 수수료는 구매자 결제총액(' + money(payable) + ' = 낙찰가 × 1.03) 기준입니다.', 'The 3% buyer fee is added on top of the winning bid, and the 5.5% seller fee (4% when subscribed · min ₩2,000) is deducted from the seller payout. PG·escrow fees are based on the buyer payment total (' + money(payable) + ' = winning bid × 1.03).', '購入者手数料3%は落札価格に別途加算され、出品者手数料5.5%（購読時4%・最低₩2,000）は出品者の精算から差し引かれます。PG・エスクロー手数料は購入者の支払総額（' + money(payable) + ' ＝ 落札価格 × 1.03）基準です。', '买家手续费 3% 在成交价之外另行加计，卖家手续费 5.5%（订阅时 4% · 最低 ₩2,000）从卖家结算中扣除。PG·担保交易手续费按买家支付总额（' + money(payable) + ' = 成交价 × 1.03）计算。') + '</p>'
         + '<p class="caption">' + L('결제 기한 ', 'Pay by ') + '<b data-deadline="' + o.itemId + '"></b>' + L(' · 24시간 내 미결제 시 낙찰이 취소되고 차순위 입찰자에게 승계됩니다.', ' · If unpaid within 24 hours, the win is cancelled and offered to the next bidder.') + '</p>'
         + '<div class="fill info-box"><b>' + L('에스크로 안전결제', 'Escrow protection') + '</b><p class="caption">' + L('결제대금은 구매확정 전까지 PG(토스페이먼츠) 에스크로에 예치되며, 톡땅은 대금을 직접 보관하지 않습니다. 에스크로 이용을 권장합니다.', 'Funds are held in the PG (Toss Payments) escrow until you confirm, and 톡땅 never holds the money itself. Escrow is recommended.') + '</p></div>'
         + '<p class="caption">' + L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다.', '톡땅 is a marketplace intermediary, not a party to the transaction.') + '</p>'
@@ -5370,10 +5952,10 @@ function renderMy(){
     + '</section>'
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('서비스 규칙', 'Service rules') + '</h3>'
-    + '<div class="rule"><b>' + L('수수료 — 구매자 3% + 판매자 5% (총 8% · 판매자 최소 ₩2,000)', 'Fees — 3% buyer + 5% seller (8% total · seller min ₩2,000)', '手数料 — 購入者 3% ＋ 出品者 5%（合計8%・出品者最低₩2,000）', '手续费 — 买家 3% + 卖家 5%（合计 8% · 卖家最低 ₩2,000）') + '</b><span>' + L('구매자 수수료는 낙찰가의 3%로, 구매자 결제총액은 낙찰가 + 구매자 수수료 3%(낙찰가 × 1.03)입니다. 판매자 수수료는 낙찰가의 5%(VAT 포함 기준 · 5%가 ₩2,000 미만인 소액 거래는 최소 ₩2,000)로 고정되며, PRO SHOP도 판매자 수수료 5%가 동일합니다. PG·에스크로 수수료는 구매자 결제총액(낙찰가 × 1.03) 기준으로 계산합니다. 첫 낙찰 1회 수수료 면제(테스트 시안 안내).', 'Buyer fee is 3% of the final price; the buyer payment total is winning bid + 3% buyer fee (winning bid × 1.03). The seller fee is 5% of the final price (VAT included; minimum ₩2,000 when 5% is below ₩2,000) and stays 5% with PRO SHOP too. PG·escrow fees are computed on the buyer payment total (winning bid × 1.03). First-sale fee waiver — 1st win free (test prototype notice).', '購入者手数料は落札価格の3%で、購入者の支払総額は落札価格 ＋ 購入者手数料3%（落札価格 × 1.03）です。出品者手数料は落札価格の5%（VAT込み基準・5%が₩2,000未満の少額取引は最低₩2,000）に固定され、PRO SHOP でも出品者手数料は5%のままです。PG・エスクロー手数料は購入者の支払総額（落札価格 × 1.03）基準で計算します。初回落札1回手数料免除（テスト試案のご案内）。', '买家手续费为成交价的 3%，买家支付总额为成交价 + 买家手续费 3%（成交价 × 1.03）。卖家手续费固定为成交价的 5%（含增值税 · 5% 低于 ₩2,000 的小额交易按最低 ₩2,000），PRO SHOP 的卖家手续费同样为 5%。PG·担保交易手续费按买家支付总额（成交价 × 1.03）计算。首次成交 1 次手续费免除（测试方案说明）。') + '</span></div>'
+    + '<div class="rule"><b>' + L('수수료 — 구매자 3% + 판매자 5.5% (총 8.5% · 판매자 최소 ₩2,000) / 구독 시 판매자 4% (총 7%)', 'Fees — 3% buyer + 5.5% seller (8.5% total · seller min ₩2,000) / 4% seller when subscribed (7% total)', '手数料 — 購入者 3% ＋ 出品者 5.5%（合計8.5%・出品者最低₩2,000）／購読時 出品者4%（合計7%）', '手续费 — 买家 3% + 卖家 5.5%（合计 8.5% · 卖家最低 ₩2,000）／订阅时 卖家 4%（合计 7%）') + '</b><span>' + L('구매자 수수료는 낙찰가의 3%로, 구매자 결제총액은 낙찰가 + 구매자 수수료 3%(낙찰가 × 1.03)입니다. 판매자 수수료는 비구독 5.5%, 셀러 프로 또는 프로샵 구독 중에는 4%가 적용되며(최소 ₩2,000 · VAT 포함 기준), 구독 여부는 마이페이지에서 테스트 토글로 체험할 수 있습니다. PG·에스크로 수수료는 구매자 결제총액 기준입니다. · ' + firstSaleFeeWaiverText(), 'The buyer fee is 3% of the final price, so the buyer payment total is winning bid × 1.03. The seller fee is 5.5% for non-subscribers and 4% while Seller Pro or PRO SHOP is active (min ₩2,000 · VAT included); toggle it in My to test. PG·escrow fees are based on the buyer payment total. · ' + firstSaleFeeWaiverText(), '購入者手数料は落札価格の3%で、購入者の支払総額は落札価格 × 1.03です。出品者手数料は非購読5.5%、セラープロまたはプロショップ購読中は4%が適用されます（最低₩2,000・VAT込み基準）。PG・エスクロー手数料は購入者の支払総額基準です。 · ' + firstSaleFeeWaiverText(), '买家手续费为成交价的 3%，买家支付总额为成交价 × 1.03。卖家手续费非订阅为 5.5%，开通卖家专业版或专业店铺订阅期间为 4%（最低 ₩2,000 · 含增值税）。PG·担保交易手续费按买家支付总额计算。 · ' + firstSaleFeeWaiverText()) + '</span></div>'
     + '<div class="rule"><b>' + L('노출 부스트 (선택)', 'Exposure boost (optional)', '露出ブースト（任意）', '曝光推广（可选）') + '</b><span>' + L('상품 등록 시 골드 쇼케이스 고정(+₩4,900), 마감 임박 푸시 부스트(+₩2,900), 올인원 부스트 번들(+₩6,900 · ₩900 할인: 쇼케이스+푸시 동시 적용) 중 선택하면 홈·탐색 목록 상단에 우선 노출되고 GOLD BOOST 골드 배지가 표시됩니다.', 'Choose Gold Showcase (+₩4,900), Closing-soon Push Boost (+₩2,900), or the All-in-one Boost Bundle (+₩6,900 · ₩900 off: Showcase + Push together) when listing to appear first on Home/Explore with a GOLD BOOST gold badge.', '出品時にゴールドショーケース固定（+₩4,900）、終了間近プッシュブースト（+₩2,900）、オールインワン・ブーストバンドル（+₩6,900・₩900割引：ショーケース+プッシュ同時適用）から選ぶと、ホーム・探索一覧の上位に優先表示され GOLD BOOST ゴールドバッジが表示されます。', '发布商品时选择黄金橱窗固定（+₩4,900）、即将结束推送推广（+₩2,900）或全能推广套餐（+₩6,900 · 优惠 ₩900：橱窗+推送同时应用），即可在首页·浏览列表优先置顶并显示 GOLD BOOST 金色徽章。') + '</span></div>'
-    + '<div class="rule"><b>' + L('PRO SHOP 셀러 스토어 (₩39,000/월 · 파운딩 셀러 첫 3개월 무료)', 'PRO SHOP Seller Store (₩39,000/mo · first 3 months free for founding sellers)', 'PRO SHOP セラーストア（₩39,000/月・ファウンディングセラー初回3か月無料）', 'PRO SHOP 卖家店铺（₩39,000/月 · 创始卖家前 3 个月免费）') + '</b><span>' + L('사업자 판매자 전용 월정액 스토어입니다. 판매자 수수료는 5%로 동일하게 유지되며(할인 없음), PRO SHOP · 사업자 매물은 일반 개인 매물과 구분되는 배지가 표시되고 상세 화면에 사업자 정보와 7일 청약철회(환불) 안내가 표시됩니다. 홈 기본 목록 상단에는 PRO SHOP 매물 비율을 최대 25%로 제한해 개인 매물 도배를 방지하며, 전용 PRO SHOP 필터로 분리 노출됩니다.', 'A monthly store for business sellers. The seller fee stays at 5% (no discount). PRO SHOP · Business listings show a badge distinct from private listings, and the detail screen shows business information and a 7-day withdrawal (refund) notice. PRO SHOP listings are capped at 25% of the top slots on the default Home feed to prevent spam, and are separated by a dedicated PRO SHOP filter.', '事業者出品者専用の月額ストアです。出品者手数料は5%のまま維持され（割引なし）、PRO SHOP · 事業者の商品は個人出品と区別されるバッジが表示され、詳細画面に事業者情報と7日契約撤回（返金）の案内が表示されます。ホーム基本一覧の上位は PRO SHOP 商品の比率を最大25%に制限して個人出品の連投を防ぎ、専用 PRO SHOP フィルターで分離表示されます。', '商家卖家专属月度店铺。卖家手续费保持 5% 不变（无折扣），PRO SHOP · 商家拍品显示区别于个人拍品的徽章，详情页显示商家信息与 7 日撤回订单（退款）说明。首页默认列表顶部将 PRO SHOP 商品占比限制在最多 25% 以防刷屏，并通过专用 PRO SHOP 筛选分开显示。') + '</span></div>'
-    + '<div class="rule"><b>' + L('셀러 프로 (₩9,900/월 · 단일 월 멤버십)', 'Seller Pro (₩9,900/mo · single monthly membership)', 'セラープロ（₩9,900/月・単一の月額メンバーシップ）', '卖家专业版（₩9,900/月 · 单一月度会员）') + '</b><span>' + L('평생권·연간권 없이 월 구독만 제공하는 판매자 멤버십 시안입니다. ① 골드 부스트 1회 무료(월 한도 1회) ② 푸시 부스트 1회 무료(월 한도 1회) ③ 판매 리포트·시세 알림·우선 정산 안내. 시세 그래프는 누구나 무료 열람이며, 판매자 수수료는 5%(최소 ₩2,000)로 구독 여부와 무관하게 동일합니다.', 'A seller membership prototype offered only as a monthly subscription — no lifetime or annual pass. ① 1 free Gold boost (monthly limit 1) ② 1 free Push boost (monthly limit 1) ③ sales report, price alerts and priority payout notice. Market price charts stay free for everyone, and the seller fee stays 5% (min ₩2,000) with or without the subscription.', '永久・年額パスなしで月額購読のみを提供する出品者メンバーシップ試案です。① ゴールドブースト1回無料（月上限1回）② プッシュブースト1回無料（月上限1回）③ 販売レポート・相場通知・優先精算案内。相場グラフは誰でも無料閲覧で、出品者手数料は購読有無にかかわらず5%（最低₩2,000）のままです。', '仅提供月度订阅、无终身·年费套餐的卖家会员方案。① 黄金推广每月免费 1 次（每月限 1 次）② 推送推广每月免费 1 次（每月限 1 次）③ 销售报告·行情提醒·优先结算通知。行情走势图对所有人免费开放，卖家手续费无论是否订阅均为 5%（最低 ₩2,000）。') + '</span></div>'
+    + '<div class="rule"><b>' + L('PRO SHOP 셀러 스토어 (₩39,000/월 · 파운딩 셀러 첫 3개월 무료)', 'PRO SHOP Seller Store (₩39,000/mo · first 3 months free for founding sellers)', 'PRO SHOP セラーストア（₩39,000/月・ファウンディングセラー初回3か月無料）', 'PRO SHOP 卖家店铺（₩39,000/月 · 创始卖家前 3 个月免费）') + '</b><span>' + L('사업자 판매자 전용 디지털 백화점 입점 월정액 스토어입니다. 구독 중 판매자 수수료가 5.5% → 4%로 할인되며(월 ₩2,600,000 판매 시 수수료 할인만으로 본전), 디지털 백화점 전용 입점관 · CSV 일괄 등록 · 기획전/골드 쇼케이스 슬롯 월 2~4회 안내 · PRO SHOP · 사업자 배지 · 7일 청약철회/반품 고지 · 판매 통계 요약을 제공합니다. 홈 기본 목록 상단에는 PRO SHOP 매물 비율을 최대 25%로 제한해 개인 매물 도배를 방지하며, PRO SHOP 필터로 분리 노출됩니다.', 'A monthly digital department store for business sellers. While subscribed the seller fee drops from 5.5% to 4% (break-even from fee savings alone at ₩2,600,000 monthly sales), with a dedicated department-store page, CSV bulk registration, 2–4 showcase slots per month, PRO SHOP · Business badge, 7-day withdrawal/return notice and sales stats. Home top slots cap PRO SHOP listings at 25% and a dedicated filter separates them.', '事業者出品者専用のデジタル百貨店入店月額ストアです。購読中は出品者手数料が5.5% → 4%に割引され（月₩2,600,000販売で手数料割引だけで元が取れます）、デジタル百貨店専用ページ・CSV一括登録・企画展/ゴールドショーケース枠 月2〜4回案内・PRO SHOP・事業者バッジ・7日契約撤回/返品告知・販売統計サマリーを提供します。ホーム上部の露出は最大25%に制限され、専用フィルターで分離表示されます。', '面向商家卖家的数字百货入驻月费店铺。订阅期间卖家手续费由 5.5% 降至 4%（月销售 ₩2,600,000 时仅手续费优惠即可回本），提供数字百货专属页面 · CSV 批量登记 · 每月 2~4 次企划展/黄金橱窗位 · PRO SHOP · 商家徽章 · 7 日撤回/退货告知 · 销售统计摘要。首页顶部曝光上限为 25%，并通过专用筛选分开显示。') + '</span></div>'
+    + '<div class="rule"><b>' + L('셀러 프로 (₩9,900/월 · 단일 월 멤버십)', 'Seller Pro (₩9,900/mo · single monthly membership)', 'セラープロ（₩9,900/月・単一の月額メンバーシップ）', '卖家专业版（₩9,900/月 · 单一月度会员）') + '</b><span>' + L('평생권·연간권 없이 월 구독만 제공하는 판매자 멤버십 시안입니다. ① 판매 수수료 5.5% → 4% 할인(월 ₩660,000 판매 시 수수료 할인만으로 본전) ② 올인원 부스트(₩6,900) 월 2회 무료(₩13,800 상당) ③ 판매 리포트·시세 알림·구매확정 후 우선 정산 안내. 시세 그래프는 누구나 무료 열람이며 최소 수수료 ₩2,000은 동일하게 적용됩니다.', 'A single monthly seller membership with no lifetime/annual pass. ① Seller fee 5.5% → 4% (break-even from fee savings alone at ₩660,000 monthly sales) ② All-in-one Boost Bundle (₩6,900) free twice a month (₩13,800 value) ③ Sales report · price alerts · priority payout after confirmation. Price charts stay free for everyone and the ₩2,000 minimum fee still applies.', '永久・年額パスなしの月額出品者メンバーシップ試案です。① 出品者手数料 5.5% → 4%割引（月₩660,000販売で手数料割引だけで元が取れます）② オールインブースト（₩6,900）月2回無料（₩13,800相当）③ 販売レポート・相場通知・購入確定後の優先精算案内。相場グラフは誰でも無料で、最低手数料 ₩2,000は同様に適用されます。', '无终身·年费套餐的单一月度卖家会员方案。① 卖家手续费 5.5% → 4%（月销售 ₩660,000 时仅手续费优惠即可回本）② 全能推广套餐（₩6,900）每月免费 2 次（价值 ₩13,800）③ 销售报告 · 行情提醒 · 确认收货后优先结算通知。行情图对所有人免费，最低手续费 ₩2,000 同样适用。') + '</span></div>'
     + '<div class="rule"><b>' + L('PG 등급 · 결제수단 최적화 (테스트 시안)', 'PG grade & payment methods (test prototype)', 'PG等級・支払い方法の最適化（テスト試案）', 'PG 等级 · 支付方式优化（测试方案）') + '</b><span>' + L('일반(카드 3.4% + 에스크로 0.2% = 3.96%, VAT 포함)과 영세 우대 예시(카드 1.8% + 에스크로 0.2% = 2.20%, VAT 포함 · 계약서 서면 확인 전 안내)를 비교합니다. PG·에스크로 수수료는 구매자 결제총액(낙찰가 × 1.03, 구매자 수수료 3% 포함) 기준으로 계산합니다. 30만 원 이상 매물·PRO SHOP 거래는 계좌이체(2.0% + VAT)와 가상계좌(건당 ₩400 + 에스크로 ₩200)를 검토하며, PG 자동 입금 확인만 신뢰하고 입금 문자·캡처는 인정하지 않습니다.', 'Compares the general rate (card 3.4% + escrow 0.2% = 3.96%, VAT incl.) with the small-merchant example (card 1.8% + escrow 0.2% = 2.20%, VAT incl. · shown before written contract confirmation). PG·escrow fees are computed on the buyer payment total (winning bid × 1.03, including the 3% buyer fee). For ₩300,000+ items and PRO SHOP deals, bank transfer (2.0% + VAT) and virtual account (₩400 + escrow ₩200 per transaction) are under review. Only PG automatic deposit confirmation is trusted — payment texts or screenshots are not accepted.', '一般（カード3.4%＋エスクロー0.2%＝3.96%、VAT込み）と零細優遇例（カード1.8%＋エスクロー0.2%＝2.20%、VAT込み・契約書で書面確認前の案内）を比較します。PG・エスクロー手数料は購入者の支払総額（落札価格 × 1.03、購入者手数料3%込み）基準で計算します。30万ウォン以上の商品・PRO SHOP取引は口座振替（2.0%＋VAT）と仮想口座（1件₩400＋エスクロー₩200）を検討し、PGの自動入金確認のみを信頼して入金SMS・スクリーンショットは認めません。', '对比一般（刷卡 3.4% + 担保交易 0.2% = 3.96%，含增值税）与小微优惠示例（刷卡 1.8% + 担保交易 0.2% = 2.20%，含增值税 · 合同书面确认前的说明）。PG·担保交易手续费按买家支付总额（成交价 × 1.03，含买家手续费 3%）计算。30 万韩元以上商品与 PRO SHOP 交易考虑银行转账（2.0% + VAT）和虚拟账户（每笔 ₩400 + 担保交易 ₩200），仅信任 PG 自动入账确认，不认可入账短信·截图。') + '</span></div>'
     + '<div class="rule"><b>' + L('2단계 본인·계좌 인증 (테스트 시안)', 'Step 2 identity & bank verification (test prototype)', 'ステップ2 本人・口座認証（テスト試案）', '第 2 步本人·账户认证（测试方案）') + '</b><span>' + L('1단계는 닉네임만으로 구경·열람할 수 있습니다. 입찰·즉시구매·출품 시 휴대폰 본인인증(PASS) 시안, 출품·정산 확인 시 본인 명의 계좌 인증 시안을 1회 요구합니다. 실제 PASS·은행 API 연동 전 테스트 시뮬레이션이며, PRO SHOP 사업자 계정은 사업자등록번호·통신판매업 신고번호 입력란 미리보기가 함께 표시됩니다.', 'Step 1 lets you browse with a nickname only. Bidding, Buy Now and listing ask once for phone (PASS) verification; listing and settlement confirmation ask once for bank account verification. This is a test simulation before real PASS/bank API integration, and PRO SHOP business accounts also see a preview of business registration and mail-order report number fields.', 'ステップ1はニックネームだけで閲覧できます。入札・即買い・出品時に携帯電話本人認証（PASS）、出品・精算確認時に本人名義の口座認証を1回求めます。実際の PASS・銀行 API 連携前のテストシミュレーションで、PRO SHOP 事業者アカウントには事業者登録番号・通信販売業申告番号の入力欄プレビューも表示されます。', '第 1 步仅凭昵称即可浏览。出价、立即购买、发布时要求一次手机本人认证（PASS），发布与结算确认时要求一次本人名下账户认证。这是接入真实 PASS·银行 API 之前的测试模拟，PRO SHOP 商家账号还会显示营业执照号与通信销售业申报号输入栏预览。') + '</span></div>'
     + '<div class="rule"><b>' + L('시세 변화 그래프', 'Market price trend', '相場推移グラフ', '行情走势图') + '</b><span>' + L('외부 참고 시세(점선)와 톡땅 입찰·낙찰(실선)을 비교합니다. 시세 변화 그래프(7·30·90·365일)는 누구나 무료로 볼 수 있습니다. 참고용 시세 정보로 실제 거래 가격과 다를 수 있습니다.', 'Compares the external reference price (dashed) with 톡땅 bids & sales (solid). Market price charts (7·30·90·365 days) are free for everyone. Reference only — actual transaction prices may differ.', '外部参考相場（点線）と톡땅の入札・落札（実線）を比較します。相場推移グラフ（7・30・90・365日）はどなたでも無料でご覧いただけます。参考相場であり、実際の取引価格と異なる場合があります。', '对比外部参考行情（虚线）与 톡땅 出价·成交（实线）。行情走势图（7·30·90·365日）所有人均可免费查看。仅供参考，实际成交价可能有所不同。') + '</span></div>'
@@ -5408,7 +5990,7 @@ function buyNowSheetHTML(id){
     + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(fee) + '</b></div>'
     + '<div class="kv total"><span>' + L('최종 결제 금액', 'Final total', '最終支払金額', '最终支付金额') + '</span><b>' + money(total) + '</b></div>'
     + '</div>'
-    + '<p class="caption" id="buynow-fee-base-note">' + L('구매자 수수료 3% 포함 · PG·에스크로 수수료는 구매자 결제총액(' + money(total) + ' = 즉시구매가 × 1.03) 기준으로 계산됩니다 · 판매자 수수료 5%(최소 ₩2,000)는 판매자 정산에서 차감됩니다.', 'Includes 3% buyer fee · PG·escrow fees are computed on the buyer payment total (' + money(total) + ' = Buy Now price × 1.03) · The 5% seller fee (min ₩2,000) is deducted from the seller payout.', '購入者手数料3%込み · PG・エスクロー手数料は購入者の支払総額（' + money(total) + ' ＝ 即買い価格 × 1.03）を基準に計算されます · 出品者手数料5%（最低₩2,000）は出品者の精算から差し引かれます。', '含买家手续费 3% · PG·担保交易手续费按买家支付总额（' + money(total) + ' = 立即购买价 × 1.03）计算 · 卖家手续费 5%（最低 ₩2,000）从卖家结算中扣除。') + '</p>'
+    + '<p class="caption" id="buynow-fee-base-note">' + L('구매자 수수료 3% 포함 · PG·에스크로 수수료는 구매자 결제총액(' + money(total) + ' = 즉시구매가 × 1.03) 기준으로 계산됩니다 · 판매자 수수료 5.5%(구독 시 4% · 최소 ₩2,000)는 판매자 정산에서 차감됩니다.', 'Includes 3% buyer fee · PG·escrow fees are computed on the buyer payment total (' + money(total) + ' = Buy Now price × 1.03) · The 5.5% seller fee (4% when subscribed · min ₩2,000) is deducted from the seller payout.', '購入者手数料3%込み · PG・エスクロー手数料は購入者の支払総額（' + money(total) + ' ＝ 即買い価格 × 1.03）を基準に計算されます · 出品者手数料5.5%（購読時4%・最低₩2,000）は出品者の精算から差し引かれます。', '含买家手续费 3% · PG·担保交易手续费按买家支付总额（' + money(total) + ' = 立即购买价 × 1.03）计算 · 卖家手续费 5.5%（订阅时 4% · 最低 ₩2,000）从卖家结算中扣除。') + '</p>'
     + '<p class="buynow-warn">' + ic('bolt', 14) + '<span>' + L('결제하기를 누르면 경매가 즉시 종료(낙찰 완료)되고 에스크로 결제까지 한 번에 완료되어 거래 상세(결제 완료 · 배송/전달 대기)로 이동합니다.', 'Tap Pay to end the auction immediately as a sale and complete escrow payment in one step, then go to the deal screen (paid · awaiting shipment/delivery).', '支払いを押すとオークションが即時終了（落札完了）し、エスクロー決済まで一度に完了して取引詳細（支払い完了・発送/配信待ち）へ移動します。', '点击付款后拍卖立即结束（成交），并一次性完成担保交易付款，进入交易详情（付款完成 · 等待发货/交付）。') + '</span></p>'
     + '<button type="button" class="btn btn-key btn-big" id="buynow-confirm-btn" data-action="confirm-buynow" data-id="' + it.id + '">' + ic('bolt', 18) + L(money(total) + ' 결제하기 · 즉시구매', 'Pay ' + money(total) + ' · Buy Now', money(total) + ' 支払う・即買い', money(total) + ' 付款 · 立即购买') + '</button>'
     + '<button type="button" class="btn btn-fill btn-big" data-action="sheet-close">' + L('취소', 'Cancel', 'キャンセル', '取消') + '</button>'
@@ -5430,7 +6012,7 @@ function paySheetHTML(id){
     + '<div class="kv"><span>' + buyerFeeLabel() + '</span><b>' + money(buyFee) + '</b></div>'
     + '<div class="kv total"><span>' + L('총 결제금액', 'Total to pay') + '</span><b>' + money(payable) + '</b></div>'
     + '</div>'
-    + '<p class="caption" id="pay-fee-base-note">' + L('구매자 수수료 3% 포함 · PG·에스크로 수수료는 구매자 결제총액(' + money(payable) + ' = 낙찰가 × 1.03) 기준으로 계산됩니다 · 판매자 수수료 5%(최소 ₩2,000)는 판매자 정산에서 차감됩니다.', 'Includes 3% buyer fee · PG·escrow fees are computed on the buyer payment total (' + money(payable) + ' = winning bid × 1.03) · The 5% seller fee (min ₩2,000) is deducted from the seller payout.', '購入者手数料3%込み · PG・エスクロー手数料は購入者の支払総額（' + money(payable) + ' ＝ 落札価格 × 1.03）を基準に計算されます · 出品者手数料5%（最低₩2,000）は出品者の精算から差し引かれます。', '含买家手续费 3% · PG·担保交易手续费按买家支付总额（' + money(payable) + ' = 成交价 × 1.03）计算 · 卖家手续费 5%（最低 ₩2,000）从卖家结算中扣除。') + '</p>'
+    + '<p class="caption" id="pay-fee-base-note">' + L('구매자 수수료 3% 포함 · PG·에스크로 수수료는 구매자 결제총액(' + money(payable) + ' = 낙찰가 × 1.03) 기준으로 계산됩니다 · 판매자 수수료 5.5%(구독 시 4% · 최소 ₩2,000)는 판매자 정산에서 차감됩니다.', 'Includes 3% buyer fee · PG·escrow fees are computed on the buyer payment total (' + money(payable) + ' = winning bid × 1.03) · The 5.5% seller fee (4% when subscribed · min ₩2,000) is deducted from the seller payout.', '購入者手数料3%込み · PG・エスクロー手数料は購入者の支払総額（' + money(payable) + ' ＝ 落札価格 × 1.03）を基準に計算されます · 出品者手数料5.5%（購読時4%・最低₩2,000）は出品者の精算から差し引かれます。', '含买家手续费 3% · PG·担保交易手续费按买家支付总额（' + money(payable) + ' = 成交价 × 1.03）计算 · 卖家手续费 5.5%（订阅时 4% · 最低 ₩2,000）从卖家结算中扣除。') + '</p>'
     + '<div class="pay-method"><span>' + L('결제 수단', 'Payment method') + '</span><b>' + L('신한카드 •••• 4821', 'Shinhan Card •••• 4821') + '</b></div>'
     + pgMiniGuideHTML(p)
     + '<label class="check"><input type="checkbox" id="agree"' + (agreed ? ' checked' : '') + '><span>' + L('에스크로 결제 안내와 통신판매중개자 고지(톡땅은 거래 당사자가 아닙니다)를 확인했습니다.', 'I have read the escrow notice and the intermediary disclosure (톡땅 is not a party to the transaction).') + '</span></label>'
@@ -5457,6 +6039,8 @@ function renderSheet(){
     root.innerHTML = verifyBankSheetHTML();
   } else if (S.sheet.type === 'proshop'){
     root.innerHTML = proShopSheetHTML();
+  } else if (S.sheet.type === 'proshopCsv'){
+    root.innerHTML = proShopCsvSheetHTML();
   } else if (S.sheet.type === 'sellerpro'){
     root.innerHTML = sellerProSheetHTML();
   } else if (S.sheet.type === 'auth'){
@@ -5892,9 +6476,10 @@ function runActionEl(el){
       render();
       break;
     case 'open-market': {
-      var mkid = el.getAttribute('data-market') === 'premium' ? 'premium' : 'used';
+      var mkmRaw = el.getAttribute('data-market');
+      var mkid = (mkmRaw === 'premium' || mkmRaw === 'proshop') ? mkmRaw : 'used';
       S.endConfirm = false; S.resetConfirm = false; S.sheet = null;
-      S.marketCat = 'all'; S.marketSort = 'ending'; S.query = '';
+      S.marketCat = 'all'; S.marketSort = 'ending'; S.query = ''; S.marketShop = 'all';
       S.view = { name: 'market', id: mkid };
       render();
       break;
@@ -5907,6 +6492,49 @@ function runActionEl(el){
       S.marketSort = el.getAttribute('data-sort') || 'ending';
       render();
       break;
+    case 'shop-filter': {
+      var shf = el.getAttribute('data-shop') || 'all';
+      S.marketShop = (shf === 'all' || proShopShopById(shf)) ? shf : 'all';
+      S.marketCat = 'all';
+      render();
+      break;
+    }
+    case 'open-proshop-csv':
+      S.proshopCsvPreview = null;
+      S.sheet = { type: 'proshopCsv' };
+      renderSheet();
+      break;
+    case 'proshop-csv-fill-sample':
+      S.proshopCsv = proShopCsvSample();
+      S.proshopCsvPreview = null;
+      renderSheet();
+      break;
+    case 'proshop-csv-template': {
+      var dlOk = downloadProShopCsvSample();
+      toast(dlOk ? L('샘플 CSV 양식을 다운로드했습니다 (UTF-8 BOM · 엑셀 호환)', 'Sample CSV template downloaded (UTF-8 BOM · Excel ready)', 'サンプルCSV様式をダウンロードしました（UTF-8 BOM・Excel対応）', '已下载示例 CSV 模板（UTF-8 BOM · 兼容 Excel）') : L('이 환경에서는 파일 다운로드를 지원하지 않습니다.', 'File download is not available in this environment.', 'この環境ではファイルダウンロードに対応していません。', '当前环境不支持文件下载。'), 2400);
+      break;
+    }
+    case 'proshop-csv-parse': {
+      var csvInp = document.getElementById('proshop-csv-input');
+      var csvVal = (csvInp && typeof csvInp.value === 'string' && csvInp.value.length) ? csvInp.value : (S.proshopCsv != null ? S.proshopCsv : proShopCsvSample());
+      S.proshopCsv = csvVal;
+      S.proshopCsvPreview = parseProShopCsv(csvVal);
+      if (S.sheet && S.sheet.type === 'proshopCsv') renderSheet();
+      break;
+    }
+    case 'proshop-csv-import': {
+      var imported = importProShopCsvRows();
+      if (imported > 0){
+        S.sheet = null;
+        S.marketShop = 'all'; S.marketCat = 'all'; S.marketSort = 'ending'; S.query = '';
+        S.view = { name: 'market', id: 'proshop' };
+        render();
+        toast(L(imported + '개 상품을 프로샵 진열대에 등록했습니다', imported + ' items registered on the PRO SHOP showcase', imported + '件の商品をプロショップ陳列棚に登録しました', '已将 ' + imported + ' 件商品登记到专业店铺陈列架'), 3000);
+      } else {
+        toast(L('등록할 정상 행이 없습니다. 오류 행을 확인해 주세요.', 'No valid rows to register. Check the error rows.', '登録できる正常な行がありません。エラー行を確認してください。', '没有可登记的正常行，请检查错误行。'), 2600);
+      }
+      break;
+    }
     case 'open-item':
       S.endConfirm = false;
       S.termTab = 'media';
@@ -6290,7 +6918,7 @@ function runActionEl(el){
         toast(L('PRO SHOP을 해지했습니다 — 사업자 배지와 전용 스토어가 꺼집니다', 'PRO SHOP turned off — business badge and store are now off', 'PRO SHOP を解約しました — 事業者バッジと専用ストアがオフになります', '已关闭 PRO SHOP — 商家徽章与专属店铺已关闭'), 2600);
       } else {
         proShopActivate();
-        toast([L('PRO SHOP 셀러 스토어를 시작했습니다 — 파운딩 셀러 첫 3개월 무료', 'PRO SHOP Seller Store activated — first 3 months free for founding sellers', 'PRO SHOP セラーストアを開始しました — ファウンディングセラー初回3か月無料', '已开通 PRO SHOP 卖家店铺 — 创始卖家前 3 个月免费'), L('판매자 수수료는 5%로 동일합니다 (할인 없음)', 'Seller fee stays the same at 5% (no discount)', '出品者手数料は5%のままです（割引なし）', '卖家手续费保持 5% 不变（无折扣）')], 3000);
+        toast([L('PRO SHOP 셀러 스토어를 시작했습니다 — 파운딩 셀러 첫 3개월 무료', 'PRO SHOP Seller Store activated — first 3 months free for founding sellers', 'PRO SHOP セラーストアを開始しました — ファウンディングセラー初回3か月無料', '已开通 PRO SHOP 卖家店铺 — 创始卖家前 3 个月免费'), L('판매자 수수료가 5.5% → 4%로 할인됩니다', 'Seller fee drops from 5.5% to 4%', '出品者手数料が5.5% → 4%に割引されます', '卖家手续费由 5.5% 降至 4%')], 3000);
       }
       render();
       break;
@@ -6302,10 +6930,19 @@ function runActionEl(el){
     case 'toggle-sellerpro': {
       if (S.sellerPro){
         sellerProDeactivate();
-        toast(L('셀러 프로를 해지했습니다 — 무료 부스트 잔여가 초기화됩니다', 'Seller Pro turned off — free boost counts reset', 'セラープロを解約しました — 無料ブースト残数はリセットされます', '已关闭卖家专业版 — 免费推广剩余次数已重置'), 2600);
+        toast(L('셀러 프로를 해지했습니다 — 올인원 부스트 잔여가 초기화됩니다', 'Seller Pro turned off — All-in-one boost counts reset', 'セラープロを解約しました — オールインブースト残数はリセットされます', '已关闭卖家专业版 — 全能推广剩余次数已重置'), 2600);
       } else {
         sellerProActivate();
-        toast([L('셀러 프로를 시작했습니다 — ₩9,900/월 (평생권·연간권 없음)', 'Seller Pro activated — ₩9,900/mo (no lifetime or annual pass)', 'セラープロを開始しました — ₩9,900/月（永久・年額パスなし）', '已开通卖家专业版 — ₩9,900/月（无终身·年费套餐）'), L('골드 부스트 1회 · 푸시 부스트 1회 무료 (월 한도 1/1)', 'Gold boost 1 free · Push boost 1 free (monthly 1/1)', 'ゴールドブースト1回・プッシュブースト1回無料（月上限1/1）', '黄金推广 1 次 · 推送推广 1 次免费（月限 1/1）')], 3000);
+        toast([L('셀러 프로를 시작했습니다 — ₩9,900/월 (평생권·연간권 없음)', 'Seller Pro activated — ₩9,900/mo (no lifetime or annual pass)', 'セラープロを開始しました — ₩9,900/月（永久・年額パスなし）', '已开通卖家专业版 — ₩9,900/月（无终身·年费套餐）'), L('올인원 부스트(₩6,900) 월 2회 무료 · 판매 수수료 5.5% → 4%', 'All-in-one Boost Bundle (₩6,900) free 2×/mo · seller fee 5.5% → 4%', 'オールインブースト（₩6,900）月2回無料・出品者手数料 5.5% → 4%', '全能推广套餐（₩6,900）每月免费 2 次 · 卖家手续费 5.5% → 4%')], 3000);
+      }
+      render();
+      break;
+    }
+    case 'use-sellerpro-bundle': {
+      if (sellerProUseBoost('bundle')){
+        toast(L('올인원 부스트 무료 1회를 사용했습니다 — 잔여 ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + ' (₩6,900 상당 · 골드 쇼케이스+푸시 번들)', 'Used 1 free All-in-one Boost — ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + ' left (₩6,900 value · Gold Showcase + Push bundle)', 'オールインブースト無料1回を使用 — 残り ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + '（₩6,900相当・ゴールドショーケース＋プッシュのバンドル）', '已使用 1 次免费全能推广 — 剩余 ' + S.sellerProBundleLeft + '/' + SELLER_PRO_BUNDLE_MONTHLY + '（价值 ₩6,900 · 黄金橱窗+推送套餐）'), 2600);
+      } else {
+        toast(L('이번 달 무료 올인원 부스트를 모두 사용했습니다 (0/' + SELLER_PRO_BUNDLE_MONTHLY + ')', 'All free All-in-one boosts used this month (0/' + SELLER_PRO_BUNDLE_MONTHLY + ')', '今月の無料オールインブーストは使い切りました（0/' + SELLER_PRO_BUNDLE_MONTHLY + '）', '本月免费全能推广已用完（0/' + SELLER_PRO_BUNDLE_MONTHLY + '）'), 2400);
       }
       render();
       break;
@@ -6478,12 +7115,30 @@ document.addEventListener('input', function(e){
     if (isFinite(pgDigits) && pgDigits > 0){ S.pgSimAmt = pgDigits; refreshPgSim(); }
   } else if (t.id === 'proshop-csv'){
     S.bulkCsv = t.value;
+  } else if (t.id === 'proshop-csv-input'){
+    S.proshopCsv = t.value;
   }
 });
 
 document.addEventListener('change', function(e){
   var t = e.target;
   if (!t || !t.id) return;
+  if (t.id === 'proshop-csv-file'){
+    var csvFile = t.files && t.files[0];
+    if (csvFile){
+      try {
+        var csvReader = new FileReader();
+        csvReader.onload = function(){
+          S.proshopCsv = String(csvReader.result || '');
+          S.proshopCsvPreview = parseProShopCsv(S.proshopCsv);
+          if (S.sheet && S.sheet.type === 'proshopCsv') renderSheet();
+        };
+        csvReader.readAsText(csvFile, 'utf-8');
+      } catch (err){ toast(L('CSV 파일을 읽지 못했습니다.', 'Could not read the CSV file.', 'CSVファイルを読み込めませんでした。', '无法读取 CSV 文件。'), 2600); }
+    }
+    t.value = '';
+    return;
+  }
   if (t.id === 'reg-photo'){
     var f = t.files && t.files[0];
     handlePhoto(f);
