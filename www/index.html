@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.27">
+<meta name="app-version" content="1.0.28">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1206,7 +1206,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-plan-compare .caption{font-size:11px; line-height:1.45}
 #pg-sim-sub-on{color:#93C7A3; display:flex; align-items:flex-start; gap:5px; line-height:1.4}
 
-/* ---------- v1.0.27 PRO SHOP arcade film + 3-second department-store entrance ---------- */
+/* ---------- v1.0.28 PRO SHOP 10s 30fps entrance film (v1.0.27 arcade film stays for background loops) ---------- */
 .market-card-fallback.proshop{background-image:linear-gradient(180deg, rgb(8 17 34 / .28), rgb(8 17 34 / .6)), url('tokttang-proshop-arcade-poster.jpg')}
 .market-card-shade.proshop{position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(145deg, rgb(8 17 34 / .6) 0%, rgb(8 17 34 / .24) 46%, rgb(212 175 55 / .16) 100%), linear-gradient(180deg, rgb(8 17 34 / .04) 28%, rgb(8 17 34 / .86) 100%)}
 .market-card-proshop .market-card-deco{z-index:1}
@@ -1216,11 +1216,11 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-hero-top, .ps-hero-body{position:relative; z-index:2}
 #entrance-root{position:relative; z-index:80}
 .ps-entrance{position:fixed; inset:0; z-index:9999; background:#060D1C; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#F8F3E6}
-.ps-entrance-poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; animation:psEntranceZoom 3.2s ease-out both}
-.ps-entrance-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; background:transparent; pointer-events:none; animation:psEntranceZoom 3.2s ease-out both}
-@keyframes psEntranceZoom{from{transform:scale(1.0)} to{transform:scale(1.12)}}
+.ps-entrance-poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; animation:psEntranceZoom 10s ease-out both}
+.ps-entrance-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; background:transparent; pointer-events:none; animation:psEntranceZoom 10s ease-out both}
+@keyframes psEntranceZoom{from{transform:scale(1.0)} to{transform:scale(1.06)}}
 .ps-entrance-vignette{position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(ellipse at 50% 42%, transparent 22%, rgb(8 17 34 / .55) 72%, rgb(4 9 20 / .94) 100%), linear-gradient(180deg, rgb(8 17 34 / .5) 0%, rgb(8 17 34 / .14) 40%, rgb(8 17 34 / .8) 100%)}
-.ps-entrance-glow{position:absolute; inset:0; z-index:3; pointer-events:none; background:radial-gradient(ellipse at 50% 58%, rgb(240 204 92 / .55) 0%, rgb(212 175 55 / .22) 30%, transparent 62%); opacity:0; animation:psEntranceGlow 3s ease-out both}
+.ps-entrance-glow{position:absolute; inset:0; z-index:3; pointer-events:none; background:radial-gradient(ellipse at 50% 58%, rgb(240 204 92 / .5) 0%, rgb(212 175 55 / .2) 30%, transparent 62%); opacity:0; animation:psEntranceGlow 4.5s ease-out both}
 @keyframes psEntranceGlow{0%{opacity:0} 18%{opacity:.15} 62%{opacity:.95} 100%{opacity:.55}}
 .ps-doorway{position:absolute; inset:0; z-index:4; pointer-events:none}
 .ps-door{position:absolute; top:0; bottom:0; width:51%; background:linear-gradient(180deg, #0D1B35 0%, #081122 52%, #060D1C 100%); box-shadow:inset 0 0 0 1px rgb(212 175 55 / .45), inset 0 0 70px rgb(0 0 0 / .6); will-change:transform}
@@ -1237,14 +1237,14 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-door-seam{position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px; background:linear-gradient(180deg, transparent, #F0CC5C 18%, #D4AF37 82%, transparent); box-shadow:0 0 18px rgb(240 204 92 / .8); animation:psDoorSeam 2.3s ease-out .32s both}
 @keyframes psDoorSeam{0%{opacity:1} 40%{opacity:.8} 100%{opacity:0}}
 .ps-entrance-center{position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 24px; text-align:center; pointer-events:none; margin-top:-4vh}
+.ps-entrance-center::before{content:''; position:absolute; left:50%; top:56%; width:min(440px, 132vw); height:min(390px, 48vh); transform:translate(-50%,-50%); z-index:-1; pointer-events:none; border-radius:999px; background:radial-gradient(ellipse at 50% 50%, rgb(6 13 28 / .74) 0%, rgb(6 13 28 / .48) 46%, transparent 74%)}
 .ps-entrance-emblem{width:66px; height:66px; border-radius:999px; border:1px solid rgb(240 204 92 / .75); background:radial-gradient(circle at 50% 35%, #132446, #081122 72%); box-shadow:0 0 0 4px rgb(8 17 34 / .5), 0 0 26px rgb(212 175 55 / .45); display:flex; align-items:center; justify-content:center; overflow:hidden}
 .ps-entrance-emblem img{width:100%; height:100%; object-fit:cover; display:block}
 .ps-entrance-kicker{font-size:9px; letter-spacing:.28em; color:rgb(240 204 92 / .85); margin-top:4px}
 .ps-entrance-title{font-family:var(--serif); font-weight:800; font-size:32px; line-height:1.08; color:#F8F3E6; letter-spacing:-.01em; text-shadow:0 6px 30px rgb(0 0 0 / .7)}
 .ps-entrance-sub{font-family:var(--serif); font-size:15px; letter-spacing:.34em; color:#F0CC5C; text-shadow:0 2px 16px rgb(0 0 0 / .7); padding-left:.34em}
 .ps-entrance-bar{width:172px; height:2px; margin-top:10px; border-radius:999px; background:rgb(248 243 230 / .18); overflow:hidden}
-.ps-entrance-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, #D4AF37, #F0CC5C); box-shadow:0 0 12px rgb(240 204 92 / .8); animation:psEntranceBar 3s linear both}
-@keyframes psEntranceBar{from{width:0} to{width:100%}}
+.ps-entrance-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, #D4AF37, #F0CC5C); box-shadow:0 0 12px rgb(240 204 92 / .8); transition:width .12s linear; will-change:width}
 .ps-entrance-controls{position:absolute; right:14px; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); z-index:6; display:flex; align-items:center; gap:8px}
 .ps-entrance-btn{min-height:44px; border-radius:999px; border:1px solid rgb(212 175 55 / .55); background:rgb(8 17 34 / .72); color:#F8F3E6; font-family:inherit; font-size:12px; padding:0 14px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
 .ps-sound-btn{width:44px; padding:0; font-size:16px}
@@ -1252,13 +1252,13 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-entrance-btn:focus-visible{outline:2px solid #F0CC5C; outline-offset:2px}
 @media (max-width:359px){ .ps-entrance-title{font-size:28px} .ps-entrance-sub{font-size:13px} .ps-entrance-emblem{width:58px; height:58px} }
 @media (prefers-reduced-motion: reduce){
-  .ps-entrance-poster, .ps-entrance-video{animation:none; transform:scale(1.04)}
+  .ps-entrance-poster, .ps-entrance-video{animation:none; transform:scale(1)}
   .ps-door, .ps-door-seam, .ps-entrance-glow{animation:none}
   .ps-door-left{transform:translateX(-104%)}
   .ps-door-right{transform:translateX(104%)}
   .ps-door-seam{opacity:0}
   .ps-entrance-glow{opacity:.4}
-  .ps-entrance-bar i{animation-duration:.01ms; animation-delay:0s; width:100%}
+  .ps-entrance-bar i{transition:none}
 }
 </style>
 </head>
@@ -1267,7 +1267,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
   <div class="splash-inner">
     <img id="splash-logo" class="splash-mark" alt="톡땅" width="176" height="176">
     <div class="splash-brand">톡땅</div>
-    <div class="splash-tag">톡 누르면, 땅!</div>
+    <div class="splash-tag">숨은 가치를 찾다</div>
     <div class="splash-bar"><i></i></div>
   </div>
 </div>
@@ -3136,7 +3136,7 @@ function rootBackAgain(){
   return false;
 }
 function handleBack(fromNative){
-  // v1.0.27: while the 3s PRO SHOP entrance is playing, back closes only the entrance and stays on the PRO SHOP main.
+  // v1.0.27+: while the PRO SHOP entrance film is playing, back closes only the entrance and stays on the PRO SHOP main.
   if (typeof PS_ENTRANCE !== 'undefined' && PS_ENTRANCE.active){ finishProShopEntrance('back'); return true; }
   // ① open sheet / popup / modal → close only that sheet
   if (S.sheet){
@@ -3426,7 +3426,7 @@ function authSheetHTML(){
   return '<div class="scrim popup">'
     + '<div class="sheet popup" role="dialog" aria-modal="true" aria-label="' + esc(L('톡땅 시작하기', 'Welcome to 톡땅', '톡땅 を始める', '开始使用 톡땅')) + '">'
     + '<div class="sheet-head"><h2>' + L('톡땅 시작하기', 'Welcome to 톡땅', '톡땅 を始める', '开始使用 톡땅') + '</h2><button type="button" class="icon-btn" data-action="auth-skip" aria-label="' + L('닫기', 'Close', '閉じる', '关闭') + '">' + ic('x', 22) + '</button></div>'
-    + '<div class="popup-brand"><img class="popup-brand-mark" src="' + LOGO_MARK_URI + '" alt=""><div><b class="popup-brand-name">톡땅</b><span class="popup-brand-slogan">톡 누르면, 땅!</span></div></div>'
+    + '<div class="popup-brand"><img class="popup-brand-mark" src="' + LOGO_MARK_URI + '" alt=""><div><b class="popup-brand-name">톡땅</b><span class="popup-brand-slogan">숨은 가치를 찾다</span></div></div>'
     + '<p class="caption">' + L('닉네임을 입력하고 시작하세요.', 'Enter a nickname to get started.', 'ニックネームを入力して始めましょう。', '入力昵称即可开始。') + '</p>'
     + '<label class="field-label" for="auth-name">' + L('닉네임', 'Nickname', 'ニックネーム', '昵称') + '</label>'
     + '<input id="auth-name" class="field" type="text" maxlength="20" autocomplete="off" placeholder="' + esc(L('예: 재민', 'e.g. Jaemin', '例: ジェミン', '例：小明')) + '" value="' + esc(S.authName || '') + '">'
@@ -3938,7 +3938,7 @@ function proShopBannerHTML(){
     + '<div class="ps-hero-body">'
     + '<span class="ps-hero-kicker">PRO SHOP DEPARTMENT STORE · 기획전</span>'
     + '<h1 class="ps-hero-title">톡땅 프로샵</h1>'
-    + '<p class="ps-hero-sub">' + esc(L('사업자 인증 브랜드가 직접 등록한 디지털 백화점 · 기획전 「신뢰의 진열대」 — 7일 청약철회·반품 보장', 'A digital department store run by verified business brands · 7-day withdrawal & return guarantee', '事業者認証ブランドが直接出品するデジタル百貨店・7日契約撤回・返品保証', '由认证商家品牌直接发布的数字百货 · 7 日撤回·退货保障')) + '</p>'
+    + '<p class="ps-hero-sub">' + esc(L('사업자 인증 브랜드가 직접 등록한 디지털 백화점 · 기획전 「검증된 컬렉션」 — 7일 청약철회·반품 보장', 'A digital department store run by verified business brands · 7-day withdrawal & return guarantee', '事業者認証ブランドが直接出品するデジタル百貨店・7日契約撤回・返品保証', '由认证商家品牌直接发布的数字百货 · 7 日撤回·退货保障')) + '</p>'
     + '<div class="ps-hero-stats">'
     +   '<span class="ps-hero-stat"><b>' + PRO_SHOP_SHOPS.length + '</b> ' + esc(L('입점 브랜드', 'brands', '入店ブランド', '入驻品牌')) + '</span>'
     +   '<span class="ps-hero-stat"><b>' + list.length + '</b> ' + esc(L('진열 상품', 'items', '陳列商品', '在售商品')) + '</span>'
@@ -4039,17 +4039,22 @@ function renderProShopMarket(){
     + '<div id="proshop-feed" class="ps-feed">' + proShopShelfHTML() + '</div>'
     + proShopLegalHTML();
 }
-/* ---------- v1.0.27 PRO SHOP arcade film + 3-second department-store entrance ---------- */
-var PROSHOP_ENTRANCE_MS = 3000;
-var PROSHOP_ENTRANCE_VOLUME = 0.6;
+/* ---------- v1.0.28 PRO SHOP 10s 30fps entrance film (non-looping runway audio) + v1.0.27 arcade film for background loops ---------- */
 var PROSHOP_ARCADE_VIDEO = 'tokttang-proshop-arcade.mp4';
 var PROSHOP_ARCADE_POSTER = 'tokttang-proshop-arcade-poster.jpg';
-var PS_ENTRANCE = { active: false, timer: null, soundOn: true, video: null, fallbackMuted: false, starts: 0, lastReason: '' };
+var PROSHOP_ENTRANCE_VIDEO = 'tokttang-proshop-entrance-10s.mp4';
+var PROSHOP_ENTRANCE_POSTER = 'tokttang-proshop-entrance-10s-poster.jpg';
+var PROSHOP_ENTRANCE_MS = 10800;           /* safe timeout fallback (~10.8s) if the video's ended event never fires */
+var PROSHOP_ENTRANCE_DURATION_MS = 10000;  /* progress-bar fallback when metadata/play stalls */
+var PROSHOP_ENTRANCE_VOLUME = 0.6;
+var PROSHOP_ENTRANCE_TICK_MS = 80;
+var PROSHOP_ENTRANCE_ERROR_MS = 2400;      /* poster-only fallback hold if the film fails to load */
+var PS_ENTRANCE = { active: false, timer: null, ticker: null, errorTimer: null, soundOn: true, video: null, fallbackMuted: false, starts: 0, lastReason: '', durationMs: 10000, startTs: 0, progress: 0 };
 function proShopEntranceHTML(){
   var soundOn = PS_ENTRANCE.soundOn !== false;
   return '<div id="proshop-entrance" class="ps-entrance" role="dialog" aria-modal="true" aria-label="' + esc(L('톡땅 프로샵 입장', '톡땅 PRO SHOP entrance', '톡땅 プロショップ入場', '톡땅 专业店铺入场')) + '">'
-    + '<img class="ps-entrance-poster" src="' + PROSHOP_ARCADE_POSTER + '" alt="" aria-hidden="true">'
-    + '<video id="proshop-entrance-video" class="ps-entrance-video" src="' + PROSHOP_ARCADE_VIDEO + '" poster="' + PROSHOP_ARCADE_POSTER + '" playsinline webkit-playsinline preload="auto" aria-hidden="true" disableRemotePlayback></video>'
+    + '<img class="ps-entrance-poster" src="' + PROSHOP_ENTRANCE_POSTER + '" alt="" aria-hidden="true">'
+    + '<video id="proshop-entrance-video" class="ps-entrance-video" src="' + PROSHOP_ENTRANCE_VIDEO + '" poster="' + PROSHOP_ENTRANCE_POSTER + '" playsinline webkit-playsinline preload="auto" aria-hidden="true" disableRemotePlayback></video>'
     + '<div class="ps-entrance-vignette" aria-hidden="true"></div>'
     + '<div class="ps-entrance-glow" aria-hidden="true"></div>'
     + '<div class="ps-doorway" aria-hidden="true"><span class="ps-door ps-door-left"></span><span class="ps-door ps-door-right"></span><span class="ps-door-seam"></span></div>'
@@ -4057,7 +4062,7 @@ function proShopEntranceHTML(){
     +   '<span class="ps-entrance-emblem"><img src="' + LOGO_MARK_URI + '" alt=""></span>'
     +   '<span class="ps-entrance-kicker">TOKTTANG DEPARTMENT STORE · PARIS ARCADE</span>'
     +   '<strong class="ps-entrance-title">톡땅 프로샵</strong>'
-    +   '<span class="ps-entrance-sub">신뢰의 진열대</span>'
+    +   '<span class="ps-entrance-sub">검증된 컬렉션</span>'
     +   '<span class="ps-entrance-bar" aria-hidden="true"><i id="proshop-entrance-progress"></i></span>'
     + '</div>'
     + '<div class="ps-entrance-controls">'
@@ -4068,6 +4073,70 @@ function proShopEntranceHTML(){
 }
 function proShopEntranceVideoEl(){
   try { return document.getElementById('proshop-entrance-video'); } catch (e) { return null; }
+}
+function proShopEntranceProgressEl(){
+  try { return document.getElementById('proshop-entrance-progress'); } catch (e) { return null; }
+}
+function proShopEntranceDuration(vd){
+  try {
+    if (vd && typeof vd.duration === 'number' && isFinite(vd.duration) && vd.duration > 0.2) return vd.duration * 1000;
+  } catch (e) {}
+  return PS_ENTRANCE.durationMs || PROSHOP_ENTRANCE_DURATION_MS;
+}
+function proShopEntranceProgress(vd){
+  vd = vd || PS_ENTRANCE.video || proShopEntranceVideoEl();
+  var p = -1;
+  try {
+    if (vd && typeof vd.duration === 'number' && isFinite(vd.duration) && vd.duration > 0.2 && typeof vd.currentTime === 'number' && isFinite(vd.currentTime) && vd.currentTime > 0){
+      p = vd.currentTime / vd.duration;
+    }
+  } catch (e) {}
+  if (!(p >= 0)){
+    var elapsed = Date.now() - (PS_ENTRANCE.startTs || Date.now());
+    var total = proShopEntranceDuration(vd);
+    p = total > 0 ? elapsed / total : 1;
+  }
+  if (!isFinite(p) || p < 0) p = 0;
+  if (p > 1) p = 1;
+  return p;
+}
+function proShopEntranceSyncBar(vd){
+  if (!PS_ENTRANCE.active) return 0;
+  var p = proShopEntranceProgress(vd);
+  PS_ENTRANCE.progress = p;
+  try {
+    var bar = proShopEntranceProgressEl();
+    if (bar && bar.style) bar.style.width = (Math.round(p * 1000) / 10) + '%';
+  } catch (e) {}
+  return p;
+}
+function proShopEntranceOnEnded(){
+  if (PS_ENTRANCE.active) finishProShopEntrance('ended');
+}
+/* v1.0.28: if the 10s film cannot load (e.g. Pickle mini-app where .mp4 is excluded), keep the poster entrance briefly then close. */
+function proShopEntranceOnError(){
+  if (!PS_ENTRANCE.active) return;
+  if (PS_ENTRANCE.errorTimer){ try { clearTimeout(PS_ENTRANCE.errorTimer); } catch (e) {} }
+  PS_ENTRANCE.errorTimer = setTimeout(function(){ if (PS_ENTRANCE.active) finishProShopEntrance('error'); }, PROSHOP_ENTRANCE_ERROR_MS);
+}
+function proShopEntranceOnTimeUpdate(){
+  if (PS_ENTRANCE.active) proShopEntranceSyncBar();
+}
+function proShopEntranceOnMeta(){
+  var vd = PS_ENTRANCE.video || proShopEntranceVideoEl();
+  try {
+    if (vd && typeof vd.duration === 'number' && isFinite(vd.duration) && vd.duration > 0.2) PS_ENTRANCE.durationMs = vd.duration * 1000;
+  } catch (e) {}
+  if (PS_ENTRANCE.active) proShopEntranceSyncBar(vd);
+}
+function proShopEntranceAttach(vd){
+  if (!vd || !vd.addEventListener) return false;
+  try { vd.addEventListener('ended', proShopEntranceOnEnded); } catch (e) {}
+  try { vd.addEventListener('timeupdate', proShopEntranceOnTimeUpdate); } catch (e) {}
+  try { vd.addEventListener('loadedmetadata', proShopEntranceOnMeta); } catch (e) {}
+  try { vd.addEventListener('durationchange', proShopEntranceOnMeta); } catch (e) {}
+  try { vd.addEventListener('error', proShopEntranceOnError); } catch (e) {}
+  return true;
 }
 function proShopEntranceFallbackMute(vd){
   PS_ENTRANCE.fallbackMuted = true;
@@ -4086,8 +4155,10 @@ function proShopEntranceFallbackMute(vd){
 function proShopEntrancePlay(vd){
   if (!vd) return false;
   try { vd.playsInline = true; } catch (e) {}
-  try { vd.loop = true; } catch (e) {}
+  try { vd.loop = false; } catch (e) {}
+  try { if (vd.removeAttribute) vd.removeAttribute('loop'); } catch (e) {}
   try { vd.volume = PROSHOP_ENTRANCE_VOLUME; } catch (e) {}
+  try { if (typeof vd.duration === 'number' && isFinite(vd.duration) && vd.duration > 0.2) PS_ENTRANCE.durationMs = vd.duration * 1000; } catch (e) {}
   if (PS_ENTRANCE.soundOn === false){
     try { vd.muted = true; vd.defaultMuted = true; } catch (e) {}
     try { if (vd.setAttribute) vd.setAttribute('muted', ''); } catch (e) {}
@@ -4111,6 +4182,18 @@ function proShopEntrancePlay(vd){
 }
 function clearProShopEntranceTimer(){
   if (PS_ENTRANCE.timer){ try { clearTimeout(PS_ENTRANCE.timer); } catch (e) {} PS_ENTRANCE.timer = null; }
+  if (PS_ENTRANCE.errorTimer){ try { clearTimeout(PS_ENTRANCE.errorTimer); } catch (e) {} PS_ENTRANCE.errorTimer = null; }
+}
+function clearProShopEntranceTicker(){
+  if (PS_ENTRANCE.ticker){ try { clearInterval(PS_ENTRANCE.ticker); } catch (e) {} PS_ENTRANCE.ticker = null; }
+}
+function startProShopEntranceTicker(){
+  clearProShopEntranceTicker();
+  try {
+    PS_ENTRANCE.ticker = setInterval(function(){
+      if (PS_ENTRANCE.active) proShopEntranceSyncBar();
+    }, PROSHOP_ENTRANCE_TICK_MS);
+  } catch (e) { PS_ENTRANCE.ticker = null; }
 }
 function stopProShopEntranceVideo(vd){
   vd = vd || PS_ENTRANCE.video || proShopEntranceVideoEl();
@@ -4124,25 +4207,34 @@ function stopProShopEntranceVideo(vd){
 }
 function finishProShopEntrance(reason){
   clearProShopEntranceTimer();
+  clearProShopEntranceTicker();
   stopProShopEntranceVideo();
   PS_ENTRANCE.active = false;
   PS_ENTRANCE.lastReason = reason || '';
+  PS_ENTRANCE.progress = 0;
   try { var root = document.getElementById('entrance-root'); if (root) root.innerHTML = ''; } catch (e) {}
 }
 function startProShopEntrance(){
   clearProShopEntranceTimer();
+  clearProShopEntranceTicker();
   stopProShopEntranceVideo();
   PS_ENTRANCE.active = true;
   PS_ENTRANCE.fallbackMuted = false;
   PS_ENTRANCE.starts = (PS_ENTRANCE.starts || 0) + 1;
   PS_ENTRANCE.lastReason = '';
+  PS_ENTRANCE.progress = 0;
+  PS_ENTRANCE.durationMs = PROSHOP_ENTRANCE_DURATION_MS;
+  PS_ENTRANCE.startTs = Date.now();
   try {
     var root = document.getElementById('entrance-root');
     if (root) root.innerHTML = proShopEntranceHTML();
   } catch (e) {}
   var vd = proShopEntranceVideoEl();
   PS_ENTRANCE.video = vd;
+  proShopEntranceAttach(vd);
   proShopEntrancePlay(vd);
+  proShopEntranceSyncBar(vd);
+  startProShopEntranceTicker();
   PS_ENTRANCE.timer = setTimeout(function(){ finishProShopEntrance('timeout'); }, PROSHOP_ENTRANCE_MS);
   return true;
 }
@@ -4180,6 +4272,23 @@ function toggleProShopEntranceSound(){
   } catch (e) {}
   return on;
 }
+/* v1.0.28: backgrounding the app (visibilitychange hidden) closes the entrance and stops the film audio immediately. */
+function proShopEntranceOnVisibility(){
+  try {
+    if (PS_ENTRANCE.active && (document.hidden || document.visibilityState === 'hidden' || document.webkitHidden)) finishProShopEntrance('hidden');
+  } catch (e) {}
+}
+try {
+  if (typeof document !== 'undefined' && document && document.addEventListener){
+    document.addEventListener('visibilitychange', proShopEntranceOnVisibility);
+    document.addEventListener('webkitvisibilitychange', proShopEntranceOnVisibility);
+  }
+} catch (e) {}
+try {
+  if (typeof window !== 'undefined' && window && window.addEventListener){
+    window.addEventListener('pagehide', function(){ try { if (PS_ENTRANCE.active) finishProShopEntrance('pagehide'); } catch (e) {} });
+  }
+} catch (e) {}
 /* ---------- v1.0.26 PRO SHOP CSV bulk registration (client-side parse + localStorage) ---------- */
 var PROSHOP_CSV_ALIASES = {
   title: ['상품명', '제목', 'title', 'name', '상품'],
@@ -4453,7 +4562,7 @@ function renderHome(){
     + exploreTabsHTML()
     + '<header class="hero home-hero">'
     + '<div class="hero-row"><h1 class="brand"><img class="brand-mark" src="' + LOGO_MARK_URI + '" alt="">' + L('톡땅', '톡땅', '톡땅', '톡땅') + '</h1><span class="pill-test">' + L('테스트 버전', 'Test build', 'テスト版', '测试版') + '</span></div>'
-    + '<p class="hero-sub">' + esc(L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p>'
+    + '<p class="hero-sub">' + esc(L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p>'
     + '</header>'
     + heroCinemaHTML()
     + categoryStripHTML()
@@ -5311,7 +5420,7 @@ function shareSvg(it, now){
   var catLine = catName(it.cat) + ' · ' + condLabel(it.cond);
   var remTxt = live ? (L('마감까지 ', 'Ends in ') + fmtDur(Math.max(0, it.endsAt - now))) : L('경매 종료', 'Auction ended');
   var brand = L('톡땅', '톡땅');
-  var slogan = L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
+  var slogan = L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
 
   var titleTxt = titleLines.map(function(line, i){
     return '<text x="90" y="' + (856 + i * 68) + '" fill="#F8F3E6" font-size="58" font-weight="700" font-family="' + FONT + '">' + esc(line) + '</text>';
@@ -5424,7 +5533,7 @@ function verticalCardHTML(it, now){
   var catLine = catName(it.cat) + (it.sub ? ' · ' + subLabel(it.cat, it.sub) : '') + ' · ' + condLabel(it.cond);
   return '<div class="share-card vertical">'
     + '<div class="share-brand"><span class="share-brand-l"><img class="share-watermark" src="' + LOGO_MARK_URI + '" alt="">' + esc(L('톡땅', '톡땅')) + '</span>' + (hot ? '<span class="tag hot">Hot</span>' : '<span class="tag">' + esc(shipBadge(it.ship || (it.form === 'digital' ? 'digital' : 'korea'))) + '</span>') + '</div>'
-    + '<span class="share-slogan">' + esc(L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</span>'
+    + '<span class="share-slogan">' + esc(L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</span>'
     + '<div class="share-media">' + (sf ? '<span class="share-video-badge">' + ic('play', 10) + esc(sf.label) + '</span>' : '') + thumbHTML(it) + '</div>'
     + '<div class="share-body">'
     +   '<span class="share-cat">' + esc(catLine) + '</span>'
@@ -5445,7 +5554,7 @@ function basicCardHTML(it, now){
   var sf = parseShortform(it.videoUrl);
   return '<div class="share-card">'
     + '<div class="share-brand"><span class="share-brand-l"><img class="share-watermark" src="' + LOGO_MARK_URI + '" alt="">' + esc(L('톡땅', '톡땅')) + '</span>' + (hot ? '<span class="tag hot">Hot</span>' : '<span class="tag">' + esc(shipBadge(it.ship || (it.form === 'digital' ? 'digital' : 'korea'))) + '</span>') + '</div>'
-    + '<span class="share-slogan">' + esc(L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</span>'
+    + '<span class="share-slogan">' + esc(L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</span>'
     + '<div class="share-media">' + (sf ? '<span class="share-video-badge">' + ic('play', 10) + esc(sf.label) + '</span>' : '') + thumbHTML(it) + '</div>'
     + '<div class="share-body">'
     +   '<span class="share-cat">' + esc(catName(it.cat)) + (it.sub ? ' · ' + esc(subLabel(it.cat, it.sub)) : '') + ' · ' + esc(condLabel(it.cond)) + '</span>'
@@ -5475,7 +5584,7 @@ function shareVerticalSvg(it, now){
   var mk = marketOf(it);
   var remTxt = live ? (L('마감까지 ', 'Ends in ', '終了まで ') + fmtDur(Math.max(0, it.endsAt - now))) : L('경매 종료', 'Auction ended', 'オークション終了');
   var brand = L('톡땅', '톡땅');
-  var slogan = L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
+  var slogan = L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
   var sf = parseShortform(it.videoUrl);
   var titleTxt = titleLines.map(function(line, i){
     return '<text x="90" y="' + (1176 + i * 88) + '" fill="#F8F3E6" font-size="72" font-weight="700" font-family="' + FONT + '">' + esc(line) + '</text>';
@@ -5750,7 +5859,7 @@ function renderRegister(){
       + '</div>';
   return '<header class="page-head">'
     + '<h1 class="page-title">' + L('경매 등록', 'List an item') + '</h1>'
-    + '<p class="caption">' + L('톡 누르면, 땅! · AI 시세 참고 제안(감정 아님)', 'The Most Graceful Auction in Photo & Video · AI price reference (not an appraisal)', '写真と動画で出会う、最も優雅なオークション · AI相場の参考提案（鑑定ではありません）', '以图文与短视频开启的至臻优雅拍卖 · AI 市价参考建议（非鉴定）') + '</p>'
+    + '<p class="caption">' + L('숨은 가치를 찾다 · AI 시세 참고 제안(감정 아님)', 'The Most Graceful Auction in Photo & Video · AI price reference (not an appraisal)', '写真と動画で出会う、最も優雅なオークション · AI相場の参考提案（鑑定ではありません）', '以图文与短视频开启的至臻优雅拍卖 · AI 市价参考建议（非鉴定）') + '</p>'
     + '</header>'
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('상품 정보', 'Item info') + '</h3>'
@@ -6133,7 +6242,7 @@ function renderMy(){
         + '<button type="button" class="btn btn-key btn-sm" data-action="open-auth">' + L('가입하고 시작하기', 'Sign up and start', '登録して始める', '注册并开始') + '</button>')
     + '</section>';
 
-  return '<header class="page-head"><h1 class="page-title">' + L('마이', 'My') + '</h1><p class="caption">' + L('톡땅 테스트 버전', '톡땅 test build', '톡땅 テスト版', '톡땅 测试版') + '</p><p class="hero-sub">' + esc(L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p></header>'
+  return '<header class="page-head"><h1 class="page-title">' + L('마이', 'My') + '</h1><p class="caption">' + L('톡땅 테스트 버전', '톡땅 test build', '톡땅 テスト版', '톡땅 测试版') + '</p><p class="hero-sub">' + esc(L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p></header>'
     + profileHTML
     + proShopCardHTML()
     + sellerProCardHTML()
@@ -6687,7 +6796,7 @@ function runActionEl(el){
       S.marketCat = 'all'; S.marketSort = 'ending'; S.query = ''; S.marketShop = 'all';
       S.view = { name: 'market', id: mkid };
       render();
-      /* v1.0.27: 3s department-store entrance only when entering PRO SHOP from outside (not on in-market filter/sort re-renders) */
+      /* v1.0.27+: department-store entrance film only when entering PRO SHOP from outside (not on in-market filter/sort re-renders) */
       if (mkid === 'proshop' && !wasProshop) startProShopEntrance();
       break;
     }
@@ -7434,7 +7543,7 @@ setInterval(tick, 500);
     var logoEl = document.getElementById('splash-logo');
     if (logoEl) logoEl.src = LOGO_URI;
     if (brandEl) brandEl.textContent = '톡땅';
-    if (tagEl) tagEl.textContent = L('톡 누르면, 땅!', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
+    if (tagEl) tagEl.textContent = L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
   } catch (e) {}
   var dismiss = function(){
     try { splash.classList.add('hide'); } catch (e) {}
