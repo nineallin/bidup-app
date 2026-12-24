@@ -3721,10 +3721,10 @@ function bidPanelHTML(it, top, min){
     + '</div>'
     + '<p class="caption">' + (top
         ? L('현재 최고 입찰자입니다. 경쟁 입찰은 아래 테스트 도구로 확인해 보세요.', 'You are the top bidder. Use the test tools below to simulate competing bids.')
-        : L('최소 입찰가 ' + money(min) + ' (현재가 + ' + money(bidStepOf(it.current)) + ' 호가 단위) · 입찰 후 취소할 수 없습니다.', 'Minimum bid ' + money(min) + ' (current + ' + money(INC) + ') · Bids cannot be cancelled.', '最低入札額 ' + money(min) + '（現在価格 + ' + money(INC) + '）· 入札後はキャンセルできません。', '最低出价 ' + money(min) + '（当前价 + ' + money(INC) + '）· 出价后不可取消。')) + '</p>'
+        : L('최소 입찰가 ' + money(min) + ' (현재가 + ' + money(bidStepOf(it.current)) + ' 호가 단위) · 입찰 후 취소할 수 없습니다.', 'Minimum bid ' + money(min) + ' (current + ' + money(bidStepOf(it.current)) + ') · Bids cannot be cancelled.', '最低入札額 ' + money(min) + '（現在価格 + ' + money(bidStepOf(it.current)) + '）· 入札後はキャンセルできません。', '最低出价 ' + money(min) + '（当前价 + ' + money(bidStepOf(it.current)) + '）· 出价后不可取消。')) + '</p>'
     + '<div class="sub-section">'
     + '<div class="row-between"><h4>' + L('자동입찰', 'Auto-bid') + '</h4><span class="caption">' + L('최대 한도 비공개', 'Max limit stays private') + '</span></div>'
-    + '<p class="caption">' + L('한도를 정하면 다른 사람이 입찰할 때 한도 안에서 자동으로 +' + money(bidStepOf(it.current)) + '씩 다시 입찰합니다.', 'Set a limit and GAVELON re-bids +' + money(INC) + ' at a time (within your limit) whenever someone outbids you.', '上限を設定すると、他の人が入札したときに上限まで自動で +' + money(INC) + ' ずつ再入札します。', '设置上限后，当他人出价时会在上限内自动以 +' + money(INC) + ' 再次出价。') + '</p>'
+    + '<p class="caption">' + L('한도를 정하면 다른 사람이 입찰할 때 한도 안에서 자동으로 +' + money(bidStepOf(it.current)) + '씩 다시 입찰합니다.', 'Set a limit and GAVELON re-bids +' + money(bidStepOf(it.current)) + ' at a time (within your limit) whenever someone outbids you.', '上限を設定すると、他の人が入札したときに上限まで自動で +' + money(bidStepOf(it.current)) + ' ずつ再入札します。', '设置上限后，当他人出价时会在上限内自动以 +' + money(bidStepOf(it.current)) + ' 再次出价。') + '</p>'
     + (it.autoMax ? '<div class="auto-status"><span>' + L('설정된 한도', 'Your limit') + '</span><b>' + money(it.autoMax) + '</b></div>' : '')
     + '<div class="direct-row">'
     + '<input id="auto-input" class="field" type="text" inputmode="' + 'numeric' + '" autocomplete="off" placeholder="' + esc(L('최대 한도 (최소 ' + money(min) + ')', 'Max limit (min ' + money(min) + ')', '上限（最低 ' + money(min) + '）', '最高上限（最低 ' + money(min) + '）')) + '" aria-label="' + L('자동입찰 최대 한도', 'Auto-bid max limit') + '">'
