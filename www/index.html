@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.29">
+<meta name="app-version" content="1.0.30">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1291,8 +1291,8 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-hero-top, .ps-hero-body{position:relative; z-index:2}
 #entrance-root{position:relative; z-index:80}
 .ps-entrance{position:fixed; inset:0; z-index:9999; background:#060D1C; overflow:hidden; display:flex; align-items:center; justify-content:center; color:#F8F3E6}
-.ps-entrance-poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; animation:psEntranceZoom 10s ease-out both}
-.ps-entrance-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; background:transparent; pointer-events:none; animation:psEntranceZoom 10s ease-out both}
+.ps-entrance-poster{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; animation:psEntranceZoom 7s ease-out both}
+.ps-entrance-video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1; background:transparent; pointer-events:none; animation:psEntranceZoom 7s ease-out both}
 @keyframes psEntranceZoom{from{transform:scale(1.0)} to{transform:scale(1.06)}}
 .ps-entrance-vignette{position:absolute; inset:0; z-index:2; pointer-events:none; background:radial-gradient(ellipse at 50% 42%, transparent 22%, rgb(8 17 34 / .55) 72%, rgb(4 9 20 / .94) 100%), linear-gradient(180deg, rgb(8 17 34 / .5) 0%, rgb(8 17 34 / .14) 40%, rgb(8 17 34 / .8) 100%)}
 .ps-entrance-glow{position:absolute; inset:0; z-index:3; pointer-events:none; background:radial-gradient(ellipse at 50% 58%, rgb(240 204 92 / .5) 0%, rgb(212 175 55 / .2) 30%, transparent 62%); opacity:0; animation:psEntranceGlow 4.5s ease-out both}
@@ -1311,7 +1311,8 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 @keyframes psDoorRight{0%{transform:translateX(0)} 100%{transform:translateX(104%)}}
 .ps-door-seam{position:absolute; top:0; bottom:0; left:50%; width:2px; margin-left:-1px; background:linear-gradient(180deg, transparent, #F0CC5C 18%, #D4AF37 82%, transparent); box-shadow:0 0 18px rgb(240 204 92 / .8); animation:psDoorSeam 2.3s ease-out .32s both}
 @keyframes psDoorSeam{0%{opacity:1} 40%{opacity:.8} 100%{opacity:0}}
-.ps-entrance-center{position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 24px; text-align:center; pointer-events:none; margin-top:-4vh}
+.ps-entrance-center{position:relative; z-index:5; display:flex; flex-direction:column; align-items:center; gap:8px; padding:0 24px; text-align:center; pointer-events:none; margin-top:-4vh; opacity:1; transition:opacity .45s ease; will-change:opacity}
+.ps-entrance-center.ps-text-hidden{opacity:0}
 .ps-entrance-center::before{content:''; position:absolute; left:50%; top:56%; width:min(440px, 132vw); height:min(390px, 48vh); transform:translate(-50%,-50%); z-index:-1; pointer-events:none; border-radius:999px; background:radial-gradient(ellipse at 50% 50%, rgb(6 13 28 / .74) 0%, rgb(6 13 28 / .48) 46%, transparent 74%)}
 .ps-entrance-emblem{width:66px; height:66px; border-radius:999px; border:1px solid rgb(240 204 92 / .75); background:radial-gradient(circle at 50% 35%, #132446, #081122 72%); box-shadow:0 0 0 4px rgb(8 17 34 / .5), 0 0 26px rgb(212 175 55 / .45); display:flex; align-items:center; justify-content:center; overflow:hidden}
 .ps-entrance-emblem img{width:100%; height:100%; object-fit:cover; display:block}
@@ -1322,7 +1323,6 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-entrance-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, #D4AF37, #F0CC5C); box-shadow:0 0 12px rgb(240 204 92 / .8); transition:width .12s linear; will-change:width}
 .ps-entrance-controls{position:absolute; right:14px; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); z-index:6; display:flex; align-items:center; gap:8px}
 .ps-entrance-btn{min-height:44px; border-radius:999px; border:1px solid rgb(212 175 55 / .55); background:rgb(8 17 34 / .72); color:#F8F3E6; font-family:inherit; font-size:12px; padding:0 14px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
-.ps-sound-btn{width:44px; padding:0; font-size:16px}
 .ps-entrance-btn:active{transform:scale(.96)}
 .ps-entrance-btn:focus-visible{outline:2px solid #F0CC5C; outline-offset:2px}
 @media (max-width:359px){ .ps-entrance-title{font-size:28px} .ps-entrance-sub{font-size:13px} .ps-entrance-emblem{width:58px; height:58px} }
@@ -1334,6 +1334,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
   .ps-door-seam{opacity:0}
   .ps-entrance-glow{opacity:.4}
   .ps-entrance-bar i{transition:none}
+  .ps-entrance-center{transition:none}
 }
 </style>
 </head>
@@ -4472,26 +4473,27 @@ function renderProShopMarket(){
     + '<div id="proshop-feed" class="ps-feed">' + proShopShelfHTML() + '</div>'
     + proShopLegalHTML();
 }
-/* ---------- v1.0.29 PRO SHOP 10s entrance film (Track #11 electroclash swagger audio) + v1.0.27 arcade film for background loops ---------- */
+/* ---------- v1.0.30 PRO SHOP 7s silent entrance film (0~7s cut, audio track removed, center brand block fades out after 3s) + v1.0.27 arcade film for background loops ---------- */
 var PROSHOP_ARCADE_VIDEO = 'tokttang-proshop-arcade.mp4';
 var PROSHOP_ARCADE_POSTER = 'tokttang-proshop-arcade-poster.jpg';
 var PROSHOP_ENTRANCE_VIDEO = 'tokttang-proshop-entrance-10s.mp4';
 var PROSHOP_ENTRANCE_POSTER = 'tokttang-proshop-entrance-10s-poster.jpg';
-var PROSHOP_ENTRANCE_MS = 10800;           /* safe timeout fallback (~10.8s) if the video's ended event never fires */
-var PROSHOP_ENTRANCE_DURATION_MS = 10000;  /* progress-bar fallback when metadata/play stalls */
-var PROSHOP_ENTRANCE_VOLUME = 0.6;
+var PROSHOP_ENTRANCE_MS = 7800;           /* safe timeout fallback (~7.8s) if the video's ended event never fires */
+var PROSHOP_ENTRANCE_DURATION_MS = 7000;  /* progress-bar fallback when metadata/play stalls */
+var PROSHOP_ENTRANCE_VOLUME = 0;           /* v1.0.30: entrance film is always silent (muted + volume 0) */
 var PROSHOP_ENTRANCE_TICK_MS = 80;
 var PROSHOP_ENTRANCE_ERROR_MS = 2400;      /* poster-only fallback hold if the film fails to load */
-var PS_ENTRANCE = { active: false, timer: null, ticker: null, errorTimer: null, soundOn: true, video: null, fallbackMuted: false, starts: 0, lastReason: '', durationMs: 10000, startTs: 0, progress: 0 };
+var PROSHOP_ENTRANCE_TEXT_MS = 3000;       /* v1.0.30: center brand block visible for the first 3s only */
+var PROSHOP_ENTRANCE_TEXT_FADE_MS = 450;   /* v1.0.30: center brand block fade-out transition (~0.45s) */
+var PS_ENTRANCE = { active: false, timer: null, ticker: null, errorTimer: null, textTimer: null, textHidden: false, video: null, starts: 0, lastReason: '', durationMs: 7000, startTs: 0, progress: 0 };
 function proShopEntranceHTML(){
-  var soundOn = PS_ENTRANCE.soundOn !== false;
   return '<div id="proshop-entrance" class="ps-entrance" role="dialog" aria-modal="true" aria-label="' + esc(L('톡땅 프로샵 입장', '톡땅 PRO SHOP entrance', '톡땅 プロショップ入場', '톡땅 专业店铺入场')) + '">'
     + '<img class="ps-entrance-poster" src="' + PROSHOP_ENTRANCE_POSTER + '" alt="" aria-hidden="true">'
-    + '<video id="proshop-entrance-video" class="ps-entrance-video" src="' + PROSHOP_ENTRANCE_VIDEO + '" poster="' + PROSHOP_ENTRANCE_POSTER + '" playsinline webkit-playsinline preload="auto" aria-hidden="true" disableRemotePlayback></video>'
+    + '<video id="proshop-entrance-video" class="ps-entrance-video" src="' + PROSHOP_ENTRANCE_VIDEO + '" poster="' + PROSHOP_ENTRANCE_POSTER + '" playsinline webkit-playsinline preload="auto" muted aria-hidden="true" disableRemotePlayback></video>'
     + '<div class="ps-entrance-vignette" aria-hidden="true"></div>'
     + '<div class="ps-entrance-glow" aria-hidden="true"></div>'
     + '<div class="ps-doorway" aria-hidden="true"><span class="ps-door ps-door-left"></span><span class="ps-door ps-door-right"></span><span class="ps-door-seam"></span></div>'
-    + '<div class="ps-entrance-center">'
+    + '<div id="proshop-entrance-center" class="ps-entrance-center">'
     +   '<span class="ps-entrance-emblem"><img src="' + LOGO_MARK_URI + '" alt=""></span>'
     +   '<span class="ps-entrance-kicker">TOKTTANG DEPARTMENT STORE · PARIS ARCADE</span>'
     +   '<strong class="ps-entrance-title">톡땅 프로샵</strong>'
@@ -4499,10 +4501,31 @@ function proShopEntranceHTML(){
     +   '<span class="ps-entrance-bar" aria-hidden="true"><i id="proshop-entrance-progress"></i></span>'
     + '</div>'
     + '<div class="ps-entrance-controls">'
-    +   '<button type="button" id="proshop-sound-btn" class="ps-entrance-btn ps-sound-btn" data-action="toggle-proshop-sound" aria-pressed="' + (soundOn ? 'true' : 'false') + '" aria-label="' + esc(soundOn ? '소리 끄기' : '소리 켜기') + '">' + (soundOn ? '🔊' : '🔇') + '</button>'
     +   '<button type="button" class="ps-entrance-btn ps-skip-btn" data-action="skip-proshop-entrance">' + esc(L('건너뛰기', 'Skip', 'スキップ', '跳过')) + '</button>'
     + '</div>'
     + '</div>';
+}
+function proShopEntranceCenterEl(){
+  try { return document.getElementById('proshop-entrance-center'); } catch (e) { return null; }
+}
+function proShopEntranceResetText(){
+  PS_ENTRANCE.textHidden = false;
+  try {
+    var el = proShopEntranceCenterEl();
+    if (el && el.classList) el.classList.remove('ps-text-hidden');
+    if (el && el.style) el.style.opacity = '';
+  } catch (e) {}
+}
+function proShopEntranceHideText(){
+  PS_ENTRANCE.textTimer = null;
+  if (!PS_ENTRANCE.active) return false;
+  PS_ENTRANCE.textHidden = true;
+  try {
+    var el = proShopEntranceCenterEl();
+    if (el && el.classList) el.classList.add('ps-text-hidden');
+    if (el && el.style) el.style.opacity = '0';
+  } catch (e) {}
+  return true;
 }
 function proShopEntranceVideoEl(){
   try { return document.getElementById('proshop-entrance-video'); } catch (e) { return null; }
@@ -4571,51 +4594,26 @@ function proShopEntranceAttach(vd){
   try { vd.addEventListener('error', proShopEntranceOnError); } catch (e) {}
   return true;
 }
-function proShopEntranceFallbackMute(vd){
-  PS_ENTRANCE.fallbackMuted = true;
-  if (!vd) return vd;
-  try { vd.muted = true; } catch (e) {}
-  try { vd.defaultMuted = true; } catch (e) {}
-  try { if (vd.setAttribute) vd.setAttribute('muted', ''); } catch (e) {}
-  try {
-    if (vd.play){
-      var p = vd.play();
-      if (p && typeof p.then === 'function') p.then(function(){}, function(){});
-    }
-  } catch (e) {}
-  return vd;
-}
 function proShopEntrancePlay(vd){
   if (!vd) return false;
   try { vd.playsInline = true; } catch (e) {}
   try { vd.loop = false; } catch (e) {}
   try { if (vd.removeAttribute) vd.removeAttribute('loop'); } catch (e) {}
+  /* v1.0.30: entrance film is always silent — muted attribute + muted/defaultMuted + volume 0, never any unmuted attempt */
+  try { vd.muted = true; vd.defaultMuted = true; } catch (e) {}
   try { vd.volume = PROSHOP_ENTRANCE_VOLUME; } catch (e) {}
+  try { if (vd.setAttribute) vd.setAttribute('muted', ''); } catch (e) {}
   try { if (typeof vd.duration === 'number' && isFinite(vd.duration) && vd.duration > 0.2) PS_ENTRANCE.durationMs = vd.duration * 1000; } catch (e) {}
-  if (PS_ENTRANCE.soundOn === false){
-    try { vd.muted = true; vd.defaultMuted = true; } catch (e) {}
-    try { if (vd.setAttribute) vd.setAttribute('muted', ''); } catch (e) {}
-    try { var mp = vd.play ? vd.play() : null; if (mp && typeof mp.then === 'function') mp.then(function(){}, function(){}); } catch (e) {}
-    return true;
-  }
-  try {
-    vd.muted = false;
-    vd.defaultMuted = false;
-    try { if (vd.removeAttribute) vd.removeAttribute('muted'); } catch (e) {}
-  } catch (e) {}
   try {
     var pr = vd.play ? vd.play() : null;
-    if (pr && typeof pr.then === 'function'){
-      pr.then(function(){ PS_ENTRANCE.fallbackMuted = false; }, function(){ proShopEntranceFallbackMute(vd); });
-    }
-  } catch (e) {
-    proShopEntranceFallbackMute(vd);
-  }
+    if (pr && typeof pr.then === 'function') pr.then(function(){}, function(){});
+  } catch (e) {}
   return true;
 }
 function clearProShopEntranceTimer(){
   if (PS_ENTRANCE.timer){ try { clearTimeout(PS_ENTRANCE.timer); } catch (e) {} PS_ENTRANCE.timer = null; }
   if (PS_ENTRANCE.errorTimer){ try { clearTimeout(PS_ENTRANCE.errorTimer); } catch (e) {} PS_ENTRANCE.errorTimer = null; }
+  if (PS_ENTRANCE.textTimer){ try { clearTimeout(PS_ENTRANCE.textTimer); } catch (e) {} PS_ENTRANCE.textTimer = null; }
 }
 function clearProShopEntranceTicker(){
   if (PS_ENTRANCE.ticker){ try { clearInterval(PS_ENTRANCE.ticker); } catch (e) {} PS_ENTRANCE.ticker = null; }
@@ -4643,6 +4641,7 @@ function finishProShopEntrance(reason){
   clearProShopEntranceTicker();
   stopProShopEntranceVideo();
   PS_ENTRANCE.active = false;
+  PS_ENTRANCE.textHidden = false;
   PS_ENTRANCE.lastReason = reason || '';
   PS_ENTRANCE.progress = 0;
   try { var root = document.getElementById('entrance-root'); if (root) root.innerHTML = ''; } catch (e) {}
@@ -4652,7 +4651,6 @@ function startProShopEntrance(){
   clearProShopEntranceTicker();
   stopProShopEntranceVideo();
   PS_ENTRANCE.active = true;
-  PS_ENTRANCE.fallbackMuted = false;
   PS_ENTRANCE.starts = (PS_ENTRANCE.starts || 0) + 1;
   PS_ENTRANCE.lastReason = '';
   PS_ENTRANCE.progress = 0;
@@ -4662,6 +4660,7 @@ function startProShopEntrance(){
     var root = document.getElementById('entrance-root');
     if (root) root.innerHTML = proShopEntranceHTML();
   } catch (e) {}
+  proShopEntranceResetText();
   var vd = proShopEntranceVideoEl();
   PS_ENTRANCE.video = vd;
   proShopEntranceAttach(vd);
@@ -4669,41 +4668,12 @@ function startProShopEntrance(){
   proShopEntranceSyncBar(vd);
   startProShopEntranceTicker();
   PS_ENTRANCE.timer = setTimeout(function(){ finishProShopEntrance('timeout'); }, PROSHOP_ENTRANCE_MS);
+  PS_ENTRANCE.textTimer = setTimeout(proShopEntranceHideText, PROSHOP_ENTRANCE_TEXT_MS);
   return true;
 }
 function proShopEntranceSkip(){
   finishProShopEntrance('skip');
   return true;
-}
-function toggleProShopEntranceSound(){
-  PS_ENTRANCE.soundOn = !(PS_ENTRANCE.soundOn !== false);
-  var on = PS_ENTRANCE.soundOn;
-  var vd = PS_ENTRANCE.video || proShopEntranceVideoEl();
-  if (vd){
-    try { vd.muted = !on; vd.defaultMuted = !on; } catch (e) {}
-    try { vd.volume = PROSHOP_ENTRANCE_VOLUME; } catch (e) {}
-    try {
-      if (on){ if (vd.removeAttribute) vd.removeAttribute('muted'); }
-      else if (vd.setAttribute){ vd.setAttribute('muted', ''); }
-    } catch (e) {}
-    if (on && vd.paused && vd.play){
-      try {
-        var pr = vd.play();
-        if (pr && typeof pr.then === 'function') pr.then(function(){ PS_ENTRANCE.fallbackMuted = false; }, function(){ proShopEntranceFallbackMute(vd); });
-      } catch (e) { proShopEntranceFallbackMute(vd); }
-    }
-  }
-  try {
-    var btn = document.getElementById('proshop-sound-btn');
-    if (btn){
-      btn.textContent = on ? '🔊' : '🔇';
-      if (btn.setAttribute){
-        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
-        btn.setAttribute('aria-label', on ? '소리 끄기' : '소리 켜기');
-      }
-    }
-  } catch (e) {}
-  return on;
 }
 /* v1.0.28: backgrounding the app (visibilitychange hidden) closes the entrance and stops the film audio immediately. */
 function proShopEntranceOnVisibility(){
@@ -7275,10 +7245,6 @@ function runActionEl(el){
     }
     case 'skip-proshop-entrance': {
       proShopEntranceSkip();
-      break;
-    }
-    case 'toggle-proshop-sound': {
-      toggleProShopEntranceSound();
       break;
     }
     case 'market-cat':

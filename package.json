@@ -1,6 +1,6 @@
 {
   "name": "bidup-app",
-  "version": "1.0.29",
+  "version": "1.0.30",
   "private": true,
   "description": "톡땅 C2C Auction App (Android APK)",
   "scripts": {
