@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.31">
+<meta name="app-version" content="1.0.32">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -488,7 +488,7 @@ html[data-wide] .bidbar-inner{max-width:720px}
 .splash-brand{font-family:var(--serif); font-size:34px; font-weight:700; letter-spacing:.30em; padding-left:.30em; color:var(--gold-bright); line-height:1.1}
 .splash-tag{font-family:var(--serif); font-style:italic; font-size:14px; color:rgb(245 230 196 / .78); line-height:1.5; letter-spacing:.02em}
 .splash-bar{width:140px; height:2px; border-radius:999px; background:rgb(212 175 55 / .18); overflow:hidden; margin-top:8px}
-.splash-bar i{display:block; height:100%; width:8%; border-radius:999px; background:linear-gradient(90deg, #8C6D1F, #D4AF37, #F0CC5C); animation:splashLoad 1.5s ease-out forwards}
+.splash-bar i{display:block; height:100%; width:8%; border-radius:999px; background:linear-gradient(90deg, #8C6D1F, #D4AF37, #F0CC5C); animation:splashLoad 2.2s ease-out forwards}
 @keyframes splashIn{from{opacity:0; transform:translateY(8px) scale(.98)} to{opacity:1; transform:none}}
 @keyframes splashPulse{from{transform:scale(1)} to{transform:scale(1.035)}}
 @keyframes splashLoad{from{width:8%} to{width:100%}}
@@ -1393,6 +1393,7 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 <symbol id="glyph-shirt" viewBox="0 0 24 24"><path d="M9 4l3 2 3-2 5 3-2 4-2-1v9H8v-9l-2 1-2-4z"/></symbol>
 <symbol id="glyph-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18h1.5a2 2 0 0 0 0-4H13a2 2 0 0 1 0-4h3.5A4.5 4.5 0 0 0 12 3z"/><circle cx="7.5" cy="10" r="1"/><circle cx="11" cy="7" r="1"/><circle cx="15" cy="9" r="1"/></symbol>
 <symbol id="glyph-music" viewBox="0 0 24 24"><path d="M9 18V5l10-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></symbol>
+<symbol id="glyph-volume" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
 <symbol id="glyph-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
 <symbol id="glyph-bolt" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol>
 <symbol id="glyph-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
@@ -6883,6 +6884,16 @@ function renderOrderView(id){
 }
 
 /* ---------- render: my ---------- */
+function soundSettingsHTML(){
+  var on = splashSoundOn();
+  return '<section class="card" id="app-sound-card">'
+    + '<h3 class="sec-title">' + ic('volume', 18) + ' ' + L('앱 설정', 'App settings', 'アプリ設定', '应用设置') + '</h3>'
+    + '<div class="pref-toggle-row"><div class="pref-toggle-text"><b>' + L('앱 실행 사운드', 'Launch sound', 'アプリ起動サウンド', '应用启动音效') + '</b><span class="caption">' + L('톡땅을 열 때 시그니처 사운드를 1회 재생합니다. 끄면 무음으로 시작합니다.', 'Plays the 톡땅 signature sound once when the app opens. Turn it off to start in silence.', '톡땅を開いたときにシグネチャーサウンドを1回再生します。オフにすると無音で起動します。', '打开 톡땅 时播放一次标志性音效。关闭后静音启动。') + '</span></div>'
+    + '<button type="button" class="switch-btn" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" aria-label="' + esc(L('앱 실행 사운드', 'Launch sound', 'アプリ起動サウンド', '应用启动音效')) + '" id="splash-sound-toggle" data-action="toggle-splash-sound"><span class="switch ' + (on ? 'on' : '') + '"><span class="switch-knob"></span></span></button></div>'
+    + '<button type="button" class="btn btn-fill btn-sm" id="splash-sound-preview" data-action="preview-splash-sound">' + ic('volume', 16) + ' ' + L('미리 듣기', 'Preview', '試聴', '试听') + '</button>'
+    + '</section>';
+}
+
 function renderMy(){
   var items = Object.values(S.items);
   var orders = Object.values(S.orders);
@@ -6912,6 +6923,7 @@ function renderMy(){
 
   return '<header class="page-head"><h1 class="page-title">' + L('마이', 'My') + '</h1><p class="caption">' + L('톡땅 테스트 버전', '톡땅 test build', '톡땅 テスト版', '톡땅 测试版') + '</p><p class="hero-sub">' + esc(L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖')) + '</p></header>'
     + profileHTML
+    + soundSettingsHTML()
     + proShopCardHTML()
     + sellerProCardHTML()
     + pgGuideCardHTML()
@@ -8065,6 +8077,23 @@ function runActionEl(el){
       render();
       break;
     }
+    case 'toggle-splash-sound': {
+      var soundWasOn = splashSoundOn();
+      prefSet(KEY_SPLASH_SOUND, soundWasOn ? 'off' : 'on');
+      if (soundWasOn) unbindSplashSoundGesture();
+      toast(soundWasOn
+        ? L('앱 실행 사운드를 껐습니다 — 다음 실행부터 무음으로 시작합니다', 'Launch sound turned off — the app will start in silence', 'アプリ起動サウンドをオフにしました — 次回から無音で起動します', '已关闭应用启动音效 — 下次启动将静音')
+        : L('앱 실행 사운드를 켰습니다 — 앱을 열 때 시그니처 사운드가 1회 재생됩니다', 'Launch sound turned on — the signature sound plays once when the app opens', 'アプリ起動サウンドをオンにしました — アプリを開くとシグネチャーサウンドが1回再生されます', '已开启应用启动音效 — 打开应用时播放一次标志性音效'), 2600);
+      render();
+      break;
+    }
+    case 'preview-splash-sound': {
+      var previewed = playSplashSound({ manual: true, restart: true });
+      toast(previewed
+        ? L('시그니처 사운드를 재생합니다 (2.4초 · 1회)', 'Playing the signature sound (2.4s · once)', 'シグネチャーサウンドを再生します（2.4秒・1回）', '正在播放标志性音效（2.4 秒 · 一次）')
+        : L('이 환경에서는 사운드를 재생할 수 없습니다', 'Sound cannot be played in this environment', 'この環境ではサウンドを再生できません', '此环境无法播放音效'), 2200);
+      break;
+    }
     case 'pg-sim-set': {
       var simAmt = parseInt(el.getAttribute('data-amt'), 10) || 50000;
       S.pgSimAmt = simAmt;
@@ -8309,7 +8338,96 @@ bindVideoPlaybackEvents();
 render();
 setInterval(tick, 500);
 
-/* ---------- splash screen (1.5s brand intro) ---------- */
+/* ---------- v1.0.32: signature launch sound (03 모던팝 · 딥임팩트, 2.4s, 1회) ---------- */
+var KEY_SPLASH_SOUND = 'bidup_splash_sound';
+var SPLASH_MS = 2400;
+var SPLASH_SOUND_SRC = 'tokttang-splash-sonic.mp3';
+var SPLASH_SOUND_VOLUME = 0.75;
+var SPLASH_SOUND = { launchedAt: 0, audio: null, attempts: 0, played: 0, retried: 0, blocked: false, gestureBound: false, gestureHandler: null };
+function splashSoundOn(){
+  try { return prefGet(KEY_SPLASH_SOUND, 'on') !== 'off'; } catch (e) { return true; }
+}
+function getSplashAudio(){
+  if (SPLASH_SOUND.audio) return SPLASH_SOUND.audio;
+  try {
+    var a = null;
+    if (typeof window !== 'undefined' && window && typeof window.Audio === 'function') a = new window.Audio(SPLASH_SOUND_SRC);
+    else if (typeof document !== 'undefined' && document && document.createElement){
+      a = document.createElement('audio');
+      if (a) a.src = SPLASH_SOUND_SRC;
+    }
+    if (!a) return null;
+    a.loop = false;
+    a.volume = SPLASH_SOUND_VOLUME;
+    if (a.setAttribute) a.setAttribute('preload', 'auto');
+    SPLASH_SOUND.audio = a;
+    return a;
+  } catch (e) { return null; }
+}
+function splashSoundBlockedByProShopEntrance(){
+  try { return (typeof PS_ENTRANCE !== 'undefined') && !!PS_ENTRANCE && !!PS_ENTRANCE.active; } catch (e) { return false; }
+}
+function unbindSplashSoundGesture(){
+  if (!SPLASH_SOUND.gestureBound && !SPLASH_SOUND.gestureHandler) return;
+  SPLASH_SOUND.gestureBound = false;
+  var h = SPLASH_SOUND.gestureHandler;
+  SPLASH_SOUND.gestureHandler = null;
+  try {
+    if (h && typeof document !== 'undefined' && document && document.removeEventListener){
+      document.removeEventListener('pointerdown', h);
+      document.removeEventListener('click', h);
+    }
+  } catch (e) {}
+}
+function bindSplashSoundGesture(){
+  if (SPLASH_SOUND.gestureBound) return;
+  SPLASH_SOUND.gestureBound = true;
+  var handler = function(){
+    if (!SPLASH_SOUND.gestureBound) return;
+    unbindSplashSoundGesture();
+    /* exactly one retry: first pointerdown/click plays once, then both listeners are released */
+    if (SPLASH_SOUND.played > 0) return;
+    if (!splashSoundOn()) return;
+    if (splashSoundBlockedByProShopEntrance()) return; /* never overlap the PRO SHOP entrance film */
+    SPLASH_SOUND.retried++;
+    playSplashSound({ restart: true, noRebind: true });
+  };
+  SPLASH_SOUND.gestureHandler = handler;
+  try { if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('pointerdown', handler, { once: true, passive: true }); } catch (e) {}
+  try { if (typeof document !== 'undefined' && document && document.addEventListener) document.addEventListener('click', handler, { once: true }); } catch (e) {}
+}
+function playSplashSound(opts){
+  opts = opts || {};
+  var manual = !!opts.manual;
+  if (!manual){
+    if (!splashSoundOn()) return false;
+    if (splashSoundBlockedByProShopEntrance()) return false;
+  }
+  var a = getSplashAudio();
+  if (!a || typeof a.play !== 'function') return false;
+  var onBlocked = function(){
+    SPLASH_SOUND.blocked = true;
+    SPLASH_SOUND.played = Math.max(0, SPLASH_SOUND.played - 1);
+    if (!manual && !opts.noRebind) bindSplashSoundGesture();
+  };
+  try {
+    a.loop = false;
+    a.volume = SPLASH_SOUND_VOLUME;
+    if (opts.restart !== false){ try { a.currentTime = 0; } catch (e) {} }
+    SPLASH_SOUND.attempts++;
+    var pr = a.play();
+    SPLASH_SOUND.played++;
+    if (pr && typeof pr.then === 'function'){
+      pr.then(function(){ SPLASH_SOUND.blocked = false; }, onBlocked);
+    }
+    return true;
+  } catch (e) {
+    onBlocked();
+    return false;
+  }
+}
+
+/* ---------- splash screen (v1.0.32: 2.4s brand intro + signature sound) ---------- */
 (function(){
   var splash = document.getElementById('splash');
   if (!splash) return;
@@ -8321,6 +8439,8 @@ setInterval(tick, 500);
     if (brandEl) brandEl.textContent = '톡땅';
     if (tagEl) tagEl.textContent = L('숨은 가치를 찾다', 'The Most Graceful Auction in Photo & Video', '写真と動画で出会う、最も優雅なオークション', '以图文与短视频开启的至臻优雅拍卖');
   } catch (e) {}
+  SPLASH_SOUND.launchedAt = Date.now();
+  try { playSplashSound({ restart: true }); } catch (e) {}
   var dismiss = function(){
     try { splash.classList.add('hide'); } catch (e) {}
     try { ensureVideosPlaying(); } catch (e) {}
@@ -8328,7 +8448,7 @@ setInterval(tick, 500);
       try { if (splash && splash.parentNode) splash.parentNode.removeChild(splash); } catch (e) {}
     }, 480);
   };
-  setTimeout(function(){ dismiss(); setTimeout(maybeShowEntryModals, 80); }, 1500);
+  setTimeout(function(){ dismiss(); setTimeout(maybeShowEntryModals, 80); }, SPLASH_MS);
 })();
 </script>
 </body>
