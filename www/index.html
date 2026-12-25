@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.30">
+<meta name="app-version" content="1.0.31">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1198,7 +1198,42 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-csv-table-wrap .csv-preview{min-width:max-content; margin:0}
 .ps-csv-table-wrap .csv-preview th,.ps-csv-table-wrap .csv-preview td{padding:6px 8px; white-space:nowrap}
 .ps-csv-errors-table td:nth-child(3){white-space:normal; min-width:140px}
-@media (max-width:359px){.ps-hero{padding:14px 14px 13px} .ps-hero-title{font-size:26px} .ps-grid{gap:8px} .ps-item-title{font-size:12px} .ps-item-price{font-size:14px} .ps-shop-card{flex-basis:196px}}
+
+/* ---------- v1.0.31 PRO SHOP brand storefronts (brand banners + 6-category store) ---------- */
+.ps-brands{display:flex; flex-direction:column; gap:10px; min-width:0}
+.ps-brand-banner{display:flex; flex-direction:column; gap:6px; width:100%; text-align:left; padding:14px 15px 13px; border-radius:18px; border:1px solid var(--gold-line); background:radial-gradient(circle at 94% 0%, rgb(212 175 55 / .18), transparent 52%), linear-gradient(150deg, #122542 0%, #0D1B35 62%, #10233D 100%); color:var(--text); font-family:inherit; min-width:0; transition:transform 120ms ease-out}
+.ps-brand-banner:active{transform:scale(.985)}
+.ps-brand-banner-top{display:flex; align-items:center; gap:8px; min-width:0; flex-wrap:wrap}
+.ps-brand-banner-mark{display:inline-flex; align-items:center; justify-content:center; min-width:34px; height:34px; border-radius:10px; border:1px solid var(--gold); background:linear-gradient(135deg, #1B3358, #081122); color:var(--gold-light); font-family:var(--serif); font-weight:800; font-size:13px; letter-spacing:.02em; flex:none}
+.ps-brand-banner-name{font-family:var(--serif); font-size:19px; font-weight:800; color:#F5E6C4; letter-spacing:.01em; line-height:1.2; min-width:0}
+.ps-brand-banner-badge{display:flex; margin-left:auto; min-width:0}
+.ps-brand-banner-sub{font-size:12px; color:rgb(248 243 230 / .88); line-height:1.4}
+.ps-brand-banner-biz{font-size:10.5px; color:var(--quiet); line-height:1.35}
+.ps-brand-banner-policy{display:flex; align-items:flex-start; gap:5px; font-size:11px; color:#BFE5DE; line-height:1.4}
+.ps-brand-banner-policy .glyph{flex:none; margin-top:1px; color:#9FE3D5}
+.ps-brand-banner-foot{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin-top:2px; padding-top:8px; border-top:1px solid rgb(212 175 55 / .22); font-size:12px; font-weight:800; color:var(--gold-light)}
+.ps-brand-banner-count{display:inline-flex; align-items:center; gap:5px; min-width:0}
+.ps-brand-banner-count .glyph{color:var(--gold); flex:none}
+.ps-brand-banner-go{display:inline-flex; align-items:center; gap:3px; white-space:nowrap; color:#F5E6C4}
+.psb-bar{gap:6px; min-width:0}
+.psb-bar-name{font-family:var(--serif); font-size:17px; font-weight:800; color:var(--gold-light); letter-spacing:.01em; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.psb-bar .ps-cart-btn{margin-left:auto}
+.psb-hero{position:relative; overflow:hidden; border-radius:20px; padding:14px 15px; border:1px solid var(--gold-line); background:radial-gradient(circle at 92% 0%, rgb(212 175 55 / .24), transparent 52%), linear-gradient(155deg, #0B1A33 0%, #081122 58%, #152A4C 100%); display:flex; flex-direction:column; gap:6px; min-width:0}
+.psb-kicker{font-size:9.5px; letter-spacing:.18em; color:var(--gold-light); opacity:.9}
+.psb-title{font-family:var(--serif); font-size:24px; font-weight:800; line-height:1.12; color:#F8F3E6; letter-spacing:-.01em}
+.psb-badge-row{display:flex; align-items:center; gap:7px; flex-wrap:wrap; min-width:0}
+.psb-biz{font-size:11px; color:var(--quiet); line-height:1.4}
+.psb-policy{display:flex; align-items:flex-start; gap:5px; font-size:11.5px; color:#BFE5DE; line-height:1.45}
+.psb-policy .glyph{flex:none; margin-top:1px; color:#9FE3D5}
+.psb-stats{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
+.psb-cats{padding-top:0}
+.psb-feed{display:flex; flex-direction:column; gap:14px; min-width:0}
+.psb-cat-sec{display:flex; flex-direction:column; gap:8px; min-width:0}
+.psb-cat-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0}
+.psb-cat-head h2{font-family:var(--serif); font-size:16px; color:var(--gold-light); letter-spacing:.03em; line-height:1.25; display:flex; align-items:center; gap:5px; min-width:0}
+.psb-cat-head h2 .glyph{color:var(--gold); flex:none}
+.psb-cat-head > span{font-size:11px; color:var(--quiet); white-space:nowrap; flex:none}
+@media (max-width:359px){.ps-hero{padding:14px 14px 13px} .ps-hero-title{font-size:26px} .ps-grid{gap:8px} .ps-item-title{font-size:12px} .ps-item-price{font-size:14px} .ps-shop-card{flex-basis:196px} .psb-title{font-size:21px} .ps-brand-banner-name{font-size:17px}}
 
 .ps-plan-compare{display:flex; flex-direction:column; gap:6px; padding:11px 12px; border-radius:12px; border:1px solid var(--gold-line); background:var(--fill)}
 .ps-plan-compare > b{font-size:12px; color:var(--gold-light); letter-spacing:.02em}
@@ -1321,10 +1356,6 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .ps-entrance-sub{font-family:var(--serif); font-size:15px; letter-spacing:.34em; color:#F0CC5C; text-shadow:0 2px 16px rgb(0 0 0 / .7); padding-left:.34em}
 .ps-entrance-bar{width:172px; height:2px; margin-top:10px; border-radius:999px; background:rgb(248 243 230 / .18); overflow:hidden}
 .ps-entrance-bar i{display:block; height:100%; width:0; border-radius:999px; background:linear-gradient(90deg, #D4AF37, #F0CC5C); box-shadow:0 0 12px rgb(240 204 92 / .8); transition:width .12s linear; will-change:width}
-.ps-entrance-controls{position:absolute; right:14px; bottom:calc(16px + env(safe-area-inset-bottom, 0px)); z-index:6; display:flex; align-items:center; gap:8px}
-.ps-entrance-btn{min-height:44px; border-radius:999px; border:1px solid rgb(212 175 55 / .55); background:rgb(8 17 34 / .72); color:#F8F3E6; font-family:inherit; font-size:12px; padding:0 14px; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
-.ps-entrance-btn:active{transform:scale(.96)}
-.ps-entrance-btn:focus-visible{outline:2px solid #F0CC5C; outline-offset:2px}
 @media (max-width:359px){ .ps-entrance-title{font-size:28px} .ps-entrance-sub{font-size:13px} .ps-entrance-emblem{width:58px; height:58px} }
 @media (prefers-reduced-motion: reduce){
   .ps-entrance-poster, .ps-entrance-video{animation:none; transform:scale(1)}
@@ -1613,7 +1644,7 @@ var DEMO = [
     bids: [[120000,'튜브***',186],[122000,'S***',171],[125000,'음악***',150],[128000,'튜브***',122],[133000,'가전***',95],[139000,'S***',64],[145000,'튜브***',38]]
   },
   {
-    id: 'd2', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'drop',
+    id: 'd2', bcat: 'pokemon', seq: 1, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'drop',
     title: '포켓몬 리자몽 1st Edition PSA 9 (영문)', title_en: 'Pokémon Charizard 1st Edition PSA 9 (English)', title_jp: 'ポケモン リザードン 1st Edition PSA 9（英語版）', title_zh: '宝可梦 喷火龙 1st Edition PSA 9（英文版）', cond: 'PSA 9',
     seller: '카드마스터', seller_en: 'CardMaster', seller_jp: 'カードマスター', seller_zh: '卡牌大师', trust: 4.7, deals: 214, start: 850000, current: 1120000, minsLeft: 340, market: 1650000, boost: 'gold', buyNowPrice: 1390000,
     desc: '1999년 베이스 세트 1st Edition 리자몽 PSA 9 등급입니다.\n케이스 스크래치 없으며 슬랩번호 검색 가능합니다. 안전결제(에스크로)만 진행합니다.',
@@ -1622,7 +1653,7 @@ var DEMO = [
     bids: [[850000,'TCG***',330],[870000,'포켓***',300],[890000,'카드***',271],[910000,'TCG***',240],[940000,'포켓***',210],[970000,'카드***',179],[1000000,'TCG***',150],[1030000,'포켓***',121],[1060000,'카드***',90],[1080000,'TCG***',61],[1100000,'포켓***',32],[1120000,'카드***',11]]
   },
   {
-    id: 'd6', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'drop',
+    id: 'd6', bcat: 'screen', seq: 1, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'drop',
     title: '작가 친필 에디션 실크스크린 원화 「Blue Hour」 (에디션 3/30 · COA 포함)',
     title_en: 'Hand-signed Silkscreen Original “Blue Hour” (Edition 3/30 · COA included)', title_jp: '作家直筆サイン入り シルクスクリーン原画「Blue Hour」（エディション 3/30 · COA付き）', title_zh: '艺术家亲笔签名 丝网版原画《Blue Hour》（版数 3/30 · 含 COA）', cond: 'S급',
     seller: '스튜디오 모노', seller_en: 'Studio Mono', seller_jp: 'スタジオ モノ', seller_zh: '莫诺工作室', trust: 4.9, deals: 47, start: 350000, current: 420000, minsLeft: 245, market: 650000, buyNowPrice: 590000,
@@ -1726,48 +1757,141 @@ var DEMO = [
     bids: [[100,'게임***',260],[1100,'박스***',230],[3100,'레트***',190],[5100,'게임***',150],[8100,'박스***',110],[11000,'레트***',70],[14000,'게임***',30]]
   },
   {
-    id: 'd15', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 349000, originalPrice: 429000, options: ['블랙', '실버'], stock: 12,
+    id: 'd15', bcat: 'wireless-hp', seq: 1, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 349000, originalPrice: 429000, options: ['블랙', '실버'], stock: 12,
     title: '소니 WH-1000XM5 무선 노이즈캔슬링 헤드폰 (정품 리퍼비시)', cond: 'A급',
     seller: '사운드랩', trust: 4.8, deals: 312, start: 250000, current: 289000, minsLeft: 210, market: 429000, buyNowPrice: 349000,
     desc: '사운드랩 정품 리퍼비시 소니 WH-1000XM5입니다. 노이즈캔슬링·배터리·블루투스 정상 작동 검수 완료.\n전용 케이스, 케이블, 설명서 포함. 구매 후 7일 이내 청약철회 가능합니다.',
     bids: [[250000,'사운***',180],[258000,'헤드***',140],[268000,'사운***',100],[278000,'테크***',60],[289000,'리퍼***',18]]
   },
   {
-    id: 'd16', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 319000, originalPrice: 399000, options: ['블랙'], stock: 8,
+    id: 'd16', bcat: 'wired-ref', seq: 1, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 319000, originalPrice: 399000, options: ['블랙'], stock: 8,
     title: '젠하이저 HD 600 오픈형 레퍼런스 헤드폰 (정품)', cond: 'S급',
     seller: '사운드랩', trust: 4.8, deals: 312, start: 210000, current: 245000, minsLeft: 96, market: 399000, buyNowPrice: 319000,
     desc: '젠하이저 HD 600 정품 오픈형 레퍼런스 헤드폰입니다. 이어패드·헤드밴드 상태 양호.\n정품 케이블(6.3mm 변환 어댑터) 포함, 사운드랩 검수 완료. 7일 청약철회·반품 가능합니다.',
     bids: [[210000,'오디***',90],[220000,'헤드***',70],[230000,'사운***',44],[245000,'스튜***',12]]
   },
   {
-    id: 'd17', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 520000, originalPrice: 600000, options: ['PSA 10 · 영문'], stock: 4,
+    id: 'd17', bcat: 'pokemon', seq: 2, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 520000, originalPrice: 600000, options: ['PSA 10 · 영문'], stock: 4,
     title: '포켓몬 뮤츠 1st Edition PSA 10 (영문 · 베이스 세트)', cond: 'PSA 10',
     seller: '카드마스터', trust: 4.7, deals: 214, start: 380000, current: 425000, minsLeft: 150, market: 600000, buyNowPrice: 520000,
     desc: '1999년 베이스 세트 1st Edition 뮤츠 PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.\n카드마스터 검수 및 안전 포장 발송. 수령 후 7일 이내 청약철회 가능(봉인 훼손 제외).',
     bids: [[380000,'카드***',120],[392000,'TCG***',95],[405000,'뮤츠***',70],[415000,'카드***',40],[425000,'수집***',14]]
   },
   {
-    id: 'd18', cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 240000, originalPrice: 280000, options: ['50×70cm'], stock: 6,
+    id: 'd18', bcat: 'screen', seq: 2, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 240000, originalPrice: 280000, options: ['50×70cm'], stock: 6,
     title: '한정판 실크스크린 판화 「Seoul Dawn」 (에디션 12/50 · COA 포함)', cond: 'S급',
     seller: '스튜디오 모노', trust: 4.9, deals: 47, start: 150000, current: 172000, minsLeft: 65, market: 280000, buyNowPrice: 240000,
     desc: '스튜디오 모노가 직접 인쇄한 실크스크린 판화 「Seoul Dawn」 에디션 12/50입니다. 50×70cm.\n작가 서명 및 COA 동봉, 전용 아트 포장 배송. 수령 후 7일 이내 청약철회·반품 가능합니다.',
     bids: [[150000,'아트***',80],[158000,'컬렉***',55],[165000,'갤러***',30],[172000,'모노***',9]]
   },
   {
-    id: 'd19', cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 225000, originalPrice: 329000, options: ['화이트', '블랙'], stock: 10,
+    id: 'd19', bcat: 'wireless-hp', seq: 2, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 225000, originalPrice: 329000, options: ['화이트', '블랙'], stock: 10,
     title: '보스 QuietComfort 45 무선 헤드폰 (화이트 · 정품 리퍼)', cond: 'B급',
     seller: '사운드랩', trust: 4.8, deals: 312, start: 140000, current: 158000, minsLeft: 420, market: 329000, buyNowPrice: 225000,
     desc: '보스 QuietComfort 45 화이트 정품 리퍼비시 모델입니다. 노이즈캔슬링·마이크 정상.\n외관 미세 사용감 외 기능 이상 없음, 전용 케이스 포함. 7일 청약철회·반품 가능합니다.',
     bids: [[140000,'보스***',210],[145000,'테크***',160],[150000,'사운***',100],[158000,'리퍼***',35]]
   },
   {
-    id: 'd20', cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 165000, originalPrice: 210000, options: ['일판'], stock: 5,
+    id: 'd20', bcat: 'onepiece', seq: 1, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 165000, originalPrice: 210000, options: ['일판'], stock: 5,
     title: '원피스 카드게임 루피 리더 패러렐 PSA 10 (일판)', cond: 'PSA 10',
     seller: '카드마스터', trust: 4.7, deals: 214, start: 95000, current: 112000, minsLeft: 55, market: 210000, buyNowPrice: 165000,
     desc: '원피스 카드게임 루피 리더 패러렐(일판) PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.\n카드마스터 검수 후 안전 포장 발송. 수령 후 7일 이내 청약철회 가능(봉인 훼손 제외).',
     bids: [[95000,'루피***',70],[100000,'TCG***',48],[106000,'카드***',26],[112000,'수집***',7]]
   }
 ];
+
+/* v1.0.31: 82 brand-store samples (3 brands × 6 categories × 5 = 30 each; existing 8 mapped via bcat/seq).
+   brandOnly:true keeps these out of the Home feed / standard / premium markets (Home keeps its original 20 items incl. 8 PRO SHOP). */
+var PROSHOP_BRAND_SEEDS = [
+  { id: 'sm01', bcat: 'screen', seq: 3, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 195000, originalPrice: 240000, options: ["50×70cm"], stock: 8, title: "한정판 실크스크린 판화 「Han River Nocturne」 (에디션 7/40 · COA 포함)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 144000, current: 195000, minsLeft: 240, market: 240000, buyNowPrice: 195000, desc: "스튜디오 모노가 직접 인쇄한 실크스크린 판화 「Han River Nocturne」 에디션 7/40입니다. 50×70cm, 작가 서명·COA 동봉, 전용 아트 포장으로 발송합니다.", bids: [] },
+  { id: 'sm02', bcat: 'screen', seq: 4, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 165000, originalPrice: 198000, options: ["A2 (42×59cm)", "A1 (59×84cm)"], stock: 6, title: "듀오톤 실크스크린 「City of Dust」 (에디션 15/30)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 122000, current: 165000, minsLeft: 240, market: 198000, buyNowPrice: 165000, desc: "2도 듀오톤으로 인쇄한 한정판 실크스크린 「City of Dust」 에디션 15/30입니다. 작가 서명과 번호가 기재되어 있으며 COA를 동봉합니다.", bids: [] },
+  { id: 'sm03', bcat: 'screen', seq: 5, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 290000, originalPrice: 360000, options: ["40×50cm"], stock: 4, title: "골드 포일 실크스크린 「Midnight Bloom」 (에디션 5/25)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 215000, current: 290000, minsLeft: 240, market: 360000, buyNowPrice: 290000, desc: "골드 포일을 입힌 한정 25부 실크스크린 「Midnight Bloom」입니다. 에디션 5/25, 작가 친필 서명 및 COA 포함, 평탄 보관 후 전용 포장으로 발송합니다.", bids: [] },
+  { id: 'sm04', bcat: 'original', seq: 1, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 680000, originalPrice: 850000, options: ["원화 단품", "액자 포함"], stock: 2, title: "오리지널 수채화 원화 「겨울 정원」 (31×41cm · 작가 서명)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 503000, current: 680000, minsLeft: 240, market: 850000, buyNowPrice: 680000, desc: "작가가 직접 그린 수채화 원화 「겨울 정원」 31×41cm입니다. 작가 친필 서명이 있으며 COA와 함께 평탄 전용 포장으로 발송합니다.", bids: [] },
+  { id: 'sm05', bcat: 'original', seq: 2, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 540000, originalPrice: 640000, options: ["캔버스 단품"], stock: 2, title: "오리지널 아크릴 원화 「새벽의 도시」 (F6 · 41×32cm)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 400000, current: 540000, minsLeft: 240, market: 640000, buyNowPrice: 540000, desc: "캔버스에 아크릴로 그린 오리지널 원화 「새벽의 도시」 F6(41×32cm)입니다. 작가 서명·COA 동봉, 단 1점의 원작입니다.", bids: [] },
+  { id: 'sm06', bcat: 'original', seq: 3, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 320000, originalPrice: 390000, options: ["A3 원화"], stock: 3, title: "오리지널 드로잉 「Study for Blue Hour」 (작가 친필 사인)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 237000, current: 320000, minsLeft: 240, market: 390000, buyNowPrice: 320000, desc: "실크스크린 대표작 「Blue Hour」의 제작 드로잉 원화입니다. A3 크기, 작가 친필 사인과 COA가 포함됩니다.", bids: [] },
+  { id: 'sm07', bcat: 'original', seq: 4, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 780000, originalPrice: 980000, options: ["원화 단품"], stock: 1, title: "오리지널 콜라주 원화 「Paper Memory」 (50×50cm)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 577000, current: 780000, minsLeft: 240, market: 980000, buyNowPrice: 780000, desc: "한지와 인쇄지를 겹쳐 완성한 콜라주 원화 「Paper Memory」 50×50cm입니다. 작가 서명·COA 포함, 1점 한정 원작입니다.", bids: [] },
+  { id: 'sm09', bcat: 'litho', seq: 1, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 48000, originalPrice: 60000, options: ["B2 (50×70cm)"], stock: 20, title: "리소그래프 포스터 「Paris Arcade」 (한정 100부)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 36000, current: 48000, minsLeft: 240, market: 60000, buyNowPrice: 48000, desc: "파리의 아케이드를 담은 리소그래프 포스터 「Paris Arcade」 한정 100부입니다. B2 크기, 번호 인쇄 및 COA 동봉.", bids: [] },
+  { id: 'sm10', bcat: 'litho', seq: 2, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 48000, originalPrice: 60000, options: ["B2 (50×70cm)"], stock: 20, title: "리소그래프 포스터 「Seoul Dawn」 (한정 100부)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 36000, current: 48000, minsLeft: 240, market: 60000, buyNowPrice: 48000, desc: "스튜디오 모노 대표작을 리소그래프로 옮긴 포스터 「Seoul Dawn」 한정 100부입니다. B2 크기, 번호 인쇄 및 COA 동봉.", bids: [] },
+  { id: 'sm11', bcat: 'litho', seq: 3, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 68000, originalPrice: 85000, options: ["B2 (50×70cm)"], stock: 12, title: "리소그래프 포스터 「Quiet Morning」 (한정 50부 · 번호 인쇄)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 50000, current: 68000, minsLeft: 240, market: 85000, buyNowPrice: 68000, desc: "차분한 아침 풍경을 담은 리소그래프 포스터 「Quiet Morning」 한정 50부입니다. 번호 인쇄·작가 서명·COA 포함.", bids: [] },
+  { id: 'sm12', bcat: 'litho', seq: 4, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 39000, originalPrice: 52000, options: ["3종 세트"], stock: 15, title: "전시 오프셋 포스터 세트 「Retrospective 2026」 (3종)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 29000, current: 39000, minsLeft: 240, market: 52000, buyNowPrice: 39000, desc: "2026 회고전에서 선보인 오프셋 포스터 3종 세트입니다. B2 크기 3매 구성으로 전시 도록 카드가 함께 동봉됩니다.", bids: [] },
+  { id: 'sm13', bcat: 'litho', seq: 5, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 110000, originalPrice: 140000, options: ["A1 (59×84cm)"], stock: 9, title: "대형 리소그래프 포스터 「Golden Hour」 (한정 30부)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 81000, current: 110000, minsLeft: 240, market: 140000, buyNowPrice: 110000, desc: "A1 대형 사이즈로 인쇄한 리소그래프 포스터 「Golden Hour」 한정 30부입니다. 번호 인쇄·작가 서명·COA 포함, 원통 포장 발송.", bids: [] },
+  { id: 'sm14', bcat: 'artbook', seq: 1, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 88000, originalPrice: 110000, options: ["양장본"], stock: 14, title: "스튜디오 모노 도록 「MONO WORKS 2019–2026」 (양장 · 240p)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 65000, current: 88000, minsLeft: 240, market: 110000, buyNowPrice: 88000, desc: "스튜디오 모노의 7년 작업을 정리한 양장 도록 「MONO WORKS 2019–2026」입니다. 240페이지, 국영문 수록, 초판 한정.", bids: [] },
+  { id: 'sm15', bcat: 'artbook', seq: 2, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 54000, originalPrice: 66000, options: ["소프트커버"], stock: 18, title: "그래픽 아트북 「Silkscreen Manual」 (국영문판)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 40000, current: 54000, minsLeft: 240, market: 66000, buyNowPrice: 54000, desc: "실크스크린 기법과 작업 노트를 담은 그래픽 아트북 「Silkscreen Manual」입니다. 152페이지, 국영문 혼용판.", bids: [] },
+  { id: 'sm16', bcat: 'artbook', seq: 3, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 120000, originalPrice: 150000, options: ["초판 양장"], stock: 7, title: "전시 도록 「Verified Collection」 (한정 300부 · 초판)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 89000, current: 120000, minsLeft: 240, market: 150000, buyNowPrice: 120000, desc: "프로샵 기획전 「검증된 컬렉션」의 전시 도록입니다. 한정 300부 초판 양장본, 판화 스터디 12편 수록.", bids: [] },
+  { id: 'sm17', bcat: 'artbook', seq: 4, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 165000, originalPrice: 210000, options: ["에디션 50부"], stock: 5, title: "아티스트 북 「Blue Hour Notes」 (에디션 50부 · 사인)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 122000, current: 165000, minsLeft: 240, market: 210000, buyNowPrice: 165000, desc: "대표작 「Blue Hour」의 제작 노트를 엮은 아티스트 북입니다. 에디션 50부, 작가 친필 사인 및 COA 카드 포함.", bids: [] },
+  { id: 'sm18', bcat: 'artbook', seq: 5, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 42000, originalPrice: 50000, options: ["소프트커버"], stock: 22, title: "포스터 컬렉션 북 「Walls of Seoul」 (소프트커버)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 31000, current: 42000, minsLeft: 240, market: 50000, buyNowPrice: 42000, desc: "서울 곳곳의 포스터 아카이브를 실은 소프트커버 컬렉션 북입니다. 128페이지, 포스터 엽서 2종 부록.", bids: [] },
+  { id: 'sm19', bcat: 'frame', seq: 1, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 78000, originalPrice: 95000, options: ["월넛", "내추럴 오크"], stock: 18, title: "뮤지엄 원목 액자 A2 (월넛 · 아크릴 유리)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 58000, current: 78000, minsLeft: 240, market: 95000, buyNowPrice: 78000, desc: "뮤지엄급 원목 몰딩에 아크릴 유리를 사용한 A2 액자입니다. 무산성 보드 백킹, 벽걸이·거치 겸용.", bids: [] },
+  { id: 'sm20', bcat: 'frame', seq: 2, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 98000, originalPrice: 120000, options: ["블랙", "월넛"], stock: 12, title: "뮤지엄 원목 액자 50×70cm (블랙)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 73000, current: 98000, minsLeft: 240, market: 120000, buyNowPrice: 98000, desc: "50×70cm 판화에 맞춘 뮤지엄 원목 액자입니다. 아크릴 유리·무산성 보드 백킹, 행잉 하드웨어 포함.", bids: [] },
+  { id: 'sm21', bcat: 'frame', seq: 3, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 112000, originalPrice: 135000, options: ["실버", "매트 블랙"], stock: 9, title: "알루미늄 슬림 프레임 A1 (실버 · 자석 오픈형)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 83000, current: 112000, minsLeft: 240, market: 135000, buyNowPrice: 112000, desc: "A1 대형 포스터용 알루미늄 슬림 프레임입니다. 자석식 전면 오픈으로 작품 교체가 간편합니다.", bids: [] },
+  { id: 'sm22', bcat: 'frame', seq: 4, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 36000, originalPrice: 44000, options: ["화이트", "아이보리"], stock: 30, title: "무산성 보존 매트 마운트 세트 (A3 · 5매)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 27000, current: 36000, minsLeft: 240, market: 44000, buyNowPrice: 36000, desc: "판화·원화 보존용 무산성 매트 마운트 5매 세트입니다. A3 크기, 45도 베벨 커팅, 아트 포장.", bids: [] },
+  { id: 'sm23', bcat: 'frame', seq: 5, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 185000, originalPrice: 230000, options: ["월넛 · 웜화이트"], stock: 6, title: "전시용 조명 액자 F6 (우드 · LED 스트립)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 137000, current: 185000, minsLeft: 240, market: 230000, buyNowPrice: 185000, desc: "F6 원화·판화에 맞춘 조명 액자입니다. USB 전원 LED 스트립 내장, 디머(밝기 조절) 포함.", bids: [] },
+  { id: 'sm24', bcat: 'object', seq: 1, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 58000, originalPrice: 72000, options: ["M", "L", "XL"], stock: 25, title: "작가 사인 실크스크린 티셔츠 (에디션 · L)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 43000, current: 58000, minsLeft: 240, market: 72000, buyNowPrice: 58000, desc: "스튜디오 모노 판화를 실크스크린으로 올린 에디션 티셔츠입니다. 순면 240g 싱글 저지, 목 뒤 작가 사인 태그.", bids: [] },
+  { id: 'sm25', bcat: 'object', seq: 2, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 128000, originalPrice: 160000, options: ["아이보리"], stock: 7, title: "세라믹 오브제 「Mono Vessel 01」 (한정 20점)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 95000, current: 128000, minsLeft: 240, market: 160000, buyNowPrice: 128000, desc: "손으로 성형한 세라믹 오브제 「Mono Vessel 01」입니다. 한정 20점, 작가 서명 각인 및 COA 카드 동봉.", bids: [] },
+  { id: 'sm26', bcat: 'object', seq: 3, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 18000, originalPrice: 24000, options: ["10종 세트"], stock: 40, title: "아트 포스터 엽서 세트 (10종 · 카드보드)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 13000, current: 18000, minsLeft: 240, market: 24000, buyNowPrice: 18000, desc: "스튜디오 모노 대표작을 엽서로 담은 10종 세트입니다. 300g 카드보드, 투명 케이스 포장.", bids: [] },
+  { id: 'sm27', bcat: 'object', seq: 4, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 34000, originalPrice: 42000, options: ["내추럴"], stock: 22, title: "작가 에디션 토트백 (캔버스 · 실크스크린 프린트)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 25000, current: 34000, minsLeft: 240, market: 42000, buyNowPrice: 34000, desc: "12수 캔버스 토트백에 판화를 실크스크린으로 프린트했습니다. 내부 포켓 포함, 판화 도안 태그 부착.", bids: [] },
+  { id: 'sm28', bcat: 'object', seq: 5, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'studio-mono', saleMode: 'fixed', fixedPrice: 39000, originalPrice: 48000, options: ["피그", "세더우드"], stock: 16, title: "오브제 캔들 「Gallery No.5」 (소이왁스 220g)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 29000, current: 39000, minsLeft: 240, market: 48000, buyNowPrice: 39000, desc: "갤러리 공간에서 영감을 받은 소이왁스 캔들 「Gallery No.5」입니다. 220g, 약 45시간 연소, 세라믹 용기.", bids: [] },
+  { id: 'cm01', bcat: 'pokemon', seq: 3, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 285000, originalPrice: 340000, options: ["일판 PSA 10"], stock: 6, title: "포켓몬 리자몽 ex SAR (테라스탈 페스타 · 일판) PSA 10", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 211000, current: 285000, minsLeft: 240, market: 340000, buyNowPrice: 285000, desc: "테라스탈 페스타에서 등장한 리자몽 ex SAR(일판) PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.", bids: [] },
+  { id: 'cm02', bcat: 'pokemon', seq: 4, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 640000, originalPrice: 780000, options: ["영문 PSA 8"], stock: 2, title: "포켓몬 피카츄 1st Edition PSA 8 (영문 · 정글)", cond: "PSA 8", seller: "카드마스터", trust: 4.7, deals: 214, start: 474000, current: 640000, minsLeft: 240, market: 780000, buyNowPrice: 640000, desc: "정글 세트 1st Edition 피카츄(영문) PSA 8 등급입니다. 슬랩 상태 양호하며 인증번호 조회 가능합니다.", bids: [] },
+  { id: 'cm03', bcat: 'pokemon', seq: 5, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 195000, originalPrice: 240000, options: ["일판 PSA 10"], stock: 7, title: "포켓몬 뮤 ex SAR (클레이 버스트 · 일판) PSA 10", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 144000, current: 195000, minsLeft: 240, market: 240000, buyNowPrice: 195000, desc: "클레이 버스트에서 등장한 뮤 ex SAR(일판) PSA 10 등급입니다. 카드마스터 검수 후 안전 포장 발송.", bids: [] },
+  { id: 'cm04', bcat: 'onepiece', seq: 2, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 210000, originalPrice: 260000, options: ["일판 PSA 10"], stock: 4, title: "원피스 카드게임 샹크스 리더 패러렐 PSA 10 (일판)", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 155000, current: 210000, minsLeft: 240, market: 260000, buyNowPrice: 210000, desc: "원피스 카드게임 샹크스 리더 패러렐(일판) PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.", bids: [] },
+  { id: 'cm05', bcat: 'onepiece', seq: 3, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 148000, originalPrice: 180000, options: ["일판 PSA 10"], stock: 5, title: "원피스 카드게임 나미 SR (ROMANCE DAWN · 일판) PSA 10", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 110000, current: 148000, minsLeft: 240, market: 180000, buyNowPrice: 148000, desc: "ROMANCE DAWN 팩의 나미 SR(일판) PSA 10 등급입니다. 카드마스터 검수 후 슬랩 그대로 발송합니다.", bids: [] },
+  { id: 'cm06', bcat: 'onepiece', seq: 4, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 320000, originalPrice: 390000, options: ["일판 PSA 10"], stock: 3, title: "원피스 카드게임 에이스 리더 패러렐 PSA 10 (일판)", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 237000, current: 320000, minsLeft: 240, market: 390000, buyNowPrice: 320000, desc: "원피스 카드게임 에이스 리더 패러렐(일판) PSA 10 등급입니다. 인증번호 조회 가능, 슬랩 무결점.", bids: [] },
+  { id: 'cm07', bcat: 'onepiece', seq: 5, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 132000, originalPrice: 160000, options: ["일판 PSA 10"], stock: 6, title: "원피스 카드게임 카이도 SR (초신성 · 일판) PSA 10", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 98000, current: 132000, minsLeft: 240, market: 160000, buyNowPrice: 132000, desc: "초신성 팩의 카이도 SR(일판) PSA 10 등급입니다. 슬랩 무결점, 안전 포장 발송.", bids: [] },
+  { id: 'cm09', bcat: 'sports', seq: 2, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 640000, originalPrice: 780000, options: ["PSA 9"], stock: 2, title: "리오넬 메시 2004 Panini Mega Cracks RC PSA 9", cond: "PSA 9", seller: "카드마스터", trust: 4.7, deals: 214, start: 474000, current: 640000, minsLeft: 240, market: 780000, buyNowPrice: 640000, desc: "리오넬 메시 2004 Panini Mega Cracks 루키 카드 PSA 9 등급입니다. 인증번호 조회 가능, 안전 포장 발송.", bids: [] },
+  { id: 'cm10', bcat: 'sports', seq: 3, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 385000, originalPrice: 460000, options: ["PSA 10"], stock: 3, title: "오타니 쇼헤이 2018 Topps Update RC PSA 10", cond: "PSA 10", seller: "카드마스터", trust: 4.7, deals: 214, start: 285000, current: 385000, minsLeft: 240, market: 460000, buyNowPrice: 385000, desc: "오타니 쇼헤이 2018 Topps Update 루키 카드 PSA 10 등급입니다. 슬랩 무결점, 인증번호 조회 가능.", bids: [] },
+  { id: 'cm11', bcat: 'sports', seq: 4, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 420000, originalPrice: 510000, options: ["BGS 9.5"], stock: 2, title: "손흥민 2010 Topps Chrome RC BGS 9.5", cond: "BGS 9.5", seller: "카드마스터", trust: 4.7, deals: 214, start: 311000, current: 420000, minsLeft: 240, market: 510000, buyNowPrice: 420000, desc: "손흥민 2010 Topps Chrome 루키 카드 BGS 9.5 등급입니다. 서브그레이드 확인 가능, 슬랩 무결점.", bids: [] },
+  { id: 'cm12', bcat: 'sports', seq: 5, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 1150000, originalPrice: 1380000, options: ["PSA 8"], stock: 1, title: "코비 브라이언트 1996 Topps Chrome RC PSA 8", cond: "PSA 8", seller: "카드마스터", trust: 4.7, deals: 214, start: 851000, current: 1150000, minsLeft: 240, market: 1380000, buyNowPrice: 1150000, desc: "코비 브라이언트 1996 Topps Chrome 루키 카드 PSA 8 등급입니다. 인증번호 조회 가능, 최상급 포장 발송.", bids: [] },
+  { id: 'cm13', bcat: 'yugioh', seq: 1, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 280000, originalPrice: 340000, options: ["일판 PSA 9"], stock: 4, title: "유희왕 푸른 눈의 백룡 (초기 스타터팩 · 일판) PSA 9", cond: "PSA 9", seller: "카드마스터", trust: 4.7, deals: 214, start: 207000, current: 280000, minsLeft: 240, market: 340000, buyNowPrice: 280000, desc: "초기 스타터팩 수록 푸른 눈의 백룡(일판) PSA 9 등급입니다. 슬랩 무결점, 인증번호 조회 가능.", bids: [] },
+  { id: 'cm14', bcat: 'yugioh', seq: 2, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 265000, originalPrice: 320000, options: ["일판 PSA 9"], stock: 4, title: "유희왕 블랙 매지션 (초기 스타터팩 · 일판) PSA 9", cond: "PSA 9", seller: "카드마스터", trust: 4.7, deals: 214, start: 196000, current: 265000, minsLeft: 240, market: 320000, buyNowPrice: 265000, desc: "초기 스타터팩 수록 블랙 매지션(일판) PSA 9 등급입니다. 카드마스터 검수 후 안전 포장 발송.", bids: [] },
+  { id: 'cm15', bcat: 'yugioh', seq: 3, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 520000, originalPrice: 640000, options: ["영문 PSA 8"], stock: 2, title: "유희왕 엑조디아 세트 (영문 LOB) PSA 8", cond: "PSA 8", seller: "카드마스터", trust: 4.7, deals: 214, start: 385000, current: 520000, minsLeft: 240, market: 640000, buyNowPrice: 520000, desc: "영문 LOB 엑조디아 5종 PSA 8 등급 세트입니다. 인증번호 조회 가능, 개별 슬랩 포장 발송.", bids: [] },
+  { id: 'cm16', bcat: 'yugioh', seq: 4, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 1250000, originalPrice: 1500000, options: ["Revised PSA 9"], stock: 1, title: "MTG Underground Sea (Revised) PSA 9", cond: "PSA 9", seller: "카드마스터", trust: 4.7, deals: 214, start: 925000, current: 1250000, minsLeft: 240, market: 1500000, buyNowPrice: 1250000, desc: "MTG Revised판 듀얼랜드 Underground Sea PSA 9 등급입니다. 인증번호 조회 가능, 슬랩 무결점.", bids: [] },
+  { id: 'cm17', bcat: 'yugioh', seq: 5, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 390000, originalPrice: 470000, options: ["Alliances NM"], stock: 2, title: "MTG Force of Will (Alliances · NM)", cond: "A급", seller: "카드마스터", trust: 4.7, deals: 214, start: 289000, current: 390000, minsLeft: 240, market: 470000, buyNowPrice: 390000, desc: "MTG Alliances판 Force of Will NM 상태입니다. 카드마스터 검수 후 탑로더·팀백 포장으로 발송합니다.", bids: [] },
+  { id: 'cm18', bcat: 'sealed', seq: 1, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 168000, originalPrice: 200000, options: ["일판 1박스"], stock: 10, title: "포켓몬 TCG 스칼렛&바이올렛 151 부스터 박스 (일판 · 미개봉)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 124000, current: 168000, minsLeft: 240, market: 200000, buyNowPrice: 168000, desc: "포켓몬 TCG 151 부스터 박스(일판) 미개봉 정품입니다. 박스 슈링크 상태 양호, 국내 택배 발송.", bids: [] },
+  { id: 'cm19', bcat: 'sealed', seq: 2, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 115000, originalPrice: 140000, options: ["일판 1박스"], stock: 12, title: "포켓몬 TCG 테라스탈 페스타 부스터 박스 (일판 · 미개봉)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 85000, current: 115000, minsLeft: 240, market: 140000, buyNowPrice: 115000, desc: "테라스탈 페스타 부스터 박스(일판) 미개봉 정품입니다. 슈링크 훼손 없음, 안전 포장 발송.", bids: [] },
+  { id: 'cm20', bcat: 'sealed', seq: 3, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 128000, originalPrice: 155000, options: ["일판 1박스"], stock: 8, title: "원피스 카드게임 ROMANCE DAWN 부스터 박스 (일판 · 미개봉)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 95000, current: 128000, minsLeft: 240, market: 155000, buyNowPrice: 128000, desc: "원피스 카드게임 ROMANCE DAWN 부스터 박스(일판) 미개봉 정품입니다. 슈링크 상태 양호.", bids: [] },
+  { id: 'cm21', bcat: 'sealed', seq: 4, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 52000, originalPrice: 62000, options: ["10팩 묶음"], stock: 25, title: "포켓몬 151 부스터 팩 10팩 (일판 · 미개봉)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 38000, current: 52000, minsLeft: 240, market: 62000, buyNowPrice: 52000, desc: "포켓몬 TCG 151 부스터 팩 10팩 묶음(일판) 미개봉입니다. 낱개 봉입 상태 그대로 발송합니다.", bids: [] },
+  { id: 'cm22', bcat: 'sealed', seq: 5, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 76000, originalPrice: 90000, options: ["일판 1박스"], stock: 14, title: "유희왕 OCG 25주년 기념 팩 (일판 · 미개봉 박스)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 56000, current: 76000, minsLeft: 240, market: 90000, buyNowPrice: 76000, desc: "유희왕 OCG 25주년 기념 팩(일판) 미개봉 박스입니다. 슈링크 그대로, 안전 포장 발송.", bids: [] },
+  { id: 'cm23', bcat: 'supply', seq: 1, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 4500, originalPrice: 6000, options: ["100매"], stock: 80, title: "카드보호 슬리브 100매 (페니슬리브 · 무산성)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 3000, current: 4500, minsLeft: 240, market: 6000, buyNowPrice: 4500, desc: "카드 보호용 페니슬리브 100매입니다. 무산성 소재, TCG·스포츠 카드 표준 사이즈 호환.", bids: [] },
+  { id: 'cm24', bcat: 'supply', seq: 2, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 12800, originalPrice: 16000, options: ["25매"], stock: 50, title: "탑로더 25매 (35pt · UV 보호)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 9000, current: 12800, minsLeft: 240, market: 16000, buyNowPrice: 12800, desc: "35pt 탑로더 25매입니다. UV 차단 소재, 표준 사이즈 카드 보호용.", bids: [] },
+  { id: 'cm25', bcat: 'supply', seq: 3, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 24000, originalPrice: 30000, options: ["5개입"], stock: 30, title: "원터치 마그네틱 홀더 35pt (5개입)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 18000, current: 24000, minsLeft: 240, market: 30000, buyNowPrice: 24000, desc: "원터치 방식 마그네틱 카드 홀더 35pt 5개입입니다. 자석 개폐형으로 전시에 편리합니다.", bids: [] },
+  { id: 'cm26', bcat: 'supply', seq: 4, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 32000, originalPrice: 40000, options: ["10개입"], stock: 18, title: "PSA 슬랩 보관 케이스 (10개입 · 충격 방지)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 24000, current: 32000, minsLeft: 240, market: 40000, buyNowPrice: 32000, desc: "PSA 슬랩 전용 보관 케이스 10개입입니다. 충격 방지 내피와 투명 커버 포함.", bids: [] },
+  { id: 'cm27', bcat: 'supply', seq: 5, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'cardmaster', saleMode: 'fixed', fixedPrice: 28000, originalPrice: 35000, options: ["블랙", "레드"], stock: 20, title: "팀백 카드 바인더 9포켓 (360장 · 지퍼형)", cond: "S급", seller: "카드마스터", trust: 4.7, deals: 214, start: 21000, current: 28000, minsLeft: 240, market: 35000, buyNowPrice: 28000, desc: "9포켓 카드 바인더 360장 수납 모델입니다. 지퍼형 클로저, 무산성 포켓 시트 포함.", bids: [] },
+  { id: 'sl01', bcat: 'wireless-hp', seq: 3, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 629000, originalPrice: 749000, options: ["스페이스 블랙", "실버"], stock: 7, title: "애플 에어팟 맥스 (USB-C · 스페이스 블랙 · 정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 465000, current: 629000, minsLeft: 240, market: 749000, buyNowPrice: 629000, desc: "애플 에어팟 맥스 USB-C 모델 정품입니다. 스페이스 블랙, 사운드랩 검수 완료, 정품 케이스·케이블 포함.", bids: [] },
+  { id: 'sl02', bcat: 'wireless-hp', seq: 4, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 379000, originalPrice: 449000, options: ["블랙", "화이트 스모크"], stock: 9, title: "보스 QC 울트라 헤드폰 (블랙 · 정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 280000, current: 379000, minsLeft: 240, market: 449000, buyNowPrice: 379000, desc: "보스 QC 울트라 무선 헤드폰 정품입니다. 노이즈캔슬링·마이크 정상, 전용 케이스 포함.", bids: [] },
+  { id: 'sl03', bcat: 'wireless-hp', seq: 5, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 349000, originalPrice: 429000, options: ["그래파이트", "커퍼"], stock: 6, title: "젠하이저 모멘텀 4 (그래파이트 · 정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 258000, current: 349000, minsLeft: 240, market: 429000, buyNowPrice: 349000, desc: "젠하이저 모멘텀 4 무선 헤드폰 정품입니다. 사운드랩 검수 완료, USB-C 케이블·케이스 포함.", bids: [] },
+  { id: 'sl04', bcat: 'wired-ref', seq: 2, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 219000, originalPrice: 279000, options: ["250Ω"], stock: 8, title: "베이어다이나믹 DT 990 PRO (250Ω · 정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 162000, current: 219000, minsLeft: 240, market: 279000, buyNowPrice: 219000, desc: "베이어다이나믹 DT 990 PRO 250Ω 오픈형 레퍼런스 헤드폰 정품입니다. 정품 파우치·6.35mm 어댑터 포함.", bids: [] },
+  { id: 'sl06', bcat: 'wired-ref', seq: 4, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 329000, originalPrice: 399000, options: ["블랙"], stock: 4, title: "AKG K712 PRO (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 243000, current: 329000, minsLeft: 240, market: 399000, buyNowPrice: 329000, desc: "AKG K712 PRO 오픈형 레퍼런스 헤드폰 정품입니다. 정품 케이블·6.35mm 어댑터 포함, 사운드랩 검수 완료.", bids: [] },
+  { id: 'sl07', bcat: 'wired-ref', seq: 5, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 189000, originalPrice: 239000, options: ["블랙"], stock: 10, title: "필립스 Fidelio X2HR 오픈형 헤드폰", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 140000, current: 189000, minsLeft: 240, market: 239000, buyNowPrice: 189000, desc: "필립스 Fidelio X2HR 오픈형 헤드폰입니다. 교체용 이어패드·3.5mm 케이블 포함, 기능 정상 검수 완료.", bids: [] },
+  { id: 'sl08', bcat: 'wireless-ep', seq: 1, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 299000, originalPrice: 359000, options: ["화이트"], stock: 14, title: "애플 에어팟 프로 2세대 (USB-C · 정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 221000, current: 299000, minsLeft: 240, market: 359000, buyNowPrice: 299000, desc: "애플 에어팟 프로 2세대 USB-C 모델 정품입니다. 노이즈캔슬링·충전 케이스 정상, 사운드랩 검수 완료.", bids: [] },
+  { id: 'sl09', bcat: 'wireless-ep', seq: 2, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 279000, originalPrice: 349000, options: ["블랙", "플래티넘 실버"], stock: 11, title: "소니 WF-1000XM5 무선 이어폰 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 206000, current: 279000, minsLeft: 240, market: 349000, buyNowPrice: 279000, desc: "소니 WF-1000XM5 무선 노이즈캔슬링 이어폰 정품입니다. 충전 케이스·이어팁 포함, 검수 완료.", bids: [] },
+  { id: 'sl10', bcat: 'wireless-ep', seq: 3, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 249000, originalPrice: 299000, options: ["블랙", "화이트"], stock: 9, title: "보스 QC 이어버드 II (블랙)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 184000, current: 249000, minsLeft: 240, market: 299000, buyNowPrice: 249000, desc: "보스 QuietComfort 이어버드 II 정품입니다. 노이즈캔슬링·마이크 정상, 충전 케이스 포함.", bids: [] },
+  { id: 'sl12', bcat: 'wireless-ep', seq: 5, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 229000, originalPrice: 279000, options: ["실버", "화이트"], stock: 12, title: "삼성 갤럭시 버즈3 프로 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 169000, current: 229000, minsLeft: 240, market: 279000, buyNowPrice: 229000, desc: "삼성 갤럭시 버즈3 프로 정품입니다. 충전 케이스 포함, 사운드랩 검수 완료.", bids: [] },
+  { id: 'sl13', bcat: 'speaker', seq: 1, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 179000, originalPrice: 219000, options: ["블랙", "블루"], stock: 13, title: "JBL Charge 6 블루투스 스피커 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 132000, current: 179000, minsLeft: 240, market: 219000, buyNowPrice: 179000, desc: "JBL Charge 6 포터블 블루투스 스피커 정품입니다. 방수·보조배터리 기능 정상, 케이블 포함.", bids: [] },
+  { id: 'sl14', bcat: 'speaker', seq: 2, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 269000, originalPrice: 329000, options: ["블랙", "화이트 스모크"], stock: 8, title: "보스 사운드링크 플렉스 2세대", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 199000, current: 269000, minsLeft: 240, market: 329000, buyNowPrice: 269000, desc: "보스 사운드링크 플렉스 2세대 블루투스 스피커 정품입니다. 360도 사운드 정상, 충전 케이블 포함.", bids: [] },
+  { id: 'sl15', bcat: 'speaker', seq: 3, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 329000, originalPrice: 399000, options: ["블랙", "크림"], stock: 6, title: "마샬 액톤 III 블루투스 스피커 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 243000, current: 329000, minsLeft: 240, market: 399000, buyNowPrice: 329000, desc: "마샬 액톤 III 홈 블루투스 스피커 정품입니다. 정품 전원 케이블 포함, 사운드랩 검수 완료.", bids: [] },
+  { id: 'sl16', bcat: 'speaker', seq: 4, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 159000, originalPrice: 199000, options: ["블랙", "그레이"], stock: 15, title: "소니 ULT FIELD 3 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 118000, current: 159000, minsLeft: 240, market: 199000, buyNowPrice: 159000, desc: "소니 ULT FIELD 3 포터블 스피커 정품입니다. ULT 저음 모드 정상, 스트랩·케이블 포함.", bids: [] },
+  { id: 'sl17', bcat: 'speaker', seq: 5, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 289000, originalPrice: 349000, options: ["블랙", "화이트"], stock: 7, title: "하만카돈 오라 스튜디오 4 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 214000, current: 289000, minsLeft: 240, market: 349000, buyNowPrice: 289000, desc: "하만카돈 오라 스튜디오 4 블루투스 스피커 정품입니다. 상단 우퍼·앰비언트 라이트 정상.", bids: [] },
+  { id: 'sl18', bcat: 'dac-amp', seq: 1, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 399000, originalPrice: 479000, options: ["코발트"], stock: 6, title: "오디오퀘스트 드래곤플라이 코발트 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 295000, current: 399000, minsLeft: 240, market: 479000, buyNowPrice: 399000, desc: "오디오퀘스트 드래곤플라이 코발트 포터블 DAC 정품입니다. USB-C·라이트닝 케이블 포함, 검수 완료.", bids: [] },
+  { id: 'sl19', bcat: 'dac-amp', seq: 2, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 279000, originalPrice: 339000, options: ["hip-dac 3"], stock: 7, title: "iFi hip-dac 3 포터블 DAC/앰프 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 206000, current: 279000, minsLeft: 240, market: 339000, buyNowPrice: 279000, desc: "iFi hip-dac 3 포터블 DAC/헤드폰 앰프 정품입니다. 4.4mm 밸런스드 출력 정상, 케이블 포함.", bids: [] },
+  { id: 'sl20', bcat: 'dac-amp', seq: 3, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 189000, originalPrice: 229000, options: ["실버", "블랙"], stock: 10, title: "FiiO K11 데스크탑 DAC/헤드폰 앰프", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 140000, current: 189000, minsLeft: 240, market: 229000, buyNowPrice: 189000, desc: "FiiO K11 데스크탑 DAC/헤드폰 앰프입니다. 광·동축·USB 입력 정상, 전원 어댑터 포함.", bids: [] },
+  { id: 'sl21', bcat: 'dac-amp', seq: 4, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 229000, originalPrice: 279000, options: ["블랙"], stock: 8, title: "토핑 DX3 Pro+ DAC/앰프 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 169000, current: 229000, minsLeft: 240, market: 279000, buyNowPrice: 229000, desc: "토핑 DX3 Pro+ 데스크탑 DAC/헤드폰 앰프 정품입니다. 블루투스 LDAC·USB 입력 정상, 리모컨 포함.", bids: [] },
+  { id: 'sl22', bcat: 'dac-amp', seq: 5, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 243000, originalPrice: 299000, options: ["블랙"], stock: 5, title: "싱그잇 BTR17 포터블 DAC (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 180000, current: 243000, minsLeft: 240, market: 299000, buyNowPrice: 243000, desc: "싱그잇 BTR17 포터블 블루투스 DAC/앰프 정품입니다. 듀얼 DAC·4.4mm 출력 정상, 케이블 포함.", bids: [] },
+  { id: 'sl23', bcat: 'cable', seq: 1, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 24000, originalPrice: 32000, options: ["1.5m", "3m"], stock: 40, title: "커스텀 케이블 3.5mm to 6.35mm (1.5m · OFC)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 18000, current: 24000, minsLeft: 240, market: 32000, buyNowPrice: 24000, desc: "적동선(OFC) 커스텀 케이블 3.5mm to 6.35mm 스테레오 케이블입니다. 금도금 플러그, 직조 슬리브.", bids: [] },
+  { id: 'sl24', bcat: 'cable', seq: 2, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 19000, originalPrice: 25000, options: ["USB-C"], stock: 45, title: "USB-C to 3.5mm DAC 동글 (정품)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 14000, current: 19000, minsLeft: 240, market: 25000, buyNowPrice: 19000, desc: "USB-C to 3.5mm DAC 내장 동글입니다. 스마트폰·태블릿 호환, 고해상도 32bit/384kHz 지원.", bids: [] },
+  { id: 'sl25', bcat: 'cable', seq: 3, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 68000, originalPrice: 85000, options: ["2핀 (0.78)", "MMCX"], stock: 22, title: "밸런스드 4.4mm 케이블 (2핀 · 1.2m · OFC)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 50000, current: 68000, minsLeft: 240, market: 85000, buyNowPrice: 68000, desc: "4.4mm 밸런스드 이어폰 케이블(2핀/MMCX 선택)입니다. OFC 8심, 1.2m, 금도금 플러그.", bids: [] },
+  { id: 'sl26', bcat: 'cable', seq: 4, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 29000, originalPrice: 38000, options: ["블랙"], stock: 35, title: "헤드폰 전용 하드 케이스 (오버이어 호환)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 21000, current: 29000, minsLeft: 240, market: 38000, buyNowPrice: 29000, desc: "오버이어 헤드폰용 하드 케이스입니다. EVA 소재, 내부 메쉬 포켓·카라비너 포함, 주요 브랜드 호환.", bids: [] },
+  { id: 'sl27', bcat: 'cable', seq: 5, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'fixed', fixedPrice: 21000, originalPrice: 28000, options: ["블랙", "실버"], stock: 30, title: "이어패드 교체 키트 (소니 WH-1000XM5 호환)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 16000, current: 21000, minsLeft: 240, market: 28000, buyNowPrice: 21000, desc: "소니 WH-1000XM5 호환 이어패드 교체 키트입니다. 단백질 가죽, 프라이툴 없이 교체 가능, 헤드밴드 커버 포함.", bids: [] },
+  { id: 'sm08', bcat: 'original', seq: 5, brandOnly: true, cat: 'art', sub: 'print', illo: 'print', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'studio-mono', saleMode: 'drop', title: "오리지널 유화 원화 「노을의 항구」 (F8 · 45×38cm)", cond: "S급", seller: "스튜디오 모노", trust: 4.9, deals: 47, start: 780000, current: 940000, minsLeft: 310, market: 1450000, buyNowPrice: 1320000, desc: "한정 드롭으로 공개하는 오리지널 유화 원화 「노을의 항구」 F8(45×38cm)입니다. 작가 서명·COA 동봉, 최고가 낙찰자에게 전용 포장으로 발송합니다.", bids: [[780000, "아트***", 290], [820000, "컬렉***", 240], [870000, "갤러***", 170], [910000, "아트***", 90], [940000, "모노***", 25]] },
+  { id: 'cm08', bcat: 'sports', seq: 1, brandOnly: true, cat: 'tcg', sub: 'cards', illo: 'card', form: 'physical', ship: 'korea', coa: true, proShop: true, shopId: 'cardmaster', saleMode: 'drop', title: "마이클 조던 1986 Fleer #57 PSA 8 (영문)", cond: "PSA 8", seller: "카드마스터", trust: 4.7, deals: 214, start: 1250000, current: 1420000, minsLeft: 420, market: 2200000, buyNowPrice: 1890000, desc: "한정 드롭으로 공개하는 마이클 조던 1986 Fleer #57(영문) PSA 8 등급입니다. 인증번호 조회 가능, 슬랩 무결점.", bids: [[1250000, "카드***", 400], [1300000, "스포***", 330], [1350000, "카드***", 220], [1390000, "컬렉***", 120], [1420000, "TCG***", 30]] },
+  { id: 'sl05', bcat: 'wired-ref', seq: 3, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'drop', title: "오디오테크니카 ATH-R70x 오픈형 레퍼런스", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 240000, current: 262000, minsLeft: 265, market: 469000, buyNowPrice: 359000, desc: "한정 드롭으로 공개하는 오디오테크니카 ATH-R70x 오픈형 레퍼런스 헤드폰입니다. 정품 케이블·파우치 포함.", bids: [[240000, "오디***", 250], [248000, "헤드***", 190], [255000, "사운***", 110], [262000, "레퍼***", 20]] },
+  { id: 'sl11', bcat: 'wireless-ep', seq: 4, brandOnly: true, cat: 'elec', sub: 'audio', illo: 'headphones', form: 'physical', ship: 'korea', coa: false, proShop: true, shopId: 'soundlab', saleMode: 'drop', title: "젠하이저 모멘텀 트루 와이어리스 4 (썬더 블랙)", cond: "S급", seller: "사운드랩", trust: 4.8, deals: 312, start: 210000, current: 238000, minsLeft: 180, market: 399000, buyNowPrice: 315000, desc: "한정 드롭으로 공개하는 젠하이저 모멘텀 트루 와이어리스 4 썬더 블랙 한정 컬러입니다. 충전 케이스·케이블 포함.", bids: [[210000, "이어***", 170], [218000, "사운***", 130], [228000, "테크***", 70], [238000, "오디***", 15]] }
+];
+
+var PROSHOP_BRAND_CAT = {
+  'studio-mono': [{ id: 'screen', name: "실크스크린 판화" }, { id: 'original', name: "오리지널 원화" }, { id: 'litho', name: "리소그래프 포스터" }, { id: 'artbook', name: "아트북·도록" }, { id: 'frame', name: "액자·프레이밍" }, { id: 'object', name: "아트 굿즈·오브제" }],
+  'cardmaster': [{ id: 'pokemon', name: "포켓몬 PSA" }, { id: 'onepiece', name: "원피스 카드" }, { id: 'sports', name: "스포츠 카드" }, { id: 'yugioh', name: "유희왕·MTG" }, { id: 'sealed', name: "미개봉 박스·팩" }, { id: 'supply', name: "슬리브·보관용품" }],
+  'soundlab': [{ id: 'wireless-hp', name: "무선 헤드폰" }, { id: 'wired-ref', name: "유선 레퍼런스" }, { id: 'wireless-ep', name: "무선 이어폰" }, { id: 'speaker', name: "블루투스 스피커" }, { id: 'dac-amp', name: "DAC·앰프" }, { id: 'cable', name: "케이블·액세서리" }]
+};
 
 var BANNED = [
   { cat: '주류', cat_en: 'Alcohol', law: '주세법 — 통신판매 금지', law_en: 'Liquor Tax Act — online sale banned', cat_jp: '酒類', law_jp: '酒税法 — 通信販売禁止', cat_zh: '酒类', law_zh: '酒税法 — 禁止网络销售', words: ['소주','맥주','와인','위스키','막걸리','사케','보드카','브랜디','데킬라','하이볼','무알콜','주류','칵테일','whisky','whiskey','vodka','beer','wine'] },
@@ -2048,6 +2172,7 @@ var S = {
   marketCat: 'all',
   marketSort: 'ending',
   marketShop: 'all',
+  brandCat: 'all',
   proshopCsv: null,
   proshopCsvPreview: null,
   proshopCart: [],
@@ -2082,14 +2207,15 @@ Object.defineProperty(S, 'currEnabled', { get: function(){ return { KRW: true };
 function loadStore(now){
   S.items = {};
   S.orders = {};
-  DEMO.forEach(function(d){
+  DEMO.concat(PROSHOP_BRAND_SEEDS).forEach(function(d){
     var raw = lsGet(KEY_ITEM + d.id);
     var base = {
       id: d.id, mine: false, cat: d.cat, sub: d.sub || null, illo: d.illo, thumb: null, videoUrl: d.videoUrl || null, title: d.title, title_en: d.title_en || null,
       title_jp: d.title_jp || null, title_zh: d.title_zh || null, desc_en: d.desc_en || null, desc_jp: d.desc_jp || null, desc_zh: d.desc_zh || null,
       seller_en: d.seller_en || null, seller_jp: d.seller_jp || null, seller_zh: d.seller_zh || null, cond: d.cond, desc: d.desc, seller: d.seller,
       trust: d.trust, deals: d.deals || 0, market: d.market || 0, start: d.start, form: d.form || 'physical', ship: d.ship || 'korea', coa: !!d.coa,
-      buyNowPrice: d.buyNowPrice || null, boost: d.boost || null, proShop: !!d.proShop, shopId: d.shopId || null, custom: false,
+      buyNowPrice: d.buyNowPrice || null, boost: d.boost || null, proShop: !!d.proShop, shopId: d.shopId || null,
+      bcat: d.bcat || null, seq: d.seq != null ? d.seq : null, brandOnly: !!d.brandOnly, custom: false,
       saleMode: d.saleMode === 'drop' ? 'drop' : (d.proShop ? 'fixed' : null),
       fixedPrice: d.fixedPrice || null, originalPrice: d.originalPrice || null,
       options: Array.isArray(d.options) ? d.options.slice() : [],
@@ -3485,7 +3611,7 @@ function tabList(){
 }
 function activeTab(){
   var n = S.view.name;
-  if (n === 'item' || n === 'market') return 'home';
+  if (n === 'item' || n === 'market' || n === 'brand') return 'home';
   if (n === 'order') return 'orders';
   return n;
 }
@@ -3770,7 +3896,8 @@ function capProShopTop(list){
 }
 function homeFeedHTML(){
   var now = Date.now();
-  var all = Object.values(S.items);
+  /* v1.0.31: brand-store-only samples stay out of the Home feed (Home keeps its original 20 items incl. 8 PRO SHOP) */
+  var all = Object.values(S.items).filter(function(it){ return !it.brandOnly; });
   var liveList = all.filter(function(it){ return it.status === 'live'; }).sort(function(a, b){
     return (boostRank(b) - boostRank(a)) || ((b.mine ? 1 : 0) - (a.mine ? 1 : 0)) || (a.endsAt - b.endsAt);
   });
@@ -4161,6 +4288,43 @@ function proShopDefaultShop(){
 function proShopShopCount(id){
   return marketBaseItems('proshop').filter(function(it){ return (it.shopId || PRO_SHOP_SHOPS[0].id) === id; }).length;
 }
+/* v1.0.31 brand storefront helpers */
+function proShopBrandCats(shopId){ return PROSHOP_BRAND_CAT[shopId] || []; }
+function proShopBrandCatName(shopId, bcat){
+  var cats = proShopBrandCats(shopId);
+  for (var i = 0; i < cats.length; i++){ if (cats[i].id === bcat) return cats[i].name; }
+  return '';
+}
+function proShopBrandCatOf(it){
+  if (!it) return '';
+  if (it.bcat) return it.bcat;
+  var shopId = it.shopId || PRO_SHOP_SHOPS[0].id;
+  var fallback = { 'studio-mono': 'screen', 'cardmaster': 'pokemon', 'soundlab': 'wireless-hp' };
+  return fallback[shopId] || '';
+}
+function proShopBrandItems(shopId){
+  var cats = proShopBrandCats(shopId);
+  var order = {};
+  for (var i = 0; i < cats.length; i++) order[cats[i].id] = i;
+  return marketBaseItems('proshop').filter(function(it){ return (it.shopId || PRO_SHOP_SHOPS[0].id) === shopId; })
+    .sort(function(a, b){
+      var ca = order[proShopBrandCatOf(a)], cb = order[proShopBrandCatOf(b)];
+      if (ca == null) ca = 99;
+      if (cb == null) cb = 99;
+      if (ca !== cb) return ca - cb;
+      return (Number(a.seq) || 999) - (Number(b.seq) || 999);
+    });
+}
+function proShopBrandCatCount(shopId, bcat){
+  return proShopBrandItems(shopId).filter(function(it){ return proShopBrandCatOf(it) === bcat; }).length;
+}
+function proShopBrandMark(shop){
+  var en = String((shop && shop.en) || '').replace(/[^A-Za-z ]/g, '').replace(/([a-z])([A-Z])/g, '$1 $2');
+  var parts = en.split(' ').filter(function(w){ return w.length > 0; });
+  if (parts.length >= 2) return (parts[0].charAt(0) + parts[1].charAt(0)).toUpperCase();
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return shop && shop.name ? shop.name.slice(0, 1) : 'P';
+}
 function proShopGroups(){
   var seen = {}, out = [];
   marketBaseItems('proshop').forEach(function(it){ if (it.cat && !seen[it.cat]){ seen[it.cat] = 1; out.push(it.cat); } });
@@ -4193,24 +4357,27 @@ function proShopBannerHTML(){
     + '</section>';
 }
 function proShopShopCardsHTML(){
-  var cur = S.marketShop || 'all';
   var cards = PRO_SHOP_SHOPS.map(function(sh){
-    var on = cur === sh.id;
     var n = proShopShopCount(sh.id);
-    return '<button type="button" class="ps-shop-card' + (on ? ' active' : '') + '" data-action="shop-filter" data-shop="' + esc(sh.id) + '" aria-pressed="' + on + '">'
-      + '<span class="ps-shop-name">' + esc(sh.name) + '</span>'
-      + '<span class="ps-shop-badge-row">' + proShopBadgeHTML() + '</span>'
-      + '<span class="ps-shop-biz">' + esc(sh.bizName + ' · ' + sh.floor) + '</span>'
-      + '<span class="ps-shop-policy">' + ic('shield', 11) + '<span>' + esc(sh.policy) + '</span></span>'
-      + '<span class="ps-shop-foot"><span>' + esc(L('상품 ' + n + '개', n + ' items', '商品 ' + n + '点', '商品 ' + n + ' 件')) + '</span><span>' + esc(on ? L('선택됨', 'Selected', '選択中', '已选择') : L('샵 상품 보기', 'View shop', 'ショップを見る', '查看店铺')) + '</span></span>'
+    var nc = proShopBrandCats(sh.id).length;
+    return '<button type="button" class="ps-brand-banner" id="brand-banner-' + esc(sh.id) + '" data-action="open-brand" data-shop="' + esc(sh.id) + '" aria-label="' + esc(sh.name + ' ' + L('브랜드 전용관 열기', 'Open brand store', 'ブランド専用館を開く', '打开品牌专馆')) + '">'
+      + '<span class="ps-brand-banner-top">'
+      + '<span class="ps-brand-banner-mark" aria-hidden="true">' + esc(proShopBrandMark(sh)) + '</span>'
+      + '<span class="ps-brand-banner-name">' + esc(sh.name) + '</span>'
+      + '<span class="ps-brand-banner-badge">' + proShopBadgeHTML() + '</span>'
+      + '</span>'
+      + '<span class="ps-brand-banner-sub">' + esc(sh.desc) + '</span>'
+      + '<span class="ps-brand-banner-biz">' + esc(sh.bizName + ' · ' + sh.floor + ' · 사업자등록번호 ' + sh.bizNo) + '</span>'
+      + '<span class="ps-brand-banner-policy">' + ic('shield', 11) + '<span>' + esc(sh.policy) + '</span></span>'
+      + '<span class="ps-brand-banner-foot">'
+      + '<span class="ps-brand-banner-count">' + ic('grid', 13) + esc(L(n + '개 · ' + nc + '개 카테고리', n + ' items · ' + nc + ' categories', n + '点・' + nc + 'カテゴリー', n + ' 件 · ' + nc + ' 个分类')) + '</span>'
+      + '<span class="ps-brand-banner-go">' + esc(L('전용관 입장', 'Enter store', '専用館へ', '进入专馆')) + ' ›</span>'
+      + '</span>'
       + '</button>';
   }).join('');
   return '<section class="ps-section" id="proshop-shops" aria-label="' + esc(L('입점 브랜드', 'Partner brands', '入店ブランド', '入驻品牌')) + '">'
-    + '<div class="ps-head"><h2>' + ic('shield', 16) + ' ' + esc(L('입점 브랜드 · 샵', 'Partner brands · Shops', '入店ブランド・ショップ', '入驻品牌 · 店铺')) + '</h2><span>' + esc(L(PRO_SHOP_SHOPS.length + '곳 · 탭해서 해당 샵 상품만 보기', PRO_SHOP_SHOPS.length + ' shops · tap to filter', PRO_SHOP_SHOPS.length + '店・タップで絞り込み', PRO_SHOP_SHOPS.length + ' 家 · 点按筛选')) + '</span></div>'
-    + '<div class="chips ps-shop-chips" role="group" aria-label="' + esc(L('전체 브랜드 보기', 'All brands', '全ブランド', '全部品牌')) + '">'
-    +   '<button type="button" class="chip' + (cur === 'all' ? ' sel' : '') + '" data-action="shop-filter" data-shop="all" aria-pressed="' + (cur === 'all') + '">' + esc(L('전체 브랜드', 'All brands', '全ブランド', '全部品牌')) + '</button>'
-    + '</div>'
-    + '<div class="ps-shops">' + cards + '</div>'
+    + '<div class="ps-head"><h2>' + ic('shield', 16) + ' ' + esc(L('입점 브랜드 · 샵', 'Partner brands · Shops', '入店ブランド・ショップ', '入驻品牌 · 店铺')) + '</h2><span>' + esc(L(PRO_SHOP_SHOPS.length + '곳 · 배너를 탭하면 브랜드 전용관으로 이동', PRO_SHOP_SHOPS.length + ' brands · tap a banner to open its store', PRO_SHOP_SHOPS.length + '店・バナーをタップで専用館へ', PRO_SHOP_SHOPS.length + ' 家 · 点按横幅进入品牌专馆')) + '</span></div>'
+    + '<div class="ps-brands">' + cards + '</div>'
     + '</section>';
 }
 function proShopFiltersHTML(){
@@ -4462,18 +4629,88 @@ function proShopLegalHTML(){
     + '<p class="caption">' + esc(L('프로샵 입점 브랜드는 사업자등록번호와 통신판매업 신고번호를 표기합니다. 테스트 버전에서는 미리보기용 샘플 정보이며 실제 국세청·통신판매업 조회는 연결되지 않았습니다.', 'PRO SHOP brands display a business registration number and mail-order report number. This test build shows sample preview data with no real registry lookup.', 'プロショップ入店ブランドは事業者登録番号・通信販売業届出番号を表示します。テスト版はサンプル情報で、実際の照会は接続されていません。', '专业店铺入驻品牌显示营业执照号与通信销售业申报号。测试版为示例信息，未连接实际查询。')) + '</p>'
     + '<p class="caption ps-legal-policy">' + ic('shield', 13) + ' <span>' + esc(L('7일 청약철회/반품 고지 — 전자상거래법에 따라 구매자는 상품 수령일로부터 7일 이내 청약철회(반품·환불)를 요청할 수 있습니다. (단순 변심 포함 · 맞춤 제작·개봉 디지털 콘텐츠 등 법정 예외 제외)', '7-day withdrawal/return notice — under the E-Commerce Act buyers may request withdrawal (return/refund) within 7 days of receipt (including change of mind; statutory exclusions apply).', '7日契約撤回・返品告知 — 電子商取引法に基づき、購入者は商品受領日から7日以内に契約撤回（返品・返金）を請求できます（単純な気変わりを含む・法定例外を除く）。', '7 日撤回/退货告知 — 依据电子商务法，买家可在收货之日起 7 日内申请撤回（退货·退款）（含单纯改变主意 · 法定除外情形除外）。')) + '</span></p>'
     + '<p class="caption">' + esc(L('프로샵 상품도 일반 개인 매물과 구분되는 PRO SHOP · 사업자 배지만 표시되며, 프로샵 구독 중 판매자 수수료가 5.5% → 4%로 할인됩니다. 홈 기본 목록 상단 노출은 최대 25%로 제한됩니다.', 'PRO SHOP items carry only the PRO SHOP · Business badge; while PRO SHOP is active the seller fee drops from 5.5% to 4%. Home top slots are capped at 25% for PRO SHOP listings.', 'プロショップ商品も PRO SHOP・事業者バッジのみ表示され、プロショップ購読中は出品者手数料が5.5% → 4%に割引されます。ホーム上部の露出は最大25%に制限されます。', '专业店铺商品仅显示 PRO SHOP · 商家徽章，专业店铺订阅期间卖家手续费由 5.5% 降至 4%。首页顶部曝光上限为 25%。')) + '</p>'
+    + '<p class="caption">' + esc(L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 톡땅은 거래내역 등 자료 제공에 협조합니다.', '톡땅 is a marketplace intermediary and not a party to the transaction. Responsibility for items and deals rests with the seller and buyer; 톡땅 cooperates by providing transaction records in case of dispute.', '톡땅は通信販売仲介者であり取引当事者ではありません。商品と取引の責任は出品者と購入者にあり、紛争発生時は取引履歴等の資料提供に協力します。', '톡땅 是通信销售中介，不是交易当事方。商品与交易的责任由卖家与买家承担，发生纠纷时 톡땅 协助提供交易记录等资料。')) + '</p>'
     + '</section>';
 }
+function proShopBrandLegalHTML(shop){
+  return '<section class="card ps-legal" id="brand-legal-card">'
+    + '<h3 class="sec-title">' + ic('shield', 16) + ' ' + esc(L('신뢰 · 법적 고지', 'Trust & legal notice', '信頼・法的表示', '信任 · 法律告知')) + '</h3>'
+    + '<div class="ps-legal-badge-row">' + proShopBadgeHTML() + '<span class="caption">' + esc(L('사업자등록 확인 안내', 'Business registration check notice', '事業者登録確認のご案内', '营业执照核验说明')) + '</span></div>'
+    + '<div class="kv"><span>' + esc(L('입점 브랜드', 'Brand', '入店ブランド', '入驻品牌')) + '</span><b>' + esc(shop.bizName) + '</b></div>'
+    + '<div class="kv"><span>' + esc(L('사업자등록번호', 'Business registration no.', '事業者登録番号', '营业执照号')) + '</span><b>' + esc(shop.bizNo) + '</b></div>'
+    + '<div class="kv"><span>' + esc(L('통신판매업 신고번호', 'Mail-order report no.', '通信販売業届出番号', '通信销售业申报号')) + '</span><b>' + esc(shop.mailOrderNo) + '</b></div>'
+    + '<div class="kv"><span>' + esc(L('대표자', 'Representative', '代表者', '代表人')) + '</span><b>' + esc(shop.rep) + '</b></div>'
+    + '<p class="caption ps-legal-policy">' + ic('shield', 13) + ' <span>' + esc(L('7일 청약철회/반품 고지 — ' + shop.policy + ' · 전자상거래법에 따라 구매자는 상품 수령일로부터 7일 이내 청약철회(반품·환불)를 요청할 수 있습니다. (단순 변심 포함 · 맞춤 제작·개봉 디지털 콘텐츠 등 법정 예외 제외)', '7-day withdrawal/return notice — ' + shop.policy + ' · Under the E-Commerce Act buyers may request withdrawal (return/refund) within 7 days of receipt (including change of mind; statutory exclusions apply).', '7日契約撤回・返品告知 — ' + shop.policy + ' · 電子商取引法に基づき、購入者は商品受領日から7日以内に契約撤回（返品・返金）を請求できます。', '7 日撤回/退货告知 — ' + shop.policy + ' · 依据电子商务法，买家可在收货之日起 7 日内申请撤回（退货·退款）。')) + '</span></p>'
+    + '<p class="caption">' + esc(L('톡땅은 통신판매중개자이며 거래 당사자가 아닙니다. 상품과 거래에 대한 책임은 판매자와 구매자에게 있으며, 분쟁 발생 시 톡땅은 거래내역 등 자료 제공에 협조합니다.', '톡땅 is a marketplace intermediary and not a party to the transaction. Responsibility for items and deals rests with the seller and buyer; 톡땅 cooperates by providing transaction records in case of dispute.', '톡땅は通信販売仲介者であり取引当事者ではありません。商品と取引の責任は出品者と購入者にあり、紛争発生時は取引履歴等の資料提供に協力します。', '톡땅 是通信销售中介，不是交易当事方。商品与交易的责任由卖家与买家承担，发生纠纷时 톡땅 协助提供交易记录等资料。')) + '</p>'
+    + '<p class="caption">' + esc(L('사업자 정보는 테스트 버전 미리보기용 샘플이며 실제 국세청·통신판매업 조회는 연결되지 않았습니다.', 'Business details are sample preview data for this test build; no real registry lookup is connected.', '事業者情報はテスト版プレビュー用サンプルで、実際の照会には接続されていません。', '商家信息为测试版预览示例，未连接实际查询。')) + '</p>'
+    + '</section>';
+}
+function proShopBrandStoreHTML(shopId){
+  var shop = proShopShopById(shopId);
+  if (!shop) return renderProShopMarket();
+  var cats = proShopBrandCats(shopId);
+  var items = proShopBrandItems(shopId);
+  var total = items.length;
+  var cur = S.brandCat || 'all';
+  var curOk = cur === 'all';
+  for (var ci = 0; ci < cats.length; ci++){ if (cats[ci].id === cur) curOk = true; }
+  if (!curOk) cur = 'all';
+  var chips = '<button type="button" class="chip' + (cur === 'all' ? ' sel' : '') + '" data-action="brand-cat" data-cat="all" aria-pressed="' + (cur === 'all') + '">' + esc(L('전체 (' + total + ')', 'All (' + total + ')', 'すべて (' + total + ')', '全部 (' + total + ')')) + '</button>'
+    + cats.map(function(c){
+        var on = cur === c.id;
+        var n = proShopBrandCatCount(shopId, c.id);
+        return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="brand-cat" data-cat="' + esc(c.id) + '" aria-pressed="' + on + '">' + esc(c.name + ' (' + n + ')') + '</button>';
+      }).join('');
+  var sectionHTML = function(catId, name, list){
+    var body = list.length
+      ? '<div class="ps-grid">' + list.map(proShopItemCardHTML).join('') + '</div>'
+      : '<section class="card empty" id="brand-empty"><h3>' + esc(L('이 카테고리의 상품이 없습니다', 'No items in this category', 'このカテゴリーの商品はありません', '该分类下暂无商品')) + '</h3></section>';
+    return '<section class="psb-cat-sec" data-brand-cat="' + esc(catId) + '">'
+      + '<div class="psb-cat-head"><h2>' + ic('grid', 15) + ' ' + esc(name) + '</h2><span data-cat-count="' + list.length + '">' + esc(L(list.length + '개', list.length + ' items', list.length + '点', list.length + ' 件')) + '</span></div>'
+      + body
+      + '</section>';
+  };
+  var feed = '';
+  if (cur === 'all'){
+    feed = cats.map(function(c){
+      var list = items.filter(function(it){ return proShopBrandCatOf(it) === c.id; });
+      return sectionHTML(c.id, c.name, list);
+    }).join('');
+  } else {
+    var listOne = items.filter(function(it){ return proShopBrandCatOf(it) === cur; });
+    feed = sectionHTML(cur, proShopBrandCatName(shopId, cur), listOne);
+  }
+  return '<header class="bar psb-bar">'
+    + '<button type="button" class="icon-btn" data-action="back" aria-label="' + esc(L('프로샵 메인으로 돌아가기', 'Back to PRO SHOP', 'プロショップに戻る', '返回专业店铺')) + '">' + ic('chevron-left', 24) + '</button>'
+    + '<h1 class="bar-title psb-bar-name">' + esc(shop.name) + '</h1>'
+    + proShopCartButtonHTML()
+    + '</header>'
+    + '<section class="psb-hero" id="brand-store-hero" data-brand="' + esc(shop.id) + '">'
+    + '<span class="psb-kicker">PRO SHOP BRAND STORE · ' + esc(String(shop.en || '').toUpperCase()) + '</span>'
+    + '<h1 class="psb-title">' + esc(shop.name) + '</h1>'
+    + '<div class="psb-badge-row">' + proShopBadgeHTML() + '<span class="caption">' + esc(L('사업자등록 확인 안내', 'Business registration check notice', '事業者登録確認のご案内', '营业执照核验说明')) + '</span></div>'
+    + '<span class="psb-biz">' + esc(shop.bizName + ' · 사업자등록번호 ' + shop.bizNo + ' · 통신판매업 ' + shop.mailOrderNo + ' · 대표 ' + shop.rep) + '</span>'
+    + '<p class="psb-policy">' + ic('shield', 12) + ' <span>' + esc(shop.policy) + '</span></p>'
+    + '<div class="psb-stats">'
+    + '<span class="ps-hero-stat"><b>' + total + '</b> ' + esc(L('상품', 'items', '商品', '商品')) + '</span>'
+    + '<span class="ps-hero-stat"><b>' + cats.length + '</b> ' + esc(L('개 카테고리', 'categories', 'カテゴリー', '个分类')) + '</span>'
+    + '<span class="ps-hero-stat"><b>7' + esc(L('일', 'd', '日', '天')) + '</b> ' + esc(L('청약철회', 'withdrawal', '契約撤回', '撤回订单')) + '</span>'
+    + '</div>'
+    + '</section>'
+    + proShopCsvCTAHTML()
+    + '<div class="chips psb-cats" id="brand-cat-chips" role="tablist" aria-label="' + esc(L('브랜드 카테고리', 'Brand categories', 'ブランドカテゴリー', '品牌分类')) + '">' + chips + '</div>'
+    + '<div id="brand-feed" class="psb-feed">' + feed + '</div>'
+    + proShopBrandLegalHTML(shop);
+}
+function renderBrandStore(shopId){ return proShopBrandStoreHTML(shopId); }
 function renderProShopMarket(){
+  /* v1.0.31: PRO SHOP main keeps only the arcade hero, the 3 brand banners and the legal notice. */
   return topBarHTML()
     + proShopBannerHTML()
     + proShopShopCardsHTML()
-    + proShopFiltersHTML()
-    + proShopCsvCTAHTML()
-    + '<div id="proshop-feed" class="ps-feed">' + proShopShelfHTML() + '</div>'
     + proShopLegalHTML();
 }
-/* ---------- v1.0.30 PRO SHOP 7s silent entrance film (0~7s cut, audio track removed, center brand block fades out after 3s) + v1.0.27 arcade film for background loops ---------- */
+/* ---------- v1.0.31 PRO SHOP 7s silent entrance film (no controls: center brand block fades out after 3s → clean film only → auto-enter) + v1.0.27 arcade film for background loops ---------- */
 var PROSHOP_ARCADE_VIDEO = 'tokttang-proshop-arcade.mp4';
 var PROSHOP_ARCADE_POSTER = 'tokttang-proshop-arcade-poster.jpg';
 var PROSHOP_ENTRANCE_VIDEO = 'tokttang-proshop-entrance-10s.mp4';
@@ -4499,9 +4736,6 @@ function proShopEntranceHTML(){
     +   '<strong class="ps-entrance-title">톡땅 프로샵</strong>'
     +   '<span class="ps-entrance-sub">검증된 컬렉션</span>'
     +   '<span class="ps-entrance-bar" aria-hidden="true"><i id="proshop-entrance-progress"></i></span>'
-    + '</div>'
-    + '<div class="ps-entrance-controls">'
-    +   '<button type="button" class="ps-entrance-btn ps-skip-btn" data-action="skip-proshop-entrance">' + esc(L('건너뛰기', 'Skip', 'スキップ', '跳过')) + '</button>'
     + '</div>'
     + '</div>';
 }
@@ -4669,10 +4903,6 @@ function startProShopEntrance(){
   startProShopEntranceTicker();
   PS_ENTRANCE.timer = setTimeout(function(){ finishProShopEntrance('timeout'); }, PROSHOP_ENTRANCE_MS);
   PS_ENTRANCE.textTimer = setTimeout(proShopEntranceHideText, PROSHOP_ENTRANCE_TEXT_MS);
-  return true;
-}
-function proShopEntranceSkip(){
-  finishProShopEntrance('skip');
   return true;
 }
 /* v1.0.28: backgrounding the app (visibilitychange hidden) closes the entrance and stops the film audio immediately. */
@@ -6915,6 +7145,7 @@ function render(){
   if (v.name === 'home') html = renderHome();
   else if (v.name === 'item') html = renderItemView(v.id);
   else if (v.name === 'market') html = renderMarket(v.id);
+  else if (v.name === 'brand') html = renderBrandStore(v.id);
   else if (v.name === 'register') html = renderRegister();
   else if (v.name === 'orders') html = renderOrders();
   else if (v.name === 'order') html = renderOrderView(v.id);
@@ -6949,6 +7180,10 @@ function render(){
     } catch (e) {}
   }
   LAST_RENDER_HTML = html;
+  try {
+    var selCatChip = (v.name === 'brand' && viewEl && viewEl.querySelector) ? viewEl.querySelector('#brand-cat-chips .chip.sel') : null;
+    if (selCatChip && selCatChip.scrollIntoView) selCatChip.scrollIntoView({ block: 'nearest', inline: 'center' });
+  } catch (e) {}
   renderTabs();
   renderSheet();
   updateClocks(Date.now());
@@ -7243,10 +7478,19 @@ function runActionEl(el){
       if (mkid === 'proshop' && !wasProshop) startProShopEntrance();
       break;
     }
-    case 'skip-proshop-entrance': {
-      proShopEntranceSkip();
+    case 'open-brand': {
+      var bsid = el.getAttribute('data-shop') || '';
+      if (!proShopShopById(bsid)) break;
+      S.endConfirm = false; S.resetConfirm = false; S.sheet = null;
+      S.brandCat = 'all'; S.query = '';
+      S.view = { name: 'brand', id: bsid };
+      render();
       break;
     }
+    case 'brand-cat':
+      S.brandCat = el.getAttribute('data-cat') || 'all';
+      render();
+      break;
     case 'market-cat':
       S.marketCat = el.getAttribute('data-cat') || 'all';
       render();
