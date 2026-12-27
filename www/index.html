@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.33">
+<meta name="app-version" content="1.0.34">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -430,14 +430,42 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .deal-bids{white-space:nowrap}
 .deal-card .watch{font-size:11px}
 .deal-badge{position:absolute; left:8px; top:8px; z-index:2; background:var(--deal); color:#FFFFFF; font-size:12px; font-weight:800; line-height:1; padding:5px 7px; border-radius:6px; box-shadow:0 2px 6px rgb(0 0 0 / .18)}
-.card.item-card{position:relative; display:flex; flex-direction:column; padding:0; overflow:hidden; gap:0; border-radius:16px; box-shadow:0 1px 3px rgb(0 0 0 / .09)}
-.item-open{display:flex; flex-direction:column; width:100%; text-align:left; color:var(--text); transition:transform 120ms ease-out}
+/* v1.0.34 compact horizontal list card — left 96px square thumb + right info stack, 4~5 cards visible on a 390×844 screen */
+.card.item-card{position:relative; display:flex; flex-direction:row; align-items:stretch; padding:5px; overflow:hidden; gap:0; border-radius:13px; box-shadow:0 1px 3px rgb(0 0 0 / .09); min-width:0}
+.home-feed .list{gap:8px}
+.proshop-search-feed .list{gap:8px}
+.item-open{display:flex; flex-direction:row; align-items:flex-start; gap:9px; width:100%; text-align:left; color:var(--text); transition:transform 120ms ease-out; min-width:0; padding:0; border:0; background:none; font:inherit}
 .item-open:active{transform:scale(.99)}
-.item-media{position:relative; width:100%; aspect-ratio:16 / 10; background:var(--fill); display:flex; align-items:center; justify-content:center; overflow:hidden}
-.item-media svg{height:78%; width:auto; max-width:78%}
+.item-media{position:relative; flex:none; width:96px; height:96px; aspect-ratio:auto; border-radius:10px; background:var(--fill); display:flex; align-items:center; justify-content:center; overflow:hidden}
+.item-media svg{width:76%; height:76%; max-width:none}
 .item-media img{width:100%; height:100%; object-fit:cover; display:block}
-.item-open .item-main{padding:12px 14px 14px; display:flex; flex-direction:column; gap:4px; min-width:0}
-.share-fab{position:absolute; top:10px; right:10px; z-index:3; width:44px; height:44px; border-radius:999px; background:var(--card); color:var(--text); display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgb(0 0 0 / .22); transition:transform 120ms ease-out}
+.item-media .deal-badge{left:4px; top:4px; font-size:10px; padding:3px 5px; border-radius:5px; box-shadow:0 1px 4px rgb(0 0 0 / .18)}
+.item-open .item-main{padding:0; display:flex; flex-direction:column; gap:1px; flex:1; min-width:0}
+.item-card .meta{font-size:10.5px; gap:3px; line-height:1.2; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:28px}
+.item-card .meta .dot{width:6px; height:6px}
+.item-card .item-title{font-size:13.5px; line-height:1.28; font-weight:600; letter-spacing:-0.01em; -webkit-line-clamp:2; padding-right:32px}
+.item-card .trust-line{font-size:10px; gap:2px; line-height:1.2; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.item-card .stars svg{width:8px!important; height:8px!important}
+.item-card .trust-badge{font-size:9px; padding:2px 4px; gap:2px; line-height:1}
+.item-card .trust-badge .glyph{width:9px!important; height:9px!important}
+.item-card .item-price-row{gap:4px; margin-top:0; flex-wrap:nowrap; align-items:baseline; line-height:1.1}
+.item-card .price.price-now b{font-size:15.5px}
+.item-card .price .unit{font-size:10.5px}
+.item-card .deal-pct{font-size:11px}
+.item-card .market-note{font-size:10px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.item-card .item-foot{gap:3px; margin-top:0; flex-wrap:wrap; line-height:1}
+.item-card .item-foot .tag, .item-card .item-buynow-row .buynow-tag, .item-card .item-boost-row .tag, .item-card .item-proshop-row .tag{font-size:9.5px; padding:2px 4px; gap:1px; line-height:1.1}
+.item-card .tag .glyph{width:9px!important; height:9px!important}
+.item-card .buynow-tag .glyph{width:10px!important; height:10px!important}
+.item-card .item-foot .caption{font-size:10px; white-space:nowrap}
+.item-card .foot-cd{font-size:10.5px; gap:2px; margin-left:auto}
+.item-card .foot-cd .glyph{width:10px!important; height:10px!important}
+.item-card .watch{font-size:10px; white-space:nowrap; gap:2px}
+.item-card .item-buynow-row, .item-card .item-boost-row, .item-card .item-proshop-row{margin:0; line-height:1}
+.item-card .live-dot{width:5px; height:5px}
+.share-fab{position:absolute; top:6px; right:6px; z-index:3; width:30px; height:30px; border-radius:999px; background:var(--card); color:var(--text); display:inline-flex; align-items:center; justify-content:center; box-shadow:0 2px 10px rgb(0 0 0 / .22); transition:transform 120ms ease-out}
+.share-fab::before{content:''; position:absolute; inset:-7px; border-radius:999px}
+.share-fab .glyph{width:14px!important; height:14px!important}
 .share-fab:active{transform:scale(.95)}
 .item-price-row{display:flex; align-items:baseline; flex-wrap:wrap; gap:6px; margin-top:1px}
 .price.price-now b{font-size:20px}
@@ -1228,6 +1256,10 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .psb-stats{display:flex; flex-wrap:wrap; gap:6px; margin-top:2px}
 .psb-cats{padding-top:0}
 .psb-feed{display:flex; flex-direction:column; gap:14px; min-width:0}
+/* v1.0.34: PRO SHOP main live-search wrapper + brand-store hero wrapper (keeps the page's 14px vertical gap while hidden during search) */
+.proshop-home-wrap{display:flex; flex-direction:column; gap:14px; min-width:0}
+.proshop-search-feed{display:flex; flex-direction:column; gap:10px; min-width:0}
+#brand-store-hero-wrap{display:flex; flex-direction:column; gap:14px; min-width:0}
 .psb-cat-sec{display:flex; flex-direction:column; gap:8px; min-width:0}
 .psb-cat-head{display:flex; align-items:baseline; justify-content:space-between; gap:8px; min-width:0}
 .psb-cat-head h2{font-family:var(--serif); font-size:16px; color:var(--gold-light); letter-spacing:.03em; line-height:1.25; display:flex; align-items:center; gap:5px; min-width:0}
@@ -3718,6 +3750,15 @@ function itemSearchText(it){
     parts.push(cc.name, cc.name_en, cc.name_jp, cc.name_zh);
     if (cc.subs) cc.subs.forEach(function(sb){ parts.push(sb[1], sb[2], sb[3], sb[4]); });
   }
+  /* v1.0.34: PRO SHOP brand stores — also match shop/brand name, brand category label and floor label */
+  if (it.proShop){
+    var psh = proShopShopById(it.shopId || '');
+    if (psh) parts.push(psh.id, psh.name, psh.en, psh.desc, psh.floor);
+    if (typeof proShopBrandCatOf === 'function'){
+      var pbcat = proShopBrandCatOf(it);
+      parts.push(proShopBrandCatName(it.shopId || '', pbcat), pbcat, proShopFloorLabel(it.cat));
+    }
+  }
   return parts.filter(Boolean).join(' ').toLowerCase();
 }
 function matchesQuery(it, q){
@@ -3897,8 +3938,10 @@ function capProShopTop(list){
 }
 function homeFeedHTML(){
   var now = Date.now();
-  /* v1.0.31: brand-store-only samples stay out of the Home feed (Home keeps its original 20 items incl. 8 PRO SHOP) */
-  var all = Object.values(S.items).filter(function(it){ return !it.brandOnly; });
+  /* v1.0.31: brand-store-only samples stay out of the default Home feed (Home keeps its original 20 items incl. 8 PRO SHOP).
+     v1.0.34: while searching (S.query non-empty) include all 82 brandOnly samples so all 90 PRO SHOP items are findable from the Home search bar; default browse stays 20 items. */
+  var homeSearching = !!(S.query && String(S.query).trim());
+  var all = Object.values(S.items).filter(function(it){ return homeSearching || !it.brandOnly; });
   var liveList = all.filter(function(it){ return it.status === 'live'; }).sort(function(a, b){
     return (boostRank(b) - boostRank(a)) || ((b.mine ? 1 : 0) - (a.mine ? 1 : 0)) || (a.endsAt - b.endsAt);
   });
@@ -4646,6 +4689,56 @@ function proShopBrandLegalHTML(shop){
     + '<p class="caption">' + esc(L('사업자 정보는 테스트 버전 미리보기용 샘플이며 실제 국세청·통신판매업 조회는 연결되지 않았습니다.', 'Business details are sample preview data for this test build; no real registry lookup is connected.', '事業者情報はテスト版プレビュー用サンプルで、実際の照会には接続されていません。', '商家信息为测试版预览示例，未连接实际查询。')) + '</p>'
     + '</section>';
 }
+/* v1.0.34: brand-store feed (shared by render + live search re-render). Empty query → the normal 6-category / selected-category grid.
+   Non-empty query → real-time filtered results inside this brand store (all 30 items when 전체 is selected, or within the selected category chip). */
+function brandFeedHTML(shopId){
+  var shop = proShopShopById(shopId);
+  if (!shop) return '';
+  var cats = proShopBrandCats(shopId);
+  var items = proShopBrandItems(shopId);
+  var cur = S.brandCat || 'all';
+  var curOk = cur === 'all';
+  for (var ci = 0; ci < cats.length; ci++){ if (cats[ci].id === cur) curOk = true; }
+  if (!curOk) cur = 'all';
+  var q = String(S.query || '').trim();
+  if (q){
+    var scope = cur === 'all' ? items : items.filter(function(it){ return proShopBrandCatOf(it) === cur; });
+    var hits = scope.filter(function(it){ return matchesQuery(it, q); });
+    var scopeLabel = cur === 'all'
+      ? L('전체 ' + items.length + '개 상품', 'all ' + items.length + ' items', '全' + items.length + '点', '全部 ' + items.length + ' 件')
+      : L(proShopBrandCatName(shopId, cur) + ' ' + scope.length + '개', proShopBrandCatName(shopId, cur) + ' · ' + scope.length + ' items', proShopBrandCatName(shopId, cur) + ' ' + scope.length + '点', proShopBrandCatName(shopId, cur) + ' ' + scope.length + ' 件');
+    if (!hits.length){
+      var otherN = cur === 'all' ? 0 : items.filter(function(it){ return matchesQuery(it, q); }).length;
+      return '<section class="psb-cat-sec" id="brand-search-results" data-search-query="' + esc(q) + '" data-search-count="0">'
+        + '<div class="psb-cat-head"><h2>' + ic('search', 15) + ' ' + esc(L('검색 결과 0개', '0 results', '検索結果 0点', '搜索结果 0 个')) + '</h2><span>' + esc(scopeLabel) + '</span></div>'
+        + '<section class="card empty" id="brand-search-empty"><h3>' + esc(L('“' + q + '” 검색 결과가 없습니다', 'No results for “' + q + '”', '「' + q + '」の検索結果がありません', '没有“' + q + '”的搜索结果')) + '</h3>'
+        + '<p class="caption">' + esc(L('다른 상품명·카테고리·브랜드명으로 검색해 보세요.', 'Try another item name, category or brand keyword.', '別の商品名・カテゴリー・ブランド名で検索してみてください。', '请尝试其他商品名、分类或品牌关键词。')) + '</p>'
+        + (cur !== 'all' && otherN > 0 ? '<button type="button" class="btn btn-key btn-sm" id="brand-search-all-btn" data-action="brand-cat" data-cat="all">' + esc(L('전체 상품에서 찾기 (' + otherN + '개)', 'Search all items (' + otherN + ')', '全商品から探す（' + otherN + '点）', '在全部商品中查找（' + otherN + ' 个）')) + '</button>' : '')
+        + '</section></section>';
+    }
+    return '<section class="psb-cat-sec" id="brand-search-results" data-search-query="' + esc(q) + '" data-search-count="' + hits.length + '">'
+      + '<div class="psb-cat-head"><h2>' + ic('search', 15) + ' ' + esc(L('검색 결과 ' + hits.length + '개', hits.length + ' results', '検索結果 ' + hits.length + '点', '搜索结果 ' + hits.length + ' 个')) + '</h2><span>' + esc(scopeLabel) + '</span></div>'
+      + '<div class="ps-grid">' + hits.map(proShopItemCardHTML).join('') + '</div>'
+      + '</section>';
+  }
+  var sectionHTML = function(catId, name, list){
+    var body = list.length
+      ? '<div class="ps-grid">' + list.map(proShopItemCardHTML).join('') + '</div>'
+      : '<section class="card empty" id="brand-empty"><h3>' + esc(L('이 카테고리의 상품이 없습니다', 'No items in this category', 'このカテゴリーの商品はありません', '该分类下暂无商品')) + '</h3></section>';
+    return '<section class="psb-cat-sec" data-brand-cat="' + esc(catId) + '">'
+      + '<div class="psb-cat-head"><h2>' + ic('grid', 15) + ' ' + esc(name) + '</h2><span data-cat-count="' + list.length + '">' + esc(L(list.length + '개', list.length + ' items', list.length + '点', list.length + ' 件')) + '</span></div>'
+      + body
+      + '</section>';
+  };
+  if (cur === 'all'){
+    return cats.map(function(c){
+      var list = items.filter(function(it){ return proShopBrandCatOf(it) === c.id; });
+      return sectionHTML(c.id, c.name, list);
+    }).join('');
+  }
+  var listOne = items.filter(function(it){ return proShopBrandCatOf(it) === cur; });
+  return sectionHTML(cur, proShopBrandCatName(shopId, cur), listOne);
+}
 function proShopBrandStoreHTML(shopId){
   var shop = proShopShopById(shopId);
   if (!shop) return renderProShopMarket();
@@ -4656,36 +4749,21 @@ function proShopBrandStoreHTML(shopId){
   var curOk = cur === 'all';
   for (var ci = 0; ci < cats.length; ci++){ if (cats[ci].id === cur) curOk = true; }
   if (!curOk) cur = 'all';
+  var q = String(S.query || '').trim();
   var chips = '<button type="button" class="chip' + (cur === 'all' ? ' sel' : '') + '" data-action="brand-cat" data-cat="all" aria-pressed="' + (cur === 'all') + '">' + esc(L('전체 (' + total + ')', 'All (' + total + ')', 'すべて (' + total + ')', '全部 (' + total + ')')) + '</button>'
     + cats.map(function(c){
         var on = cur === c.id;
         var n = proShopBrandCatCount(shopId, c.id);
         return '<button type="button" class="chip' + (on ? ' sel' : '') + '" data-action="brand-cat" data-cat="' + esc(c.id) + '" aria-pressed="' + on + '">' + esc(c.name + ' (' + n + ')') + '</button>';
       }).join('');
-  var sectionHTML = function(catId, name, list){
-    var body = list.length
-      ? '<div class="ps-grid">' + list.map(proShopItemCardHTML).join('') + '</div>'
-      : '<section class="card empty" id="brand-empty"><h3>' + esc(L('이 카테고리의 상품이 없습니다', 'No items in this category', 'このカテゴリーの商品はありません', '该分类下暂无商品')) + '</h3></section>';
-    return '<section class="psb-cat-sec" data-brand-cat="' + esc(catId) + '">'
-      + '<div class="psb-cat-head"><h2>' + ic('grid', 15) + ' ' + esc(name) + '</h2><span data-cat-count="' + list.length + '">' + esc(L(list.length + '개', list.length + ' items', list.length + '点', list.length + ' 件')) + '</span></div>'
-      + body
-      + '</section>';
-  };
-  var feed = '';
-  if (cur === 'all'){
-    feed = cats.map(function(c){
-      var list = items.filter(function(it){ return proShopBrandCatOf(it) === c.id; });
-      return sectionHTML(c.id, c.name, list);
-    }).join('');
-  } else {
-    var listOne = items.filter(function(it){ return proShopBrandCatOf(it) === cur; });
-    feed = sectionHTML(cur, proShopBrandCatName(shopId, cur), listOne);
-  }
-  return '<header class="bar psb-bar">'
+  var feed = brandFeedHTML(shopId);
+  return topBarHTML()
+    + '<header class="bar psb-bar">'
     + '<button type="button" class="icon-btn" data-action="back" aria-label="' + esc(L('프로샵 메인으로 돌아가기', 'Back to PRO SHOP', 'プロショップに戻る', '返回专业店铺')) + '">' + ic('chevron-left', 24) + '</button>'
     + '<h1 class="bar-title psb-bar-name">' + esc(shop.name) + '</h1>'
     + proShopCartButtonHTML()
     + '</header>'
+    + '<div id="brand-store-hero-wrap"' + (q ? ' hidden' : '') + '>'
     + '<section class="psb-hero" id="brand-store-hero" data-brand="' + esc(shop.id) + '">'
     + '<span class="psb-kicker">PRO SHOP BRAND STORE · ' + esc(String(shop.en || '').toUpperCase()) + '</span>'
     + '<h1 class="psb-title">' + esc(shop.name) + '</h1>'
@@ -4699,17 +4777,48 @@ function proShopBrandStoreHTML(shopId){
     + '</div>'
     + '</section>'
     + proShopCsvCTAHTML()
+    + '</div>'
     + '<div class="chips psb-cats" id="brand-cat-chips" role="tablist" aria-label="' + esc(L('브랜드 카테고리', 'Brand categories', 'ブランドカテゴリー', '品牌分类')) + '">' + chips + '</div>'
     + '<div id="brand-feed" class="psb-feed">' + feed + '</div>'
     + proShopBrandLegalHTML(shop);
 }
 function renderBrandStore(shopId){ return proShopBrandStoreHTML(shopId); }
+/* v1.0.34: PRO SHOP main live search — typing in the top search bar shows matching items from all 90 PRO SHOP items directly below the bar;
+   an empty query restores the clean v1.0.31 main (arcade hero + 3 brand banners + legal notice only). */
+function proShopMainSearchItems(){
+  var q = String(S.query || '').trim();
+  if (!q) return [];
+  var shopOrder = {};
+  for (var i = 0; i < PRO_SHOP_SHOPS.length; i++) shopOrder[PRO_SHOP_SHOPS[i].id] = i;
+  return marketBaseItems('proshop').filter(function(it){ return matchesQuery(it, q); }).sort(function(a, b){
+    var sa = shopOrder[a.shopId || PRO_SHOP_SHOPS[0].id]; if (sa == null) sa = 99;
+    var sb = shopOrder[b.shopId || PRO_SHOP_SHOPS[0].id]; if (sb == null) sb = 99;
+    if (sa !== sb) return sa - sb;
+    return (Number(a.seq) || 999) - (Number(b.seq) || 999);
+  });
+}
+function proShopMainSearchHTML(){
+  var q = String(S.query || '').trim();
+  if (!q) return '';
+  var list = proShopMainSearchItems();
+  var head = '<div class="sec-head"><h2 class="sec-title">' + ic('search', 16) + ' ' + esc(L('프로샵 검색 결과 ' + list.length + '개', list.length + ' PRO SHOP results', 'プロショップ検索結果 ' + list.length + '点', '专业店铺搜索结果 ' + list.length + ' 个')) + '</h2>'
+    + '<span class="sec-sub">' + esc(L('전체 90개 상품 · “' + q + '”', 'all 90 items · “' + q + '”', '全90点・「' + q + '」', '全部 90 件 · “' + q + '”')) + '</span></div>';
+  var body = list.length
+    ? '<div class="list" id="proshop-search-list">' + list.map(itemCardHTML).join('') + '</div>'
+    : '<section class="card empty" id="proshop-search-empty"><h3>' + esc(L('검색 결과가 없습니다', 'No results found', '検索結果がありません', '没有搜索结果')) + '</h3><p class="caption">' + esc(L('다른 상품명·브랜드명(스튜디오 모노·카드마스터·사운드랩)·카테고리로 검색해 보거나 검색어를 지워 프로샵 메인으로 돌아가세요.', 'Try another item, brand (Studio Mono · CardMaster · Sound Lab) or category keyword, or clear the search to return to the PRO SHOP main.', '別の商品名・ブランド名・カテゴリーで検索するか、検索語を消してプロショップメインへ戻ってください。', '请尝试其他商品名、品牌名或分类关键词，或清除搜索词返回专业店铺首页。')) + '</p></section>';
+  return '<section class="home-section proshop-search-results" id="proshop-search-results" data-search-query="' + esc(q) + '" data-search-count="' + list.length + '">' + head + body + '</section>';
+}
 function renderProShopMarket(){
-  /* v1.0.31: PRO SHOP main keeps only the arcade hero, the 3 brand banners and the legal notice. */
+  /* v1.0.31: PRO SHOP main keeps only the arcade hero, the 3 brand banners and the legal notice.
+     v1.0.34: #proshop-search-feed sits directly below the top bar (hidden while the query is empty) so typing on mobile shows results without scrolling past the banner. */
+  var q = String(S.query || '').trim();
   return topBarHTML()
+    + '<div id="proshop-search-feed" class="proshop-search-feed"' + (q ? '' : ' hidden') + '>' + (q ? proShopMainSearchHTML() : '') + '</div>'
+    + '<div id="proshop-main-home" class="proshop-home-wrap"' + (q ? ' hidden' : '') + '>'
     + proShopBannerHTML()
     + proShopShopCardsHTML()
-    + proShopLegalHTML();
+    + proShopLegalHTML()
+    + '</div>';
 }
 /* ---------- v1.0.33 PRO SHOP 3.5s silent entrance film (0~3.5s cut: no controls, center brand block fades out after 2.7s → clean film only → auto-enter at 3.5s) + v1.0.27 arcade film for background loops ---------- */
 var PROSHOP_ARCADE_VIDEO = 'tokttang-proshop-arcade.mp4';
@@ -7150,6 +7259,12 @@ function render(){
   var v = S.view;
   var key = v.name + ':' + (v.id || '');
   var changed = key !== S.lastKey;
+  /* v1.0.34: leaving/entering a brand store or PRO SHOP main clears the search query so the previous screen's results never leak into the next view */
+  if (changed && S.query){
+    var prevKey = String(S.lastKey || '');
+    var prevName = prevKey.split(':')[0];
+    if (v.name === 'brand' || prevName === 'brand' || key === 'market:proshop' || prevKey === 'market:proshop') S.query = '';
+  }
   S.lastKey = key;
   try { document.documentElement.lang = 'ko'; } catch (e) {}
   try { document.title = '톡땅'; } catch (e) {}
@@ -8195,12 +8310,29 @@ document.addEventListener('input', function(e){
   if (!t || !t.id) return;
   if (t.id === 'search-input'){
     S.query = t.value;
+    var qNow = String(S.query || '').trim();
     var feed = document.getElementById('home-feed');
     if (feed) feed.innerHTML = homeFeedHTML();
     var mfeed = document.getElementById('market-feed');
     if (mfeed) mfeed.innerHTML = marketFeedHTML(S.view && S.view.id);
+    /* v1.0.34: PRO SHOP main live search — results right below the top bar, banners hidden while searching */
+    var psSearchFeed = document.getElementById('proshop-search-feed');
+    if (psSearchFeed){
+      psSearchFeed.innerHTML = proShopMainSearchHTML();
+      psSearchFeed.hidden = !qNow;
+      var psMainHome = document.getElementById('proshop-main-home');
+      if (psMainHome) psMainHome.hidden = !!qNow;
+    }
+    /* v1.0.34: brand store live search — re-render only #brand-feed so the #search-input keeps focus */
+    var bfeed = document.getElementById('brand-feed');
+    if (bfeed && S.view && S.view.name === 'brand'){
+      bfeed.innerHTML = brandFeedHTML(S.view.id);
+      var bHero = document.getElementById('brand-store-hero-wrap');
+      if (bHero) bHero.hidden = !!qNow;
+    }
     var cb = document.getElementById('search-clear');
     if (cb) cb.hidden = !S.query;
+    LAST_RENDER_HTML = null; /* v1.0.34: the feed DOM was patched in place — make the next render() rebuild (so #search-clear restores the full view) */
     updateClocks(Date.now());
   } else if (t.id === 'reg-title'){
     S.reg.title = t.value;
@@ -8285,7 +8417,7 @@ document.addEventListener('change', function(e){
   } else if (t.id === 'search-input'){
     if (String(t.value || '').trim().length >= 2){
       if (t.blur) t.blur();
-      render();
+      LAST_RENDER_HTML = null; /* v1.0.34: results are already live-filtered on input — do not rebuild the view here, so tapping #search-clear is not swallowed by a DOM swap mid-tap */
     }
   } else if (t.id === 'track-carrier'){
     S.trackCarrier = t.value;
