@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#081122">
-<meta name="app-version" content="1.0.34">
+<meta name="app-version" content="1.0.35">
 <title>톡땅</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -244,6 +244,20 @@ select.field{padding-right:40px}
 .photo-prev{width:88px; height:88px; border-radius:12px; overflow:hidden; background:var(--fill); flex:none}
 .photo-prev img{width:100%; height:100%; object-fit:cover; display:block}
 .photo-actions{display:flex; flex-direction:column; gap:6px; flex:1; min-width:120px}
+/* v1.0.35 direct local video upload (경매 등록 동영상 첨부) */
+.reg-media-row{display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; min-width:0}
+.reg-media-row > .photo-row{flex:1 1 auto; min-width:0}
+.reg-video-add{width:88px; height:88px}
+.reg-video-box{display:flex; align-items:center; gap:10px; flex:1 1 240px; min-width:0; padding:8px; border-radius:12px; background:#0B1930; border:1px dashed var(--gold-line)}
+.reg-video-prev{width:132px; height:74px; flex:none; border-radius:9px; object-fit:cover; background:#000; border:1px solid var(--gold-line); display:block}
+.reg-video-meta{display:flex; flex-direction:column; gap:4px; flex:1; min-width:0}
+.reg-video-name{font-size:12px; font-weight:700; color:var(--gold-light); white-space:normal; overflow-wrap:anywhere; line-height:1.3}
+@media (max-width:380px){.reg-video-prev{width:112px; height:64px}}
+.reg-video-note{font-size:10.5px; color:var(--quiet); line-height:1.35; margin:0}
+.reg-video-actions{display:flex; gap:6px; margin-top:2px}
+.reg-video-actions .btn{flex:1; min-width:0; min-height:44px; padding:0 8px; font-size:13px}
+.reg-video-err{margin:0; font-size:12px; font-weight:600; line-height:1.4; color:var(--danger); background:var(--danger-bg); border:1px solid rgb(229 138 122 / .25); border-radius:10px; padding:8px 10px}
+.reg-media-note{margin:0}
 .ai-block{padding:14px; display:flex; flex-direction:column; gap:8px}
 .ai-result{display:flex; flex-direction:column; gap:6px; background:var(--card); border-radius:12px; padding:12px}
 
@@ -440,6 +454,9 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .item-media svg{width:76%; height:76%; max-width:none}
 .item-media img{width:100%; height:100%; object-fit:cover; display:block}
 .item-media .deal-badge{left:4px; top:4px; font-size:10px; padding:3px 5px; border-radius:5px; box-shadow:0 1px 4px rgb(0 0 0 / .18)}
+/* v1.0.35 uploaded video pill on the compact thumbnail */
+.video-pill{position:absolute; left:4px; bottom:4px; z-index:2; display:inline-flex; align-items:center; gap:2px; font-size:9px; font-weight:800; line-height:1; padding:3px 5px; border-radius:5px; background:rgb(8 17 34 / .84); color:var(--gold-light); border:1px solid var(--gold-line); pointer-events:none; white-space:nowrap}
+.video-pill .glyph{width:8px!important; height:8px!important; color:var(--gold)}
 .item-open .item-main{padding:0; display:flex; flex-direction:column; gap:1px; flex:1; min-width:0}
 .item-card .meta{font-size:10.5px; gap:3px; line-height:1.2; flex-wrap:nowrap; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding-right:28px}
 .item-card .meta .dot{width:6px; height:6px}
@@ -1015,6 +1032,10 @@ html[data-wide] .topbar{margin-left:-24px; margin-right:-24px}
 .term-media-kind .glyph{color:var(--gold)}
 .term-media-short{position:absolute; right:8px; bottom:8px; z-index:2; display:inline-flex; align-items:center; gap:4px; min-height:30px; font-size:10.5px; font-weight:800; color:#081122; background:linear-gradient(135deg,#C9A233,#D4AF37 50%,#F5E6C4); border-radius:999px; padding:0 9px; white-space:nowrap; box-shadow:0 4px 12px rgb(0 0 0 / .4)}
 .term-media .deal-badge{top:8px; left:8px}
+/* v1.0.35 locally uploaded video player in the detail media pane */
+.term-media .term-local-video{object-fit:contain; background:#000}
+.term-local-video-cap{display:flex; align-items:center; gap:4px; margin:6px 2px 0; font-size:11.5px; line-height:1.3; color:var(--gold-light); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.term-local-video-cap .glyph{flex:none; color:var(--gold)}
 .term-pane-shortform{display:flex; flex-direction:column; gap:10px}
 .term-short-stage{display:flex; gap:10px; align-items:stretch; min-width:0}
 .term-short-frame{position:relative; flex:none; width:146px; max-width:44%; border-radius:16px; border:1px solid var(--gold-line); box-shadow:0 14px 30px rgb(0 0 0 / .5); overflow:hidden; background:#000}
@@ -2187,7 +2208,7 @@ var S = {
   currEnabled: { KRW: true },
   items: {},
   orders: {},
-  reg: { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', buyNow: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, videoUrl: '', boost: '' },
+  reg: { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', buyNow: '', hours: 48, thumb: null, thumbFromVideo: false, suggest: null, form: 'physical', coa: false, videoUrl: '', videoBlobUrl: null, videoFileName: '', videoFileSize: 0, videoMime: '', videoError: '', boost: '' },
   endConfirm: false,
   resetConfirm: false,
   sheet: null,
@@ -3882,7 +3903,7 @@ function itemCardHTML(it){
   }
   return '<div class="card item-card">'
     + '<button type="button" class="item-open" data-action="open-item" data-id="' + it.id + '">'
-    + '<span class="item-media">' + thumbHTML(it) + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '') + '</span>'
+    + '<span class="item-media">' + thumbHTML(it) + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '') + (it.videoLocalUrl ? '<span class="video-pill" data-video-pill="' + it.id + '">' + ic('play', 8) + L('영상', 'Video', '動画', '视频') + '</span>' : '') + '</span>'
     + '<span class="item-main">'
     + '<span class="meta"><i class="dot" style="background:' + catColor(it.cat) + '"></i>' + catName(it.cat) + (it.sub ? ' · ' + esc(subLabel(it.cat, it.sub)) : '') + '<span class="dotsep">·</span>' + esc(condLabel(it.cond)) + (it.mine ? '<span class="dotsep">·</span>' + L('내 등록', 'My listing', '自分の出品') : '') + '</span>'
     + (it.boost ? '<span class="item-boost-row">' + boostBadgeHTML(it) + '</span>' : '')
@@ -5840,11 +5861,14 @@ function termTickerHTML(it, now, top, flashing){
 function termMediaPaneHTML(it){
   var pct = savingsPct(it);
   var sf = parseShortform(it.videoUrl);
+  var lv = it.videoLocalUrl || '';
   var onerr = "this.style.display='none';var f=this.parentNode&&this.parentNode.querySelector('img.market-anim');if(f&&f.getAttribute('data-src')){f.hidden=false;f.src=f.getAttribute('data-src');}";
   var body;
   var tmId = termMarketId(it);
   var meta = marketMeta(tmId);
-  if (it.thumb){
+  if (lv){
+    body = '<video class="term-media-img term-local-video" id="term-local-video" src="' + esc(lv) + '"' + (it.thumb ? ' poster="' + esc(it.thumb) + '"' : '') + ' controls playsinline webkit-playsinline preload="metadata" aria-label="' + esc(L('직접 올린 동영상', 'Uploaded video', 'アップロードした動画', '上传的视频')) + '"></video>';
+  } else if (it.thumb){
     body = '<img class="term-media-img" src="' + esc(it.thumb) + '" alt="' + esc(itTitle(it)) + '">';
   } else {
     body = '<video class="market-video term-film" src="' + meta.video + '" poster="' + meta.poster + '" autoplay muted loop playsinline webkit-playsinline preload="auto" disableRemotePlayback aria-hidden="true" onerror="' + onerr + '"></video>'
@@ -5856,9 +5880,10 @@ function termMediaPaneHTML(it){
     + '<div class="term-media">'
     + body
     + (pct > 0 ? '<span class="deal-badge">-' + pct + '%</span>' : '')
-    + '<span class="term-media-kind">' + ic(it.thumb ? 'image' : 'play', 12) + (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : (tmId === 'proshop' ? L('프로샵 필름', 'PRO SHOP film', 'プロショップフィルム', '专业店铺影片') : (tmId === 'premium' ? L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片') : L('스탠다드 필름', 'Standard film', 'スタンダードフィルム', '标准影片')))) + '</span>'
+    + '<span class="term-media-kind">' + ic((it.thumb && !lv) ? 'image' : 'play', 12) + (lv ? L('직접 올린 동영상', 'Uploaded video', 'アップロードした動画', '上传的视频') : (it.thumb ? L('상품 사진', 'Item photo', '商品写真', '商品照片') : (tmId === 'proshop' ? L('프로샵 필름', 'PRO SHOP film', 'プロショップフィルム', '专业店铺影片') : (tmId === 'premium' ? L('프리미엄 필름', 'Premium film', 'プレミアムフィルム', '高端影片') : L('스탠다드 필름', 'Standard film', 'スタンダードフィルム', '标准影片'))))) + '</span>'
     + (sf ? '<button type="button" class="term-media-short" data-action="term-tab" data-tab="shortform">' + ic('play', 12) + L('숏폼 보기', 'Watch Shorts', 'ショートを見る', '观看短视频') + '</button>' : '')
     + '</div>'
+    + (lv ? '<p class="caption term-local-video-cap" id="term-local-video-cap">' + ic('play', 12) + ' ' + esc(L('직접 올린 동영상', 'Uploaded video', 'アップロードした動画', '上传的视频')) + ' · ' + esc(localVideoMetaText(it)) + '</p>' : '')
     + '</div>';
 }
 function termShortformPaneHTML(it, now){
@@ -6621,20 +6646,145 @@ function creativeFieldsHTML(r){
       : '<p class="caption">실물 상품은 국내 택배로만 발송됩니다. (전국 택배 배송)</p>')
     + '<label class="check"><input type="checkbox" id="reg-coa"' + (r.coa ? ' checked' : '') + '><span>' + (r.cat === 'art' ? L('작가 보증서(COA) 보유', 'Artist Certificate of Authenticity (COA) included') : L('저작권·라이선스 증빙 보유', 'Copyright / license proof available')) + '</span></label>';
 }
+/* ---------- v1.0.35 direct local video upload (경매 등록 동영상 첨부) ---------- */
+var REG_VIDEO_MAX_BYTES = 15 * 1024 * 1024;
+function fmtVideoSize(bytes){
+  var n = Number(bytes) || 0;
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(1) + 'MB';
+  if (n >= 1024) return Math.round(n / 1024) + 'KB';
+  return Math.max(0, Math.round(n)) + 'B';
+}
+function regIsVideoFile(file){
+  if (!file) return false;
+  var type = String(file.type || '').toLowerCase();
+  var name = String(file.name || '').toLowerCase();
+  if (type.indexOf('video/') === 0) return true;
+  if (type && type !== 'application/octet-stream' && type !== 'binary/octet-stream') return false;
+  return /\.(mp4|mov|webm)$/.test(name);
+}
+function regRevokeVideoUrl(u){
+  try {
+    if (u && typeof URL !== 'undefined' && URL && typeof URL.revokeObjectURL === 'function') URL.revokeObjectURL(u);
+  } catch (e) {}
+}
+function regClearVideo(){
+  if (!S.reg) return;
+  regRevokeVideoUrl(S.reg.videoBlobUrl);
+  S.reg.videoBlobUrl = null;
+  S.reg.videoFileName = '';
+  S.reg.videoFileSize = 0;
+  S.reg.videoMime = '';
+  S.reg.videoError = '';
+}
+function localVideoMetaText(it){
+  var name = (it && it.videoFileName) ? String(it.videoFileName) : 'video.mp4';
+  var size = (it && it.videoFileSize) ? fmtVideoSize(it.videoFileSize) : '';
+  return size ? (name + ' · ' + size) : name;
+}
+function captureRegVideoThumb(url){
+  if (!url) return;
+  try {
+    if (typeof document === 'undefined' || !document || typeof document.createElement !== 'function') return;
+    var v = document.createElement('video');
+    var c = document.createElement('canvas');
+    if (!v || !c || typeof v.addEventListener !== 'function' || typeof c.getContext !== 'function') return;
+    v.preload = 'metadata';
+    v.muted = true;
+    v.playsInline = true;
+    v.src = url;
+    var done = false;
+    function finish(){
+      if (done) return;
+      done = true;
+      try {
+        if (!S.reg || S.reg.videoBlobUrl !== url || S.reg.thumb) return;
+        var vw = Number(v.videoWidth) || 0, vh = Number(v.videoHeight) || 0;
+        if (!vw || !vh) return;
+        var size = 200;
+        c.width = size; c.height = size;
+        var ctx = c.getContext('2d');
+        if (!ctx) return;
+        var s = Math.min(vw, vh);
+        ctx.drawImage(v, (vw - s) / 2, (vh - s) / 2, s, s, 0, 0, size, size);
+        var data = c.toDataURL('image/jpeg', 0.72);
+        if (data && data.indexOf('data:image/') === 0){
+          S.reg.thumb = data;
+          S.reg.thumbFromVideo = true;
+          render();
+        }
+      } catch (e) {}
+    }
+    v.addEventListener('loadeddata', function(){
+      try {
+        var t = Math.min(0.5, Math.max(0, (Number(v.duration) || 1) * 0.1));
+        if (typeof v.currentTime === 'number') v.currentTime = t; else finish();
+      } catch (e) { finish(); }
+    });
+    v.addEventListener('seeked', finish);
+    v.addEventListener('error', function(){ done = true; });
+    setTimeout(function(){ if (!done) finish(); }, 2500);
+  } catch (e) {}
+}
+function handleVideo(file){
+  if (!file) return;
+  if (!regIsVideoFile(file)){
+    S.reg.videoError = L('동영상 파일(mp4 · mov · webm)만 첨부할 수 있습니다.', 'Only video files (mp4 · mov · webm) can be attached.');
+    toast(S.reg.videoError, 2800);
+    render();
+    return;
+  }
+  var fsize = Number(file.size) || 0;
+  if (fsize > REG_VIDEO_MAX_BYTES){
+    S.reg.videoError = L('동영상 파일은 최대 15MB까지 첨부할 수 있습니다. (선택한 파일 ' + fmtVideoSize(fsize) + ')', 'Video files can be up to 15MB. (Selected: ' + fmtVideoSize(fsize) + ')');
+    toast(S.reg.videoError, 3000);
+    render();
+    return;
+  }
+  var url = '';
+  try { url = (typeof URL !== 'undefined' && URL && typeof URL.createObjectURL === 'function') ? URL.createObjectURL(file) : ''; } catch (e) { url = ''; }
+  if (!url){
+    S.reg.videoError = L('이 환경에서는 동영상 미리보기를 만들 수 없습니다.', 'Video preview is unavailable in this environment.');
+    toast(S.reg.videoError, 2800);
+    render();
+    return;
+  }
+  if (S.reg.videoBlobUrl) regRevokeVideoUrl(S.reg.videoBlobUrl);
+  S.reg.videoBlobUrl = url;
+  S.reg.videoFileName = String(file.name || 'video.mp4');
+  S.reg.videoFileSize = fsize;
+  S.reg.videoMime = String(file.type || 'video/mp4');
+  S.reg.videoError = '';
+  toast(L('동영상이 추가되었습니다', 'Video added'), 2200);
+  render();
+  if (!S.reg.thumb) captureRegVideoThumb(url);
+}
 function renderRegister(){
   var r = S.reg;
   var b = bannedCheck(r.title + ' ' + r.desc);
-  var photoHTML = r.thumb
+  var userPhoto = !!(r.thumb && !r.thumbFromVideo);
+  var photoSlot = userPhoto
     ? '<div class="photo-row">'
       + '<div class="photo-prev"><img src="' + esc(r.thumb) + '" alt="' + L('상품 사진 미리보기', 'Item photo preview') + '"></div>'
       + '<div class="photo-actions">'
       + '<label class="btn btn-fill" for="reg-photo">' + L('사진 변경', 'Change photo') + '</label>'
       + '<button type="button" class="btn btn-fill" data-action="reg-remove-photo">' + L('삭제', 'Remove') + '</button>'
       + '</div></div>'
-    : '<div class="photo-row">'
-      + '<label class="photo-add" for="reg-photo">' + ic('image', 22) + '<span>' + L('사진 추가', 'Add photo') + '</span></label>'
-      + '<p class="caption">' + L('선택 사항 · 사진을 넣으면 목록 썸네일로 쓰입니다.', 'Optional · your photo becomes the listing thumbnail.') + '</p>'
-      + '</div>';
+    : '<label class="photo-add" for="reg-photo">' + ic('image', 22) + '<span>' + L('사진 추가', 'Add photo') + '</span></label>';
+  var videoSlot = r.videoBlobUrl
+    ? '<div class="reg-video-box" id="reg-video-box">'
+      + '<video class="reg-video-prev" id="reg-video-preview" src="' + esc(r.videoBlobUrl) + '" controls playsinline webkit-playsinline muted preload="metadata" aria-label="' + esc(L('첨부한 동영상 미리보기', 'Attached video preview')) + '"></video>'
+      + '<div class="reg-video-meta">'
+      + '<b class="reg-video-name" id="reg-video-name">' + esc((r.videoFileName || 'video.mp4') + ' · ' + fmtVideoSize(r.videoFileSize || 0)) + '</b>'
+      + '<p class="reg-video-note">' + L('선택 사항 · 최대 15MB (테스트 앱: 현재 세션 재생)', 'Optional · up to 15MB (test app: plays this session only)') + '</p>'
+      + '<div class="reg-video-actions">'
+      + '<label class="btn btn-fill btn-sm" for="reg-video-file">' + L('변경', 'Change') + '</label>'
+      + '<button type="button" class="btn btn-fill btn-sm" data-action="reg-remove-video">' + L('삭제', 'Remove') + '</button>'
+      + '</div></div></div>'
+    : '<label class="photo-add reg-video-add" id="reg-video-add" for="reg-video-file">' + ic('play', 22) + '<span>' + L('동영상 추가', 'Add video') + '</span></label>';
+  var videoErrHTML = r.videoError
+    ? '<p class="reg-video-err" id="reg-video-err" role="alert">' + ic('alert-circle', 14) + ' ' + esc(r.videoError) + '</p>'
+    : '';
+  var mediaCaption = '<p class="caption reg-media-note">' + (userPhoto ? '' : L('선택 사항 · 사진을 넣으면 목록 썸네일로 쓰입니다. · ', 'Optional · your photo becomes the listing thumbnail. · ')) + L('동영상: 선택 사항 · 최대 15MB (테스트 앱: 현재 세션 재생)', 'Video: optional · up to 15MB (test app: plays this session only)') + '</p>';
   return '<header class="page-head">'
     + '<h1 class="page-title">' + L('경매 등록', 'List an item') + '</h1>'
     + '<p class="caption">' + L('숨은 가치를 찾다 · AI 시세 참고 제안(감정 아님)', 'The Most Graceful Auction in Photo & Video · AI price reference (not an appraisal)', '写真と動画で出会う、最も優雅なオークション · AI相場の参考提案（鑑定ではありません）', '以图文与短视频开启的至臻优雅拍卖 · AI 市价参考建议（非鉴定）') + '</p>'
@@ -6642,7 +6792,10 @@ function renderRegister(){
     + '<section class="card">'
     + '<h3 class="sec-title">' + L('상품 정보', 'Item info') + '</h3>'
     + '<input id="reg-photo" class="sr-only" type="file" accept="image/*">'
-    + photoHTML
+    + '<input id="reg-video-file" class="sr-only" type="file" accept="video/*" aria-label="' + esc(L('동영상 파일 첨부', 'Attach a video file')) + '">'
+    + '<div class="reg-media-row">' + photoSlot + videoSlot + '</div>'
+    + videoErrHTML
+    + mediaCaption
     + '<label class="field-label" for="reg-title">' + L('상품명', 'Title') + '</label>'
     + '<input id="reg-title" class="field" type="text" maxlength="60" autocomplete="off" placeholder="' + L('예: 소니 워크맨 NW-A55 16GB', 'e.g. Sony Walkman NW-A55 16GB') + '" value="' + esc(r.title) + '">'
     + '<p class="caption">' + L('금지품목 1차 필터가 제목·설명을 검사합니다. \'위스키\'나 \'전자담배\'를 넣어 차단을 확인해 보세요.', 'The banned-item filter checks the title and description. Try "whisky" or "vape" to see it block.') + '</p>'
@@ -6733,7 +6886,8 @@ function hideStaleSuggest(){
   if (slot) slot.innerHTML = '';
 }
 function resetReg(){
-  S.reg = { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', buyNow: '', hours: 48, thumb: null, suggest: null, form: 'physical', coa: false, videoUrl: '', boost: '' };
+  if (S.reg && S.reg.videoBlobUrl) regRevokeVideoUrl(S.reg.videoBlobUrl);
+  S.reg = { title: '', cat: 'elec', sub: 'all', cond: 'A급', desc: '', start: '', buyNow: '', hours: 48, thumb: null, thumbFromVideo: false, suggest: null, form: 'physical', coa: false, videoUrl: '', videoBlobUrl: null, videoFileName: '', videoFileSize: 0, videoMime: '', videoError: '', boost: '' };
 }
 function doAiSuggest(){
   var title = S.reg.title.trim();
@@ -6790,7 +6944,7 @@ function submitRegister(){
   var coa = creative ? !!S.reg.coa : false;
   var it = {
     id: id, mine: true, persisted: false, cat: cat, sub: (S.reg.sub && S.reg.sub !== 'all') ? S.reg.sub : null, illo: null, thumb: S.reg.thumb || null,
-    videoUrl: sfReg ? sfReg.url : null,
+    videoUrl: sfReg ? sfReg.url : null, videoLocalUrl: S.reg.videoBlobUrl || null, videoFileName: S.reg.videoBlobUrl ? (S.reg.videoFileName || 'video.mp4') : null, videoFileSize: S.reg.videoBlobUrl ? (S.reg.videoFileSize || 0) : 0,
     title: title, title_en: null, title_jp: null, title_zh: null, desc_en: null, desc_jp: null, desc_zh: null, seller_en: null, seller_jp: null, seller_zh: null, cond: S.reg.cond || 'A급', desc: desc, seller: '나', trust: null,
     start: start, current: start, market: 0, deals: 0, bids: [], buyNowPrice: buyNow, buyNowWinner: false, boost: boostType, boostFee: boostFee,
     endsAt: now + hours * 3600000, status: 'live', extended: false, extCount: 0, autoMax: null,
@@ -6799,6 +6953,7 @@ function submitRegister(){
   };
   S.items[id] = it;
   saveItem(it);
+  if (it.videoLocalUrl) S.reg.videoBlobUrl = null; /* v1.0.35: the created listing now owns the blob URL — resetReg() must not revoke it */
   resetReg();
   S.endConfirm = false;
   S.view = { name: 'item', id: id };
@@ -7462,6 +7617,7 @@ function resetAll(){
     keys.forEach(function(k){ localStorage.removeItem(k); });
   } catch (e) {}
   resetReg();
+  try { Object.keys(S.items || {}).forEach(function(k){ var vit = S.items[k]; if (vit && vit.videoLocalUrl) regRevokeVideoUrl(vit.videoLocalUrl); }); } catch (e) {}
   S.endConfirm = false;
   S.resetConfirm = false;
   S.sheet = null;
@@ -7511,6 +7667,7 @@ function handlePhoto(file){
         var sx = (img.width - s) / 2, sy = (img.height - s) / 2;
         ctx.drawImage(img, sx, sy, s, s, 0, 0, size, size);
         S.reg.thumb = c.toDataURL('image/jpeg', 0.72);
+        S.reg.thumbFromVideo = false;
         toast(L('사진이 추가되었습니다', 'Photo added'));
         render();
       } catch (err){ toast(L('사진을 처리하지 못했습니다.', 'Could not process the photo.')); }
@@ -8112,6 +8269,13 @@ function runActionEl(el){
       break;
     case 'reg-remove-photo':
       S.reg.thumb = null;
+      S.reg.thumbFromVideo = false;
+      render();
+      break;
+    case 'reg-remove-video':
+      regClearVideo();
+      if (S.reg.thumbFromVideo){ S.reg.thumb = null; S.reg.thumbFromVideo = false; }
+      toast(L('동영상을 삭제했습니다', 'Video removed'), 2200);
       render();
       break;
     case 'reg-ai':
@@ -8403,6 +8567,10 @@ document.addEventListener('change', function(e){
   if (t.id === 'reg-photo'){
     var f = t.files && t.files[0];
     handlePhoto(f);
+    t.value = '';
+  } else if (t.id === 'reg-video-file'){
+    var vf = t.files && t.files[0];
+    handleVideo(vf);
     t.value = '';
   } else if (t.id === 'reg-coa'){
     S.reg.coa = !!t.checked;
